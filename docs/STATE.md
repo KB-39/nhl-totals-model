@@ -1,19 +1,19 @@
 # NHL TOTALS QUANT MODEL - STATE
 
 - **CURRENT PHASE:** 0 (Snapshot Logger)
-- **STATUS:** Initializing Phase 0 pipeline
+- **STATUS:** Active pipeline debugging
 - **MODE:** PAPER
 - **HOLDOUT SEASONS:** MISSING (Phase 1/2)
 - **TARGET DEFINITION:** Regulation + OT goals, including empty-net, excluding shootout.
 
 ### DATA SOURCES
-- **NHL API (Schedule):** GREEN
-- **Odds API (Totals):** UNVERIFIED budget behavior, awaiting first live run to capture `x-requests-remaining`.
-- **Daily Faceoff (Goalies):** UNVERIFIED DOM schema, logging HTML snippets for structural discovery.
+- **NHL API (Schedule):** GREEN. (Verified working).
+- **Odds API (Totals):** GREEN. (Verified working. Monthly Budget = 500 Credits).
+- **Daily Faceoff (Goalies):** YELLOW. (UNVERIFIED DOM schema, running advanced discovery scanner to capture Next.js payload).
 
 ### UNVALIDATED / EXPERIMENTAL
 - Everything beyond simple data capture is UNVALIDATED.
 - DFO scraping logic is EXPERIMENTAL fallback awaiting schema validation.
 
 ### NEXT STEP
-Execute iPhone setup instructions to run the first Phase 0 GitHub Action and paste the resulting `reports/latest.md` report back to chat.
+Run the updated DFO discovery scanner and paste the resulting `reports/latest.md` report back to chat to lock in the final DFO schema.
