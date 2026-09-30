@@ -1,4 +1,3 @@
-.github/workflows/phase0_collector.yml
 name: Phase 0 Collector
 on:
   schedule:
