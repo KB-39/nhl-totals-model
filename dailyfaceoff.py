@@ -5,8 +5,7 @@ import config
 
 def fetch_goalies():
     headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-        "Accept": "text/html,application/xhtml+xml"
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
     }
     retrieved_at = config.get_utc_timestamp()
     
@@ -15,27 +14,30 @@ def fetch_goalies():
         response.raise_for_status()
         soup = BeautifulSoup(response.text, 'html.parser')
         
-        discovery = []
-        
-        # 1. Check for Next.js JSON state
+        snippet = ""
         next_data = soup.find('script', id='__NEXT_DATA__')
+        
         if next_data:
-            data = json.loads(next_data.string)
-            discovery.append("NEXT_DATA: " + ", ".join(data.keys()))
-            props = data.get("props", {}).get("pageProps", {})
-            discovery.append("pageProps: " + ", ".join(props.keys()))
+            data_json = json.loads(next_data.string)
+            page_data = data_json.get("props", {}).get("pageProps", {}).get("data", None)
             
-        # 2. Check for typical HTML elements if no state or as a supplement
-        matches = soup.find_all('div', class_=lambda c: c and 'matchup' in c.lower())
-        discovery.append(f"Matchup divs: {len(matches)}")
-        
-        h3s = [h.get_text(strip=True) for h in soup.find_all('h3')][:3]
-        h4s = [h.get_text(strip=True) for h in soup.find_all('h4')][:3]
-        discovery.append(f"h3: {h3s}")
-        discovery.append(f"h4: {h4s}")
-            
-        snippet = " | ".join(discovery)[:250]
-        
-        return {"status": "YELLOW", "goalies": [], "error": "Awaiting schema discovery", "snippet": snippet}
+            if isinstance(page_data, list):
+                if len(page_data) > 0:
+                    item = page_data[0]
+                    snippet = f"LIST. item[0]: {list(item.keys())}"
+                    for k, v in item.items():
+                        if isinstance(v, dict):
+                            snippet += f" | {k}: {list(v.keys())}"
+                        elif isinstance(v, list) and len(v)>0 and isinstance(v[0], dict):
+                            snippet += f" | {k}[0]: {list(v[0].keys())}"
+            elif isinstance(page_data, dict):
+                snippet = f"DICT. keys: {list(page_data.keys())}"
+                for k, v in page_data.items():
+                    if isinstance(v, list) and len(v) > 0 and isinstance(v[0], dict):
+                        snippet += f" | {k}[0]: {list(v[0].keys())}"
+                    elif isinstance(v, dict):
+                        snippet += f" | {k}: {list(v.keys())}"
+                        
+        return {"status": "YELLOW", "goalies": [], "error": "Final schema drill-down", "snippet": snippet[:250]}
     except Exception as e:
         return {"status": "RED", "goalies": [], "error": str(e), "snippet": ""}
