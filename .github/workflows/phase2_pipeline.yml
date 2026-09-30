@@ -1,0 +1,38 @@
+name: Phase 2 Pipeline
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: phase2-model
+  cancel-in-progress: false
+
+jobs:
+  build_dataset:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Data Preparation
+        run: |
+          python -c "import dataset; res=dataset.build_historical_dataset(); open('reports/phase2.md','w').write(f'# Phase 2 Data Prep\n- Status: {res[\"status\"]}\n- Games Processed: {res[\"row_count\"]}\n- Seasons: {res[\"seasons\"]}\n- Error: {res[\"error\"]}')"
+
+      - name: Commit and Push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/ reports/
+          git diff --quiet && git diff --staged --quiet || git commit -m "Phase 2 Historical Data Prep"
+          git pull --rebase origin main
+          git push
