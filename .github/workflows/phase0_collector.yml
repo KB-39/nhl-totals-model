@@ -1,3 +1,4 @@
+.github/workflows/phase0_collector.yml
 name: Phase 0 Collector
 on:
   schedule:
@@ -27,7 +28,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run Tests
-        run: pytest tests/
+        run: python -m pytest tests/
 
       - name: Run Phase 0 Collector
         env:
