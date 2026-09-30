@@ -6,7 +6,7 @@ import config
 def run_audit():
     report = ["# PHASE 1 HISTORICAL AUDIT", ""]
     
-    # 1. Direct MoneyPuck Probe
+    # 1. Direct MoneyPuck Probe (With Browser Headers)
     report.append("## 1. MoneyPuck Data Assets (Direct Endpoints)")
     
     target_urls = [
@@ -14,30 +14,41 @@ def run_audit():
         "https://moneypuck.com/moneypuck/playerData/careers/gameByGame/all_goalies.csv"
     ]
     
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Accept": "text/csv,application/csv,text/html,*/*",
+        "Referer": "https://moneypuck.com/data.htm"
+    }
+    
     for url in target_urls:
         report.append(f"\n### Auditing: {url.split('/')[-1]}")
         try:
-            with requests.get(url, stream=True, timeout=10) as r_csv:
+            with requests.get(url, headers=headers, stream=True, timeout=15) as r_csv:
                 if r_csv.status_code == 200:
-                    lines = (line.decode('utf-8') for line in r_csv.iter_lines())
+                    lines = (line.decode('utf-8', errors='ignore') for line in r_csv.iter_lines())
                     reader = csv.reader(lines)
-                    headers = next(reader)
+                    headers_row = next(reader)
                     
+                    # Detect if we still got blocked with HTML
+                    if len(headers_row) == 1 and '<html' in headers_row[0].lower():
+                        report.append("- **Result:** BLOCKED (Returned HTML/Security Page)")
+                        continue
+                        
                     report.append(f"- **Status:** 200 OK")
-                    report.append(f"- **Columns ({len(headers)}):** {', '.join(headers[:15])}...")
+                    report.append(f"- **Columns ({len(headers_row)}):** {', '.join(headers_row[:15])}...")
                     
-                    season_idx = headers.index('season') if 'season' in headers else -1
-                    game_idx = headers.index('gameId') if 'gameId' in headers else -1
+                    season_idx = headers_row.index('season') if 'season' in headers_row else -1
+                    game_idx = headers_row.index('gameId') if 'gameId' in headers_row else -1
                     
                     xg_idx = -1
-                    if 'xGoalsFor' in headers: xg_idx = headers.index('xGoalsFor')
-                    elif 'xGoals' in headers: xg_idx = headers.index('xGoals')
+                    if 'xGoalsFor' in headers_row: xg_idx = headers_row.index('xGoalsFor')
+                    elif 'xGoals' in headers_row: xg_idx = headers_row.index('xGoals')
                     
                     seasons = set()
                     row_count = 0
                     for row in reader:
                         row_count += 1
-                        if season_idx != -1:
+                        if season_idx != -1 and len(row) > season_idx:
                             seasons.add(row[season_idx])
                             
                     report.append(f"- **Total Rows:** {row_count}")
