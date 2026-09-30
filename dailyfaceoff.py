@@ -2,6 +2,7 @@ import requests
 from bs4 import BeautifulSoup
 import json
 import config
+from teams import normalize_team
 
 def fetch_goalies():
     headers = {
@@ -14,30 +15,53 @@ def fetch_goalies():
         response.raise_for_status()
         soup = BeautifulSoup(response.text, 'html.parser')
         
-        snippet = ""
+        goalies = []
         next_data = soup.find('script', id='__NEXT_DATA__')
         
         if next_data:
             data_json = json.loads(next_data.string)
-            page_data = data_json.get("props", {}).get("pageProps", {}).get("data", None)
+            page_data = data_json.get("props", {}).get("pageProps", {}).get("data", [])
             
             if isinstance(page_data, list):
-                if len(page_data) > 0:
-                    item = page_data[0]
-                    snippet = f"LIST. item[0]: {list(item.keys())}"
-                    for k, v in item.items():
-                        if isinstance(v, dict):
-                            snippet += f" | {k}: {list(v.keys())}"
-                        elif isinstance(v, list) and len(v)>0 and isinstance(v[0], dict):
-                            snippet += f" | {k}[0]: {list(v[0].keys())}"
-            elif isinstance(page_data, dict):
-                snippet = f"DICT. keys: {list(page_data.keys())}"
-                for k, v in page_data.items():
-                    if isinstance(v, list) and len(v) > 0 and isinstance(v[0], dict):
-                        snippet += f" | {k}[0]: {list(v[0].keys())}"
-                    elif isinstance(v, dict):
-                        snippet += f" | {k}: {list(v.keys())}"
+                for item in page_data:
+                    # Home Goalie
+                    home_team = item.get("homeTeamName")
+                    home_goalie = item.get("homeGoalieName")
+                    h_status = item.get("homeGoalieStatus") or item.get("homeGoalieConfirmed")
+                    
+                    if str(h_status).lower() in ["true", "confirmed", "1"]: h_status = "CONFIRMED"
+                    elif str(h_status).lower() in ["false", "projected", "0"]: h_status = "PROJECTED"
+                    elif not h_status: h_status = "UNKNOWN"
+                    
+                    if home_team and home_goalie:
+                        goalies.append({
+                            "retrieved_at_utc": retrieved_at,
+                            "team": normalize_team(home_team),
+                            "goalie_name": home_goalie,
+                            "status": str(h_status).upper()
+                        })
                         
-        return {"status": "YELLOW", "goalies": [], "error": "Final schema drill-down", "snippet": snippet[:250]}
+                    # Away Goalie
+                    away_team = item.get("awayTeamName")
+                    away_goalie = item.get("awayGoalieName")
+                    a_status = item.get("awayGoalieStatus") or item.get("awayGoalieConfirmed")
+                    
+                    if str(a_status).lower() in ["true", "confirmed", "1"]: a_status = "CONFIRMED"
+                    elif str(a_status).lower() in ["false", "projected", "0"]: a_status = "PROJECTED"
+                    elif not a_status: a_status = "UNKNOWN"
+                    
+                    if away_team and away_goalie:
+                        goalies.append({
+                            "retrieved_at_utc": retrieved_at,
+                            "team": normalize_team(away_team),
+                            "goalie_name": away_goalie,
+                            "status": str(a_status).upper()
+                        })
+                        
+        if goalies:
+            return {"status": "GREEN", "goalies": goalies, "error": "", "snippet": ""}
+        else:
+            return {"status": "YELLOW", "goalies": [], "error": "Schema changed or no games today", "snippet": ""}
+            
     except Exception as e:
         return {"status": "RED", "goalies": [], "error": str(e), "snippet": ""}
