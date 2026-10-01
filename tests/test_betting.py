@@ -21,8 +21,8 @@ def test_remove_vig():
     
     # Asymmetric market
     over, under = remove_vig_multiplicative(-150, +120)
-    assert round(over, 4) == 0.5692
-    assert round(under, 4) == 0.4308
+    assert round(over, 4) == 0.5690
+    assert round(under, 4) == 0.4310
     assert round(over + under, 4) == 1.0000
 
 def test_calculate_ev():
