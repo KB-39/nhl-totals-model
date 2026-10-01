@@ -1,26 +1,23 @@
 # NHL TOTALS QUANT MODEL - STATE
 
-- **CURRENT PHASE:** 1 (Historical Audit) -> COMPLETE
-- **STATUS:** Ready for Phase 2
+- **CURRENT PHASE:** 3 (Goalie Model)
+- **STATUS:** Ingesting historical goalie data
 - **MODE:** PAPER
-- **HOLDOUT SEASONS:** 2024-2025 and 2025-2026 (PERMANENTLY LOCKED)
+- **HOLDOUT SEASONS:** 2024-2025 and 2025-2026 (LOCKED)
 - **TARGET DEFINITION:** Regulation + OT goals, including empty-net, excluding shootout.
 
 ### DATA SOURCES
-- **NHL API:** GREEN. (Historical `v1/score/{date}` verified).
-- **Odds API:** GREEN. (Budget: 500/month).
+- **NHL API:** GREEN. 
+- **Odds API:** GREEN. 
 - **Daily Faceoff:** GREEN.
-- **MoneyPuck:** GREEN. (Historical `all_teams.csv` game-by-game verified from 2008-2026. Goalie stats verified via `seasonSummary/{year}/regular/goalies.csv`).
+- **MoneyPuck:** GREEN. 
 
-### ACCEPTANCE TEST (PHASE 2)
-1. Compare paired expected-goal squared error (MSE) and probability log-loss against simpler baselines (trailing league average, simple home/away rates).
-2. Use block bootstrap by week to account for chronological dependence.
-3. Require 95% confidence interval to exclude zero (statistical credibility).
-4. Require a minimum 2% reduction in out-of-sample RMSE vs baseline (practical significance).
-5. Default to the simpler model if evidence is ambiguous.
+### PHASE 2 RESULTS (Team 5v5 xG Base)
+- **Result:** FAILED ACCEPTANCE TEST (1.54% RMSE Improvement vs 2.0% target).
+- **Action:** Base 5v5 team metrics are insufficient alone. Transitioning to Phase 3 to layer Goalie GSAx.
 
 ### UNVALIDATED / EXPERIMENTAL
-- The historical team/xG model features are currently UNVALIDATED.
+- The goalie feature parameters and shrinkage weights are currently UNVALIDATED.
 
 ### NEXT STEP
-Phase 1 is complete. Update STATE.md to lock in these rules, then paste "Done" to begin Phase 2: Historical Team/xG Model.
+Run the Phase 3 goalie ingestion pipeline and paste the `reports/phase3_goalies.md` output to verify the column names and sample sizes.
