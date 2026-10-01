@@ -14,7 +14,7 @@ def fit_and_evaluate():
         df = pd.read_csv(in_path)
         
         # Features & Target
-        features = ['away_proj_xGF', 'home_proj_xGF', 'away_proj_xGA', 'home_proj_xGA', 'away_proj_GSAx', 'home_proj_GSAx']
+        features = ['away_proj_xGF', 'home_proj_xGF', 'away_proj_xGA', 'home_proj_xGA', 'away_proj_pp_xGF', 'home_proj_pp_xGF', 'away_b2b', 'home_b2b']
         df = df.dropna(subset=features + ['actual_total_goals', 'season', 'game_date'])
         
         df['season'] = df['season'].astype(int)
