@@ -31,9 +31,11 @@ jobs:
           res = goalies.build_goalie_dataset()
           report = f'''# Phase 3 Goalie Ingestion
           - **Status:** {res.get('status')}
-          - **Goalie-Seasons Processed:** {res.get('row_count')}
-          - **Seasons:** {res.get('seasons')}
-          - **Vital Metrics Found:** {res.get('vital_columns')}
+          - **Goalie-Seasons:** {res.get('row_count')}
+          
+          ## Discovered Columns
+          - **Stat Columns:** {res.get('stat_columns')}
+          
           - **Error:** {res.get('error')}
           '''
           open('reports/phase3_goalies.md', 'w').write(report)
@@ -43,7 +45,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/ reports/ docs/
-          git diff --quiet && git diff --staged --quiet || git commit -m "Phase 3 Goalie Data Ingested"
+          git add data/ reports/
+          git diff --quiet && git diff --staged --quiet || git commit -m "Phase 3 Goalie Schema Discovery"
           git pull --rebase origin main
           git push
