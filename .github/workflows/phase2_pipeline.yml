@@ -24,15 +24,31 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run Data Preparation
+      - name: Run Data Prep & Feature Engineering
         run: |
-          python -c "import dataset; res=dataset.build_historical_dataset(); open('reports/phase2.md','w').write(f'# Phase 2 Data Prep\n- Status: {res[\"status\"]}\n- Games Processed: {res[\"row_count\"]}\n- Seasons: {res[\"seasons\"]}\n- Error: {res[\"error\"]}')"
+          python -c "
+          import dataset, features
+          res1 = dataset.build_historical_dataset()
+          res2 = features.generate_features()
+          report = f'''# Phase 2 Pipeline Report
+          ## 1. Data Prep
+          - Status: {res1.get('status')}
+          - Games Processed: {res1.get('row_count')}
+          
+          ## 2. Temporal Features
+          - Status: {res2.get('status')}
+          - Rows with Features: {res2.get('row_count')}
+          - Features Generated: {', '.join(res2.get('features_created', []))}
+          - Error: {res2.get('error')}
+          '''
+          open('reports/phase2.md', 'w').write(report)
+          "
 
       - name: Commit and Push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/ reports/
-          git diff --quiet && git diff --staged --quiet || git commit -m "Phase 2 Historical Data Prep"
+          git diff --quiet && git diff --staged --quiet || git commit -m "Phase 2 Features Generated"
           git pull --rebase origin main
           git push
