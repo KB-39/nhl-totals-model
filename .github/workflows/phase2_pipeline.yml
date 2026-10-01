@@ -7,7 +7,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build_dataset:
+  evaluate_model:
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -24,24 +24,30 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run Data Prep & Feature Engineering
+      - name: Run Model Evaluation
         run: |
           python -c "
-          import dataset, features
-          res1 = dataset.build_historical_dataset()
-          res2 = features.generate_features()
-          report = f'''# Phase 2 Pipeline Report
-          ## 1. Data Prep
-          - Status: {res1.get('status')}
-          - Games Processed: {res1.get('row_count')}
+          import model
+          res = model.fit_and_evaluate()
+          report = f'''# Phase 2 Model Evaluation
+          - **Status:** {res.get('status')}
+          - **Training Games:** {res.get('train_rows')}
+          - **Holdout Games:** {res.get('test_rows')}
           
-          ## 2. Temporal Features
-          - Status: {res2.get('status')}
-          - Rows with Features: {res2.get('row_count')}
-          - Features Generated: {', '.join(res2.get('features_created', []))}
-          - Error: {res2.get('error')}
+          ## Performance vs Trailing League Average
+          - **Baseline RMSE:** {res.get('baseline_rmse')}
+          - **Model RMSE:** {res.get('model_rmse')}
+          - **RMSE Improvement:** {res.get('improvement_pct')}%
+          - **95% Bootstrap CI:** [{res.get('ci_lower')}%, {res.get('ci_upper')}%]
+          
+          ## Model Parameters
+          - **Coefficients:** {res.get('coeffs')}
+          
+          ## Acceptance Test Result
+          - **PASSED:** {res.get('accepted')}
+          - **Error:** {res.get('error')}
           '''
-          open('reports/phase2.md', 'w').write(report)
+          open('reports/phase2_model.md', 'w').write(report)
           "
 
       - name: Commit and Push
@@ -49,6 +55,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/ reports/
-          git diff --quiet && git diff --staged --quiet || git commit -m "Phase 2 Features Generated"
+          git diff --quiet && git diff --staged --quiet || git commit -m "Phase 2 Model Evaluation"
           git pull --rebase origin main
           git push
