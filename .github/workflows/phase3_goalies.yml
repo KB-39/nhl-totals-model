@@ -1,0 +1,49 @@
+name: Phase 3 Goalies
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: phase3-goalies
+  cancel-in-progress: false
+
+jobs:
+  ingest_goalies:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Goalie Ingestion
+        run: |
+          python -c "
+          import goalies
+          res = goalies.build_goalie_dataset()
+          report = f'''# Phase 3 Goalie Ingestion
+          - **Status:** {res.get('status')}
+          - **Goalie-Seasons Processed:** {res.get('row_count')}
+          - **Seasons:** {res.get('seasons')}
+          - **Vital Metrics Found:** {res.get('vital_columns')}
+          - **Error:** {res.get('error')}
+          '''
+          open('reports/phase3_goalies.md', 'w').write(report)
+          "
+
+      - name: Commit and Push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/ reports/ docs/
+          git diff --quiet && git diff --staged --quiet || git commit -m "Phase 3 Goalie Data Ingested"
+          git pull --rebase origin main
+          git push
