@@ -1,5 +1,10 @@
-# Phase 2 Data Prep
+# Phase 2 Pipeline Report
+## 1. Data Prep
 - Status: GREEN
 - Games Processed: 21507
-- Seasons: [2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+
+## 2. Temporal Features
+- Status: GREEN
+- Rows with Features: 21507
+- Features Generated: away_proj_xGF, home_proj_xGF, away_proj_xGA, home_proj_xGA, base_fair_total_xG
 - Error: 
