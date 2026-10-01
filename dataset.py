@@ -9,7 +9,7 @@ def build_historical_dataset():
     try:
         url = "https://moneypuck.com/moneypuck/playerData/careers/gameByGame/all_teams.csv"
         headers = {
-            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
+            "User-Agent": "Mozilla/5.0",
             "Accept": "text/csv,application/csv"
         }
         
@@ -21,7 +21,6 @@ def build_historical_dataset():
         
         df_all = df[df['situation'] == 'all'].copy()
         df_all['team'] = df_all['team'].apply(normalize_team)
-        
         home_all = df_all[df_all['home_or_away'] == 'HOME'].drop_duplicates(subset=['gameId']).set_index('gameId')
         away_all = df_all[df_all['home_or_away'] == 'AWAY'].drop_duplicates(subset=['gameId']).set_index('gameId')
         
@@ -38,22 +37,20 @@ def build_historical_dataset():
         games['away_team'] = away_all.loc[valid_idx, 'team']
         games['home_team'] = home_all.loc[valid_idx, 'team']
         
-        # Targets
         games['away_goals'] = away_all.loc[valid_idx, 'goalsFor']
         games['home_goals'] = home_all.loc[valid_idx, 'goalsFor']
         games['actual_total_goals'] = games['away_goals'] + games['home_goals']
         
-        # 5v5 Features
         games['away_5v5_xGF'] = away_5v5.loc[valid_idx, 'xGoalsFor']
         games['home_5v5_xGF'] = home_5v5.loc[valid_idx, 'xGoalsFor']
         games['away_5v5_xGA'] = away_5v5.loc[valid_idx, 'xGoalsAgainst']
         games['home_5v5_xGA'] = home_5v5.loc[valid_idx, 'xGoalsAgainst']
         
-        # ALL SITUATIONS xGA (For Goalie GSAx Math)
-        games['away_all_xGA'] = away_all.loc[valid_idx, 'xGoalsAgainst']
-        games['home_all_xGA'] = home_all.loc[valid_idx, 'xGoalsAgainst']
+        # ALL SITUATIONS xGF (For Special Teams Math)
+        games['away_all_xGF'] = away_all.loc[valid_idx, 'xGoalsFor']
+        games['home_all_xGF'] = home_all.loc[valid_idx, 'xGoalsFor']
         
-        games = games.dropna(subset=['actual_total_goals', 'away_5v5_xGF', 'home_all_xGA'])
+        games = games.dropna(subset=['actual_total_goals', 'away_5v5_xGF', 'home_all_xGF'])
         games = games.sort_values('game_date').reset_index()
         games = games[games['away_team'] != games['home_team']]
         
