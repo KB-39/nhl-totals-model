@@ -1,14 +1,14 @@
 # NHL TOTALS QUANT MODEL - STATE
 
-- **CURRENT PHASE:** 5 (Probability Distribution)
-- **STATUS:** Testing Poisson vs Negative Binomial fit
+- **CURRENT PHASE:** 6 (Market Comparison & Betting Engine)
+- **STATUS:** Building betting mathematics and unit tests
 - **MODE:** PAPER
 - **HOLDOUT SEASONS:** 2024-2025 and 2025-2026 (LOCKED)
 - **TARGET DEFINITION:** Regulation + OT goals, including empty-net, excluding shootout.
 
-### PHASE 4 RESULTS (Ablation Complete)
-- **Result:** FAILED ABLATION. (RMSE dropped to 1.45%).
-- **Action:** Special Teams and B2B are discarded. The Phase 2 Base 5v5 features are permanently locked as the final projection model.
+### PHASE 5 RESULTS (Probability Distribution)
+- **Result:** POISSON WINS.
+- **Action:** Negative Binomial dispersion collapsed to near-zero. Poisson achieved lower NLL (2.2499) out-of-sample and is permanently locked.
 
 ### NEXT STEP
-Run Phase 5 Distribution Evaluation to find the lowest Negative Log-Likelihood (NLL) fit for our probability distributions.
+Run Phase 6 Betting Engine tests to prove out the American odds conversion, vig removal, EV, and Kelly criterion mathematics.
