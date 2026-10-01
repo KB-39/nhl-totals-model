@@ -13,7 +13,6 @@ def build_goalie_dataset():
         }
         
         dfs = []
-        # Loop over the verified seasons from Phase 1 Audit
         for year in range(2008, 2027):
             url = f"https://moneypuck.com/moneypuck/playerData/seasonSummary/{year}/regular/goalies.csv"
             r = requests.get(url, headers=headers, timeout=10)
@@ -26,8 +25,6 @@ def build_goalie_dataset():
             return {"status": "RED", "error": "Failed to download any goalie data"}
             
         goalies = pd.concat(dfs, ignore_index=True)
-        
-        # Filter to situation == 'all' to capture overall game performance
         goalies = goalies[goalies['situation'] == 'all'].copy()
         goalies['team'] = goalies['team'].apply(normalize_team)
         
@@ -35,19 +32,18 @@ def build_goalie_dataset():
         out_path = os.path.join(config.DATA_DIR, "historical_goalies.csv")
         goalies.to_csv(out_path, index=False)
         
-        # Verify columns exist for GSAx
+        # DISCOVERY: Find exactly what MoneyPuck named their stats
         cols = goalies.columns.tolist()
-        vital_cols = [c for c in ['playerId', 'name', 'team', 'games_played', 'icetime', 'shotsAgainst', 'goalsAgainst', 'xGoalsAgainst'] if c in cols]
+        stat_cols = [c for c in cols if any(x in c.lower() for x in ['goal', 'save', 'shot', 'xg'])]
         
         return {
             "status": "GREEN",
             "row_count": len(goalies),
-            "seasons": sorted(goalies['season'].unique().tolist()),
-            "vital_columns": vital_cols,
+            "stat_columns": stat_cols,
             "error": ""
         }
     except Exception as e:
-        return {"status": "RED", "row_count": 0, "seasons": [], "vital_columns": [], "error": str(e)}
+        return {"status": "RED", "row_count": 0, "stat_columns": [], "error": str(e)}
 
 if __name__ == "__main__":
     print(build_goalie_dataset())
