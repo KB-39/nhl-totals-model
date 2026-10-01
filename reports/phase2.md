@@ -1,5 +1,5 @@
 # Phase 2 Data Prep
-- Status: RED
-- Games Processed: 0
-- Seasons: []
-- Error: cannot reindex on an axis with duplicate labels
+- Status: GREEN
+- Games Processed: 21507
+- Seasons: [2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+- Error: 
