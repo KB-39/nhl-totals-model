@@ -149,13 +149,16 @@ def generate_predictions():
             }
             predictions.append(row)
             
-    if predictions:
-        fieldnames = list(predictions[0].keys())
-        out_path = os.path.join(config.DATA_DIR, "predictions.csv")
-        added = append_csv(out_path, fieldnames, predictions, ["prediction_id"])
-        return {"status": "GREEN", "new_predictions": added, "total_games_today": len(predictions), "error": ""}
+        if predictions:
+            fieldnames = list(predictions[0].keys())
+            out_path = os.path.join(config.DATA_DIR, "predictions.csv")
+            added = append_csv(out_path, fieldnames, predictions, ["prediction_id"])
+            return {"status": "GREEN", "new_predictions": added, "total_games_today": len(predictions), "error": ""}
+            
+        return {"status": "YELLOW", "new_predictions": 0, "total_games_today": 0, "error": "No games scheduled for today"}
         
-    return {"status": "YELLOW", "new_predictions": 0, "total_games_today": 0, "error": "No games scheduled for today"}
+    except Exception as e:
+        return {"status": "RED", "new_predictions": 0, "total_games_today": 0, "error": str(e)}
 
 if __name__ == "__main__":
     print(generate_predictions())
