@@ -13,12 +13,16 @@ def run():
     
     if page_data:
         game = page_data[0]
-        all_keys = list(game.keys())
         
-        # Grab any key that sounds like a confirmation status
-        status_vals = {k: game[k] for k in all_keys if any(x in k.lower() for x in ['stat', 'start', 'conf', 'prob'])}
-        
-        report = f"# DFO KEY DISCOVERY V2\n\n**Status/Starter Keys Found:**\n{status_vals}\n\n**All Keys (First 20):**\n{all_keys[:20]}"
+        # Clean up the output so it's readable in chat (truncate long URLs)
+        clean_game = {}
+        for k, v in game.items():
+            if isinstance(v, str) and len(v) > 50:
+                clean_game[k] = v[:50] + "..."
+            else:
+                clean_game[k] = v
+                
+        report = f"# FULL GAME OBJECT DUMP\n\n```json\n{json.dumps(clean_game, indent=2)}\n```"
         open('reports/dfo_debug.md', 'w').write(report)
 
 if __name__ == "__main__":
