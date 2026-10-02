@@ -27,35 +27,35 @@ def fetch_goalies():
                     # Home Goalie
                     home_team = item.get("homeTeamName")
                     home_goalie = item.get("homeGoalieName")
-                    h_status = item.get("homeGoalieStatus") or item.get("homeGoalieConfirmed")
+                    h_raw = str(item.get("homeNewsStrengthName")).lower()
                     
-                    if str(h_status).lower() in ["true", "confirmed", "1"]: h_status = "CONFIRMED"
-                    elif str(h_status).lower() in ["false", "projected", "0"]: h_status = "PROJECTED"
-                    elif not h_status: h_status = "UNKNOWN"
+                    if "confirm" in h_raw: h_status = "CONFIRMED"
+                    elif h_raw != "none": h_status = "PROJECTED"
+                    else: h_status = "UNKNOWN"
                     
                     if home_team and home_goalie:
                         goalies.append({
                             "retrieved_at_utc": retrieved_at,
                             "team": normalize_team(home_team),
                             "goalie_name": home_goalie,
-                            "status": str(h_status).upper()
+                            "status": h_status
                         })
                         
                     # Away Goalie
                     away_team = item.get("awayTeamName")
                     away_goalie = item.get("awayGoalieName")
-                    a_status = item.get("awayGoalieStatus") or item.get("awayGoalieConfirmed")
+                    a_raw = str(item.get("awayNewsStrengthName")).lower()
                     
-                    if str(a_status).lower() in ["true", "confirmed", "1"]: a_status = "CONFIRMED"
-                    elif str(a_status).lower() in ["false", "projected", "0"]: a_status = "PROJECTED"
-                    elif not a_status: a_status = "UNKNOWN"
+                    if "confirm" in a_raw: a_status = "CONFIRMED"
+                    elif a_raw != "none": a_status = "PROJECTED"
+                    else: a_status = "UNKNOWN"
                     
                     if away_team and away_goalie:
                         goalies.append({
                             "retrieved_at_utc": retrieved_at,
                             "team": normalize_team(away_team),
                             "goalie_name": away_goalie,
-                            "status": str(a_status).upper()
+                            "status": a_status
                         })
                         
         if goalies:
