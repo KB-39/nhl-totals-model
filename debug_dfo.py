@@ -13,13 +13,12 @@ def run():
     
     if page_data:
         game = page_data[0]
-        # Print every single key that has the word "goalie" in it
-        goalie_keys = [k for k in game.keys() if 'goalie' in k.lower()]
+        all_keys = list(game.keys())
         
-        # Also print the actual values for the home goalie so we can see what a confirmed one looks like
-        home_vals = {k: game[k] for k in goalie_keys if 'home' in k.lower()}
+        # Grab any key that sounds like a confirmation status
+        status_vals = {k: game[k] for k in all_keys if any(x in k.lower() for x in ['stat', 'start', 'conf', 'prob'])}
         
-        report = f"# DFO KEY DISCOVERY\n\n**All Goalie Keys:**\n{goalie_keys}\n\n**Home Goalie Values:**\n{home_vals}"
+        report = f"# DFO KEY DISCOVERY V2\n\n**Status/Starter Keys Found:**\n{status_vals}\n\n**All Keys (First 20):**\n{all_keys[:20]}"
         open('reports/dfo_debug.md', 'w').write(report)
 
 if __name__ == "__main__":
