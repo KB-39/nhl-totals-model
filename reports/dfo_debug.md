@@ -1,84 +1,28 @@
-# FULL GAME OBJECT DUMP
+# DFO VOCABULARY DUMP
 
-```json
-{
-  "homeTeamId": 11,
-  "homeTeamName": "Detroit Red Wings",
-  "homeTeamSlug": "detroit-red-wings",
-  "homeTeamFantasydataId": 3,
-  "homeTeamLogoSvg": "https://api.dailyfaceoff.com/uploads/team/logo_svg...",
-  "homeGoalieId": 1870,
-  "homeGoalieLegacyId": 2257,
-  "homeGoalieFantasydataId": 30000874,
-  "homeGoaliePuckpediaUrlId": "john-gibson",
-  "homeGoalieSlug": "1870-john-gibson",
-  "homeGoalieName": "John Gibson",
-  "homeGoalieRating": 68.55494436502451,
-  "homeGoaliePositionRank": 25,
-  "homeGoaliePositionRankColor": "#fff2d0",
-  "homeGoalieFantasydataFaceUrl": "https://bctn-data.s3.amazonaws.com/headshots/nhl/2...",
-  "homeGoalieHeadshotUrl": "https://api.dailyfaceoff.com/uploads/player/headsh...",
-  "homeGoalieWins": 0,
-  "homeGoalieLosses": 0,
-  "homeGoalieOvertimeLosses": 0,
-  "homeGoalieShutouts": 0,
-  "homeGoalieSavePercentage": "0.0",
-  "homeGoalieGoalsAgainstAvg": "0.0",
-  "homeGoalieFantasySalary": null,
-  "homeGoalieCapHit": 6400000,
-  "homeGoalieContractLength": 8,
-  "homeGoalieContractExpiryYear": 2027,
-  "homeGoalieContractExpiresAs": "UFA",
-  "homeNewsStrengthId": 3,
-  "homeNewsStrengthName": "Likely",
-  "homeNewsDetails": "Gibson was in the starter's crease at the Red Wing...",
-  "homeNewsFantasyDetails": "The Red Wings came close to ending a decade-long p...",
-  "homeNewsSourceName": "Ansar Khan",
-  "homeNewsSourceUrl": "https://x.com/AnsarKhanMLive/status/21060133808592...",
-  "homeNewsCreatedAt": "2026-10-02T14:46:10.799Z",
-  "awayTeamId": 20,
-  "awayTeamName": "New York Rangers",
-  "awayTeamSlug": "new-york-rangers",
-  "awayTeamFantasydataId": 12,
-  "awayTeamLogoSvg": "https://api.dailyfaceoff.com/uploads/team/logo_svg...",
-  "awayGoalieId": 32794,
-  "awayGoalieLegacyId": null,
-  "awayGoalieFantasydataId": 30004896,
-  "awayGoaliePuckpediaUrlId": "dylan-garand",
-  "awayGoalieSlug": "32794-dylan-garand",
-  "awayGoalieName": "Dylan Garand",
-  "awayGoalieRating": null,
-  "awayGoaliePositionRank": null,
-  "awayGoaliePositionRankColor": null,
-  "awayGoalieFantasydataFaceUrl": "https://bctn-data.s3.amazonaws.com/headshots/nhl/2...",
-  "awayGoalieHeadshotUrl": "https://api.dailyfaceoff.com/uploads/player/headsh...",
-  "awayGoalieWins": 0,
-  "awayGoalieLosses": 0,
-  "awayGoalieOvertimeLosses": 0,
-  "awayGoalieShutouts": 0,
-  "awayGoalieSavePercentage": "0.0",
-  "awayGoalieGoalsAgainstAvg": "0.0",
-  "awayGoalieFantasySalary": null,
-  "awayGoalieCapHit": 875000,
-  "awayGoalieContractLength": 2,
-  "awayGoalieContractExpiryYear": 2028,
-  "awayGoalieContractExpiresAs": "RFA",
-  "awayNewsStrengthId": null,
-  "awayNewsStrengthName": null,
-  "awayNewsDetails": null,
-  "awayNewsFantasyDetails": null,
-  "awayNewsSourceName": null,
-  "awayNewsSourceUrl": null,
-  "awayNewsCreatedAt": null,
-  "date": "2026-10-02",
-  "time": "18:30",
-  "pointSpread": 1.5,
-  "homeTeamMoneylinePointSpread": -142,
-  "awayTeamMoneylinePointSpread": 120,
-  "fantasySalaryLogoUrl": "https://api.dailyfaceoff.com/assets/draft-kings-lo...",
-  "fantasySalaryProvider": "DraftKings",
-  "dateGmt": "2026-10-02T22:30:00.000Z",
-  "homeGoalieOverallScore": 60,
-  "awayGoalieOverallScore": 40
-}
-```
+- **Edmonton Oilers**: None
+- **Seattle Kraken**: None
+- **Buffalo Sabres**: Likely
+- **Chicago Blackhawks**: Likely
+- **Columbus Blue Jackets**: None
+- **Utah Mammoth**: None
+- **Philadelphia Flyers**: Confirmed
+- **Carolina Hurricanes**: None
+- **Toronto Maple Leafs**: Likely
+- **Ottawa Senators**: Likely
+- **Pittsburgh Penguins**: Confirmed
+- **Montreal Canadiens**: Confirmed
+- **Tampa Bay Lightning**: Likely
+- **Washington Capitals**: Confirmed
+- **New York Islanders**: Confirmed
+- **New Jersey Devils**: Confirmed
+- **Minnesota Wild**: Confirmed
+- **Boston Bruins**: None
+- **Nashville Predators**: Likely
+- **Dallas Stars**: Confirmed
+- **Colorado Avalanche**: Likely
+- **St Louis Blues**: Likely
+- **San Jose Sharks**: Confirmed
+- **Los Angeles Kings**: Likely
+- **Vancouver Canucks**: Likely
+- **Calgary Flames**: Confirmed
