@@ -2,16 +2,25 @@ import requests
 from bs4 import BeautifulSoup
 import json
 import config
+import time
 from teams import normalize_team
 
 def fetch_goalies():
+    # 1. CACHE BUSTING HEADERS
     headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        "Cache-Control": "no-cache, no-store, must-revalidate",
+        "Pragma": "no-cache",
+        "Expires": "0"
     }
     retrieved_at = config.get_utc_timestamp()
     
+    # 2. CACHE BUSTING URL
+    timestamp_buster = int(time.time())
+    url = f"{config.DFO_URL}?_nocache={timestamp_buster}"
+    
     try:
-        response = requests.get(config.DFO_URL, headers=headers, timeout=10)
+        response = requests.get(url, headers=headers, timeout=15)
         response.raise_for_status()
         soup = BeautifulSoup(response.text, 'html.parser')
         
