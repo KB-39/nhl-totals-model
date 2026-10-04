@@ -3,18 +3,19 @@ from bs4 import BeautifulSoup
 import json
 import config
 import time
+import random
 from teams import normalize_team
 
 def fetch_goalies():
+    # AGGRESSIVE CACHE BUSTING: Fake cookies and rotating browser versions
     headers = {
-        "User-Agent": "Mozilla/5.0",
-        "Cache-Control": "no-cache, no-store, must-revalidate",
+        "User-Agent": f"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/{random.randint(110, 120)}.0.0.0 Safari/537.36",
+        "Cache-Control": "no-cache, no-store, must-revalidate, max-age=0",
         "Pragma": "no-cache",
-        "Expires": "0"
+        "Cookie": f"visit_id={random.randint(100000, 999999)};"
     }
     retrieved_at = config.get_utc_timestamp()
-    timestamp_buster = int(time.time())
-    url = f"{config.DFO_URL}?_nocache={timestamp_buster}"
+    url = f"{config.DFO_URL}?bypass={random.random()}"
     
     try:
         response = requests.get(url, headers=headers, timeout=15)
@@ -34,7 +35,6 @@ def fetch_goalies():
                     if not game_date:
                         continue
                         
-                    # Home Goalie
                     home_team = item.get("homeTeamName")
                     home_goalie = item.get("homeGoalieName")
                     h_raw = str(item.get("homeNewsStrengthName")).lower()
@@ -52,7 +52,6 @@ def fetch_goalies():
                             "status": h_status
                         })
                         
-                    # Away Goalie
                     away_team = item.get("awayTeamName")
                     away_goalie = item.get("awayGoalieName")
                     a_raw = str(item.get("awayNewsStrengthName")).lower()
