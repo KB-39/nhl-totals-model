@@ -20,20 +20,17 @@ def generate_predictions():
         dfo_path = os.path.join(config.DATA_DIR, "dfo_snapshots.csv")
         dfo = pd.read_csv(dfo_path) if os.path.exists(dfo_path) else pd.DataFrame()
         
-        # 1. Fit the Locked Phase 2 Model
         features = ['away_proj_xGF', 'home_proj_xGF', 'away_proj_xGA', 'home_proj_xGA']
         X = df_feat.dropna(subset=features + ['actual_total_goals'])[features]
         y = df_feat.dropna(subset=features + ['actual_total_goals'])['actual_total_goals']
         model = Ridge(alpha=1.0)
         model.fit(X, y)
         
-        # 2. Extract the Latest Feature State for Each Team
         team_states = {}
         for _, row in df_feat.sort_values('game_date').iterrows():
             team_states[row['away_team']] = {'proj_xGF': row['away_proj_xGF'], 'proj_xGA': row['away_proj_xGA']}
             team_states[row['home_team']] = {'proj_xGF': row['home_proj_xGF'], 'proj_xGA': row['home_proj_xGA']}
             
-        # 3. Filter to Today's Games
         today = datetime.now(timezone.utc).strftime('%Y-%m-%d')
         sched['game_date'] = pd.to_datetime(sched['game_date']).dt.strftime('%Y-%m-%d')
         target_games = sched[sched['game_date'] >= today]
@@ -47,25 +44,21 @@ def generate_predictions():
             game_id = str(game['game_id'])
             date = game['game_date']
             
-            # Retrieve specific team parameters (fallback to league average if brand new franchise)
             away_state = team_states.get(away, {'proj_xGF': y.mean()/2, 'proj_xGA': y.mean()/2})
             home_state = team_states.get(home, {'proj_xGF': y.mean()/2, 'proj_xGA': y.mean()/2})
             
-            X_pred = pd.DataFrame([{
-                'away_proj_xGF': away_state['proj_xGF'], 'home_proj_xGF': home_state['proj_xGF'],
-                'away_proj_xGA': away_state['proj_xGA'], 'home_proj_xGA': home_state['proj_xGA']
-            }])
+            X_pred = pd.DataFrame([{'away_proj_xGF': away_state['proj_xGF'], 'home_proj_xGF': home_state['proj_xGF'], 'away_proj_xGA': away_state['proj_xGA'], 'home_proj_xGA': home_state['proj_xGA']}])
             
             fair_total = round(model.predict(X_pred)[0], 4)
             model_sd = round(np.sqrt(fair_total), 4)
             interval_low = int(poisson.ppf(0.10, fair_total))
             interval_high = int(poisson.ppf(0.90, fair_total))
             
-            # Match latest Goalie
+            # Match latest Goalie EXACTLY BY DATE
             g_away, g_home, g_away_status, g_home_status, g_ts = "UNKNOWN", "UNKNOWN", "UNKNOWN", "UNKNOWN", "MISSING"
-            if not dfo.empty:
-                dfo_away = dfo[dfo['team'] == away].sort_values('retrieved_at_utc').tail(1)
-                dfo_home = dfo[dfo['team'] == home].sort_values('retrieved_at_utc').tail(1)
+            if not dfo.empty and 'game_date' in dfo.columns:
+                dfo_away = dfo[(dfo['team'] == away) & (dfo['game_date'] == date)].sort_values('retrieved_at_utc').tail(1)
+                dfo_home = dfo[(dfo['team'] == home) & (dfo['game_date'] == date)].sort_values('retrieved_at_utc').tail(1)
                 if not dfo_away.empty:
                     g_away = dfo_away['goalie_name'].values[0]
                     g_away_status = dfo_away['status'].values[0]
@@ -77,7 +70,6 @@ def generate_predictions():
                     
             both_goalies_confirmed = (g_away_status == "CONFIRMED" and g_home_status == "CONFIRMED")
             
-            # Match latest Odds
             market_total, over_odds, under_odds, odds_ts = "MISSING", "MISSING", "MISSING", "MISSING"
             if not odds.empty:
                 game_odds = odds[(odds['away_team'] == away) & (odds['home_team'] == home)].sort_values('retrieved_at_utc').tail(1)
@@ -89,7 +81,6 @@ def generate_predictions():
             
             m_over_p, m_under_p, m_push_p, mk_over_p, mk_under_p, edge, ev, bet, units = 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, "PASS", 0.0
             
-            # Probability Math
             if market_total != "MISSING":
                 line = float(market_total)
                 if line.is_integer():
@@ -107,7 +98,7 @@ def generate_predictions():
                     ev_u = calculate_ev(m_under_p / (m_over_p + m_under_p), int(under_odds)) if (m_over_p + m_under_p) > 0 else 0
                     
                     best_ev = max(ev_o, ev_u)
-                    if best_ev > 0.01: # Arbitrary MIN_EV > 1% edge
+                    if best_ev > 0.01:
                         if ev_o > ev_u:
                             edge = (m_over_p / (m_over_p + m_under_p)) - mk_over_p
                             ev = ev_o
@@ -119,11 +110,9 @@ def generate_predictions():
                             bet = "PAPER_BET_UNDER"
                             units = calculate_kelly(m_under_p / (m_over_p + m_under_p), int(under_odds), 0.25)
                             
-                        # Betting Gate Rule
                         if not both_goalies_confirmed:
                             bet = f"PASS (Goalies Unconfirmed. Model leans {bet})"
             
-            # Idempotent deduplication hash
             raw_id = f"{game_id}_{odds_ts}_{g_ts}"
             pred_id = hashlib.md5(raw_id.encode()).hexdigest()[:12]
             seed = int(hashlib.md5(f"{game_id}_{date}".encode()).hexdigest(), 16) % 10**8
