@@ -6,16 +6,13 @@ import time
 from teams import normalize_team
 
 def fetch_goalies():
-    # 1. CACHE BUSTING HEADERS
     headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        "User-Agent": "Mozilla/5.0",
         "Cache-Control": "no-cache, no-store, must-revalidate",
         "Pragma": "no-cache",
         "Expires": "0"
     }
     retrieved_at = config.get_utc_timestamp()
-    
-    # 2. CACHE BUSTING URL
     timestamp_buster = int(time.time())
     url = f"{config.DFO_URL}?_nocache={timestamp_buster}"
     
@@ -33,6 +30,10 @@ def fetch_goalies():
             
             if isinstance(page_data, list):
                 for item in page_data:
+                    game_date = item.get("date")
+                    if not game_date:
+                        continue
+                        
                     # Home Goalie
                     home_team = item.get("homeTeamName")
                     home_goalie = item.get("homeGoalieName")
@@ -45,6 +46,7 @@ def fetch_goalies():
                     if home_team and home_goalie:
                         goalies.append({
                             "retrieved_at_utc": retrieved_at,
+                            "game_date": game_date,
                             "team": normalize_team(home_team),
                             "goalie_name": home_goalie,
                             "status": h_status
@@ -62,6 +64,7 @@ def fetch_goalies():
                     if away_team and away_goalie:
                         goalies.append({
                             "retrieved_at_utc": retrieved_at,
+                            "game_date": game_date,
                             "team": normalize_team(away_team),
                             "goalie_name": away_goalie,
                             "status": a_status
