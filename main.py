@@ -28,13 +28,13 @@ def main():
         ["retrieved_at_utc", "away_team", "home_team", "sportsbook"]
     )
     
-    # 3. Daily Faceoff
+    # 3. Daily Faceoff (NOW WITH GAME DATE)
     dfo_res = fetch_goalies()
     dfo_added = append_csv(
         os.path.join(config.DATA_DIR, "dfo_snapshots.csv"),
-        ["retrieved_at_utc", "team", "goalie_name", "status"],
+        ["retrieved_at_utc", "game_date", "team", "goalie_name", "status"],
         dfo_res["goalies"],
-        ["retrieved_at_utc", "team", "goalie_name"]
+        ["retrieved_at_utc", "game_date", "team", "goalie_name"]
     )
     
     # Write Report
