@@ -13,29 +13,31 @@ def run_settlement():
             return {"status": "YELLOW", "message": "No predictions to settle."}
             
         preds = pd.read_csv(pred_path)
-        # Only look at PAPER_BETs
-        bets = preds[preds['bet'].str.contains("PAPER_BET", na=False)].copy()
+        
+        # FIX 1: Strict match for actual bets only (ignores "PASS")
+        valid_bets = ['PAPER_BET_OVER', 'PAPER_BET_UNDER']
+        bets = preds[preds['bet'].isin(valid_bets)].copy()
         
         if bets.empty:
             return {"status": "YELLOW", "message": "No bets to settle."}
             
+        # FIX 2: Only grade the LAST snapshot taken before the game
+        bets = bets.sort_values('prediction_timestamp').drop_duplicates(subset=['game_id'], keep='last')
+        
         settled_ids = set()
         if os.path.exists(settle_path):
             settled = pd.read_csv(settle_path)
             if 'prediction_id' in settled.columns:
                 settled_ids = set(settled['prediction_id'].values)
                 
-        # Filter to bets that haven't been graded yet
         unsettled = bets[~bets['prediction_id'].isin(settled_ids)].copy()
-        
         new_settlements = []
         unique_dates = unsettled['date'].unique()
         
         for date in unique_dates:
             url = f"https://api-web.nhle.com/v1/score/{date}"
             r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
-            if r.status_code != 200:
-                continue
+            if r.status_code != 200: continue
                 
             games = r.json().get("games", [])
             game_results = {}
@@ -46,13 +48,11 @@ def run_settlement():
                     home_score = g.get("homeTeam", {}).get("score", 0)
                     total_goals = away_score + home_score
                     
-                    # TARGET VARIABLE RULE: Remove shootout goals!
                     if g.get("periodDescriptor", {}).get("periodType", "") == "SO":
                         total_goals -= 1
                         
                     game_results[str(g.get("id"))] = total_goals
             
-            # Grade the bets
             date_bets = unsettled[unsettled['date'] == date]
             for _, row in date_bets.iterrows():
                 gid = str(row['game_id'])
