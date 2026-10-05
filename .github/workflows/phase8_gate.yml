@@ -1,0 +1,20 @@
+name: Gate Report (CLV)
+on: workflow_dispatch
+jobs:
+  run_gate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python gate.py
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "bot@github.com"
+          git add reports/
+          git commit -m "Generated Gate Report" || true
+          git push
