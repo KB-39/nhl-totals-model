@@ -15,10 +15,27 @@ def run_gate():
         preds = pd.read_csv(pred_path)
         odds = pd.read_csv(odds_path)
         
-        # Filter to actual placed PAPER_BETs
-        bets = preds[preds['bet'].str.contains('PAPER_BET', na=False)].copy()
+        # STRICT FIX: Exact matches only, ignore "PASS" rows
+        valid_bets = ['PAPER_BET_OVER', 'PAPER_BET_UNDER']
+        bets = preds[preds['bet'].isin(valid_bets)].copy()
+        
+        # DEDUPLICATE: Only grade the final snapshot of the bet
+        bets = bets.sort_values('prediction_timestamp').drop_duplicates(subset=['game_id'], keep='last')
+        
         if bets.empty:
-            return {"status": "YELLOW", "error": "No PAPER_BETs found to evaluate."}
+            report = [
+                "# GATE TO LIVE: CLOSING LINE VALUE (CLV) REPORT",
+                "- **Gate Status**: NOT_ESTABLISHED",
+                "- **Total Bets Tracked**: 0",
+                "- **Average Expected ROI (CLV)**: N/A",
+                "- **95% Confidence Interval**: N/A",
+                "",
+                "*Note: Waiting for official PAPER_BETs to be logged.*"
+            ]
+            os.makedirs(config.REPORTS_DIR, exist_ok=True)
+            with open(os.path.join(config.REPORTS_DIR, "gate_report.md"), "w") as f:
+                f.write("\n".join(report))
+            return {"status": "YELLOW", "error": "No valid PAPER_BETs found."}
             
         clv_results = []
         
@@ -27,16 +44,13 @@ def run_gate():
             home = row['home']
             bet_type = row['bet']
             
-            # The odds we locked in on our Paper Bet
             ticket_odds = float(row['snapshot_over_odds']) if 'OVER' in bet_type else float(row['snapshot_under_odds'])
             
-            # Calculate decimal payout for 1 unit
             if ticket_odds < 0:
                 payout = (100.0 / abs(ticket_odds)) + 1.0
             else:
                 payout = (ticket_odds / 100.0) + 1.0
                 
-            # Find the absolute latest Closing Odds snapshot for this game
             game_odds = odds[(odds['away_team'] == away) & (odds['home_team'] == home)].sort_values('retrieved_at_utc').tail(1)
             
             if not game_odds.empty:
@@ -45,11 +59,8 @@ def run_gate():
                 
                 if c_over != "MISSING" and c_under != "MISSING":
                     c_over, c_under = float(c_over), float(c_under)
-                    
-                    # Remove the sportsbook juice from the closing line
                     c_prob_over, c_prob_under = remove_vig_multiplicative(c_over, c_under)
                     
-                    # CLV = Expected ROI against the sharp closing line
                     if 'OVER' in bet_type:
                         clv = (c_prob_over * payout) - 1.0
                     else:
@@ -61,9 +72,8 @@ def run_gate():
         if n_bets == 0:
             return {"status": "YELLOW", "error": "Could not match bets to closing lines."}
             
-        mean_clv = np.mean(clv_results) * 100 # Convert to percentage
+        mean_clv = np.mean(clv_results) * 100
         
-        # Block Bootstrap by Bet (95% Confidence Interval)
         np.random.seed(42)
         boot_means = []
         if n_bets > 1:
@@ -75,7 +85,6 @@ def run_gate():
         else:
             ci_low, ci_high = mean_clv, mean_clv
             
-        # The Section 13 GATE Logic
         gate_status = "NOT_ESTABLISHED (Need >= 30 bets to test statistical power)"
         if n_bets >= 30 and ci_low > 0:
             gate_status = "PASSED (Live Ready - Mathematically Beating the Closing Line)"
