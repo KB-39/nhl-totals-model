@@ -5,7 +5,7 @@ from sklearn.linear_model import Ridge
 import os
 import config
 import hashlib
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from betting import remove_vig_multiplicative, calculate_ev, calculate_kelly
 from archive import append_csv
 
@@ -31,7 +31,11 @@ def generate_predictions():
             team_states[row['away_team']] = {'proj_xGF': row['away_proj_xGF'], 'proj_xGA': row['away_proj_xGA']}
             team_states[row['home_team']] = {'proj_xGF': row['home_proj_xGF'], 'proj_xGA': row['home_proj_xGA']}
             
-        today = datetime.now(timezone.utc).strftime('%Y-%m-%d')
+        # TIMEZONE BUG FIX: Shift GitHub's UTC clock backwards by 12 hours
+        # This forces the "betting day" to roll over at 7:00 AM US time, keeping night games active
+        us_now = datetime.now(timezone.utc) - timedelta(hours=12)
+        today = us_now.strftime('%Y-%m-%d')
+        
         sched['game_date'] = pd.to_datetime(sched['game_date']).dt.strftime('%Y-%m-%d')
         target_games = sched[sched['game_date'] >= today]
         
@@ -54,7 +58,7 @@ def generate_predictions():
             interval_low = int(poisson.ppf(0.10, fair_total))
             interval_high = int(poisson.ppf(0.90, fair_total))
             
-            # Match latest Goalie EXACTLY BY DATE
+            # Match latest Goalie
             g_away, g_home, g_away_status, g_home_status, g_ts = "UNKNOWN", "UNKNOWN", "UNKNOWN", "UNKNOWN", "MISSING"
             if not dfo.empty and 'game_date' in dfo.columns:
                 dfo_away = dfo[(dfo['team'] == away) & (dfo['game_date'] == date)].sort_values('retrieved_at_utc').tail(1)
