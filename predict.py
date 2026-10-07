@@ -15,10 +15,10 @@ def generate_predictions():
         df_feat = pd.read_csv(os.path.join(config.DATA_DIR, "model_features.csv"))
         
         odds_path = os.path.join(config.DATA_DIR, "odds_snapshots.csv")
-        odds = pd.read_csv(odds_path) if os.path.exists(odds_path) else pd.DataFrame()
+        odds_full = pd.read_csv(odds_path) if os.path.exists(odds_path) else pd.DataFrame()
         
         dfo_path = os.path.join(config.DATA_DIR, "dfo_snapshots.csv")
-        dfo = pd.read_csv(dfo_path) if os.path.exists(dfo_path) else pd.DataFrame()
+        dfo_full = pd.read_csv(dfo_path) if os.path.exists(dfo_path) else pd.DataFrame()
         
         features = ['away_proj_xGF', 'home_proj_xGF', 'away_proj_xGA', 'home_proj_xGA']
         X = df_feat.dropna(subset=features + ['actual_total_goals'])[features]
@@ -31,8 +31,6 @@ def generate_predictions():
             team_states[row['away_team']] = {'proj_xGF': row['away_proj_xGF'], 'proj_xGA': row['away_proj_xGA']}
             team_states[row['home_team']] = {'proj_xGF': row['home_proj_xGF'], 'proj_xGA': row['home_proj_xGA']}
             
-        # TIMEZONE BUG FIX: Shift GitHub's UTC clock backwards by 12 hours
-        # This forces the "betting day" to roll over at 7:00 AM US time, keeping night games active
         us_now = datetime.now(timezone.utc) - timedelta(hours=12)
         today = us_now.strftime('%Y-%m-%d')
         
@@ -47,6 +45,11 @@ def generate_predictions():
             home = game['home_team']
             game_id = str(game['game_id'])
             date = game['game_date']
+            start_time_utc = game['start_time_utc']
+            
+            # TEMPORAL LOCK: Only look at data gathered strictly BEFORE puck drop
+            odds = odds_full[odds_full['retrieved_at_utc'] < start_time_utc] if not odds_full.empty else odds_full
+            dfo = dfo_full[dfo_full['retrieved_at_utc'] < start_time_utc] if not dfo_full.empty else dfo_full
             
             away_state = team_states.get(away, {'proj_xGF': y.mean()/2, 'proj_xGA': y.mean()/2})
             home_state = team_states.get(home, {'proj_xGF': y.mean()/2, 'proj_xGA': y.mean()/2})
@@ -58,7 +61,6 @@ def generate_predictions():
             interval_low = int(poisson.ppf(0.10, fair_total))
             interval_high = int(poisson.ppf(0.90, fair_total))
             
-            # Match latest Goalie
             g_away, g_home, g_away_status, g_home_status, g_ts = "UNKNOWN", "UNKNOWN", "UNKNOWN", "UNKNOWN", "MISSING"
             if not dfo.empty and 'game_date' in dfo.columns:
                 dfo_away = dfo[(dfo['team'] == away) & (dfo['game_date'] == date)].sort_values('retrieved_at_utc').tail(1)
