@@ -27,7 +27,7 @@ TEAM_MAPPING = {
     "St. Louis Blues": "STL", "St Louis Blues": "STL", "Blues": "STL",
     "Tampa Bay Lightning": "TBL", "Lightning": "TBL",
     "Toronto Maple Leafs": "TOR", "Maple Leafs": "TOR",
-    "Utah Hockey Club": "UTA", "Utah": "UTA", "Utah HC": "UTA",
+    "Utah Hockey Club": "UTA", "Utah": "UTA", "Utah HC": "UTA", "Utah Mammoth": "UTA", "Mammoth": "UTA",
     "Vancouver Canucks": "VAN", "Canucks": "VAN",
     "Vegas Golden Knights": "VGK", "Golden Knights": "VGK",
     "Washington Capitals": "WSH", "Capitals": "WSH",
