@@ -1,5 +1,7 @@
 name: Phase 2 Pipeline
 on:
+  schedule:
+    - cron: '0 10 * * *' # Runs at 10:00 UTC (5:00 AM CT) daily
   workflow_dispatch:
 
 concurrency:
@@ -24,15 +26,16 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run Model Evaluation
+      - name: Run Full Pipeline with Phase 4 Features
         run: |
           python -c "
-          import model
+          import dataset, features, model
+          dataset.build_historical_dataset()
+          features.generate_features()
           res = model.fit_and_evaluate()
-          report = f'''# Phase 2 Model Evaluation
+          
+          report = f'''# Phase 4 Model Evaluation
           - **Status:** {res.get('status')}
-          - **Training Games:** {res.get('train_rows')}
-          - **Holdout Games:** {res.get('test_rows')}
           
           ## Performance vs Trailing League Average
           - **Baseline RMSE:** {res.get('baseline_rmse')}
@@ -47,7 +50,7 @@ jobs:
           - **PASSED:** {res.get('accepted')}
           - **Error:** {res.get('error')}
           '''
-          open('reports/phase2_model.md', 'w').write(report)
+          open('reports/phase4_evaluation.md', 'w').write(report)
           "
 
       - name: Commit and Push
@@ -55,6 +58,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/ reports/
-          git diff --quiet && git diff --staged --quiet || git commit -m "Phase 2 Model Evaluation"
+          git diff --quiet && git diff --staged --quiet || git commit -m "Phase 2 Evaluation Auto-Update"
           git pull --rebase origin main
           git push
