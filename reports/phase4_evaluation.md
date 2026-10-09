@@ -2,14 +2,14 @@
 - **Status:** GREEN
 
 ## Performance vs Trailing League Average
-- **Baseline RMSE:** 2.3521
-- **Model RMSE:** 2.3181
-- **RMSE Improvement:** 1.45%
-- **95% Bootstrap CI:** [0.7%, 2.17%]
+- **Baseline RMSE:** None
+- **Model RMSE:** None
+- **RMSE Improvement:** 1.59%
+- **95% Bootstrap CI:** [None%, None%]
 
 ## Model Parameters
-- **Coefficients:** {'away_proj_xGF': 0.4189, 'home_proj_xGF': 0.2477, 'away_proj_xGA': 0.7084, 'home_proj_xGA': 0.5689, 'away_proj_pp_xGF': 0.3398, 'home_proj_pp_xGF': 0.5883, 'away_b2b': -0.0105, 'home_b2b': 0.041, 'intercept': 1.1817}
+- **Coefficients:** None
 
 ## Acceptance Test Result
-- **PASSED:** False
+- **PASSED:** None
 - **Error:** 
