@@ -9,6 +9,6 @@ tests/test_betting.py::test_remove_vig PASSED                            [ 60%]
 tests/test_betting.py::test_calculate_ev PASSED                          [ 80%]
 tests/test_betting.py::test_calculate_kelly PASSED                       [100%]
 
-============================== 5 passed in 0.01s ===============================
+============================== 5 passed in 0.02s ===============================
 
 ```
