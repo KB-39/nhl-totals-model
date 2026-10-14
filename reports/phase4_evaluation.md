@@ -4,7 +4,7 @@
 ## Performance vs Trailing League Average
 - **Baseline RMSE:** None
 - **Model RMSE:** None
-- **RMSE Improvement:** 1.57%
+- **RMSE Improvement:** 1.61%
 - **95% Bootstrap CI:** [None%, None%]
 
 ## Model Parameters
