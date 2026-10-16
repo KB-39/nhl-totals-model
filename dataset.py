@@ -41,16 +41,13 @@ def build_historical_dataset():
         games['home_goals'] = home_all.loc[valid_idx, 'goalsFor']
         games['actual_total_goals'] = games['away_goals'] + games['home_goals']
         
-        games['away_5v5_xGF'] = away_5v5.loc[valid_idx, 'xGoalsFor']
-        games['home_5v5_xGF'] = home_5v5.loc[valid_idx, 'xGoalsFor']
-        games['away_5v5_xGA'] = away_5v5.loc[valid_idx, 'xGoalsAgainst']
-        games['home_5v5_xGA'] = home_5v5.loc[valid_idx, 'xGoalsAgainst']
+        # WE ARE NOW EXTRACTING FLURRY-ADJUSTED xG
+        games['away_5v5_fxGF'] = away_5v5.loc[valid_idx, 'flurryAdjustedxGoalsFor']
+        games['home_5v5_fxGF'] = home_5v5.loc[valid_idx, 'flurryAdjustedxGoalsFor']
+        games['away_5v5_fxGA'] = away_5v5.loc[valid_idx, 'flurryAdjustedxGoalsAgainst']
+        games['home_5v5_fxGA'] = home_5v5.loc[valid_idx, 'flurryAdjustedxGoalsAgainst']
         
-        # ALL SITUATIONS xGF (For Special Teams Math)
-        games['away_all_xGF'] = away_all.loc[valid_idx, 'xGoalsFor']
-        games['home_all_xGF'] = home_all.loc[valid_idx, 'xGoalsFor']
-        
-        games = games.dropna(subset=['actual_total_goals', 'away_5v5_xGF', 'home_all_xGF'])
+        games = games.dropna(subset=['actual_total_goals', 'away_5v5_fxGF', 'home_5v5_fxGA'])
         games = games.sort_values('game_date').reset_index()
         games = games[games['away_team'] != games['home_team']]
         
