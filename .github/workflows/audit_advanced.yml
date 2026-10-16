@@ -1,0 +1,20 @@
+name: Advanced R&D Audit
+on: workflow_dispatch
+jobs:
+  run_audit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - run: python audit_advanced.py
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "bot@github.com"
+          git add reports/
+          git commit -m "Generated Advanced Audit" || true
+          git push
