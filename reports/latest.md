@@ -1,5 +1,5 @@
-### Run Time: 2026-10-16T05:00:33.914241+00:00
-- NHL Schedule: GREEN (0 new games)
-- Odds API: GREEN (18 new snapshots)
-- DFO Goalies: GREEN (22 new rows)
-**Odds API Credits:** Used: 109, Remaining: 391
+### Run Time: 2026-10-16T19:02:13.800708+00:00
+- NHL Schedule: GREEN (12 new games)
+- Odds API: GREEN (122 new snapshots)
+- DFO Goalies: GREEN (4 new rows)
+**Odds API Credits:** Used: 111, Remaining: 389
