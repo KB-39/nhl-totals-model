@@ -10,8 +10,8 @@ def fit_and_evaluate():
         in_path = os.path.join(config.DATA_DIR, "model_features.csv")
         df = pd.read_csv(in_path)
         
-        # REVERTED TO WINNING PHASE 2 FEATURES
-        features = ['away_proj_xGF', 'home_proj_xGF', 'away_proj_xGA', 'home_proj_xGA']
+        # WE ARE NOW USING FLURRY-ADJUSTED METRICS
+        features = ['away_proj_fxGF', 'home_proj_fxGF', 'away_proj_fxGA', 'home_proj_fxGA']
         df = df.dropna(subset=features + ['actual_total_goals', 'season', 'game_date'])
         
         df['season'] = df['season'].astype(int)
@@ -61,13 +61,20 @@ def fit_and_evaluate():
         coeffs = dict(zip(features, np.round(model.coef_, 4)))
         coeffs['intercept'] = round(model.intercept_, 4)
         
-        # EXPORT FOR DISTRIBUTION SCRIPT
         os.makedirs(config.DATA_DIR, exist_ok=True)
         test.to_csv(os.path.join(config.DATA_DIR, "holdout_predictions.csv"), index=False)
         
         return {
             "status": "GREEN",
+            "train_rows": len(train),
+            "test_rows": len(test),
+            "baseline_rmse": round(baseline_rmse, 4),
+            "model_rmse": round(model_rmse, 4),
             "improvement_pct": round(rmse_improvement_pct, 2),
+            "ci_lower": round(ci_lower, 2),
+            "ci_upper": round(ci_upper, 2),
+            "coeffs": coeffs,
+            "accepted": (ci_lower > 0),
             "error": ""
         }
     except Exception as e:
