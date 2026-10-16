@@ -10,8 +10,8 @@ def fit_and_evaluate():
         in_path = os.path.join(config.DATA_DIR, "model_features.csv")
         df = pd.read_csv(in_path)
         
-        # WE ARE NOW USING FLURRY-ADJUSTED METRICS
-        features = ['away_proj_fxGF', 'home_proj_fxGF', 'away_proj_fxGA', 'home_proj_fxGA']
+        # TESTING THE NEW R&D METRICS
+        features = ['away_proj_sva_xGF', 'home_proj_sva_xGF', 'away_proj_sva_xGA', 'home_proj_sva_xGA', 'away_proj_corsi', 'home_proj_corsi']
         df = df.dropna(subset=features + ['actual_total_goals', 'season', 'game_date'])
         
         df['season'] = df['season'].astype(int)
