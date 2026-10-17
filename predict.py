@@ -47,26 +47,25 @@ def generate_predictions():
         predictions = []
         pred_timestamp = config.get_utc_timestamp()
         
-        # BULLETPROOF DATE PARSING FOR THE TEMPORAL LOCK
+        # BULLETPROOF TIMEZONE PARSING (Matching the X-Ray exactly)
         if not odds_full.empty:
             odds_full['retrieved_dt'] = pd.to_datetime(odds_full['retrieved_at_utc'], utc=True)
         if not dfo_full.empty:
             dfo_full['retrieved_dt'] = pd.to_datetime(dfo_full['retrieved_at_utc'], utc=True)
-            dfo_full['game_date'] = pd.to_datetime(dfo_full['game_date']).dt.strftime('%Y-%m-%d')
+            # We purposely do NOT convert game_date here to avoid pandas crashing on empty rows
             
         for _, game in target_games.iterrows():
             away = game['away_team']
             home = game['home_team']
             game_id = str(game['game_id'])
-            date = game['game_date']
+            date = str(game['game_date'])
             
-            # Safely parse NHL start time
             try:
                 start_dt = pd.to_datetime(game['start_time_utc'], utc=True)
             except:
-                start_dt = pd.to_datetime(datetime.now(timezone.utc), utc=True) + timedelta(days=1) # Fallback if missing
+                start_dt = pd.to_datetime(datetime.now(timezone.utc), utc=True) + timedelta(days=1)
             
-            # MATHEMATICALLY SAFE TEMPORAL LOCK
+            # TEMPORAL LOCK
             odds = odds_full[odds_full['retrieved_dt'] < start_dt] if not odds_full.empty else odds_full
             dfo = dfo_full[dfo_full['retrieved_dt'] < start_dt] if not dfo_full.empty else dfo_full
             
@@ -82,8 +81,11 @@ def generate_predictions():
             
             g_away, g_home, g_away_status, g_home_status, g_ts = "UNKNOWN", "UNKNOWN", "UNKNOWN", "UNKNOWN", "MISSING"
             if not dfo.empty and 'game_date' in dfo.columns:
-                dfo_away = dfo[(dfo['team'] == away) & (dfo['game_date'] == date)].sort_values('retrieved_at_utc').tail(1)
-                dfo_home = dfo[(dfo['team'] == home) & (dfo['game_date'] == date)].sort_values('retrieved_at_utc').tail(1)
+                # Ensure the CSV strings match
+                dfo['game_date_str'] = dfo['game_date'].astype(str)
+                dfo_away = dfo[(dfo['team'] == away) & (dfo['game_date_str'] == date)].sort_values('retrieved_at_utc').tail(1)
+                dfo_home = dfo[(dfo['team'] == home) & (dfo['game_date_str'] == date)].sort_values('retrieved_at_utc').tail(1)
+                
                 if not dfo_away.empty:
                     g_away = dfo_away['goalie_name'].values[0]
                     g_away_status = dfo_away['status'].values[0]
@@ -93,7 +95,7 @@ def generate_predictions():
                     g_home_status = dfo_home['status'].values[0]
                     g_ts = max(g_ts, dfo_home['retrieved_at_utc'].values[0])
                     
-            both_goalies_confirmed = (g_away_status == "CONFIRMED" and g_home_status == "CONFIRMED")
+            both_goalies_confirmed = (str(g_away_status) == "CONFIRMED" and str(g_home_status) == "CONFIRMED")
             
             market_total, over_odds, under_odds, odds_ts = "MISSING", "MISSING", "MISSING", "MISSING"
             if not odds.empty:
