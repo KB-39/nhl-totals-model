@@ -20,8 +20,13 @@ def generate_predictions():
         dfo_path = os.path.join(config.DATA_DIR, "dfo_snapshots.csv")
         dfo_full = pd.read_csv(dfo_path) if os.path.exists(dfo_path) else pd.DataFrame()
         
-        # UPGRADED: Using Flurry-Adjusted xG
+        # We are keeping the champion Flurry-Adjusted xG features
         features = ['away_proj_fxGF', 'home_proj_fxGF', 'away_proj_fxGA', 'home_proj_fxGA']
+        
+        # Fallback to standard xG if the R&D columns aren't there yet in case of a revert
+        if 'away_proj_fxGF' not in df_feat.columns:
+            features = ['away_proj_xGF', 'home_proj_xGF', 'away_proj_xGA', 'home_proj_xGA']
+            
         X = df_feat.dropna(subset=features + ['actual_total_goals'])[features]
         y = df_feat.dropna(subset=features + ['actual_total_goals'])['actual_total_goals']
         model = Ridge(alpha=1.0)
@@ -29,8 +34,12 @@ def generate_predictions():
         
         team_states = {}
         for _, row in df_feat.sort_values('game_date').iterrows():
-            team_states[row['away_team']] = {'proj_fxGF': row['away_proj_fxGF'], 'proj_fxGA': row['away_proj_fxGA']}
-            team_states[row['home_team']] = {'proj_fxGF': row['home_proj_fxGF'], 'proj_fxGA': row['home_proj_fxGA']}
+            team_states[row['away_team']] = {
+                'proj_xGF': row[features[0]], 'proj_xGA': row[features[2]]
+            }
+            team_states[row['home_team']] = {
+                'proj_xGF': row[features[1]], 'proj_xGA': row[features[3]]
+            }
             
         us_now = datetime.now(timezone.utc) - timedelta(hours=12)
         today = us_now.strftime('%Y-%m-%d')
@@ -51,10 +60,10 @@ def generate_predictions():
             odds = odds_full[odds_full['retrieved_at_utc'] < start_time_utc] if not odds_full.empty else odds_full
             dfo = dfo_full[dfo_full['retrieved_at_utc'] < start_time_utc] if not dfo_full.empty else dfo_full
             
-            away_state = team_states.get(away, {'proj_fxGF': y.mean()/2, 'proj_fxGA': y.mean()/2})
-            home_state = team_states.get(home, {'proj_fxGF': y.mean()/2, 'proj_fxGA': y.mean()/2})
+            away_state = team_states.get(away, {'proj_xGF': y.mean()/2, 'proj_xGA': y.mean()/2})
+            home_state = team_states.get(home, {'proj_xGF': y.mean()/2, 'proj_xGA': y.mean()/2})
             
-            X_pred = pd.DataFrame([{'away_proj_fxGF': away_state['proj_fxGF'], 'home_proj_fxGF': home_state['proj_fxGF'], 'away_proj_fxGA': away_state['proj_fxGA'], 'home_proj_fxGA': home_state['proj_fxGA']}])
+            X_pred = pd.DataFrame([{features[0]: away_state['proj_xGF'], features[1]: home_state['proj_xGF'], features[2]: away_state['proj_xGA'], features[3]: home_state['proj_xGA']}])
             
             fair_total = round(model.predict(X_pred)[0], 4)
             model_sd = round(np.sqrt(fair_total), 4)
@@ -104,7 +113,12 @@ def generate_predictions():
                     ev_u = calculate_ev(m_under_p / (m_over_p + m_under_p), int(under_odds)) if (m_over_p + m_under_p) > 0 else 0
                     
                     best_ev = max(ev_o, ev_u)
-                    if best_ev > 0.01:
+                    
+                    # THE GOLDILOCKS FILTER
+                    MIN_EDGE = 0.01
+                    MAX_EDGE = 0.08 # 8.0% Max Edge!
+                    
+                    if best_ev > MIN_EDGE:
                         if ev_o > ev_u:
                             edge = (m_over_p / (m_over_p + m_under_p)) - mk_over_p
                             ev = ev_o
@@ -116,7 +130,11 @@ def generate_predictions():
                             bet = "PAPER_BET_UNDER"
                             units = calculate_kelly(m_under_p / (m_over_p + m_under_p), int(under_odds), 0.25)
                             
-                        if not both_goalies_confirmed:
+                        # Apply Gating Rules
+                        if edge > MAX_EDGE:
+                            bet = f"PASS (Market Trap! Edge > 8%)"
+                            units = 0.0
+                        elif not both_goalies_confirmed:
                             bet = f"PASS (Goalies Unconfirmed. Model leans {bet})"
             
             raw_id = f"{game_id}_{odds_ts}_{g_ts}"
@@ -130,14 +148,14 @@ def generate_predictions():
                 "goalie_source": "DailyFaceoff", "goalie_timestamp": g_ts,
                 "market_snapshot_total": market_total, "snapshot_over_odds": over_odds,
                 "snapshot_under_odds": under_odds, "snapshot_timestamp": odds_ts,
-                "away_xg": round(away_state['proj_fxGF'], 3), "home_xg": round(home_state['proj_fxGF'], 3),
+                "away_xg": round(away_state['proj_xGF'], 3), "home_xg": round(home_state['proj_xGF'], 3),
                 "fair_total": fair_total, "model_sd": model_sd, "interval_low": interval_low,
                 "interval_high": interval_high, "model_over_probability": round(m_over_p, 4),
                 "model_under_probability": round(m_under_p, 4), "model_push_probability": round(m_push_p, 4),
                 "market_over_probability": round(mk_over_p, 4), "market_under_probability": round(mk_under_p, 4),
                 "edge": round(edge, 4), "EV": round(ev, 4), "bet": bet, "units": round(units, 3),
                 "data_quality": "GREEN" if market_total != "MISSING" else "YELLOW",
-                "model_version": "v1.1.0_FlurryAdj", "data_version": "v1.1.0", "feature_version": "v1.1.0",
+                "model_version": "v1.2.0_TrapFiltered", "data_version": "v1.1.0", "feature_version": "v1.1.0",
                 "config_version": "v1.1.0", "random_seed": seed, "simulation_count": 0,
                 "data_timestamp": odds_ts, "prediction_timestamp": pred_timestamp,
                 "prediction_id": pred_id, "mode": "PAPER"
