@@ -1,6 +1,6 @@
 # Phase 7 Daily Predictions
-- **Status:** RED
-- **Games Analyzed:** 0
-- **New Predictions Logged:** 0
+- **Status:** GREEN
+- **Games Analyzed:** 45
+- **New Predictions Logged:** 16
 
-- **Error:** ['away_proj_xGF', 'home_proj_xGF', 'away_proj_xGA', 'home_proj_xGA']
+- **Error:** 
