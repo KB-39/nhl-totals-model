@@ -3,4 +3,4 @@
 - **Games Analyzed:** 0
 - **New Predictions Logged:** 0
 
-- **Error:** ['away_proj_fxGF', 'home_proj_fxGF', 'away_proj_fxGA', 'home_proj_fxGA']
+- **Error:** ['away_proj_xGF', 'home_proj_xGF', 'away_proj_xGA', 'home_proj_xGA']
