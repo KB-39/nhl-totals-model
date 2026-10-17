@@ -23,7 +23,7 @@ def generate_predictions():
         # We are keeping the champion Flurry-Adjusted xG features
         features = ['away_proj_fxGF', 'home_proj_fxGF', 'away_proj_fxGA', 'home_proj_fxGA']
         
-        # Fallback to standard xG if the R&D columns aren't there yet in case of a revert
+        # Fallback to standard xG if the R&D columns aren't there
         if 'away_proj_fxGF' not in df_feat.columns:
             features = ['away_proj_xGF', 'home_proj_xGF', 'away_proj_xGA', 'home_proj_xGA']
             
@@ -141,6 +141,7 @@ def generate_predictions():
             pred_id = hashlib.md5(raw_id.encode()).hexdigest()[:12]
             seed = int(hashlib.md5(f"{game_id}_{date}".encode()).hexdigest(), 16) % 10**8
             
+            # FIXED TYPO HERE: using 'proj_xGF' to match the team_states dictionary
             row = {
                 "date": date, "game_id": game_id, "away": away, "home": home,
                 "goalie_away": g_away, "goalie_home": g_home,
