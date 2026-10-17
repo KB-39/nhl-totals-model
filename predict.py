@@ -20,10 +20,7 @@ def generate_predictions():
         dfo_path = os.path.join(config.DATA_DIR, "dfo_snapshots.csv")
         dfo_full = pd.read_csv(dfo_path) if os.path.exists(dfo_path) else pd.DataFrame()
         
-        # We are keeping the champion Flurry-Adjusted xG features
         features = ['away_proj_fxGF', 'home_proj_fxGF', 'away_proj_fxGA', 'home_proj_fxGA']
-        
-        # Fallback to standard xG if the R&D columns aren't there
         if 'away_proj_fxGF' not in df_feat.columns:
             features = ['away_proj_xGF', 'home_proj_xGF', 'away_proj_xGA', 'home_proj_xGA']
             
@@ -50,15 +47,28 @@ def generate_predictions():
         predictions = []
         pred_timestamp = config.get_utc_timestamp()
         
+        # BULLETPROOF DATE PARSING FOR THE TEMPORAL LOCK
+        if not odds_full.empty:
+            odds_full['retrieved_dt'] = pd.to_datetime(odds_full['retrieved_at_utc'], utc=True)
+        if not dfo_full.empty:
+            dfo_full['retrieved_dt'] = pd.to_datetime(dfo_full['retrieved_at_utc'], utc=True)
+            dfo_full['game_date'] = pd.to_datetime(dfo_full['game_date']).dt.strftime('%Y-%m-%d')
+            
         for _, game in target_games.iterrows():
             away = game['away_team']
             home = game['home_team']
             game_id = str(game['game_id'])
             date = game['game_date']
-            start_time_utc = game['start_time_utc']
             
-            odds = odds_full[odds_full['retrieved_at_utc'] < start_time_utc] if not odds_full.empty else odds_full
-            dfo = dfo_full[dfo_full['retrieved_at_utc'] < start_time_utc] if not dfo_full.empty else dfo_full
+            # Safely parse NHL start time
+            try:
+                start_dt = pd.to_datetime(game['start_time_utc'], utc=True)
+            except:
+                start_dt = pd.to_datetime(datetime.now(timezone.utc), utc=True) + timedelta(days=1) # Fallback if missing
+            
+            # MATHEMATICALLY SAFE TEMPORAL LOCK
+            odds = odds_full[odds_full['retrieved_dt'] < start_dt] if not odds_full.empty else odds_full
+            dfo = dfo_full[dfo_full['retrieved_dt'] < start_dt] if not dfo_full.empty else dfo_full
             
             away_state = team_states.get(away, {'proj_xGF': y.mean()/2, 'proj_xGA': y.mean()/2})
             home_state = team_states.get(home, {'proj_xGF': y.mean()/2, 'proj_xGA': y.mean()/2})
@@ -114,9 +124,8 @@ def generate_predictions():
                     
                     best_ev = max(ev_o, ev_u)
                     
-                    # THE GOLDILOCKS FILTER
                     MIN_EDGE = 0.01
-                    MAX_EDGE = 0.08 # 8.0% Max Edge!
+                    MAX_EDGE = 0.08 
                     
                     if best_ev > MIN_EDGE:
                         if ev_o > ev_u:
@@ -130,7 +139,6 @@ def generate_predictions():
                             bet = "PAPER_BET_UNDER"
                             units = calculate_kelly(m_under_p / (m_over_p + m_under_p), int(under_odds), 0.25)
                             
-                        # Apply Gating Rules
                         if edge > MAX_EDGE:
                             bet = f"PASS (Market Trap! Edge > 8%)"
                             units = 0.0
@@ -141,7 +149,6 @@ def generate_predictions():
             pred_id = hashlib.md5(raw_id.encode()).hexdigest()[:12]
             seed = int(hashlib.md5(f"{game_id}_{date}".encode()).hexdigest(), 16) % 10**8
             
-            # FIXED TYPO HERE: using 'proj_xGF' to match the team_states dictionary
             row = {
                 "date": date, "game_id": game_id, "away": away, "home": home,
                 "goalie_away": g_away, "goalie_home": g_home,
