@@ -8,10 +8,7 @@ from io import StringIO
 def build_historical_dataset():
     try:
         url = "https://moneypuck.com/moneypuck/playerData/careers/gameByGame/all_teams.csv"
-        headers = {
-            "User-Agent": "Mozilla/5.0",
-            "Accept": "text/csv,application/csv"
-        }
+        headers = {"User-Agent": "Mozilla/5.0", "Accept": "text/csv,application/csv"}
         
         response = requests.get(url, headers=headers, timeout=30)
         response.raise_for_status()
@@ -41,16 +38,13 @@ def build_historical_dataset():
         games['home_goals'] = home_all.loc[valid_idx, 'goalsFor']
         games['actual_total_goals'] = games['away_goals'] + games['home_goals']
         
-        # EXTRACTING SCORE/VENUE ADJUSTED xG AND CORSI (PACE)
-        games['away_5v5_sva_xGF'] = away_5v5.loc[valid_idx, 'flurryScoreVenueAdjustedxGoalsFor']
-        games['home_5v5_sva_xGF'] = home_5v5.loc[valid_idx, 'flurryScoreVenueAdjustedxGoalsFor']
-        games['away_5v5_sva_xGA'] = away_5v5.loc[valid_idx, 'flurryScoreVenueAdjustedxGoalsAgainst']
-        games['home_5v5_sva_xGA'] = home_5v5.loc[valid_idx, 'flurryScoreVenueAdjustedxGoalsAgainst']
+        # THE CHAMPION METRICS
+        games['away_5v5_fxGF'] = away_5v5.loc[valid_idx, 'flurryAdjustedxGoalsFor']
+        games['home_5v5_fxGF'] = home_5v5.loc[valid_idx, 'flurryAdjustedxGoalsFor']
+        games['away_5v5_fxGA'] = away_5v5.loc[valid_idx, 'flurryAdjustedxGoalsAgainst']
+        games['home_5v5_fxGA'] = home_5v5.loc[valid_idx, 'flurryAdjustedxGoalsAgainst']
         
-        games['away_5v5_corsi'] = away_5v5.loc[valid_idx, 'corsiPercentage']
-        games['home_5v5_corsi'] = home_5v5.loc[valid_idx, 'corsiPercentage']
-        
-        games = games.dropna(subset=['actual_total_goals', 'away_5v5_sva_xGF', 'home_5v5_sva_xGA', 'away_5v5_corsi'])
+        games = games.dropna(subset=['actual_total_goals', 'away_5v5_fxGF', 'home_5v5_fxGA'])
         games = games.sort_values('game_date').reset_index()
         games = games[games['away_team'] != games['home_team']]
         
