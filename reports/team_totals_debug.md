@@ -1,0 +1,3 @@
+# TEAM TOTALS FAILED
+HTTP 422
+{"message":"Markets not supported by this endpoint: team_totals","error_code":"INVALID_MARKET","details_url":"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#invalid-market"}
