@@ -1,0 +1,23 @@
+name: Debug Team Totals
+on: workflow_dispatch
+jobs:
+  run_debug:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - name: Run Test
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python debug_team_totals.py
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "bot@github.com"
+          git add reports/
+          git commit -m "Tested Team Totals" || true
+          git push
