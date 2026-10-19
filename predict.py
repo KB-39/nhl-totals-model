@@ -47,12 +47,10 @@ def generate_predictions():
         predictions = []
         pred_timestamp = config.get_utc_timestamp()
         
-        # BULLETPROOF TIMEZONE PARSING (Matching the X-Ray exactly)
         if not odds_full.empty:
             odds_full['retrieved_dt'] = pd.to_datetime(odds_full['retrieved_at_utc'], utc=True)
         if not dfo_full.empty:
             dfo_full['retrieved_dt'] = pd.to_datetime(dfo_full['retrieved_at_utc'], utc=True)
-            # We purposely do NOT convert game_date here to avoid pandas crashing on empty rows
             
         for _, game in target_games.iterrows():
             away = game['away_team']
@@ -65,7 +63,6 @@ def generate_predictions():
             except:
                 start_dt = pd.to_datetime(datetime.now(timezone.utc), utc=True) + timedelta(days=1)
             
-            # TEMPORAL LOCK
             odds = odds_full[odds_full['retrieved_dt'] < start_dt] if not odds_full.empty else odds_full
             dfo = dfo_full[dfo_full['retrieved_dt'] < start_dt] if not dfo_full.empty else dfo_full
             
@@ -81,7 +78,6 @@ def generate_predictions():
             
             g_away, g_home, g_away_status, g_home_status, g_ts = "UNKNOWN", "UNKNOWN", "UNKNOWN", "UNKNOWN", "MISSING"
             if not dfo.empty and 'game_date' in dfo.columns:
-                # Ensure the CSV strings match
                 dfo['game_date_str'] = dfo['game_date'].astype(str)
                 dfo_away = dfo[(dfo['team'] == away) & (dfo['game_date_str'] == date)].sort_values('retrieved_at_utc').tail(1)
                 dfo_home = dfo[(dfo['team'] == home) & (dfo['game_date_str'] == date)].sort_values('retrieved_at_utc').tail(1)
@@ -126,6 +122,7 @@ def generate_predictions():
                     
                     best_ev = max(ev_o, ev_u)
                     
+                    # FILTERS
                     MIN_EDGE = 0.01
                     MAX_EDGE = 0.08 
                     
@@ -141,7 +138,11 @@ def generate_predictions():
                             bet = "PAPER_BET_UNDER"
                             units = calculate_kelly(m_under_p / (m_over_p + m_under_p), int(under_odds), 0.25)
                             
-                        if edge > MAX_EDGE:
+                        # APPLY THE NEW ASYMMETRIC EMPTY-NET FILTER!
+                        if bet == "PAPER_BET_UNDER" and line <= 6.0:
+                            bet = f"PASS (Anti-Empty Net Trap: Line {line} too low for Under)"
+                            units = 0.0
+                        elif edge > MAX_EDGE:
                             bet = f"PASS (Market Trap! Edge > 8%)"
                             units = 0.0
                         elif not both_goalies_confirmed:
@@ -165,7 +166,7 @@ def generate_predictions():
                 "market_over_probability": round(mk_over_p, 4), "market_under_probability": round(mk_under_p, 4),
                 "edge": round(edge, 4), "EV": round(ev, 4), "bet": bet, "units": round(units, 3),
                 "data_quality": "GREEN" if market_total != "MISSING" else "YELLOW",
-                "model_version": "v1.2.0_TrapFiltered", "data_version": "v1.1.0", "feature_version": "v1.1.0",
+                "model_version": "v1.3.0_AntiEmptyNet", "data_version": "v1.1.0", "feature_version": "v1.1.0",
                 "config_version": "v1.1.0", "random_seed": seed, "simulation_count": 0,
                 "data_timestamp": odds_ts, "prediction_timestamp": pred_timestamp,
                 "prediction_id": pred_id, "mode": "PAPER"
