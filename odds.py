@@ -6,18 +6,19 @@ def fetch_totals():
     if not config.ODDS_API_KEY:
         return {"status": "RED", "snapshots": [], "credits": "MISSING_KEY", "error": "No API Key"}
     
+    # ADDED THE BOOKMAKERS FILTER FOR DRAFTKINGS & FANDUEL ONLY
     params = {
         "apiKey": config.ODDS_API_KEY,
         "regions": "us",
         "markets": "totals",
-        "oddsFormat": "american"
+        "oddsFormat": "american",
+        "bookmakers": "draftkings,fanduel"
     }
     
     try:
         response = requests.get(config.ODDS_API_URL, params=params, timeout=10)
         response.raise_for_status()
         
-        # Capture API budget
         req_used = response.headers.get("x-requests-used", "MISSING")
         req_rem = response.headers.get("x-requests-remaining", "MISSING")
         credit_info = f"Used: {req_used}, Remaining: {req_rem}"
