@@ -123,7 +123,6 @@ def generate_predictions():
                     best_ev = max(ev_o, ev_u)
                     
                     MIN_EDGE = 0.01
-                    # REMOVED MAX_EDGE FILTER HERE
                     
                     if best_ev > MIN_EDGE:
                         if ev_o > ev_u:
@@ -137,11 +136,8 @@ def generate_predictions():
                             bet = "PAPER_BET_UNDER"
                             units = calculate_kelly(m_under_p / (m_over_p + m_under_p), int(under_odds), 0.25)
                             
-                        # Keep the Anti-Empty Net Under Shield & Goalie Check
-                        if bet == "PAPER_BET_UNDER" and line <= 6.0:
-                            bet = f"PASS (Anti-Empty Net Trap: Line {line} too low for Under)"
-                            units = 0.0
-                        elif not both_goalies_confirmed:
+                        # ONLY GATE: Are goalies confirmed?
+                        if not both_goalies_confirmed:
                             bet = f"PASS (Goalies Unconfirmed. Model leans {bet})"
             
             raw_id = f"{game_id}_{odds_ts}_{g_ts}"
@@ -162,7 +158,7 @@ def generate_predictions():
                 "market_over_probability": round(mk_over_p, 4), "market_under_probability": round(mk_under_p, 4),
                 "edge": round(edge, 4), "EV": round(ev, 4), "bet": bet, "units": round(units, 3),
                 "data_quality": "GREEN" if market_total != "MISSING" else "YELLOW",
-                "model_version": "v1.4.0_FullTracking", "data_version": "v1.1.0", "feature_version": "v1.1.0",
+                "model_version": "v1.5.0_PureMath", "data_version": "v1.1.0", "feature_version": "v1.1.0",
                 "config_version": "v1.1.0", "random_seed": seed, "simulation_count": 0,
                 "data_timestamp": odds_ts, "prediction_timestamp": pred_timestamp,
                 "prediction_id": pred_id, "mode": "PAPER"
