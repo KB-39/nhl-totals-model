@@ -16,7 +16,7 @@ def build_historical_dataset():
         df = pd.read_csv(StringIO(response.text))
         df = df[df['gameId'].astype(str).str[4:6] == '02'].copy()
         
-        # 1. All-situations (for goals and penalty counts)
+        # 1. All-situations (for actual goals)
         df_all = df[df['situation'] == 'all'].copy()
         df_all['team'] = df_all['team'].apply(normalize_team)
         home_all = df_all[df_all['home_or_away'] == 'HOME'].drop_duplicates(subset=['gameId']).set_index('gameId')
@@ -41,17 +41,11 @@ def build_historical_dataset():
         games['home_goals'] = home_all.loc[valid_idx, 'goalsFor']
         games['actual_total_goals'] = games['away_goals'] + games['home_goals']
         
-        # 5v5 Flurry-Adjusted xG
+        # Champion 5v5 Flurry-Adjusted xG
         games['away_5v5_fxGF'] = away_5v5.loc[valid_idx, 'flurryAdjustedxGoalsFor']
         games['home_5v5_fxGF'] = home_5v5.loc[valid_idx, 'flurryAdjustedxGoalsFor']
         games['away_5v5_fxGA'] = away_5v5.loc[valid_idx, 'flurryAdjustedxGoalsAgainst']
         games['home_5v5_fxGA'] = home_5v5.loc[valid_idx, 'flurryAdjustedxGoalsAgainst']
-        
-        # Penalty Volumes (All situations)
-        games['away_pen_for'] = away_all.loc[valid_idx, 'penaltiesFor'].fillna(0)
-        games['away_pen_against'] = away_all.loc[valid_idx, 'penaltiesAgainst'].fillna(0)
-        games['home_pen_for'] = home_all.loc[valid_idx, 'penaltiesFor'].fillna(0)
-        games['home_pen_against'] = home_all.loc[valid_idx, 'penaltiesAgainst'].fillna(0)
         
         games = games.dropna(subset=['actual_total_goals', 'away_5v5_fxGF', 'home_5v5_fxGA'])
         games = games.sort_values('game_date').reset_index()
