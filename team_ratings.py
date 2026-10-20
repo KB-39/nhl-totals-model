@@ -7,6 +7,12 @@ def run_rankings():
         df = pd.read_csv(os.path.join(config.DATA_DIR, "model_features.csv"))
         df['game_date'] = pd.to_datetime(df['game_date'])
         
+        # SMART DETECTION: Use Flurry-Adjusted metrics if available, otherwise fallback
+        xgf_away = 'away_proj_fxGF' if 'away_proj_fxGF' in df.columns else 'away_proj_xGF'
+        xga_away = 'away_proj_fxGA' if 'away_proj_fxGA' in df.columns else 'away_proj_xGA'
+        xgf_home = 'home_proj_fxGF' if 'home_proj_fxGF' in df.columns else 'home_proj_xGF'
+        xga_home = 'home_proj_fxGA' if 'home_proj_fxGA' in df.columns else 'home_proj_xGA'
+        
         latest_stats = []
         teams = pd.concat([df['away_team'], df['home_team']]).unique()
         
@@ -16,11 +22,11 @@ def run_rankings():
             last_game = team_games.iloc[-1]
             
             if last_game['away_team'] == t:
-                xgf = last_game['away_proj_xGF']
-                xga = last_game['away_proj_xGA']
+                xgf = last_game[xgf_away]
+                xga = last_game[xga_away]
             else:
-                xgf = last_game['home_proj_xGF']
-                xga = last_game['home_proj_xGA']
+                xgf = last_game[xgf_home]
+                xga = last_game[xga_home]
                 
             net_rating = xgf - xga
             latest_stats.append({
@@ -46,7 +52,12 @@ def run_rankings():
             f.write("\n".join(report))
             
         return "GREEN"
+        
     except Exception as e:
+        # If it crashes, write the error to the screen so we can see it!
+        os.makedirs(config.REPORTS_DIR, exist_ok=True)
+        with open(os.path.join(config.REPORTS_DIR, "team_ratings.md"), "w") as f:
+            f.write(f"# ERROR\n{str(e)}")
         return f"RED: {e}"
 
 if __name__ == "__main__":
