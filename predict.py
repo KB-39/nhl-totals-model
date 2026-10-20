@@ -81,7 +81,6 @@ def generate_predictions():
             interval_low = int(poisson.ppf(0.10, fair_total))
             interval_high = int(poisson.ppf(0.90, fair_total))
             
-            # Match latest goalie information strictly prior to puck drop
             g_away, g_home, g_away_status, g_home_status, g_ts = "UNKNOWN", "UNKNOWN", "UNKNOWN", "UNKNOWN", "MISSING"
             if not dfo.empty and 'game_date' in dfo.columns:
                 dfo['game_date_str'] = dfo['game_date'].astype(str)
@@ -99,8 +98,6 @@ def generate_predictions():
                     
             both_goalies_confirmed = (str(g_away_status) == "CONFIRMED" and str(g_home_status) == "CONFIRMED")
             
-            # --- LINE SHOPPING EXECUTION LAYER ---
-            # Compare all available sportsbooks (DraftKings vs. FanDuel)
             market_total, over_odds, under_odds, odds_ts = "MISSING", "MISSING", "MISSING", "MISSING"
             m_over_p, m_under_p, m_push_p, mk_over_p, mk_under_p = 0.0, 0.0, 0.0, 0.0, 0.0
             edge, ev, bet, units = 0.0, 0.0, "PASS", 0.0
@@ -175,7 +172,6 @@ def generate_predictions():
                         odds_val = o_odds if cand_side == 'OVER' else u_odds
                         best_candidate_units = calculate_kelly(prob_val, odds_val, 0.25)
                         
-                # Lock in best shopped execution line
                 if best_candidate is not None:
                     market_total = best_candidate['line']
                     over_odds = best_candidate['over_price']
