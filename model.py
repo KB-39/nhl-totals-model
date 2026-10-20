@@ -10,8 +10,8 @@ def fit_and_evaluate():
         in_path = os.path.join(config.DATA_DIR, "model_features.csv")
         df = pd.read_csv(in_path)
         
-        # TESTING THE NEW R&D METRICS
-        features = ['away_proj_sva_xGF', 'home_proj_sva_xGF', 'away_proj_sva_xGA', 'home_proj_sva_xGA', 'away_proj_corsi', 'home_proj_corsi']
+        # Testing Opponent-Adjusted Flurry xG
+        features = ['away_proj_adj_fxGF', 'home_proj_adj_fxGF', 'away_proj_adj_fxGA', 'home_proj_adj_fxGA']
         df = df.dropna(subset=features + ['actual_total_goals', 'season', 'game_date'])
         
         df['season'] = df['season'].astype(int)
@@ -64,6 +64,9 @@ def fit_and_evaluate():
         os.makedirs(config.DATA_DIR, exist_ok=True)
         test.to_csv(os.path.join(config.DATA_DIR, "holdout_predictions.csv"), index=False)
         
+        # Accepted only if it beats our existing 1.57% benchmark
+        benchmark_passed = (rmse_improvement_pct > 1.57) and (ci_lower > 0)
+        
         return {
             "status": "GREEN",
             "train_rows": len(train),
@@ -74,7 +77,7 @@ def fit_and_evaluate():
             "ci_lower": round(ci_lower, 2),
             "ci_upper": round(ci_upper, 2),
             "coeffs": coeffs,
-            "accepted": (ci_lower > 0),
+            "accepted": benchmark_passed,
             "error": ""
         }
     except Exception as e:
