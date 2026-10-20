@@ -1,15 +1,15 @@
 # Phase 4 Model Evaluation
-- **Status:** RED
+- **Status:** GREEN
 
 ## Performance vs Trailing League Average
-- **Baseline RMSE:** None
-- **Model RMSE:** None
-- **RMSE Improvement:** None%
-- **95% Bootstrap CI:** [None%, None%]
+- **Baseline RMSE:** 2.3482
+- **Model RMSE:** 2.3462
+- **RMSE Improvement:** 0.09%
+- **95% Bootstrap CI:** [-0.2%, 0.38%]
 
 ## Model Parameters
-- **Coefficients:** None
+- **Coefficients:** {'away_proj_adj_fxGF': 0.4933, 'home_proj_adj_fxGF': 0.3908, 'away_proj_adj_fxGA': 0.6439, 'home_proj_adj_fxGA': 0.5779, 'intercept': 1.8238}
 
 ## Acceptance Test Result
-- **PASSED:** None
-- **Error:** ['away_proj_sva_xGF', 'home_proj_sva_xGF', 'away_proj_sva_xGA', 'home_proj_sva_xGA', 'away_proj_corsi', 'home_proj_corsi']
+- **PASSED:** False
+- **Error:** 
