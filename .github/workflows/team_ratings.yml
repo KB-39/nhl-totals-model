@@ -17,4 +17,5 @@ jobs:
           git config user.email "bot@github.com"
           git add reports/
           git commit -m "Updated Team Ratings" || true
+          git pull --rebase origin main
           git push
