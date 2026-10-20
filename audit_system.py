@@ -2,6 +2,8 @@ import pandas as pd
 import numpy as np
 from sklearn.linear_model import Ridge
 import os
+import requests
+import csv
 import config
 
 def audit():
@@ -26,11 +28,10 @@ def audit():
     feat_path = os.path.join(config.DATA_DIR, "model_features.csv")
     if os.path.exists(feat_path):
         df_feat = pd.read_csv(feat_path)
-        # Verify that projected pre-game xG does not mathematically equal post-game actual xG
-        leaks = df_feat[round(df_feat['away_proj_xGF'], 4) == round(df_feat['away_5v5_xGF'], 4)]
+        col_to_check = 'away_proj_fxGF' if 'away_proj_fxGF' in df_feat.columns else 'away_proj_xGF'
+        actual_col = 'away_5v5_fxGF' if 'away_5v5_fxGF' in df_feat.columns else 'away_5v5_xGF'
         
-        # A tiny number of exact matches can happen by pure mathematical coincidence on 21,000 games, 
-        # but anything over 1% means temporal leakage.
+        leaks = df_feat[round(df_feat[col_to_check], 4) == round(df_feat[actual_col], 4)]
         leak_pct = (len(leaks) / len(df_feat)) * 100
         
         if leak_pct > 1.0:
@@ -41,7 +42,10 @@ def audit():
     # 3. Production Model State
     report.append("\n## 3. Production Model State")
     if os.path.exists(feat_path):
-        features = ['away_proj_xGF', 'home_proj_xGF', 'away_proj_xGA', 'home_proj_xGA']
+        features = ['away_proj_fxGF', 'home_proj_fxGF', 'away_proj_fxGA', 'home_proj_fxGA']
+        if 'away_proj_fxGF' not in df_feat.columns:
+            features = ['away_proj_xGF', 'home_proj_xGF', 'away_proj_xGA', 'home_proj_xGA']
+            
         clean_df = df_feat.dropna(subset=features + ['actual_total_goals'])
         X = clean_df[features]
         y = clean_df['actual_total_goals']
@@ -50,23 +54,41 @@ def audit():
         model.fit(X, y)
         
         report.append("- **Algorithm**: Ridge Regression (alpha=1.0)")
-        report.append("- **Base Model**: Phase 2 (5v5 Rolling Metrics)")
+        report.append("- **Base Model**: Phase 2 (5v5 Flurry-Adjusted xG)")
         report.append(f"- **Training Sample**: {len(clean_df)} valid historical games")
         for f, c in zip(features, model.coef_):
             report.append(f"- **{f} Weight**: {round(c, 4)}")
         report.append(f"- **Base Intercept (League Avg Anchor)**: {round(model.intercept_, 4)}")
 
-    # 4. Predictions Ledger Check
+    # 4. Ledger Health
     report.append("\n## 4. Ledger Health")
     pred_path = os.path.join(config.DATA_DIR, "predictions.csv")
     if os.path.exists(pred_path):
         preds = pd.read_csv(pred_path)
         dupes = preds.duplicated(subset=['prediction_id']).sum()
-        paper_bets = len(preds[preds['bet'].str.contains('PAPER_BET', na=False)])
+        paper_bets = len(preds[preds['bet'].isin(['PAPER_BET_OVER', 'PAPER_BET_UNDER'])])
         
         report.append(f"- **Total Prediction Snapshots Logged**: {len(preds)}")
         report.append(f"- **Total PAPER_BETs Authorized**: {paper_bets}")
         report.append(f"- **Duplicate IDs Found**: {dupes} (Idempotency is {'GREEN' if dupes == 0 else 'RED'})")
+
+    # 5. Rule R1 Discovery: Penalty Columns in MoneyPuck all_teams.csv
+    report.append("\n## 5. Penalty & Discipline Column Discovery")
+    try:
+        url = "https://moneypuck.com/moneypuck/playerData/careers/gameByGame/all_teams.csv"
+        headers = {"User-Agent": "Mozilla/5.0", "Accept": "text/csv"}
+        with requests.get(url, headers=headers, stream=True, timeout=15) as r:
+            if r.status_code == 200:
+                lines = (line.decode('utf-8', errors='ignore') for line in r.iter_lines())
+                csv_reader = csv.reader(lines)
+                header_row = next(csv_reader)
+                penalty_cols = [c for c in header_row if any(kw in c.lower() for kw in ['penalt', 'pim'])]
+                report.append(f"- **Status**: 200 OK")
+                report.append(f"- **Penalty Columns Found**: {penalty_cols}")
+            else:
+                report.append(f"- **Status**: Failed ({r.status_code})")
+    except Exception as e:
+        report.append(f"- **Discovery Error**: {e}")
 
     os.makedirs(config.REPORTS_DIR, exist_ok=True)
     with open(os.path.join(config.REPORTS_DIR, "system_audit.md"), "w") as f:
