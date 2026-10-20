@@ -81,6 +81,7 @@ def generate_predictions():
             interval_low = int(poisson.ppf(0.10, fair_total))
             interval_high = int(poisson.ppf(0.90, fair_total))
             
+            # Match latest goalie information strictly prior to puck drop
             g_away, g_home, g_away_status, g_home_status, g_ts = "UNKNOWN", "UNKNOWN", "UNKNOWN", "UNKNOWN", "MISSING"
             if not dfo.empty and 'game_date' in dfo.columns:
                 dfo['game_date_str'] = dfo['game_date'].astype(str)
@@ -98,9 +99,11 @@ def generate_predictions():
                     
             both_goalies_confirmed = (str(g_away_status) == "CONFIRMED" and str(g_home_status) == "CONFIRMED")
             
+            # --- LINE SHOPPING EXECUTION LAYER ---
             market_total, over_odds, under_odds, odds_ts = "MISSING", "MISSING", "MISSING", "MISSING"
             m_over_p, m_under_p, m_push_p, mk_over_p, mk_under_p = 0.0, 0.0, 0.0, 0.0, 0.0
             edge, ev, bet, units = 0.0, 0.0, "PASS", 0.0
+            book_tag = "MISSING"
             
             matching_odds = odds[(odds['away_team'] == away) & (odds['home_team'] == home)] if not odds.empty else pd.DataFrame()
             
@@ -179,6 +182,9 @@ def generate_predictions():
                     odds_ts = best_candidate['odds_ts']
                     m_over_p, m_under_p, m_push_p, mk_over_p, mk_under_p = best_probs
                     
+                    raw_book = str(best_candidate.get('book', '')).lower()
+                    book_tag = "DK" if "draftkings" in raw_book else ("FD" if "fanduel" in raw_book else raw_book.upper()[:4])
+                    
                     MIN_EDGE = 0.01
                     if best_candidate_ev > MIN_EDGE:
                         edge = best_candidate_edge
@@ -190,7 +196,7 @@ def generate_predictions():
                         else:
                             bet = f"PASS (Goalies Unconfirmed. Model leans PAPER_BET_{best_candidate_side})"
             
-            raw_id = f"{game_id}_{odds_ts}_{g_ts}"
+            raw_id = f"{game_id}_{odds_ts}_{g_ts}_{book_tag}"
             pred_id = hashlib.md5(raw_id.encode()).hexdigest()[:12]
             seed = int(hashlib.md5(f"{game_id}_{date}".encode()).hexdigest(), 16) % 10**8
             
@@ -209,7 +215,8 @@ def generate_predictions():
                 "edge": round(edge, 4), "EV": round(ev, 4), "bet": bet, "units": round(units, 3),
                 "data_quality": "GREEN" if market_total != "MISSING" else "YELLOW",
                 "model_version": "v1.6.0_LineShopping", "data_version": "v1.1.0", "feature_version": "v1.1.0",
-                "config_version": "v1.1.0", "random_seed": seed, "simulation_count": 0,
+                "config_version": book_tag,
+                "random_seed": seed, "simulation_count": 0,
                 "data_timestamp": odds_ts, "prediction_timestamp": pred_timestamp,
                 "prediction_id": pred_id, "mode": "PAPER"
             }
