@@ -2,8 +2,8 @@
 - **Status:** GREEN
 
 ## Performance vs Trailing League Average
-- **Baseline RMSE:** 2.3464
-- **Model RMSE:** 2.3093
+- **Baseline RMSE:** 2.3458
+- **Model RMSE:** 2.3087
 - **RMSE Improvement:** 1.58%
 - **95% Bootstrap CI:** [0.96%, 2.14%]
 
