@@ -2,10 +2,10 @@
 - **Status:** GREEN
 
 ## Performance vs Trailing League Average
-- **Baseline RMSE:** 2.3472
-- **Model RMSE:** 2.3097
-- **RMSE Improvement:** 1.6%
-- **95% Bootstrap CI:** [0.99%, 2.16%]
+- **Baseline RMSE:** 2.3469
+- **Model RMSE:** 2.3092
+- **RMSE Improvement:** 1.61%
+- **95% Bootstrap CI:** [1.05%, 2.14%]
 
 ## Model Parameters
 - **Coefficients:** {'away_proj_fxGF': 0.5589, 'home_proj_fxGF': 0.4239, 'away_proj_fxGA': 0.715, 'home_proj_fxGA': 0.563, 'intercept': 1.6137}
