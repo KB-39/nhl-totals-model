@@ -1,3 +1,4 @@
+# settle.py
 import pandas as pd
 import requests
 import os
@@ -14,14 +15,14 @@ def run_settlement():
             
         preds = pd.read_csv(pred_path)
         
-        # FIX 1: Strict match for actual bets only (ignores "PASS")
+        # Strict match for actual bets only
         valid_bets = ['PAPER_BET_OVER', 'PAPER_BET_UNDER']
         bets = preds[preds['bet'].isin(valid_bets)].copy()
         
         if bets.empty:
             return {"status": "YELLOW", "message": "No bets to settle."}
             
-        # FIX 2: Only grade the LAST snapshot taken before the game
+        # Only grade the LAST snapshot taken before the game
         bets = bets.sort_values('prediction_timestamp').drop_duplicates(subset=['game_id'], keep='last')
         
         settled_ids = set()
@@ -37,7 +38,8 @@ def run_settlement():
         for date in unique_dates:
             url = f"https://api-web.nhle.com/v1/score/{date}"
             r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
-            if r.status_code != 200: continue
+            if r.status_code != 200: 
+                continue
                 
             games = r.json().get("games", [])
             game_results = {}
@@ -46,10 +48,10 @@ def run_settlement():
                 if g.get("gameState") in ["FINAL", "OFF"]:
                     away_score = g.get("awayTeam", {}).get("score", 0)
                     home_score = g.get("homeTeam", {}).get("score", 0)
-                    total_goals = away_score + home_score
                     
-                    if g.get("periodDescriptor", {}).get("periodType", "") == "SO":
-                        total_goals -= 1
+                    # DRAFTKINGS & FANDUEL RULE:
+                    # Shootout winner's +1 goal DOES count toward the final game total!
+                    total_goals = away_score + home_score
                         
                     game_results[str(g.get("id"))] = total_goals
             
@@ -68,14 +70,20 @@ def run_settlement():
                     
                     if "OVER" in bet_type:
                         odds = float(row['snapshot_over_odds'])
-                        if actual_goals > line: result = "WIN"
-                        elif actual_goals < line: result = "LOSS"
-                        else: result = "PUSH"
+                        if actual_goals > line: 
+                            result = "WIN"
+                        elif actual_goals < line: 
+                            result = "LOSS"
+                        else: 
+                            result = "PUSH"
                     elif "UNDER" in bet_type:
                         odds = float(row['snapshot_under_odds'])
-                        if actual_goals < line: result = "WIN"
-                        elif actual_goals > line: result = "LOSS"
-                        else: result = "PUSH"
+                        if actual_goals < line: 
+                            result = "WIN"
+                        elif actual_goals > line: 
+                            result = "LOSS"
+                        else: 
+                            result = "PUSH"
                             
                     if result == "WIN":
                         profit = units * (100.0 / abs(odds)) if odds < 0 else units * (odds / 100.0)
