@@ -31,7 +31,7 @@ def generate_predictions():
         us_now = datetime.now(timezone.utc) - timedelta(hours=12)
         today = us_now.strftime('%Y-%m-%d')
         
-        # AUDIT FIX 1: Train strictly on modern era (season >= 2021) completed games
+        # Train strictly on modern era (season >= 2021) completed games
         clean_df = df_feat[(df_feat['season'] >= 2021) & (df_feat['game_date'] < today)].dropna(subset=features + ['actual_total_goals'])
         if clean_df.empty:
             clean_df = df_feat[df_feat['game_date'] < today].dropna(subset=features + ['actual_total_goals'])
@@ -41,7 +41,6 @@ def generate_predictions():
         model = Ridge(alpha=1.0)
         model.fit(X, y)
         
-        # Unlagged team states from last completed game
         completed_features = df_feat[df_feat['game_date'] < today].sort_values('game_date')
         
         sched['game_date'] = pd.to_datetime(sched['game_date']).dt.strftime('%Y-%m-%d')
@@ -105,7 +104,6 @@ def generate_predictions():
             interval_low = int(poisson.ppf(0.10, raw_fair_total))
             interval_high = int(poisson.ppf(0.90, raw_fair_total))
             
-            # Goalie resolution for logging and data quality
             g_away, g_home, g_away_status, g_home_status, g_ts = "UNKNOWN", "UNKNOWN", "UNKNOWN", "UNKNOWN", "MISSING"
             if not dfo.empty and 'game_date' in dfo.columns:
                 dfo['game_date_str'] = dfo['game_date'].astype(str)
@@ -123,7 +121,6 @@ def generate_predictions():
                     
             both_goalies_confirmed = (str(g_away_status) == "CONFIRMED" and str(g_home_status) == "CONFIRMED")
             
-            # Line Shopping across DraftKings and FanDuel
             market_total, over_odds, under_odds, odds_ts = "MISSING", "MISSING", "MISSING", "MISSING"
             m_over_p, m_under_p, m_push_p, mk_over_p, mk_under_p = 0.0, 0.0, 0.0, 0.0, 0.0
             edge, ev, bet, units = 0.0, 0.0, "PASS", 0.0
@@ -168,8 +165,7 @@ def generate_predictions():
                     o_odds = cand['over_price']
                     u_odds = cand['under_price']
                     
-                    # AUDIT FIX 2: Market Shrinkage (blend 50% model projection + 50% market line)
-                    # Anchors the forecast to market information while retaining 5v5 efficiency
+                    # Market shrinkage (50/50 blend with market line)
                     shrunk_total = round(float(0.50 * raw_fair_total + 0.50 * line), 4)
                     
                     if line.is_integer():
@@ -183,7 +179,6 @@ def generate_predictions():
                         
                     cand_mk_over_p, cand_mk_under_p = remove_vig_multiplicative(o_odds, u_odds)
                     
-                    # Push-aware EV
                     ev_o = calculate_ev(cand_over_p, o_odds, prob_push=cand_push_p)
                     ev_u = calculate_ev(cand_under_p, u_odds, prob_push=cand_push_p)
                     
@@ -205,7 +200,6 @@ def generate_predictions():
                         
                         prob_val = cand_over_p if cand_side == 'OVER' else cand_under_p
                         odds_val = o_odds if cand_side == 'OVER' else u_odds
-                        # Push-aware Kelly capped at 3.0% max bankroll
                         raw_k = calculate_kelly(prob_val, odds_val, fraction=0.25, prob_push=cand_push_p)
                         best_candidate_units = min(raw_k, 0.030)
                         
@@ -220,18 +214,16 @@ def generate_predictions():
                     raw_book = str(best_candidate.get('book', '')).lower()
                     book_tag = "DK" if "draftkings" in raw_book else ("FD" if "fanduel" in raw_book else raw_book.upper()[:4])
                     
-                    # AUDIT FIX 3: Raised MIN_EDGE to 2.5% to filter model noise
                     MIN_EDGE = 0.025
-                    
                     if best_candidate_ev > MIN_EDGE:
                         edge = best_candidate_edge
                         ev = best_candidate_ev
                         units = best_candidate_units
-                        # AUDIT FIX 4: Resolved Goalie Gate Paradox
-                        # 5v5 model does not price goalies; do not gate bets on goalie announcements
                         bet = f"PAPER_BET_{best_candidate_side}"
             
-            raw_id = f"{game_id}_{odds_ts}_{g_ts}_{book_tag}"
+            # Version in hash guarantees uniqueness on model iteration
+            model_ver = "v1.8.0_ShrunkMarket"
+            raw_id = f"{game_id}_{odds_ts}_{g_ts}_{book_tag}_{model_ver}"
             pred_id = hashlib.md5(raw_id.encode()).hexdigest()[:12]
             seed = int(hashlib.md5(f"{game_id}_{date}".encode()).hexdigest(), 16) % 10**8
             
@@ -249,7 +241,7 @@ def generate_predictions():
                 "market_over_probability": round(mk_over_p, 4), "market_under_probability": round(mk_under_p, 4),
                 "edge": round(edge, 4), "EV": round(ev, 4), "bet": bet, "units": round(units, 3),
                 "data_quality": "GREEN" if market_total != "MISSING" else "YELLOW",
-                "model_version": "v1.8.0_ShrunkMarket", "data_version": "v1.1.0", "feature_version": "v1.2.0",
+                "model_version": model_ver, "data_version": "v1.1.0", "feature_version": "v1.2.0",
                 "config_version": book_tag,
                 "random_seed": seed, "simulation_count": 0,
                 "data_timestamp": odds_ts, "prediction_timestamp": pred_timestamp,
