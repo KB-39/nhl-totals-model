@@ -22,14 +22,15 @@ def generate_predictions():
         dfo_full = pd.read_csv(dfo_path) if os.path.exists(dfo_path) else pd.DataFrame()
         
         features = ['away_proj_fxGF', 'home_proj_fxGF', 'away_proj_fxGA', 'home_proj_fxGA']
+        post_features = ['away_post_proj_fxGF', 'home_post_proj_fxGF', 'away_post_proj_fxGA', 'home_post_proj_fxGA']
+        
         if 'away_proj_fxGF' not in df_feat.columns:
             features = ['away_proj_xGF', 'home_proj_xGF', 'away_proj_xGA', 'home_proj_xGA']
+            post_features = features
             
-        # Target cutoff time (US night games roll over at morning)
         us_now = datetime.now(timezone.utc) - timedelta(hours=12)
         today = us_now.strftime('%Y-%m-%d')
         
-        # AUDIT FIX: Model training strictly uses completed games with observed goals before today
         clean_df = df_feat[df_feat['game_date'] < today].dropna(subset=features + ['actual_total_goals'])
         if clean_df.empty:
             clean_df = df_feat.dropna(subset=features + ['actual_total_goals'])
@@ -39,7 +40,7 @@ def generate_predictions():
         model = Ridge(alpha=1.0)
         model.fit(X, y)
         
-        # AUDIT FIX: Build team states using only games completed strictly BEFORE today
+        # AUDIT FIX: Build unlagged team states using post-game metrics of the last completed game
         completed_features = df_feat[df_feat['game_date'] < today].sort_values('game_date')
         
         sched['game_date'] = pd.to_datetime(sched['game_date']).dt.strftime('%Y-%m-%d')
@@ -52,9 +53,15 @@ def generate_predictions():
             if not th.empty:
                 last_g = th.iloc[-1]
                 if last_g['away_team'] == team:
-                    team_states[team] = {'proj_xGF': last_g[features[0]], 'proj_xGA': last_g[features[2]]}
+                    team_states[team] = {
+                        'proj_xGF': last_g[post_features[0]] if post_features[0] in last_g else last_g[features[0]],
+                        'proj_xGA': last_g[post_features[2]] if post_features[2] in last_g else last_g[features[2]]
+                    }
                 else:
-                    team_states[team] = {'proj_xGF': last_g[features[1]], 'proj_xGA': last_g[features[3]]}
+                    team_states[team] = {
+                        'proj_xGF': last_g[post_features[1]] if post_features[1] in last_g else last_g[features[1]],
+                        'proj_xGA': last_g[post_features[3]] if post_features[3] in last_g else last_g[features[3]]
+                    }
             else:
                 team_states[team] = {'proj_xGF': y.mean() / 2.0, 'proj_xGA': y.mean() / 2.0}
         
@@ -155,25 +162,27 @@ def generate_predictions():
                     u_odds = cand['under_price']
                     
                     if line.is_integer():
-                        cand_push_p = poisson.pmf(int(line), fair_total)
-                        cand_under_p = poisson.cdf(int(line) - 1, fair_total)
-                        cand_over_p = 1.0 - poisson.cdf(int(line), fair_total)
+                        cand_push_p = float(poisson.pmf(int(line), fair_total))
+                        cand_under_p = float(poisson.cdf(int(line) - 1, fair_total))
+                        cand_over_p = float(1.0 - poisson.cdf(int(line), fair_total))
                     else:
                         cand_push_p = 0.0
-                        cand_under_p = poisson.cdf(int(np.floor(line)), fair_total)
-                        cand_over_p = 1.0 - cand_under_p
+                        cand_under_p = float(poisson.cdf(int(np.floor(line)), fair_total))
+                        cand_over_p = float(1.0 - cand_under_p)
                         
                     cand_mk_over_p, cand_mk_under_p = remove_vig_multiplicative(o_odds, u_odds)
                     
-                    denom = cand_over_p + cand_under_p
-                    cond_over = cand_over_p / denom if denom > 0 else 0
-                    cond_under = cand_under_p / denom if denom > 0 else 0
-                    
-                    ev_o = calculate_ev(cond_over, o_odds) if denom > 0 else 0
-                    ev_u = calculate_ev(cond_under, u_odds) if denom > 0 else 0
+                    # AUDIT FIX: Push-aware EV calculation
+                    ev_o = calculate_ev(cand_over_p, o_odds, prob_push=cand_push_p)
+                    ev_u = calculate_ev(cand_under_p, u_odds, prob_push=cand_push_p)
                     
                     cand_best_ev = max(ev_o, ev_u)
                     cand_side = 'OVER' if ev_o > ev_u else 'UNDER'
+                    
+                    # Edge defined on conditional scale
+                    denom = cand_over_p + cand_under_p
+                    cond_over = cand_over_p / denom if denom > 0 else 0
+                    cond_under = cand_under_p / denom if denom > 0 else 0
                     cand_edge = (cond_over - cand_mk_over_p) if cand_side == 'OVER' else (cond_under - cand_mk_under_p)
                     
                     if cand_best_ev > best_candidate_ev:
@@ -183,9 +192,10 @@ def generate_predictions():
                         best_candidate_edge = cand_edge
                         best_probs = (cand_over_p, cand_under_p, cand_push_p, cand_mk_over_p, cand_mk_under_p)
                         
-                        prob_val = cond_over if cand_side == 'OVER' else cond_under
+                        prob_val = cand_over_p if cand_side == 'OVER' else cand_under_p
                         odds_val = o_odds if cand_side == 'OVER' else u_odds
-                        best_candidate_units = calculate_kelly(prob_val, odds_val, 0.25)
+                        # AUDIT FIX: Push-aware Kelly sizing
+                        best_candidate_units = calculate_kelly(prob_val, odds_val, fraction=0.25, prob_push=cand_push_p)
                         
                 if best_candidate is not None:
                     market_total = best_candidate['line']
@@ -226,7 +236,7 @@ def generate_predictions():
                 "market_over_probability": round(mk_over_p, 4), "market_under_probability": round(mk_under_p, 4),
                 "edge": round(edge, 4), "EV": round(ev, 4), "bet": bet, "units": round(units, 3),
                 "data_quality": "GREEN" if market_total != "MISSING" else "YELLOW",
-                "model_version": "v1.6.0_LineShopping", "data_version": "v1.1.0", "feature_version": "v1.1.0",
+                "model_version": "v1.7.0_Audited", "data_version": "v1.1.0", "feature_version": "v1.2.0",
                 "config_version": book_tag,
                 "random_seed": seed, "simulation_count": 0,
                 "data_timestamp": odds_ts, "prediction_timestamp": pred_timestamp,
