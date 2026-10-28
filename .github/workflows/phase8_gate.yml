@@ -1,3 +1,4 @@
+# .github/workflows/phase8_gate.yml
 name: Gate Report (CLV)
 on: workflow_dispatch
 jobs:
@@ -16,5 +17,6 @@ jobs:
           git config user.name "github-actions"
           git config user.email "bot@github.com"
           git add reports/
-          git commit -m "Generated Gate Report" || true
+          git commit -m "Recalculate Audited Gate Report" || true
+          git pull --rebase origin main
           git push
