@@ -6,7 +6,7 @@ import config
 from betting import remove_vig_multiplicative
 
 CLOSING_WINDOW_MINUTES = 120.0
-ACTIVE_MODEL_VERSION = "v1.8.0_ShrunkMarket"
+ACTIVE_MODEL_VERSION = "v1.8.1_EmpiricalTarget"
 ALLOWED_BOOKS = ['draftkings', 'fanduel']
 
 def run_gate():
