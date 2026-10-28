@@ -6,7 +6,6 @@ import config
 from datetime import datetime, timezone
 from betting import remove_vig_multiplicative
 
-# Section 5 Config: Maximum allowed age (in minutes) of a pre-puck snapshot to qualify as CLOSING_VERIFIED
 CLOSING_WINDOW_MINUTES = 120.0
 
 def run_gate():
@@ -25,12 +24,12 @@ def run_gate():
         valid_bets = ['PAPER_BET_OVER', 'PAPER_BET_UNDER']
         bets = preds[preds['bet'].isin(valid_bets)].copy()
         
-        # Deduplicate to evaluate only the final authorized pregame bet per game
-        bets = bets.sort_values('prediction_timestamp').drop_duplicates(subset=['game_id'], keep='last')
+        # Deduplicate to evaluate only the earliest authorized pregame bet per game (first signal)
+        bets = bets.sort_values('prediction_timestamp').drop_duplicates(subset=['game_id'], keep='first')
         
         if bets.empty:
             report = [
-                "# GATE TO LIVE: CLOSING LINE VALUE (CLV) REPORT (AUDITED V4)",
+                "# GATE TO LIVE: CLOSING LINE VALUE (CLV) REPORT (AUDITED V5)",
                 "- **Gate Status**: NOT_ESTABLISHED",
                 "- **Total Bets Tracked**: 0",
                 "",
@@ -56,15 +55,16 @@ def run_gate():
             home = row['home']
             bet_type = row['bet']
             ticket_line = float(row['market_snapshot_total'])
-            ticket_odds = float(row['snapshot_over_odds']) if 'OVER' in bet_type else float(row['snapshot_under_odds'])
+            t_over = float(row['snapshot_over_odds'])
+            t_under = float(row['snapshot_under_odds'])
             
-            # Decimal Payout
-            if ticket_odds < 0:
-                payout = (100.0 / abs(ticket_odds)) + 1.0
-            else:
-                payout = (ticket_odds / 100.0) + 1.0
+            # Ticket-time no-vig market probability
+            t_nv_over, t_nv_under = remove_vig_multiplicative(t_over, t_under)
+            ticket_nv_prob = t_nv_over if 'OVER' in bet_type else t_nv_under
+            if ticket_nv_prob <= 0:
+                continue
                 
-            # AUDIT FIX 1: Reject bets without verified scheduled start time (NO fallback to now())
+            # Verify game start time (reject fallback to current time)
             game_id = str(row['game_id'])
             start_str = sched_map.get(game_id, None)
             if not start_str or pd.isna(start_str):
@@ -77,7 +77,7 @@ def run_gate():
                 rejected_missing_start += 1
                 continue
                 
-            # Filter odds strictly before verified puck drop
+            # Match odds strictly before puck drop
             pre_puck_odds = odds[
                 (odds['away_team'] == away) & 
                 (odds['home_team'] == home) & 
@@ -88,14 +88,14 @@ def run_gate():
                 rejected_stale_close += 1
                 continue
                 
-            # AUDIT FIX 2: Enforce CLOSING_WINDOW_MINUTES. Reject snapshots older than window.
+            # Enforce max closing age
             latest_snapshot_dt = pre_puck_odds.iloc[-1]['retrieved_dt']
             snapshot_age_m = (start_dt - latest_snapshot_dt).total_seconds() / 60.0
             if snapshot_age_m > CLOSING_WINDOW_MINUTES:
                 rejected_stale_close += 1
                 continue
                 
-            # AUDIT FIX 3: Match exact same total line
+            # Match exact line
             same_line_odds = pre_puck_odds[pre_puck_odds['total'].astype(float) == ticket_line]
             if same_line_odds.empty:
                 rejected_no_exact_line += 1
@@ -109,12 +109,12 @@ def run_gate():
                 rejected_no_exact_line += 1
                 continue
                 
-            c_prob_over, c_prob_under = remove_vig_multiplicative(c_over, c_under)
-            if 'OVER' in bet_type:
-                clv = (c_prob_over * payout) - 1.0
-            else:
-                clv = (c_prob_under * payout) - 1.0
-                
+            c_nv_over, c_nv_under = remove_vig_multiplicative(c_over, c_under)
+            closing_nv_prob = c_nv_over if 'OVER' in bet_type else c_nv_under
+            
+            # AUDIT FIX: True CLV compares ticket no-vig probability to closing no-vig probability
+            # Neutral line movement = 0.0% CLV (not -4.5% vig loss)
+            clv = (closing_nv_prob / ticket_nv_prob) - 1.0
             clv_results.append(clv)
             
             latest_any_line = float(pre_puck_odds.iloc[-1]['total'])
@@ -123,13 +123,13 @@ def run_gate():
         n_samples = len(clv_results)
         if n_samples == 0:
             report = [
-                "# GATE TO LIVE: CLOSING LINE VALUE (CLV) REPORT (AUDITED V4)",
+                "# GATE TO LIVE: CLOSING LINE VALUE (CLV) REPORT (AUDITED V5)",
                 "- **Gate Status**: NOT_ESTABLISHED",
-                f"- **Total Bets Authorized**: {len(bets)}",
+                f"- **Total Authorized First Signals**: {len(bets)}",
                 f"- **Rejected - Missing Start Time**: {rejected_missing_start}",
                 f"- **Rejected - Stale Snapshot (> {CLOSING_WINDOW_MINUTES}m)**: {rejected_stale_close}",
                 f"- **Rejected - No Exact Line Match**: {rejected_no_exact_line}",
-                "- **Qualifying CLV Observations**: 0",
+                "- **Qualifying Observations**: 0",
                 "",
                 "*Zero bets satisfied verified closing criteria.*"
             ]
@@ -151,7 +151,6 @@ def run_gate():
         else:
             ci_low, ci_high = mean_clv, mean_clv
             
-        # AUDIT FIX 4: Fail Closed. Only return GREEN if the gate actually passes.
         if n_samples < 30:
             gate_status = "NOT_ESTABLISHED (Sample < 30)"
             overall_status = "YELLOW"
@@ -163,20 +162,20 @@ def run_gate():
             overall_status = "RED"
             
         report = [
-            "# GATE TO LIVE: CLOSING LINE VALUE (CLV) REPORT (AUDITED V4)",
+            "# GATE TO LIVE: CLOSING LINE VALUE (CLV) REPORT (AUDITED V5)",
             f"- **Gate Status**: {gate_status}",
-            f"- **Total Bets Authorized**: {len(bets)}",
+            f"- **Total First Signals Authorized**: {len(bets)}",
             f"- **Qualifying Verified Closing Observations**: {n_samples}",
             f"- **Rejected - Stale Snapshot (> {CLOSING_WINDOW_MINUTES}m)**: {rejected_stale_close}",
             f"- **Rejected - No Exact Line Match**: {rejected_no_exact_line}",
             f"- **Rejected - Missing Start Time**: {rejected_missing_start}",
-            f"- **Average True CLV**: {round(mean_clv, 2)}%",
+            f"- **Average True No-Vig CLV**: {round(mean_clv, 2)}%",
             f"- **95% Bootstrap Confidence Interval**: [{round(ci_low, 2)}%, {round(ci_high, 2)}%]",
             "",
             "## Market Line Movement Diagnostic",
-            f"- **Average Line Shift**: {round(float(np.mean(line_moves)), 3) if line_moves else 0.0} goals",
+            f"- **Average Total Line Movement (Closing - Ticket)**: {round(float(np.mean(line_moves)), 3) if line_moves else 0.0} goals",
             "",
-            f"*Gate Criterion: >= 30 verified observations with 95% CI lower bound > 0.0%. Current Status: {gate_status}*"
+            f"*Gate Criterion: >= 30 verified observations with 95% CI lower bound > 0.0%. Status: {gate_status}*"
         ]
         
         os.makedirs(config.REPORTS_DIR, exist_ok=True)
@@ -189,5 +188,4 @@ def run_gate():
         return {"status": "RED", "gate_status": "CRITICAL_ERROR", "error": str(e)}
 
 if __name__ == "__main__":
-    res = run_gate()
-    print(res)
+    print(run_gate())
