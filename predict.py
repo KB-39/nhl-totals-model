@@ -21,6 +21,10 @@ def generate_predictions():
         dfo_path = os.path.join(config.DATA_DIR, "dfo_snapshots.csv")
         dfo_full = pd.read_csv(dfo_path) if os.path.exists(dfo_path) else pd.DataFrame()
         
+        # AUDIT FIX: Hard-filter odds strictly to DraftKings and FanDuel in code
+        if not odds_full.empty and 'sportsbook' in odds_full.columns:
+            odds_full = odds_full[odds_full['sportsbook'].isin(['draftkings', 'fanduel'])].copy()
+            
         features = ['away_proj_fxGF', 'home_proj_fxGF', 'away_proj_fxGA', 'home_proj_fxGA']
         post_features = ['away_post_proj_fxGF', 'home_post_proj_fxGF', 'away_post_proj_fxGA', 'home_post_proj_fxGA']
         
@@ -31,7 +35,7 @@ def generate_predictions():
         us_now = datetime.now(timezone.utc) - timedelta(hours=12)
         today = us_now.strftime('%Y-%m-%d')
         
-        # Train strictly on modern era (season >= 2021) completed games
+        # Train strictly on modern era completed games
         clean_df = df_feat[(df_feat['season'] >= 2021) & (df_feat['game_date'] < today)].dropna(subset=features + ['actual_total_goals'])
         if clean_df.empty:
             clean_df = df_feat[df_feat['game_date'] < today].dropna(subset=features + ['actual_total_goals'])
@@ -121,6 +125,7 @@ def generate_predictions():
                     
             both_goalies_confirmed = (str(g_away_status) == "CONFIRMED" and str(g_home_status) == "CONFIRMED")
             
+            # Line Shopping across DraftKings and FanDuel strictly
             market_total, over_odds, under_odds, odds_ts = "MISSING", "MISSING", "MISSING", "MISSING"
             m_over_p, m_under_p, m_push_p, mk_over_p, mk_under_p = 0.0, 0.0, 0.0, 0.0, 0.0
             edge, ev, bet, units = 0.0, 0.0, "PASS", 0.0
@@ -165,7 +170,7 @@ def generate_predictions():
                     o_odds = cand['over_price']
                     u_odds = cand['under_price']
                     
-                    # Market shrinkage (50/50 blend with market line)
+                    # 50/50 Market shrinkage
                     shrunk_total = round(float(0.50 * raw_fair_total + 0.50 * line), 4)
                     
                     if line.is_integer():
@@ -208,8 +213,8 @@ def generate_predictions():
                     over_odds = best_candidate['over_price']
                     under_odds = best_candidate['under_price']
                     odds_ts = best_candidate['odds_ts']
-                    m_over_p, m_under_p, m_push_p, mk_over_p, mk_under_p = best_probs
                     final_fair_total = best_fair_shrunk
+                    m_over_p, m_under_p, m_push_p, mk_over_p, mk_under_p = best_probs
                     
                     raw_book = str(best_candidate.get('book', '')).lower()
                     book_tag = "DK" if "draftkings" in raw_book else ("FD" if "fanduel" in raw_book else raw_book.upper()[:4])
@@ -219,9 +224,13 @@ def generate_predictions():
                         edge = best_candidate_edge
                         ev = best_candidate_ev
                         units = best_candidate_units
-                        bet = f"PAPER_BET_{best_candidate_side}"
+                        
+                        # AUDIT FIX: Restored confirmed-goalie requirement as a timing shield
+                        if both_goalies_confirmed:
+                            bet = f"PAPER_BET_{best_candidate_side}"
+                        else:
+                            bet = f"PASS (Goalies Unconfirmed. Model leans PAPER_BET_{best_candidate_side})"
             
-            # Version in hash guarantees uniqueness on model iteration
             model_ver = "v1.8.0_ShrunkMarket"
             raw_id = f"{game_id}_{odds_ts}_{g_ts}_{book_tag}_{model_ver}"
             pred_id = hashlib.md5(raw_id.encode()).hexdigest()[:12]
