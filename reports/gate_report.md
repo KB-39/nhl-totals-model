@@ -1,14 +1,13 @@
-# GATE TO LIVE: CLOSING LINE VALUE (CLV) REPORT (AUDITED V5)
-- **Gate Status**: FAILED (Negative or Zero CLV: Live Mode Blocked)
-- **Total First Signals Authorized**: 74
-- **Qualifying Verified Closing Observations**: 68
-- **Rejected - Stale Snapshot (> 120.0m)**: 6
-- **Rejected - No Exact Line Match**: 0
-- **Rejected - Missing Start Time**: 0
-- **Average True No-Vig CLV**: 0.12%
-- **95% Bootstrap Confidence Interval**: [-0.19%, 0.43%]
+# GATE TO LIVE: CLOSING LINE VALUE (CLV) REPORT (AUDITED V6)
+- **Gate Status**: NOT_ESTABLISHED (Active version v1.8.0_ShrunkMarket sample: 0 < 30)
+- **Active Model Version**: `v1.8.0_ShrunkMarket`
+- **Active Version Qualifying Observations**: 0
+- **Pooled Historical Observations (All Versions)**: 53
+- **Rejections**: 0 book mismatches, 9 stale (>120m), 15 line shifts
+- **Average True Same-Book No-Vig CLV**: -0.05%
+- **95% Bootstrap Confidence Interval**: [-0.4%, 0.27%]
 
 ## Market Line Movement Diagnostic
-- **Average Total Line Movement (Closing - Ticket)**: 0.007 goals
+- **Average Same-Book Line Movement**: 0.0 goals
 
-*Gate Criterion: >= 30 verified observations with 95% CI lower bound > 0.0%. Status: FAILED (Negative or Zero CLV: Live Mode Blocked)*
+*Gate Rule: Requires >= 30 verified observations of v1.8.0_ShrunkMarket with 95% CI lower bound > 0.0% to authorize LIVE mode.*
