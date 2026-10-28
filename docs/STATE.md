@@ -2,17 +2,17 @@
 # NHL TOTALS QUANT MODEL - STATE
 
 - **CURRENT PHASE:** PRODUCTION & MONITORING
-- **STATUS:** Active Production (Audited V4, All CI Tests Green)
+- **STATUS:** Active Production (Audited V5 Engine, Fail-Closed)
 - **MODE:** PAPER (Live Mode Blocked by Gate)
 - **HOLDOUT SEASONS:** 2024-2025 and 2025-2026 (LOCKED)
 - **TARGET DEFINITION:** Regulation + OT goals, including empty-net; settlement parity includes shootout decider for DraftKings/FanDuel.
 
-### TEST & AUDIT SUITE STATUS
-- **CI Test Suite:** GREEN (All unit and regression tests passing).
-- **Temporal Invariance (`tests/test_temporal.py`):** Verified. Modifying future data points causes 0% change in past features.
-- **CLV Engine (`gate.py`):** Audited V4 fail-closed engine active. 68/74 qualified, exact line-matched, pre-puck verified.
-- **Execution Layer (`predict.py`):** Multi-book line shopping active across DraftKings and FanDuel (`v1.6.0_LineShopping` with `[DK]` / `[FD]` tags).
-- **Dashboard Layer:** Google Apps Script syncing `DAILY_SLATE`, `BETTING`, `RESULTS`, `SUMMARY`, and `ACTION` tabs.
+### AUDIT V5 METRICS
+- **True No-Vig CLV (`gate.py`):** +0.12% (68 qualifying first signals, 95% CI: `[-0.19%, 0.43%]`). Status: FAILED (Blocked by pre-registered rule).
+- **Line Movement:** Average total shift: +0.007 goals.
+- **Model Baseline (`model.py`):** Strictly trailing prior-season scoring baseline ($S-1$).
+- **Features (`features.py`):** Strictly forward expanding league means (0% lookahead / no `.bfill()`).
+- **Predictor (`predict.py`):** Pre-game completed-game state resolution (`v1.7.0_Audited`).
 
 ### NEXT STEP
-Run Phase 7 Daily Predictor to generate today's predictions using the audited pipeline.
+Run Phase 2 Pipeline in GitHub Actions to evaluate the model against the honest prior-season baseline and inspect `reports/phase4_evaluation.md`.
