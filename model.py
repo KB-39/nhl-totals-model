@@ -21,13 +21,16 @@ def fit_and_evaluate():
         
         holdout_seasons = [2024, 2025, 2026]
         
-        train = df[~df['season'].isin(holdout_seasons)].copy()
+        # AUDIT FIX: Train strictly on the modern 32-team era (2021-2023)
+        # Purges the 2008-2020 dead-puck era to eliminate regime drag
+        train_seasons = [2021, 2022, 2023]
+        train = df[df['season'].isin(train_seasons)].copy()
         test = df[df['season'].isin(holdout_seasons)].copy()
         
         X_train, y_train = train[features], train['actual_total_goals']
         X_test, y_test = test[features], test['actual_total_goals']
         
-        # AUDIT FIX: Realistic trailing baseline (immediately preceding season's average goals)
+        # Trailing prior-season baseline (S-1)
         season_means = df.groupby('season')['actual_total_goals'].mean().to_dict()
         test['baseline_pred'] = test['season'].apply(lambda s: season_means.get(s - 1, y_train.mean()))
         
@@ -40,8 +43,6 @@ def fit_and_evaluate():
         model_rmse = float(np.sqrt(mean_squared_error(y_test, test['model_pred'])))
         
         rmse_improvement_pct = ((baseline_rmse - model_rmse) / baseline_rmse) * 100.0
-        
-        # Correlation with actual goals in holdout
         corr = float(np.corrcoef(test['model_pred'], y_test)[0, 1])
         
         test['week'] = test['game_date'].dt.to_period('W')
@@ -71,12 +72,14 @@ def fit_and_evaluate():
         os.makedirs(config.DATA_DIR, exist_ok=True)
         test.to_csv(os.path.join(config.DATA_DIR, "holdout_predictions.csv"), index=False)
         
-        benchmark_passed = (ci_lower > 0.0)
+        # Passes only if improvement is positive with 95% CI excluding zero
+        benchmark_passed = (rmse_improvement_pct > 0.0) and (ci_lower > 0.0)
         
         return {
             "status": "GREEN",
             "train_rows": len(train),
             "test_rows": len(test),
+            "training_seasons": train_seasons,
             "baseline_rmse": round(baseline_rmse, 4),
             "model_rmse": round(model_rmse, 4),
             "improvement_pct": round(rmse_improvement_pct, 2),
