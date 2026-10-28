@@ -1,11 +1,13 @@
+# betting.py
+
 def american_to_prob(odds):
     """Convert American odds to raw implied probability."""
     if odds == 0:
         return 0.0
     if odds < 0:
-        return (-odds) / (-odds + 100)
+        return (-odds) / (-odds + 100.0)
     else:
-        return 100 / (odds + 100)
+        return 100.0 / (odds + 100.0)
 
 def prob_to_american(prob):
     """Convert probability to Fair American odds."""
@@ -15,9 +17,9 @@ def prob_to_american(prob):
         return "-999999"
     
     if prob > 0.5:
-        odds = (prob / (1 - prob)) * -100
+        odds = (prob / (1.0 - prob)) * -100.0
     else:
-        odds = ((1 - prob) / prob) * 100
+        odds = ((1.0 - prob) / prob) * 100.0
         
     return f"+{int(round(odds))}" if odds > 0 else str(int(round(odds)))
 
@@ -35,35 +37,38 @@ def remove_vig_multiplicative(over_odds, under_odds):
     
     return true_over, true_under
 
-def calculate_ev(prob_win, odds):
+def calculate_ev(prob_win, odds, prob_push=0.0):
     """
-    Calculate Expected Value for a 1-unit bet.
-    Push probability is assumed to be 0 (or handled prior).
+    Calculate Expected Value for a 1-unit bet with push accounting.
+    Push returns stake (0 profit, 0 loss).
     """
-    prob_loss = 1.0 - prob_win
+    prob_loss = max(0.0, 1.0 - prob_win - prob_push)
     if odds < 0:
-        profit = 100 / abs(odds)
+        profit = 100.0 / abs(odds)
     else:
-        profit = odds / 100
+        profit = odds / 100.0
         
     return (prob_win * profit) - (prob_loss * 1.0)
 
-def calculate_kelly(prob_win, odds, fraction=0.25):
+def calculate_kelly(prob_win, odds, fraction=0.25, prob_push=0.0):
     """
-    Calculate Fractional Kelly stake.
-    If edge is negative, returns 0.
+    Fractional Kelly stake with push accounting.
+    If expected return is negative, returns 0.0.
     """
     if odds < 0:
-        decimal_odds = (100 / abs(odds)) + 1
+        b = 100.0 / abs(odds)
     else:
-        decimal_odds = (odds / 100) + 1
+        b = odds / 100.0
         
-    b = decimal_odds - 1
-    q = 1.0 - prob_win
+    if b <= 0:
+        return 0.0
+        
+    prob_loss = max(0.0, 1.0 - prob_win - prob_push)
     
-    kelly_pct = (b * prob_win - q) / b
+    # Kelly fraction: (b * p - q) / b
+    kelly_pct = (b * prob_win - prob_loss) / b
     
     if kelly_pct <= 0:
         return 0.0
         
-    return kelly_pct * fraction
+    return float(kelly_pct * fraction)
