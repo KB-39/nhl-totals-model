@@ -1,18 +1,24 @@
+# docs/STATE.md
 # NHL TOTALS QUANT MODEL - STATE
 
-- **CURRENT PHASE:** 100% COMPLETE
-- **STATUS:** PRODUCTION (Autonomous Paper Trading)
+- **CURRENT PHASE:** POST-AUDIT HARDENING & PRODUCTION
+- **STATUS:** Active production (Audited & Hardened)
 - **MODE:** PAPER
 - **HOLDOUT SEASONS:** 2024-2025 and 2025-2026 (LOCKED)
-- **TARGET DEFINITION:** Regulation + OT goals, including empty-net, excluding shootout.
+- **TARGET DEFINITION:** Regulation + OT goals, including empty-net; sportsbook settlement includes shootout-deciding goal for DraftKings/FanDuel parity.
 
-### FINAL SYSTEM COMPLIANCE
-- All data gathered with strict zero-fabrication rules and cache-busting logic.
-- Look-ahead bias mathematically proven to be 0% via `audit_system.py`.
-- Features properly ablated out-of-sample (Goalie/Rest dropped, Base 5v5 locked).
-- Betting engine fully Unit-Tested (fractional Kelly, vig-removal, EV).
-- Predictions append-only and strictly idempotent.
-- **GATE TO LIVE:** `gate.py` implemented. Model requires 30 tracked bets with a 95% CLV confidence interval > 0% to authorize transition to LIVE bankroll.
+### AUDIT REPAIR RECORD
+- **CLV Engine (`gate.py`):** Repaired to enforce exact-line matching (`ticket_line == closing_line`) and pre-puck timestamp validation. True CLV: -4.19% (0.0 average line movement, reflecting pure retail juice).
+- **Feature Pipeline (`features.py`):** Full-dataset mean imputation purged. Replaced with strictly trailing, expanding league averages (zero future leakage into early seasons).
+- **State Building (`predict.py`):** Pre-game team states strictly filtered to completed games prior to the prediction date (`game_date < today`).
+- **Execution Layer:** Multi-book line shopping active across DraftKings and FanDuel (`v1.6.0_LineShopping`).
+
+### ACTIVE MODEL PARAMETERS
+- **Features:** `away_proj_fxGF`, `home_proj_fxGF`, `away_proj_fxGA`, `home_proj_fxGA` (Flurry-Adjusted 5v5).
+- **Algorithm:** Ridge Regression (alpha=1.0).
+- **Distribution:** Poisson (closed-form PMF/CDF).
+- **Stake Sizing:** Quarter-Kelly (0.25 multiplier).
+- **Betting Gate:** Both goalies CONFIRMED, minimum 1% EV, PAPER mode enforced.
 
 ### NEXT STEP
-None. The system runs autonomously. Review the `gate_report.md` in GitHub weekly to monitor CLV progress towards unlocking LIVE betting.
+Verify that the holdout performance remains solid without historical data leakage by inspecting `reports/phase4_evaluation.md`.
