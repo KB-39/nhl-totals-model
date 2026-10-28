@@ -18,15 +18,17 @@ def generate_features():
         
         team_games = pd.concat([away, home]).sort_values(['game_date', 'team']).reset_index(drop=True)
         
-        # 1. Strictly prior-game shift per team
+        # 1. Strictly prior-game shift per team (no current-game leakage)
         team_games['past_fxGF'] = team_games.groupby('team')['fxGF'].shift(1)
         team_games['past_fxGA'] = team_games.groupby('team')['fxGA'].shift(1)
         team_games['games_played_season'] = team_games.groupby(['team', 'season']).cumcount()
         
-        # 2. AUDIT FIX: Strictly trailing expanding league average (no future dataset leakage)
-        # Calculates league average using only games played up to that point in history
-        team_games['trailing_lg_fxGF'] = team_games['past_fxGF'].expanding(min_periods=10).mean().bfill()
-        team_games['trailing_lg_fxGA'] = team_games['past_fxGA'].expanding(min_periods=10).mean().bfill()
+        # 2. AUDIT FIX: Strictly forward trailing expanding mean.
+        # Anchor game 0 with 2.0 (neutral 5v5 flurry prior), NO .bfill() allowed.
+        past_fxGF_clean = team_games['past_fxGF'].fillna(2.0)
+        past_fxGA_clean = team_games['past_fxGA'].fillna(2.0)
+        team_games['trailing_lg_fxGF'] = past_fxGF_clean.expanding(min_periods=1).mean()
+        team_games['trailing_lg_fxGA'] = past_fxGA_clean.expanding(min_periods=1).mean()
         
         # 3. Rolling 20 & Expanding season-to-date
         for col in ['fxGF', 'fxGA']:
@@ -37,7 +39,7 @@ def generate_features():
                 lambda x: x.expanding().mean()
             )
             
-            # Fill early-season NaNs with strictly trailing league average
+            # Fill early-season NaNs with strictly forward trailing league mean
             lg_fill = team_games[f'trailing_lg_{col}']
             team_games[f'roll_20_{col}'] = team_games[f'roll_20_{col}'].fillna(lg_fill)
             team_games[f'std_{col}'] = team_games[f'std_{col}'].fillna(team_games[f'roll_20_{col}'])
