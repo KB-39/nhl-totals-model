@@ -1,3 +1,4 @@
+# predict.py
 import pandas as pd
 import numpy as np
 from scipy.stats import poisson
@@ -24,25 +25,38 @@ def generate_predictions():
         if 'away_proj_fxGF' not in df_feat.columns:
             features = ['away_proj_xGF', 'home_proj_xGF', 'away_proj_xGA', 'home_proj_xGA']
             
-        X = df_feat.dropna(subset=features + ['actual_total_goals'])[features]
-        y = df_feat.dropna(subset=features + ['actual_total_goals'])['actual_total_goals']
-        model = Ridge(alpha=1.0)
-        model.fit(X, y)
-        
-        team_states = {}
-        for _, row in df_feat.sort_values('game_date').iterrows():
-            team_states[row['away_team']] = {
-                'proj_xGF': row[features[0]], 'proj_xGA': row[features[2]]
-            }
-            team_states[row['home_team']] = {
-                'proj_xGF': row[features[1]], 'proj_xGA': row[features[3]]
-            }
-            
+        # Target cutoff time (US night games roll over at morning)
         us_now = datetime.now(timezone.utc) - timedelta(hours=12)
         today = us_now.strftime('%Y-%m-%d')
         
+        # AUDIT FIX: Model training strictly uses completed games with observed goals before today
+        clean_df = df_feat[df_feat['game_date'] < today].dropna(subset=features + ['actual_total_goals'])
+        if clean_df.empty:
+            clean_df = df_feat.dropna(subset=features + ['actual_total_goals'])
+            
+        X = clean_df[features]
+        y = clean_df['actual_total_goals']
+        model = Ridge(alpha=1.0)
+        model.fit(X, y)
+        
+        # AUDIT FIX: Build team states using only games completed strictly BEFORE today
+        completed_features = df_feat[df_feat['game_date'] < today].sort_values('game_date')
+        
         sched['game_date'] = pd.to_datetime(sched['game_date']).dt.strftime('%Y-%m-%d')
         target_games = sched[sched['game_date'] >= today]
+        
+        unique_teams = np.unique(sched[['away_team', 'home_team']].values)
+        team_states = {}
+        for team in unique_teams:
+            th = completed_features[(completed_features['away_team'] == team) | (completed_features['home_team'] == team)]
+            if not th.empty:
+                last_g = th.iloc[-1]
+                if last_g['away_team'] == team:
+                    team_states[team] = {'proj_xGF': last_g[features[0]], 'proj_xGA': last_g[features[2]]}
+                else:
+                    team_states[team] = {'proj_xGF': last_g[features[1]], 'proj_xGA': last_g[features[3]]}
+            else:
+                team_states[team] = {'proj_xGF': y.mean() / 2.0, 'proj_xGA': y.mean() / 2.0}
         
         predictions = []
         pred_timestamp = config.get_utc_timestamp()
@@ -66,8 +80,8 @@ def generate_predictions():
             odds = odds_full[odds_full['retrieved_dt'] < start_dt] if not odds_full.empty else odds_full
             dfo = dfo_full[dfo_full['retrieved_dt'] < start_dt] if not dfo_full.empty else dfo_full
             
-            away_state = team_states.get(away, {'proj_xGF': y.mean()/2, 'proj_xGA': y.mean()/2})
-            home_state = team_states.get(home, {'proj_xGF': y.mean()/2, 'proj_xGA': y.mean()/2})
+            away_state = team_states.get(away, {'proj_xGF': y.mean() / 2.0, 'proj_xGA': y.mean() / 2.0})
+            home_state = team_states.get(home, {'proj_xGF': y.mean() / 2.0, 'proj_xGA': y.mean() / 2.0})
             
             X_pred = pd.DataFrame([{
                 features[0]: away_state['proj_xGF'],
@@ -81,7 +95,6 @@ def generate_predictions():
             interval_low = int(poisson.ppf(0.10, fair_total))
             interval_high = int(poisson.ppf(0.90, fair_total))
             
-            # Match latest goalie information strictly prior to puck drop
             g_away, g_home, g_away_status, g_home_status, g_ts = "UNKNOWN", "UNKNOWN", "UNKNOWN", "UNKNOWN", "MISSING"
             if not dfo.empty and 'game_date' in dfo.columns:
                 dfo['game_date_str'] = dfo['game_date'].astype(str)
@@ -99,15 +112,14 @@ def generate_predictions():
                     
             both_goalies_confirmed = (str(g_away_status) == "CONFIRMED" and str(g_home_status) == "CONFIRMED")
             
-            # --- LINE SHOPPING EXECUTION LAYER ---
             market_total, over_odds, under_odds, odds_ts = "MISSING", "MISSING", "MISSING", "MISSING"
             m_over_p, m_under_p, m_push_p, mk_over_p, mk_under_p = 0.0, 0.0, 0.0, 0.0, 0.0
             edge, ev, bet, units = 0.0, 0.0, "PASS", 0.0
             book_tag = "MISSING"
             
             matching_odds = odds[(odds['away_team'] == away) & (odds['home_team'] == home)] if not odds.empty else pd.DataFrame()
-            
             candidates = []
+            
             if not matching_odds.empty:
                 for book in matching_odds['sportsbook'].unique():
                     book_latest = matching_odds[matching_odds['sportsbook'] == book].sort_values('retrieved_at_utc').tail(1)
