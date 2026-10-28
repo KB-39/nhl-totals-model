@@ -3,9 +3,9 @@ import pytest
 import pandas as pd
 import numpy as np
 import os
+import config
 from features import generate_features
 from gate import run_gate
-import config
 
 def test_temporal_leakage_invariance(tmp_path, monkeypatch):
     """
@@ -40,15 +40,17 @@ def test_temporal_leakage_invariance(tmp_path, monkeypatch):
     df2 = pd.read_csv(out_csv)
     game1_features_after = df2.loc[df2['gameId'] == 1, ['away_proj_fxGF', 'home_proj_fxGF']].to_dict()
     
-    # Assert Game 1 features were completely invariant to future manipulation
+    # Game 1 features must remain identical regardless of future manipulation
     assert game1_features_orig == game1_features_after
 
-def test_gate_fails_closed(monkeypatch):
+def test_gate_fails_closed_on_missing_files(tmp_path, monkeypatch):
     """
-    Audit test: Gate function must return RED if the gate status is FAILED.
-    Never return GREEN on a failed live-readiness check.
+    Audit test: Gate function must fail closed (YELLOW/RED) when files are missing.
+    Never return GREEN on incomplete inputs.
     """
-    # Force a mock failed gate
-    def mock_np_mean(x):
-        return -5.0
-    monkeypatch.setattr(np, "mean", mock_np_mean)
+    monkeypatch.setattr(config, "DATA_DIR", str(tmp_path))
+    monkeypatch.setattr(config, "REPORTS_DIR", str(tmp_path))
+    
+    res = run_gate()
+    assert res["status"] in ["YELLOW", "RED"]
+    assert res["status"] != "GREEN"
