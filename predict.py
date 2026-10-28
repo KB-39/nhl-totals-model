@@ -1,7 +1,6 @@
 # predict.py
 import pandas as pd
 import numpy as np
-from scipy.stats import poisson
 from sklearn.linear_model import Ridge
 import os
 import config
@@ -9,6 +8,24 @@ import hashlib
 from datetime import datetime, timezone, timedelta
 from betting import remove_vig_multiplicative, calculate_ev, calculate_kelly
 from archive import append_csv
+
+def empirical_probabilities(pred_mean, residuals, line):
+    """
+    Computes over/under probabilities using the historical empirical distribution 
+    of residuals (actual - predicted), inherently capturing shootout skews.
+    """
+    simulated_goals = np.maximum(0, np.round(pred_mean + residuals))
+    
+    if line.is_integer():
+        p_push = float(np.mean(simulated_goals == line))
+        p_over = float(np.mean(simulated_goals > line))
+        p_under = float(np.mean(simulated_goals < line))
+    else:
+        p_push = 0.0
+        p_over = float(np.mean(simulated_goals > line))
+        p_under = float(np.mean(simulated_goals < line))
+        
+    return p_over, p_under, p_push
 
 def generate_predictions():
     try:
@@ -21,21 +38,15 @@ def generate_predictions():
         dfo_path = os.path.join(config.DATA_DIR, "dfo_snapshots.csv")
         dfo_full = pd.read_csv(dfo_path) if os.path.exists(dfo_path) else pd.DataFrame()
         
-        # AUDIT FIX: Hard-filter odds strictly to DraftKings and FanDuel in code
         if not odds_full.empty and 'sportsbook' in odds_full.columns:
             odds_full = odds_full[odds_full['sportsbook'].isin(['draftkings', 'fanduel'])].copy()
             
         features = ['away_proj_fxGF', 'home_proj_fxGF', 'away_proj_fxGA', 'home_proj_fxGA']
         post_features = ['away_post_proj_fxGF', 'home_post_proj_fxGF', 'away_post_proj_fxGA', 'home_post_proj_fxGA']
         
-        if 'away_proj_fxGF' not in df_feat.columns:
-            features = ['away_proj_xGF', 'home_proj_xGF', 'away_proj_xGA', 'home_proj_xGA']
-            post_features = features
-            
         us_now = datetime.now(timezone.utc) - timedelta(hours=12)
         today = us_now.strftime('%Y-%m-%d')
         
-        # Train strictly on modern era completed games
         clean_df = df_feat[(df_feat['season'] >= 2021) & (df_feat['game_date'] < today)].dropna(subset=features + ['actual_total_goals'])
         if clean_df.empty:
             clean_df = df_feat[df_feat['game_date'] < today].dropna(subset=features + ['actual_total_goals'])
@@ -45,8 +56,11 @@ def generate_predictions():
         model = Ridge(alpha=1.0)
         model.fit(X, y)
         
-        completed_features = df_feat[df_feat['game_date'] < today].sort_values('game_date')
+        # AUDIT FIX: Calculate empirical residuals to capture shootout skews
+        train_preds = model.predict(X)
+        residuals = y.values - train_preds
         
+        completed_features = df_feat[df_feat['game_date'] < today].sort_values('game_date')
         sched['game_date'] = pd.to_datetime(sched['game_date']).dt.strftime('%Y-%m-%d')
         target_games = sched[sched['game_date'] >= today]
         
@@ -104,9 +118,10 @@ def generate_predictions():
             }])
             
             raw_fair_total = round(float(model.predict(X_pred)[0]), 4)
-            model_sd = round(float(np.sqrt(raw_fair_total)), 4)
-            interval_low = int(poisson.ppf(0.10, raw_fair_total))
-            interval_high = int(poisson.ppf(0.90, raw_fair_total))
+            model_sd = round(float(np.std(residuals)), 4)
+            # Empirical 80% CI
+            interval_low = max(0, int(round(raw_fair_total + np.percentile(residuals, 10))))
+            interval_high = max(0, int(round(raw_fair_total + np.percentile(residuals, 90))))
             
             g_away, g_home, g_away_status, g_home_status, g_ts = "UNKNOWN", "UNKNOWN", "UNKNOWN", "UNKNOWN", "MISSING"
             if not dfo.empty and 'game_date' in dfo.columns:
@@ -125,7 +140,6 @@ def generate_predictions():
                     
             both_goalies_confirmed = (str(g_away_status) == "CONFIRMED" and str(g_home_status) == "CONFIRMED")
             
-            # Line Shopping across DraftKings and FanDuel strictly
             market_total, over_odds, under_odds, odds_ts = "MISSING", "MISSING", "MISSING", "MISSING"
             m_over_p, m_under_p, m_push_p, mk_over_p, mk_under_p = 0.0, 0.0, 0.0, 0.0, 0.0
             edge, ev, bet, units = 0.0, 0.0, "PASS", 0.0
@@ -170,17 +184,11 @@ def generate_predictions():
                     o_odds = cand['over_price']
                     u_odds = cand['under_price']
                     
-                    # 50/50 Market shrinkage
+                    # Target weight is fixed at 0.50 pending regression over >= 600 observations
                     shrunk_total = round(float(0.50 * raw_fair_total + 0.50 * line), 4)
                     
-                    if line.is_integer():
-                        cand_push_p = float(poisson.pmf(int(line), shrunk_total))
-                        cand_under_p = float(poisson.cdf(int(line) - 1, shrunk_total))
-                        cand_over_p = float(1.0 - poisson.cdf(int(line), shrunk_total))
-                    else:
-                        cand_push_p = 0.0
-                        cand_under_p = float(poisson.cdf(int(np.floor(line)), shrunk_total))
-                        cand_over_p = float(1.0 - cand_under_p)
+                    # AUDIT FIX: Empirical distribution replaces Poisson
+                    cand_over_p, cand_under_p, cand_push_p = empirical_probabilities(shrunk_total, residuals, line)
                         
                     cand_mk_over_p, cand_mk_under_p = remove_vig_multiplicative(o_odds, u_odds)
                     
@@ -225,13 +233,12 @@ def generate_predictions():
                         ev = best_candidate_ev
                         units = best_candidate_units
                         
-                        # AUDIT FIX: Restored confirmed-goalie requirement as a timing shield
                         if both_goalies_confirmed:
                             bet = f"PAPER_BET_{best_candidate_side}"
                         else:
                             bet = f"PASS (Goalies Unconfirmed. Model leans PAPER_BET_{best_candidate_side})"
             
-            model_ver = "v1.8.0_ShrunkMarket"
+            model_ver = "v1.8.1_EmpiricalTarget"
             raw_id = f"{game_id}_{odds_ts}_{g_ts}_{book_tag}_{model_ver}"
             pred_id = hashlib.md5(raw_id.encode()).hexdigest()[:12]
             seed = int(hashlib.md5(f"{game_id}_{date}".encode()).hexdigest(), 16) % 10**8
