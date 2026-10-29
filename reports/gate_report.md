@@ -1,10 +1,10 @@
 # GATE TO LIVE: CLOSING LINE VALUE (CLV) REPORT (AUDITED V7)
-- **Gate Status**: NOT_ESTABLISHED (Active version v1.8.0_ShrunkMarket sample: 0 < 30)
-- **Active Model Version**: `v1.8.0_ShrunkMarket`
+- **Gate Status**: NOT_ESTABLISHED (Active version v1.9.0_LogitShift sample: 0 < 30)
+- **Active Model Version**: `v1.9.0_LogitShift`
 - **Active Version Same-Line Observations**: 0
 - **Active Version Mean CLV [95% CI]**: n/a
-- **Pooled Legacy+Active Observations (context only, not gated)**: 36
-- **Pooled Mean CLV [95% CI]**: -0.01% [-0.28%, 0.31%]
+- **Pooled Legacy+Active Observations (context only, not gated)**: 37
+- **Pooled Mean CLV [95% CI]**: -0.01% [-0.27%, 0.29%]
 
 ## Rejections
 - Ticket price not found in feed (book unknown): 0
@@ -16,4 +16,4 @@
 ## Market Line Movement Diagnostic
 - **Average Same-Book Line Movement (Closing - Ticket)**: 0.0 goals
 
-*Gate Rule: Requires >= 30 same-line observations of v1.8.0_ShrunkMarket with 95% CI lower bound > 0.0% to authorize LIVE mode.*
+*Gate Rule: Requires >= 30 same-line observations of v1.9.0_LogitShift with 95% CI lower bound > 0.0% to authorize LIVE mode.*
