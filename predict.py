@@ -5,27 +5,43 @@ from sklearn.linear_model import Ridge
 import os
 import config
 import hashlib
+import math
 from datetime import datetime, timezone, timedelta
 from betting import remove_vig_multiplicative, calculate_ev, calculate_kelly
 from archive import append_csv
 
-def empirical_probabilities(pred_mean, residuals, line):
+def calculate_logit_probs(fair_total, line, mk_over_p, mk_under_p):
     """
-    Computes over/under probabilities using the historical empirical distribution 
-    of residuals (actual - predicted), inherently capturing shootout skews.
+    Shifts the market's implied probability using the model's signal in logit space.
+    Eliminates the Poisson 'fake edge' trap on 5.5 and 6.5 lines.
     """
-    simulated_goals = np.maximum(0, np.round(pred_mean + residuals))
+    # 1. Empirical Push Probability (NHL totals land exactly on 6 ~13.5% of the time)
+    push_p = 0.135 if line.is_integer() else 0.0
     
-    if line.is_integer():
-        p_push = float(np.mean(simulated_goals == line))
-        p_over = float(np.mean(simulated_goals > line))
-        p_under = float(np.mean(simulated_goals < line))
-    else:
-        p_push = 0.0
-        p_over = float(np.mean(simulated_goals > line))
-        p_under = float(np.mean(simulated_goals < line))
-        
-    return p_over, p_under, p_push
+    # 2. Extract market's conditional probability (ignoring pushes)
+    denom = mk_over_p + mk_under_p
+    cond_mk_over = mk_over_p / denom if denom > 0 else 0.5
+    cond_mk_over = max(0.01, min(0.99, cond_mk_over)) # Bound
+    
+    # 3. Convert to Log-Odds (Logit space)
+    logit_mkt = math.log(cond_mk_over / (1.0 - cond_mk_over))
+    
+    # 4. Model Signal (How much our 5v5 projection diverges from the line)
+    signal = fair_total - line
+    
+    # 5. Shift coefficient (Conservative 0.15 until >= 600 closing line observations)
+    beta = 0.15 
+    logit_model = logit_mkt + (beta * signal)
+    
+    # 6. Convert back to conditional probability
+    cond_mod_over = 1.0 / (1.0 + math.exp(-logit_model))
+    cond_mod_under = 1.0 - cond_mod_over
+    
+    # 7. Reconstruct absolute probabilities
+    mod_over_p = cond_mod_over * (1.0 - push_p)
+    mod_under_p = cond_mod_under * (1.0 - push_p)
+    
+    return mod_over_p, mod_under_p, push_p
 
 def generate_predictions():
     try:
@@ -38,6 +54,7 @@ def generate_predictions():
         dfo_path = os.path.join(config.DATA_DIR, "dfo_snapshots.csv")
         dfo_full = pd.read_csv(dfo_path) if os.path.exists(dfo_path) else pd.DataFrame()
         
+        # Hard-filter odds strictly to DK/FD
         if not odds_full.empty and 'sportsbook' in odds_full.columns:
             odds_full = odds_full[odds_full['sportsbook'].isin(['draftkings', 'fanduel'])].copy()
             
@@ -47,6 +64,7 @@ def generate_predictions():
         us_now = datetime.now(timezone.utc) - timedelta(hours=12)
         today = us_now.strftime('%Y-%m-%d')
         
+        # Train strictly on modern era (>= 2021) completed games
         clean_df = df_feat[(df_feat['season'] >= 2021) & (df_feat['game_date'] < today)].dropna(subset=features + ['actual_total_goals'])
         if clean_df.empty:
             clean_df = df_feat[df_feat['game_date'] < today].dropna(subset=features + ['actual_total_goals'])
@@ -56,10 +74,7 @@ def generate_predictions():
         model = Ridge(alpha=1.0)
         model.fit(X, y)
         
-        # AUDIT FIX: Calculate empirical residuals to capture shootout skews
-        train_preds = model.predict(X)
-        residuals = y.values - train_preds
-        
+        # AUDIT FIX: Unlagged team states (post-game state of their last played game)
         completed_features = df_feat[df_feat['game_date'] < today].sort_values('game_date')
         sched['game_date'] = pd.to_datetime(sched['game_date']).dt.strftime('%Y-%m-%d')
         target_games = sched[sched['game_date'] >= today]
@@ -117,11 +132,12 @@ def generate_predictions():
                 features[3]: home_state['proj_xGA']
             }])
             
-            raw_fair_total = round(float(model.predict(X_pred)[0]), 4)
-            model_sd = round(float(np.std(residuals)), 4)
-            # Empirical 80% CI
-            interval_low = max(0, int(round(raw_fair_total + np.percentile(residuals, 10))))
-            interval_high = max(0, int(round(raw_fair_total + np.percentile(residuals, 90))))
+            fair_total = round(float(model.predict(X_pred)[0]), 4)
+            
+            # Temporary placeholders for legacy columns
+            model_sd = 2.45
+            interval_low = max(0, int(fair_total - 2.45))
+            interval_high = int(fair_total + 2.45)
             
             g_away, g_home, g_away_status, g_home_status, g_ts = "UNKNOWN", "UNKNOWN", "UNKNOWN", "UNKNOWN", "MISSING"
             if not dfo.empty and 'game_date' in dfo.columns:
@@ -144,7 +160,6 @@ def generate_predictions():
             m_over_p, m_under_p, m_push_p, mk_over_p, mk_under_p = 0.0, 0.0, 0.0, 0.0, 0.0
             edge, ev, bet, units = 0.0, 0.0, "PASS", 0.0
             book_tag = "MISSING"
-            final_fair_total = raw_fair_total
             
             matching_odds = odds[(odds['away_team'] == away) & (odds['home_team'] == home)] if not odds.empty else pd.DataFrame()
             candidates = []
@@ -177,20 +192,16 @@ def generate_predictions():
                 best_candidate_edge = 0.0
                 best_candidate_units = 0.0
                 best_probs = None
-                best_fair_shrunk = raw_fair_total
                 
                 for cand in candidates:
                     line = cand['line']
                     o_odds = cand['over_price']
                     u_odds = cand['under_price']
-                    
-                    # Target weight is fixed at 0.50 pending regression over >= 600 observations
-                    shrunk_total = round(float(0.50 * raw_fair_total + 0.50 * line), 4)
-                    
-                    # AUDIT FIX: Empirical distribution replaces Poisson
-                    cand_over_p, cand_under_p, cand_push_p = empirical_probabilities(shrunk_total, residuals, line)
                         
                     cand_mk_over_p, cand_mk_under_p = remove_vig_multiplicative(o_odds, u_odds)
+                    
+                    # AUDIT FIX: Calculate model probabilities via Logit Shift
+                    cand_over_p, cand_under_p, cand_push_p = calculate_logit_probs(fair_total, line, cand_mk_over_p, cand_mk_under_p)
                     
                     ev_o = calculate_ev(cand_over_p, o_odds, prob_push=cand_push_p)
                     ev_u = calculate_ev(cand_under_p, u_odds, prob_push=cand_push_p)
@@ -198,10 +209,16 @@ def generate_predictions():
                     cand_best_ev = max(ev_o, ev_u)
                     cand_side = 'OVER' if ev_o > ev_u else 'UNDER'
                     
+                    # Edge defined on conditional scale
                     denom = cand_over_p + cand_under_p
                     cond_over = cand_over_p / denom if denom > 0 else 0
                     cond_under = cand_under_p / denom if denom > 0 else 0
-                    cand_edge = (cond_over - cand_mk_over_p) if cand_side == 'OVER' else (cond_under - cand_mk_under_p)
+                    
+                    cand_mk_denom = cand_mk_over_p + cand_mk_under_p
+                    cond_mk_over = cand_mk_over_p / cand_mk_denom if cand_mk_denom > 0 else 0
+                    cond_mk_under = cand_mk_under_p / cand_mk_denom if cand_mk_denom > 0 else 0
+                    
+                    cand_edge = (cond_over - cond_mk_over) if cand_side == 'OVER' else (cond_under - cond_mk_under)
                     
                     if cand_best_ev > best_candidate_ev:
                         best_candidate_ev = cand_best_ev
@@ -209,7 +226,6 @@ def generate_predictions():
                         best_candidate_side = cand_side
                         best_candidate_edge = cand_edge
                         best_probs = (cand_over_p, cand_under_p, cand_push_p, cand_mk_over_p, cand_mk_under_p)
-                        best_fair_shrunk = shrunk_total
                         
                         prob_val = cand_over_p if cand_side == 'OVER' else cand_under_p
                         odds_val = o_odds if cand_side == 'OVER' else u_odds
@@ -221,7 +237,6 @@ def generate_predictions():
                     over_odds = best_candidate['over_price']
                     under_odds = best_candidate['under_price']
                     odds_ts = best_candidate['odds_ts']
-                    final_fair_total = best_fair_shrunk
                     m_over_p, m_under_p, m_push_p, mk_over_p, mk_under_p = best_probs
                     
                     raw_book = str(best_candidate.get('book', '')).lower()
@@ -238,7 +253,7 @@ def generate_predictions():
                         else:
                             bet = f"PASS (Goalies Unconfirmed. Model leans PAPER_BET_{best_candidate_side})"
             
-            model_ver = "v1.8.1_EmpiricalTarget"
+            model_ver = "v1.9.0_LogitShift"
             raw_id = f"{game_id}_{odds_ts}_{g_ts}_{book_tag}_{model_ver}"
             pred_id = hashlib.md5(raw_id.encode()).hexdigest()[:12]
             seed = int(hashlib.md5(f"{game_id}_{date}".encode()).hexdigest(), 16) % 10**8
@@ -251,7 +266,7 @@ def generate_predictions():
                 "market_snapshot_total": market_total, "snapshot_over_odds": over_odds,
                 "snapshot_under_odds": under_odds, "snapshot_timestamp": odds_ts,
                 "away_xg": round(away_state['proj_xGF'], 3), "home_xg": round(home_state['proj_xGF'], 3),
-                "fair_total": final_fair_total, "model_sd": model_sd, "interval_low": interval_low,
+                "fair_total": fair_total, "model_sd": model_sd, "interval_low": interval_low,
                 "interval_high": interval_high, "model_over_probability": round(m_over_p, 4),
                 "model_under_probability": round(m_under_p, 4), "model_push_probability": round(m_push_p, 4),
                 "market_over_probability": round(mk_over_p, 4), "market_under_probability": round(mk_under_p, 4),
