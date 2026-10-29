@@ -1,7 +1,7 @@
 name: Phase 2 Pipeline
 on:
   schedule:
-    - cron: '0 10 * * *' # Runs at 10:00 UTC (5:00 AM CT) daily
+    - cron: '0 10 * * *' 
   workflow_dispatch:
 
 concurrency:
@@ -26,10 +26,11 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run Full Pipeline with Phase 4 Features
+      - name: Run Full Pipeline with Evaluation
         run: |
           python -c "
           import dataset, features, model
+          import json
           dataset.build_historical_dataset()
           features.generate_features()
           res = model.fit_and_evaluate()
@@ -44,11 +45,11 @@ jobs:
           - **95% Bootstrap CI:** [{res.get('ci_lower')}%, {res.get('ci_upper')}%]
           
           ## Model Parameters
-          - **Coefficients:** {res.get('coeffs')}
+          - **Coefficients:** {json.dumps(res.get('coeffs'))}
           
           ## Acceptance Test Result
           - **PASSED:** {res.get('accepted')}
-          - **Error:** {res.get('error')}
+          - **Error:** {res.get('error', '')}
           '''
           open('reports/phase4_evaluation.md', 'w').write(report)
           "
