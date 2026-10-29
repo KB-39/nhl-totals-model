@@ -1,21 +1,16 @@
 # docs/STATE.md
 # NHL TOTALS QUANT MODEL - STATE
 
-- **CURRENT PHASE:** PRODUCTION & RE-VALIDATION
-- **STATUS:** Active Production (Audited V6 Gate, Strict Same-Book Matching)
+- **CURRENT PHASE:** PRODUCTION & DATA GATHERING
+- **STATUS:** Active Production (v1.9.0 Logit-Shift Model Live)
 - **MODE:** PAPER (Live Mode Blocked by Gate)
-- **HOLDOUT SEASONS:** 2024-2025 and 2025-2026 (SPENT / RETROSPECTIVE BENCHMARK)
-- **TARGET DEFINITION:** Regulation + overtime goals, including empty-net goals and the official shootout decider (+1 goal) to ensure exact parity with DraftKings/FanDuel sportsbook settlement.
+- **HOLDOUT SEASONS:** 2024-2025 and 2025-2026 (LOCKED)
+- **TARGET DEFINITION:** Regulation + OT goals, including empty-net; settlement parity includes shootout decider.
 
-### AUDIT V6 PROTOCOL
-- **CLV Matching (`gate.py`):** Strictly same-book and same-line matching. First-signal entry evaluated relative to closing no-vig probability. Cross-book comparisons eliminated.
-- **CLV Gate Decision Logic:**
-  - `PASSED`: 95% CI lower bound > 0.0% (requires $\ge 30$ observations of active model version).
-  - `FAILED`: 95% CI upper bound < 0.0%.
-  - `INCONCLUSIVE`: 95% CI straddles zero.
-  - `NOT_ESTABLISHED`: Active version sample < 30.
-- **Timing Gate (`predict.py`):** Both goalies CONFIRMED required before authorizing bets (shields model from unpriced goalie news).
-- **Execution (`predict.py`):** Hard-filtered in code to DraftKings and FanDuel only. 50/50 market shrinkage active. Minimum 2.5% edge. Kelly capped at 3.0%.
+### V1.9.0 PROBABILITY UPGRADE
+- **The Fake Edge Trap Eliminated:** Model replaces Poisson PMF with a Logit-Space Shift. Predictions are anchored to the market's no-vig probability and shifted slightly using the 5v5 Fair Total signal ($\beta = 0.15$). 
+- **Conservative Signal:** Eliminates artificial 10%+ edges caused by line fading. Expected output is near-zero edges (`PASS`) until empirical sample reaches 600 games to fit regression weights natively.
+- **Predictor Timing:** Eliminates 1-game lag. Matches post-game features.
 
 ### NEXT STEP
-Commit the updated `gate.py`, `predict.py`, and `docs/STATE.md`, run the Gate workflow, and inspect `reports/gate_report.md`.
+Run Phase 7 Daily Predictor to generate the conservative v1.9.0 market-aligned predictions. Expect to see `PASS` on nearly all games until the 600-game threshold is reached.
