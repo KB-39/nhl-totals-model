@@ -6,6 +6,8 @@ import os
 import config
 import hashlib
 import math
+
+LOGIT_BETA = 0.0
 from datetime import datetime, timezone, timedelta
 from betting import remove_vig_multiplicative, calculate_ev, calculate_kelly
 from archive import append_csv
@@ -29,8 +31,9 @@ def calculate_logit_probs(fair_total, line, mk_over_p, mk_under_p):
     # 4. Model Signal (How much our 5v5 projection diverges from the line)
     signal = fair_total - line
     
-    # 5. Shift coefficient (Conservative 0.15 until >= 600 closing line observations)
-    beta = 0.15 
+    # 5. Shift coefficient: 0.0 (pure market) until it is fitted from >= 600 closing-line games
+    #    and its 95% CI excludes zero. See reports/market_benchmark.md before changing this.
+    beta = LOGIT_BETA
     logit_model = logit_mkt + (beta * signal)
     
     # 6. Convert back to conditional probability
