@@ -6,7 +6,7 @@ import config
 from betting import remove_vig_multiplicative
 
 CLOSING_WINDOW_MINUTES = 120.0
-ACTIVE_MODEL_VERSION = "v1.8.1_EmpiricalTarget"
+FALLBACK_MODEL_VERSION = "v1.9.0_LogitShift"
 ALLOWED_BOOKS = ['draftkings', 'fanduel']
 
 def run_gate():
@@ -19,6 +19,13 @@ def run_gate():
             return {"status": "YELLOW", "gate_status": "NOT_ESTABLISHED", "error": "Missing required data files."}
 
         preds = pd.read_csv(pred_path)
+        # Active version = the version of the most recent logged prediction, so predict.py and the
+        # gate can never drift apart. A version bump therefore resets the active sample automatically.
+        ACTIVE_MODEL_VERSION = FALLBACK_MODEL_VERSION
+        if 'model_version' in preds.columns and not preds.empty:
+            latest_ver = preds.sort_values('prediction_timestamp')['model_version'].dropna()
+            if not latest_ver.empty:
+                ACTIVE_MODEL_VERSION = str(latest_ver.iloc[-1])
         odds_all = pd.read_csv(odds_path)
         sched = pd.read_csv(sched_path)
 
@@ -220,4 +227,4 @@ def run_gate():
         return {"status": "RED", "gate_status": "CRITICAL_ERROR", "error": str(e)}
 
 if __name__ == "__main__":
-    run_gate()
+    print(run_gate())
