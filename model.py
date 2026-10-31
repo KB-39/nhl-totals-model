@@ -5,18 +5,20 @@ from sklearn.linear_model import Ridge
 from sklearn.metrics import mean_squared_error
 import os
 import config
+from betting import remove_vig_multiplicative
 
 MIN_BLEND_OBS = 600
 
 def _closing_lines(test, odds_full, sched):
-    """Last pre-puck DraftKings/FanDuel total per game. Returns {game_id: total}."""
+    """Last pre-puck DraftKings/FanDuel quote per game. Returns {game_id: (total, over_price, under_price)}."""
     out = {}
     if odds_full.empty or sched.empty:
         return out
     odds_full = odds_full.copy()
     odds_full['retrieved_dt'] = pd.to_datetime(odds_full['retrieved_at_utc'], utc=True)
-    odds_full['total'] = pd.to_numeric(odds_full['total'], errors='coerce')
-    odds_close = odds_full[odds_full['sportsbook'].isin(['draftkings', 'fanduel'])].dropna(subset=['total'])
+    for c in ['total', 'over_price', 'under_price']:
+        odds_full[c] = pd.to_numeric(odds_full[c], errors='coerce')
+    odds_close = odds_full[odds_full['sportsbook'].isin(['draftkings', 'fanduel'])].dropna(subset=['total', 'over_price', 'under_price'])
     sched = sched.copy()
     sched['game_id'] = sched['game_id'].astype(str)
     sched_map = sched.set_index('game_id')['start_time_utc'].to_dict()
@@ -36,7 +38,8 @@ def _closing_lines(test, odds_full, sched):
             (odds_close['retrieved_dt'] < start_dt)
         ].sort_values('retrieved_dt')
         if not pre.empty:
-            out[gid] = float(pre.iloc[-1]['total'])
+            last = pre.iloc[-1]
+            out[gid] = (float(last['total']), float(last['over_price']), float(last['under_price']))
     return out
 
 def fit_and_evaluate():
@@ -81,37 +84,88 @@ def fit_and_evaluate():
 
         # ---- Closing-line benchmark (same games for every comparison) ----
         market = {
-            "obs": 0, "line_rmse": None, "model_rmse": None, "blend50_rmse": None,
-            "blend_slope": None, "blend_ci": [None, None], "blend_used": False,
+            "obs": 0, "line_rmse": None, "model_rmse": None,
+            "beta": None, "beta_se": None, "beta_ci": [None, None], "signal_sd": None,
+            "games_for_power": None, "beta_usable": False,
+            "beta_inc": None, "beta_inc_se": None, "beta_inc_ci": [None, None], "signal_inc_sd": None,
+            "games_for_power_inc": None,
         }
         closing = _closing_lines(test, odds_full, sched)
         if closing:
-            test['closing_line'] = test['gameId'].astype(str).map(closing)
-            mdf = test.dropna(subset=['closing_line'])
+            test['closing_line'] = test['gameId'].astype(str).map(lambda g: closing.get(g, (np.nan,))[0])
+            test['closing_over'] = test['gameId'].astype(str).map(lambda g: closing.get(g, (np.nan, np.nan))[1])
+            test['closing_under'] = test['gameId'].astype(str).map(lambda g: closing.get(g, (np.nan, np.nan, np.nan))[2])
+            mdf = test.dropna(subset=['closing_line', 'closing_over', 'closing_under'])
             n = len(mdf)
             market["obs"] = n
             if n >= 2:
-                y_mdf = mdf['actual_total_goals'].values
+                y = mdf['actual_total_goals'].values
                 line = mdf['closing_line'].values
                 mp = mdf['model_pred'].values
-                rm = lambda p: float(np.sqrt(np.mean((y_mdf - p) ** 2)))
+                rm = lambda p: float(np.sqrt(np.mean((y - p) ** 2)))
                 market["line_rmse"] = rm(line)
                 market["model_rmse"] = rm(mp)
-                market["blend50_rmse"] = rm(0.5 * mp + 0.5 * line)
 
-                def slope(idx):
-                    x = (mp - line)[idx]
-                    t = (y_mdf - line)[idx]
-                    xc = x - x.mean()
-                    denom = float((xc ** 2).sum())
-                    return float((xc * (t - t.mean())).sum() / denom) if denom > 0 else 0.0
+                # Data-derived logit shift: logit P(over) = logit(market no-vig, conditional) + beta * (model - line)
+                keep = y != line  # pushes carry no over/under information
+                offs, sigs, wins = [], [], []
+                for yy, ll, mm, po, pu in zip(y[keep], line[keep], mp[keep], mdf['closing_over'].values[keep], mdf['closing_under'].values[keep]):
+                    nv_o, nv_u = remove_vig_multiplicative(po, pu)
+                    cm = nv_o / (nv_o + nv_u)
+                    cm = min(max(cm, 0.01), 0.99)
+                    offs.append(np.log(cm / (1.0 - cm)))
+                    sigs.append(mm - ll)
+                    wins.append(1.0 if yy > ll else 0.0)
+                offs, sigs, wins = np.array(offs), np.array(sigs), np.array(wins)
 
-                all_idx = np.arange(n)
-                market["blend_slope"] = slope(all_idx)
-                rng = np.random.default_rng(42)
-                boots = [slope(rng.integers(0, n, n)) for _ in range(1000)]
-                market["blend_ci"] = [float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))]
-                market["blend_used"] = n >= MIN_BLEND_OBS
+                def fit_beta(o_, s_, w_):
+                    b = 0.0
+                    h = 1e-9
+                    for _ in range(50):
+                        p_ = 1.0 / (1.0 + np.exp(-(o_ + b * s_)))
+                        g_ = float(((w_ - p_) * s_).sum())
+                        h = float((p_ * (1.0 - p_) * s_ ** 2).sum())
+                        if h <= 1e-12:
+                            break
+                        step = g_ / h
+                        b += step
+                        if abs(step) < 1e-8:
+                            break
+                    return b, (1.0 / np.sqrt(h) if h > 1e-12 else float('nan'))
+
+                m_n = len(offs)
+                if m_n >= 10:
+                    beta, se = fit_beta(offs, sigs, wins)
+                    rng = np.random.default_rng(42)
+                    boots = []
+                    for _ in range(500):
+                        idx = rng.integers(0, m_n, m_n)
+                        boots.append(fit_beta(offs[idx], sigs[idx], wins[idx])[0])
+                    market["beta"] = float(beta)
+                    market["beta_se"] = float(se)
+                    market["beta_ci"] = [float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))]
+                    market["signal_sd"] = float(np.std(sigs))
+                    # Games needed to detect a true beta of 0.30 with ~80% power (needs beta/SE ~ 2.8)
+                    target_se = 0.30 / 2.8
+                    market["games_for_power"] = int(np.ceil(m_n * (se / target_se) ** 2)) if se == se else None
+
+                    # Incremental signal: the part of (model - line) NOT explained by the line level itself.
+                    # This is the model's own information beyond the market. Fit on the same games.
+                    lines_kept = line[keep]
+                    slope_, icpt_ = np.polyfit(lines_kept, mp[keep], 1)
+                    inc_sigs = mp[keep] - (icpt_ + slope_ * lines_kept)
+                    beta_i, se_i = fit_beta(offs, inc_sigs, wins)
+                    boots_i = []
+                    for _ in range(500):
+                        idx = rng.integers(0, m_n, m_n)
+                        boots_i.append(fit_beta(offs[idx], inc_sigs[idx], wins[idx])[0])
+                    market["beta_inc"] = float(beta_i)
+                    market["beta_inc_se"] = float(se_i)
+                    market["beta_inc_ci"] = [float(np.percentile(boots_i, 2.5)), float(np.percentile(boots_i, 97.5))]
+                    market["signal_inc_sd"] = float(np.std(inc_sigs))
+                    market["games_for_power_inc"] = int(np.ceil(m_n * (se_i / target_se) ** 2)) if se_i == se_i else None
+                    # Only the incremental (model-beyond-line) coefficient can justify turning the shift on
+                    market["beta_usable"] = bool(m_n >= MIN_BLEND_OBS and market["beta_inc_ci"][0] > 0.0)
 
         # ---- Weekly block bootstrap vs prior-season baseline ----
         test['week'] = test['game_date'].dt.to_period('W')
@@ -146,13 +200,16 @@ def fit_and_evaluate():
         # Write the independent market benchmark report
         r4 = lambda v: 'N/A' if v is None else round(v, 4)
         report = f"""# Closing-Line Benchmark (same games for every row)
-- **Games with a DK/FD closing total:** {market['obs']}
+- **Games with a DK/FD closing quote:** {market['obs']}
 - **Closing line RMSE:** {r4(market['line_rmse'])}
 - **Model RMSE:** {r4(market['model_rmse'])}
-- **50/50 blend RMSE:** {r4(market['blend50_rmse'])}
-- **Fitted model weight (actual - line on model - line):** {r4(market['blend_slope'])}
-- **95% bootstrap CI on that weight:** [{r4(market['blend_ci'][0]) if market['blend_ci'][0] is not None else 'N/A'}, {r4(market['blend_ci'][1]) if market['blend_ci'][1] is not None else 'N/A'}]
-- **Weight used in predict.py:** {'fitted' if market['blend_used'] else f'fixed 0.50 until >= {MIN_BLEND_OBS} games'}
+
+## Logit-shift coefficient (data-derived)
+Two versions. The first matches how predict.py defines its signal (model - line). It is mostly the line level itself, so it measures "do totals revert toward the league mean", not model skill. The second removes the line-level part and measures only what the model adds beyond the market.
+
+- **Signal = model - line.** beta {r4(market['beta'])} (SE {r4(market['beta_se'])}), 95% CI [{r4(market['beta_ci'][0])}, {r4(market['beta_ci'][1])}], signal SD {r4(market['signal_sd'])} goals, games for ~80% power at true beta 0.30: {market['games_for_power'] if market['games_for_power'] is not None else 'N/A'}
+- **Signal = model beyond the line (incremental).** beta {r4(market['beta_inc'])} (SE {r4(market['beta_inc_se'])}), 95% CI [{r4(market['beta_inc_ci'][0])}, {r4(market['beta_inc_ci'][1])}], signal SD {r4(market['signal_inc_sd'])} goals, games for ~80% power at true beta 0.30: {market['games_for_power_inc'] if market['games_for_power_inc'] is not None else 'N/A'}
+- **beta used in predict.py:** LOGIT_BETA = 0.0 (hardcoded). Change it only with >= {MIN_BLEND_OBS} games AND an incremental-signal CI lower bound above 0. Usable now: {market['beta_usable']}
 """
         os.makedirs(config.REPORTS_DIR, exist_ok=True)
         with open(os.path.join(config.REPORTS_DIR, "market_benchmark.md"), "w") as f:
@@ -173,7 +230,11 @@ def fit_and_evaluate():
             "market_obs": market["obs"],
             "closing_line_rmse": r4(market["line_rmse"]),
             "market_model_rmse": r4(market["model_rmse"]),
-            "blend_slope": r4(market["blend_slope"]),
+            "logit_beta_vs_line": r4(market["beta"]),
+            "logit_beta_vs_line_ci": [r4(market["beta_ci"][0]), r4(market["beta_ci"][1])],
+            "logit_beta_incremental": r4(market["beta_inc"]),
+            "logit_beta_incremental_ci": [r4(market["beta_inc_ci"][0]), r4(market["beta_inc_ci"][1])],
+            "games_for_power_incremental": market["games_for_power_inc"],
             "accepted": benchmark_passed,
             "error": ""
         }
