@@ -1,4 +1,3 @@
-# model.py
 import pandas as pd
 import numpy as np
 from sklearn.linear_model import Ridge
@@ -11,11 +10,11 @@ def fit_and_evaluate():
         in_path = os.path.join(config.DATA_DIR, "model_features.csv")
         df = pd.read_csv(in_path)
         
-        # Added away_b2b and home_b2b to the feature list
-        features = ['away_proj_fxGF', 'home_proj_fxGF', 'away_proj_fxGA', 'home_proj_fxGA', 'away_b2b', 'home_b2b']
-        if 'away_proj_fxGF' not in df.columns:
-            features = ['away_proj_xGF', 'home_proj_xGF', 'away_proj_xGA', 'home_proj_xGA', 'away_b2b', 'home_b2b']
-            
+        features = [
+            'away_proj_fxGF', 'home_proj_fxGF', 'away_proj_fxGA', 'home_proj_fxGA',
+            'away_proj_sp_fxGF', 'home_proj_sp_fxGF', 'away_proj_sp_fxGA', 'home_proj_sp_fxGA'
+        ]
+        
         df = df.dropna(subset=features + ['actual_total_goals', 'season', 'game_date'])
         df['season'] = df['season'].astype(int)
         df['game_date'] = pd.to_datetime(df['game_date'])
@@ -29,7 +28,6 @@ def fit_and_evaluate():
         X_train, y_train = train[features], train['actual_total_goals']
         X_test, y_test = test[features], test['actual_total_goals']
         
-        # Trailing prior-season baseline (S-1)
         season_means = df.groupby('season')['actual_total_goals'].mean().to_dict()
         test['baseline_pred'] = test['season'].apply(lambda s: season_means.get(s - 1, y_train.mean()))
         baseline_rmse = float(np.sqrt(mean_squared_error(y_test, test['baseline_pred'])))
@@ -71,24 +69,24 @@ def fit_and_evaluate():
         
         benchmark_passed = (rmse_improvement_pct > 0.0) and (ci_lower > 0.0)
         
-        report = f"""# Modern-Era Joint Model Evaluation
+        report = f"""# Phase 4 Model Evaluation
 - **Status:** GREEN
 
-## Performance vs Trailing Baseline (S-1)
-- **Baseline Total RMSE:** {round(baseline_rmse, 4)}
-- **Model Total RMSE:** {round(model_rmse, 4)}
+## Performance vs Trailing League Average
+- **Baseline RMSE:** {round(baseline_rmse, 4)}
+- **Model RMSE:** {round(model_rmse, 4)}
 - **RMSE Improvement:** {round(rmse_improvement_pct, 2)}%
 - **95% Bootstrap CI:** [{round(ci_lower, 2)}%, {round(ci_upper, 2)}%]
-- **Holdout Correlation:** {round(corr, 4)}
 
 ## Model Parameters
 - **Coefficients:** {coeffs}
 
-## Acceptance Result
+## Acceptance Test Result
 - **PASSED:** {benchmark_passed}
+- **Error:** 
 """
         os.makedirs(config.REPORTS_DIR, exist_ok=True)
-        with open(os.path.join(config.REPORTS_DIR, "model_evaluation.md"), "w") as f:
+        with open(os.path.join(config.REPORTS_DIR, "phase4_evaluation.md"), "w") as f:
             f.write(report)
             
         return {
