@@ -15,24 +15,28 @@ def generate_projections():
         dfo_path = os.path.join(config.DATA_DIR, "dfo_snapshots.csv")
         dfo_full = pd.read_csv(dfo_path) if os.path.exists(dfo_path) else pd.DataFrame()
         
-        features = ['away_proj_fxGF', 'home_proj_fxGF', 'away_proj_fxGA', 'home_proj_fxGA']
-        post_features = ['away_post_proj_fxGF', 'home_post_proj_fxGF', 'away_post_proj_fxGA', 'home_post_proj_fxGA']
+        away_feat = ['away_proj_fxGF', 'home_proj_fxGA']
+        home_feat = ['home_proj_fxGF', 'away_proj_fxGA']
+        all_feat = ['away_proj_fxGF', 'home_proj_fxGF', 'away_proj_fxGA', 'home_proj_fxGA']
         
-        if 'away_proj_fxGF' not in df_feat.columns:
-            features = ['away_proj_xGF', 'home_proj_xGF', 'away_proj_xGA', 'home_proj_xGA']
-            post_features = features
-            
         us_now = datetime.now(timezone.utc) - timedelta(hours=12)
         today = us_now.strftime('%Y-%m-%d')
         
-        clean_df = df_feat[(df_feat['season'] >= 2021) & (df_feat['game_date'] < today)].dropna(subset=features + ['actual_total_goals'])
+        # Train on modern era (season >= 2021) completed games
+        clean_df = df_feat[(df_feat['season'] >= 2021) & (df_feat['game_date'] < today)].dropna(
+            subset=all_feat + ['actual_total_goals', 'away_goals', 'home_goals']
+        )
         if clean_df.empty:
-            clean_df = df_feat.dropna(subset=features + ['actual_total_goals'])
+            clean_df = df_feat[df_feat['game_date'] < today].dropna(
+                subset=all_feat + ['actual_total_goals', 'away_goals', 'home_goals']
+            )
             
-        X = clean_df[features]
-        y = clean_df['actual_total_goals']
-        model = Ridge(alpha=1.0)
-        model.fit(X, y)
+        # Fit independent Away and Home models
+        model_away = Ridge(alpha=1.0)
+        model_away.fit(clean_df[away_feat], clean_df['away_goals'])
+        
+        model_home = Ridge(alpha=1.0)
+        model_home.fit(clean_df[home_feat], clean_df['home_goals'])
         
         completed_features = df_feat[df_feat['game_date'] < today].sort_values('game_date')
         sched['game_date'] = pd.to_datetime(sched['game_date']).dt.strftime('%Y-%m-%d')
@@ -46,16 +50,16 @@ def generate_projections():
                 last_g = th.iloc[-1]
                 if last_g['away_team'] == team:
                     team_states[team] = {
-                        'proj_xGF': last_g[post_features[0]] if post_features[0] in last_g else last_g[features[0]],
-                        'proj_xGA': last_g[post_features[2]] if post_features[2] in last_g else last_g[features[2]]
+                        'proj_xGF': last_g.get('away_post_proj_fxGF', last_g['away_proj_fxGF']),
+                        'proj_xGA': last_g.get('away_post_proj_fxGA', last_g['away_proj_fxGA'])
                     }
                 else:
                     team_states[team] = {
-                        'proj_xGF': last_g[post_features[1]] if post_features[1] in last_g else last_g[features[1]],
-                        'proj_xGA': last_g[post_features[3]] if post_features[3] in last_g else last_g[features[3]]
+                        'proj_xGF': last_g.get('home_post_proj_fxGF', last_g['home_proj_fxGF']),
+                        'proj_xGA': last_g.get('home_post_proj_fxGA', last_g['home_proj_fxGA'])
                     }
             else:
-                team_states[team] = {'proj_xGF': y.mean() / 2.0, 'proj_xGA': y.mean() / 2.0}
+                team_states[team] = {'proj_xGF': 2.0, 'proj_xGA': 2.0}
         
         projections = []
         pred_timestamp = config.get_utc_timestamp()
@@ -78,19 +82,18 @@ def generate_projections():
             
             dfo = dfo_full[dfo_full['retrieved_dt'] < lock_cutoff] if not dfo_full.empty else dfo_full
             
-            away_state = team_states.get(away, {'proj_xGF': y.mean() / 2.0, 'proj_xGA': y.mean() / 2.0})
-            home_state = team_states.get(home, {'proj_xGF': y.mean() / 2.0, 'proj_xGA': y.mean() / 2.0})
+            away_state = team_states.get(away, {'proj_xGF': 2.0, 'proj_xGA': 2.0})
+            home_state = team_states.get(home, {'proj_xGF': 2.0, 'proj_xGA': 2.0})
             
-            X_pred = pd.DataFrame([{
-                features[0]: away_state['proj_xGF'],
-                features[1]: home_state['proj_xGF'],
-                features[2]: away_state['proj_xGA'],
-                features[3]: home_state['proj_xGA']
-            }])
+            # Predict independent goals
+            X_away = pd.DataFrame([{'away_proj_fxGF': away_state['proj_xGF'], 'home_proj_fxGA': home_state['proj_xGA']}])
+            X_home = pd.DataFrame([{'home_proj_fxGF': home_state['proj_xGF'], 'away_proj_fxGA': away_state['proj_xGA']}])
             
-            fair_total = round(float(model.predict(X_pred)[0]), 2)
+            away_pred = max(0.5, round(float(model_away.predict(X_away)[0]), 2))
+            home_pred = max(0.5, round(float(model_home.predict(X_home)[0]), 2))
+            fair_total = round(away_pred + home_pred, 2)
             
-            # Poisson probabilities for 0 to 12 goals
+            # Poisson probabilities on total goals
             goal_probs = {k: float(poisson.pmf(k, fair_total)) for k in range(13)}
             most_likely_total = max(goal_probs, key=goal_probs.get)
             
@@ -99,19 +102,8 @@ def generate_projections():
                 dfo['game_date_str'] = dfo['game_date'].astype(str)
                 dfo_away = dfo[(dfo['team'] == away) & (dfo['game_date_str'] == date)].sort_values('retrieved_at_utc').tail(1)
                 dfo_home = dfo[(dfo['team'] == home) & (dfo['game_date_str'] == date)].sort_values('retrieved_at_utc').tail(1)
-                
-                if not dfo_away.empty:
-                    g_away = f"{dfo_away['goalie_name'].values[0]} ({dfo_away['status'].values[0]})"
-                if not dfo_home.empty:
-                    g_home = f"{dfo_home['goalie_name'].values[0]} ({dfo_home['status'].values[0]})"
-            
-            # Proportional Score Split
-            a_xg = away_state['proj_xGF']
-            h_xg = home_state['proj_xGF']
-            total_xg = (a_xg + h_xg) if (a_xg + h_xg) > 0 else 1.0
-            
-            a_score = round((a_xg / total_xg) * fair_total, 2)
-            h_score = round((h_xg / total_xg) * fair_total, 2)
+                if not dfo_away.empty: g_away = f"{dfo_away['goalie_name'].values[0]} ({dfo_away['status'].values[0]})"
+                if not dfo_home.empty: g_home = f"{dfo_home['goalie_name'].values[0]} ({dfo_home['status'].values[0]})"
             
             row = {
                 "date": date,
@@ -120,10 +112,10 @@ def generate_projections():
                 "home": home,
                 "away_goalie": g_away,
                 "home_goalie": g_home,
-                "away_xg": round(a_xg, 3),
-                "home_xg": round(h_xg, 3),
-                "away_projected_goals": a_score,
-                "home_projected_goals": h_score,
+                "away_xg": round(away_state['proj_xGF'], 3),
+                "home_xg": round(home_state['proj_xGF'], 3),
+                "away_projected_goals": away_pred,
+                "home_projected_goals": home_pred,
                 "fair_total": fair_total,
                 "most_likely_total": most_likely_total,
                 "projection_timestamp": pred_timestamp
@@ -133,7 +125,6 @@ def generate_projections():
         if projections:
             df_proj = pd.DataFrame(projections)
             out_path = os.path.join(config.DATA_DIR, "projections.csv")
-            # Overwrites daily so the dashboard stays light and fast
             df_proj.to_csv(out_path, index=False)
             return {"status": "GREEN", "games_projected": len(projections), "error": ""}
             
