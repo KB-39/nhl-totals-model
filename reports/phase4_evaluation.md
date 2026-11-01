@@ -3,13 +3,13 @@
 
 ## Performance vs Trailing League Average
 - **Baseline RMSE:** 2.3176
-- **Model RMSE:** 2.3098
-- **RMSE Improvement:** 0.33%
-- **95% Bootstrap CI:** [0.07%, 0.6%]
+- **Model RMSE:** 2.3112
+- **RMSE Improvement:** 0.28%
+- **95% Bootstrap CI:** [-0.03%, 0.58%]
 
 ## Model Parameters
-- **Coefficients:** {"away_proj_fxGF": 0.4174, "home_proj_fxGF": 0.2334, "away_proj_fxGA": 0.4883, "home_proj_fxGA": 0.4314, "away_proj_sp_fxGF": -0.0041, "home_proj_sp_fxGF": 0.2588, "away_proj_sp_fxGA": 0.3418, "home_proj_sp_fxGA": 0.2673, "intercept": 2.2174}
+- **Coefficients:** {"away_proj_fxGF": 0.4659, "home_proj_fxGF": 0.3787, "away_proj_fxGA": 0.4957, "home_proj_fxGA": 0.4826, "away_proj_sp_fxGF": 0.0328, "home_proj_sp_fxGF": 0.4056, "away_proj_sp_fxGA": 0.3413, "home_proj_sp_fxGA": 0.2722, "away_proj_GSAx": -0.1419, "home_proj_GSAx": -0.3833, "intercept": 1.4666}
 
 ## Acceptance Test Result
-- **PASSED:** True
+- **PASSED:** False
 - **Error:** 
