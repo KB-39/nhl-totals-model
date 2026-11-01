@@ -1,3 +1,4 @@
+# dataset.py
 import pandas as pd
 import requests
 import os
@@ -41,17 +42,22 @@ def build_historical_dataset():
         games['home_goals'] = home_all.loc[valid_idx, 'goalsFor']
         games['actual_total_goals'] = games['away_goals'] + games['home_goals']
         
-        # Champion 5v5 Flurry-Adjusted xG
-        games['away_5v5_fxGF'] = away_5v5.loc[valid_idx, 'flurryAdjustedxGoalsFor']
-        games['home_5v5_fxGF'] = home_5v5.loc[valid_idx, 'flurryAdjustedxGoalsFor']
-        games['away_5v5_fxGA'] = away_5v5.loc[valid_idx, 'flurryAdjustedxGoalsAgainst']
-        games['home_5v5_fxGA'] = home_5v5.loc[valid_idx, 'flurryAdjustedxGoalsAgainst']
+        # Determine best available 5v5 metric (Score-Venue adjusted preferred)
+        sv_col_for = 'flurryScoreVenueAdjustedxGoalsFor' if 'flurryScoreVenueAdjustedxGoalsFor' in away_5v5.columns else 'flurryAdjustedxGoalsFor'
+        sv_col_ag = 'flurryScoreVenueAdjustedxGoalsAgainst' if 'flurryScoreVenueAdjustedxGoalsAgainst' in away_5v5.columns else 'flurryAdjustedxGoalsAgainst'
+        
+        # Base 5v5 (Score-Venue Adjusted)
+        games['away_5v5_fxGF'] = away_5v5.loc[valid_idx, sv_col_for]
+        games['home_5v5_fxGF'] = home_5v5.loc[valid_idx, sv_col_for]
+        games['away_5v5_fxGA'] = away_5v5.loc[valid_idx, sv_col_ag]
+        games['home_5v5_fxGA'] = home_5v5.loc[valid_idx, sv_col_ag]
 
-        # NEW: Special Teams / Other Situations xG (All - 5v5)
-        games['away_sp_fxGF'] = away_all.loc[valid_idx, 'flurryAdjustedxGoalsFor'] - games['away_5v5_fxGF']
-        games['home_sp_fxGF'] = home_all.loc[valid_idx, 'flurryAdjustedxGoalsFor'] - games['home_5v5_fxGF']
-        games['away_sp_fxGA'] = away_all.loc[valid_idx, 'flurryAdjustedxGoalsAgainst'] - games['away_5v5_fxGA']
-        games['home_sp_fxGA'] = home_all.loc[valid_idx, 'flurryAdjustedxGoalsAgainst'] - games['home_5v5_fxGA']
+        # Special Teams / Other Situations xG uses RAW Flurry-Adjusted xG (All - 5v5)
+        # We subtract raw 5v5 from raw All because Score/Venue adjustments only apply to 5v5 situations.
+        games['away_sp_fxGF'] = away_all.loc[valid_idx, 'flurryAdjustedxGoalsFor'] - away_5v5.loc[valid_idx, 'flurryAdjustedxGoalsFor']
+        games['home_sp_fxGF'] = home_all.loc[valid_idx, 'flurryAdjustedxGoalsFor'] - home_5v5.loc[valid_idx, 'flurryAdjustedxGoalsFor']
+        games['away_sp_fxGA'] = away_all.loc[valid_idx, 'flurryAdjustedxGoalsAgainst'] - away_5v5.loc[valid_idx, 'flurryAdjustedxGoalsAgainst']
+        games['home_sp_fxGA'] = home_all.loc[valid_idx, 'flurryAdjustedxGoalsAgainst'] - home_5v5.loc[valid_idx, 'flurryAdjustedxGoalsAgainst']
         
         games = games.dropna(subset=['actual_total_goals', 'away_5v5_fxGF', 'home_5v5_fxGA', 'away_sp_fxGF', 'home_sp_fxGA'])
         games = games.sort_values('game_date').reset_index()
