@@ -2,44 +2,44 @@
 import pandas as pd
 import numpy as np
 from sklearn.linear_model import Ridge
+from scipy.optimize import brentq
 import os
 import config
 from datetime import datetime, timezone, timedelta
 
-def get_nhl_empirical_probs(fair_total, line):
-    """
-    Computes exact Over/Under/Push probabilities using modern NHL empirical goal 
-    frequencies adjusted for the game's projected mean.
-    Correctly models the 3-3 overtime guarantee and empty-net spike at 7 goals.
-    """
-    # Modern NHL Empirical Probability Mass Function (Base rates around 6.15 goals)
-    # 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11+
-    base_pmf = np.array([
-        0.003, 0.015, 0.045, 0.095, 0.150, 
-        0.205, 0.135, 0.190, 0.105, 0.040, 
-        0.012, 0.004, 0.001
-    ])
-    goals_range = np.arange(len(base_pmf))
-    base_mean = float(np.sum(goals_range * base_pmf)) # ~6.15
-    
-    # Linear probability tilt based on projected delta
-    delta = float(fair_total - base_mean)
-    # Tilt probability toward higher or lower totals cleanly
-    tilt = 1.0 + (delta * (goals_range - base_mean) / 12.0)
-    tilted_pmf = np.maximum(0.0, base_pmf * tilt)
-    tilted_pmf /= np.sum(tilted_pmf) # Re-normalize to 1.0
-    
-    if line.is_integer():
+MAX_GOALS = 15
+
+def build_base_pmf(totals):
+    """Empirical distribution of total goals from the training games (no hardcoded numbers)."""
+    k = np.clip(np.asarray(totals).astype(int), 0, MAX_GOALS)
+    pmf = np.bincount(k, minlength=MAX_GOALS + 1).astype(float)
+    pmf += 0.5  # tiny smoothing so no cell is exactly zero
+    return pmf / pmf.sum()
+
+def tilt_pmf_to_mean(base_pmf, target_mean):
+    """Exponentially tilt the empirical PMF so its mean equals the model's fair_total."""
+    g = np.arange(len(base_pmf))
+    centered = g - float(g @ base_pmf)
+    def mean_at(t):
+        w = base_pmf * np.exp(t * centered)
+        w /= w.sum()
+        return float(w @ g)
+    t = brentq(lambda x: mean_at(x) - target_mean, -3.0, 3.0)
+    w = base_pmf * np.exp(t * centered)
+    return w / w.sum()
+
+def get_nhl_empirical_probs(pmf, line):
+    """Over / under / push probabilities from a tilted PMF."""
+    if float(line).is_integer():
         k = int(line)
-        p_push = float(tilted_pmf[k]) if k < len(tilted_pmf) else 0.0
-        p_under = float(np.sum(tilted_pmf[:k]))
-        p_over = float(np.sum(tilted_pmf[k+1:]))
+        p_push = float(pmf[k]) if k < len(pmf) else 0.0
+        p_under = float(pmf[:k].sum())
+        p_over = float(pmf[k + 1:].sum())
     else:
         k = int(np.floor(line))
         p_push = 0.0
-        p_under = float(np.sum(tilted_pmf[:k+1]))
-        p_over = float(np.sum(tilted_pmf[k+1:]))
-        
+        p_under = float(pmf[:k + 1].sum())
+        p_over = float(pmf[k + 1:].sum())
     return round(p_over, 4), round(p_under, 4), round(p_push, 4)
 
 def generate_projections():
@@ -71,6 +71,7 @@ def generate_projections():
         y = clean_df['actual_total_goals']
         model = Ridge(alpha=1.0)
         model.fit(X, y)
+        base_pmf = build_base_pmf(y)
         
         completed_features = df_feat[df_feat['game_date'] < today].sort_values('game_date')
         sched['game_date'] = pd.to_datetime(sched['game_date']).dt.strftime('%Y-%m-%d')
@@ -128,10 +129,11 @@ def generate_projections():
             
             fair_total = round(float(model.predict(X_pred)[0]), 2)
             
-            # Empirical Over/Under probabilities at 5.5, 6.0, 6.5
-            p_over_55, p_under_55, _ = get_nhl_empirical_probs(fair_total, 5.5)
-            p_over_60, p_under_60, p_push_60 = get_nhl_empirical_probs(fair_total, 6.0)
-            p_over_65, p_under_65, _ = get_nhl_empirical_probs(fair_total, 6.5)
+            # Over/Under probabilities from the data-derived PMF tilted to fair_total
+            pmf = tilt_pmf_to_mean(base_pmf, fair_total)
+            p_over_55, p_under_55, _ = get_nhl_empirical_probs(pmf, 5.5)
+            p_over_60, p_under_60, p_push_60 = get_nhl_empirical_probs(pmf, 6.0)
+            p_over_65, p_under_65, _ = get_nhl_empirical_probs(pmf, 6.5)
             
             # Goalies
             g_away, g_home = "UNKNOWN", "UNKNOWN"
