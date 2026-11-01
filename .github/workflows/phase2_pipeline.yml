@@ -1,3 +1,4 @@
+# .github/workflows/phase2_pipeline.yml
 name: Phase 2 Pipeline
 on:
   schedule:
@@ -53,6 +54,9 @@ jobs:
           '''
           open('reports/phase4_evaluation.md', 'w').write(report)
           "
+
+      - name: Score forward predictions
+        run: python -c "import forward_log; print(forward_log.score())"
 
       - name: Commit and Push
         run: |
