@@ -1,3 +1,4 @@
+# .github/workflows/phase7_project.yml
 name: Daily Projection Engine
 on:
   schedule:
@@ -32,6 +33,8 @@ jobs:
           '''
           open('reports/projections.md', 'w').write(report)
           "
+      - name: Log pregame predictions
+        run: python -c "import forward_log; print(forward_log.log_predictions())"
       - run: |
           git config user.name "github-actions"
           git config user.email "bot@github.com"
