@@ -1,23 +1,20 @@
 # docs/STATE.md
-# NHL TOTALS QUANT MODEL - STATE
+# NHL TOTALS MODEL - STATE
 
-- **CURRENT PHASE:** PRODUCTION & DATA GATHERING
-- **STATUS:** Active (v1.9.0 Logit-Shift, pure-market mode)
-- **MODE:** PAPER (Live Mode Blocked by Gate)
-- **HOLDOUT SEASONS:** 2024-2025 and 2025-2026 (treated as spent; judge only on forward data)
-- **TARGET DEFINITION:** Regular-season total goals including OT, empty-net goals and the shootout winner's goal (matches FanDuel/Action Network settlement; verify DraftKings).
+- **PURPOSE:** Pure pregame total-goals prediction. No odds, no sportsbooks, no betting.
+- **STATUS:** Active, free data only (NHL API, MoneyPuck, Daily Faceoff).
+- **HOLDOUT SEASONS:** 2024-2025 and 2025-2026 (treated as spent; judge new ideas on forward data).
+- **TARGET:** Total goals in regulation + OT. The shootout winner's goal is NOT included (MoneyPuck data has ~7% tied games).
 
-### v1.9.0 PROBABILITY LAYER
-- Probabilities start from the market's no-vig conditional probability and are shifted in logit space by beta * (fair_total - line).
-- `LOGIT_BETA = 0.0` in predict.py (pure market). No bets fire by design.
-- beta may be changed only when reports/market_benchmark.md shows >= 600 closing-line games AND the incremental-signal 95% CI lower bound is above 0.
+### MODEL
+- Ridge regression on rolling 5v5 flurry-adjusted xG for/against (20-game rolling blended with season-to-date), trained on 2021+.
+- Over/under probabilities come from the empirical total-goals distribution (training games), exponentially tilted so its mean equals fair_total.
 
-### FINDINGS TO KEEP IN MIND
-- The model's own signal beyond the line has an SD of about 0.13 goals. Detecting a small true beta needs thousands of games.
-- Closing line RMSE (2.180) beats the raw model (2.205) on the same 175 games.
-- A bet needs roughly a 0.15 logit shift, so a weak signal essentially never produces one.
+### HOLDOUT RESULTS (2,840 games)
+- Model RMSE 2.3113 vs trailing-season baseline 2.3187 (0.32% better, 95% CI 0.09% to 0.55%).
+- Correlation 0.066. Prediction SD about 0.15 goals. Slope of actual on predicted about 1.02.
 
 ### NEXT STEPS
-1. Check whether the Odds API plan includes the historical odds endpoint; if so, backfill historical closing totals and fit beta on thousands of games.
-2. Test candidate features (goalie, special teams, rest/back-to-back, score-adjusted xG) by their incremental beta vs closing lines.
-3. Stay in paper mode until an incremental beta is established.
+1. Forward log: save each pregame prediction once before puck drop, then score against actual totals.
+2. Test candidate features (goalie, special teams, rest/back-to-back, score-adjusted xG) by holdout RMSE gain.
+3. Goalie data is collected but not yet used in the model.
