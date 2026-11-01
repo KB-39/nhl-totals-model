@@ -10,14 +10,12 @@ from datetime import datetime, timezone, timedelta
 MAX_GOALS = 15
 
 def build_base_pmf(totals):
-    """Empirical distribution of total goals from the training games (no hardcoded numbers)."""
     k = np.clip(np.asarray(totals).astype(int), 0, MAX_GOALS)
     pmf = np.bincount(k, minlength=MAX_GOALS + 1).astype(float)
     pmf += 0.5  # tiny smoothing so no cell is exactly zero
     return pmf / pmf.sum()
 
 def tilt_pmf_to_mean(base_pmf, target_mean):
-    """Exponentially tilt the empirical PMF so its mean equals the model's fair_total."""
     g = np.arange(len(base_pmf))
     centered = g - float(g @ base_pmf)
     def mean_at(t):
@@ -29,7 +27,6 @@ def tilt_pmf_to_mean(base_pmf, target_mean):
     return w / w.sum()
 
 def get_nhl_empirical_probs(pmf, line):
-    """Over / under / push probabilities from a tilted PMF."""
     if float(line).is_integer():
         k = int(line)
         p_push = float(pmf[k]) if k < len(pmf) else 0.0
@@ -50,17 +47,18 @@ def generate_projections():
         dfo_path = os.path.join(config.DATA_DIR, "dfo_snapshots.csv")
         dfo_full = pd.read_csv(dfo_path) if os.path.exists(dfo_path) else pd.DataFrame()
         
-        features = ['away_proj_fxGF', 'home_proj_fxGF', 'away_proj_fxGA', 'home_proj_fxGA']
+        # Include B2B in features
+        features = ['away_proj_fxGF', 'home_proj_fxGF', 'away_proj_fxGA', 'home_proj_fxGA', 'away_b2b', 'home_b2b']
         post_features = ['away_post_proj_fxGF', 'home_post_proj_fxGF', 'away_post_proj_fxGA', 'home_post_proj_fxGA']
         
         if 'away_proj_fxGF' not in df_feat.columns:
-            features = ['away_proj_xGF', 'home_proj_xGF', 'away_proj_xGA', 'home_proj_xGA']
-            post_features = features
+            features = ['away_proj_xGF', 'home_proj_xGF', 'away_proj_xGA', 'home_proj_xGA', 'away_b2b', 'home_b2b']
+            post_features = ['away_post_proj_xGF', 'home_post_proj_xGF', 'away_post_proj_xGA', 'home_post_proj_xGA']
             
         us_now = datetime.now(timezone.utc) - timedelta(hours=12)
         today = us_now.strftime('%Y-%m-%d')
+        today_dt = pd.to_datetime(today)
         
-        # Train strictly on modern era (>= 2021)
         clean_df = df_feat[(df_feat['season'] >= 2021) & (df_feat['game_date'] < today)].dropna(
             subset=features + ['actual_total_goals']
         )
@@ -81,20 +79,27 @@ def generate_projections():
         team_states = {}
         for team in unique_teams:
             th = completed_features[(completed_features['away_team'] == team) | (completed_features['home_team'] == team)]
+            is_b2b = 0
             if not th.empty:
                 last_g = th.iloc[-1]
+                last_dt = pd.to_datetime(last_g['game_date'])
+                if (today_dt - last_dt).days == 1:
+                    is_b2b = 1
+                
                 if last_g['away_team'] == team:
                     team_states[team] = {
                         'proj_xGF': last_g.get(post_features[0], last_g[features[0]]),
-                        'proj_xGA': last_g.get(post_features[2], last_g[features[2]])
+                        'proj_xGA': last_g.get(post_features[2], last_g[features[2]]),
+                        'is_b2b': is_b2b
                     }
                 else:
                     team_states[team] = {
                         'proj_xGF': last_g.get(post_features[1], last_g[features[1]]),
-                        'proj_xGA': last_g.get(post_features[3], last_g[features[3]])
+                        'proj_xGA': last_g.get(post_features[3], last_g[features[3]]),
+                        'is_b2b': is_b2b
                     }
             else:
-                team_states[team] = {'proj_xGF': y.mean() / 2.0, 'proj_xGA': y.mean() / 2.0}
+                team_states[team] = {'proj_xGF': y.mean() / 2.0, 'proj_xGA': y.mean() / 2.0, 'is_b2b': 0}
         
         projections = []
         pred_timestamp = config.get_utc_timestamp()
@@ -117,25 +122,25 @@ def generate_projections():
             
             dfo = dfo_full[dfo_full['retrieved_dt'] < lock_cutoff] if not dfo_full.empty else dfo_full
             
-            away_state = team_states.get(away, {'proj_xGF': 2.0, 'proj_xGA': 2.0})
-            home_state = team_states.get(home, {'proj_xGF': 2.0, 'proj_xGA': 2.0})
+            away_state = team_states.get(away, {'proj_xGF': 2.0, 'proj_xGA': 2.0, 'is_b2b': 0})
+            home_state = team_states.get(home, {'proj_xGF': 2.0, 'proj_xGA': 2.0, 'is_b2b': 0})
             
             X_pred = pd.DataFrame([{
                 features[0]: away_state['proj_xGF'],
                 features[1]: home_state['proj_xGF'],
                 features[2]: away_state['proj_xGA'],
-                features[3]: home_state['proj_xGA']
+                features[3]: home_state['proj_xGA'],
+                features[4]: away_state['is_b2b'],
+                features[5]: home_state['is_b2b']
             }])
             
             fair_total = round(float(model.predict(X_pred)[0]), 2)
             
-            # Over/Under probabilities from the data-derived PMF tilted to fair_total
             pmf = tilt_pmf_to_mean(base_pmf, fair_total)
             p_over_55, p_under_55, _ = get_nhl_empirical_probs(pmf, 5.5)
             p_over_60, p_under_60, p_push_60 = get_nhl_empirical_probs(pmf, 6.0)
             p_over_65, p_under_65, _ = get_nhl_empirical_probs(pmf, 6.5)
             
-            # Goalies
             g_away, g_home = "UNKNOWN", "UNKNOWN"
             if not dfo.empty and 'game_date' in dfo.columns:
                 dfo['game_date_str'] = dfo['game_date'].astype(str)
@@ -144,10 +149,8 @@ def generate_projections():
                 if not dfo_away.empty: g_away = f"{dfo_away['goalie_name'].values[0]} ({dfo_away['status'].values[0]})"
                 if not dfo_home.empty: g_home = f"{dfo_home['goalie_name'].values[0]} ({dfo_home['status'].values[0]})"
             
-            # Score split (away offensive share vs home offensive share)
             total_offense = away_state['proj_xGF'] + home_state['proj_xGF']
             a_share = away_state['proj_xGF'] / total_offense if total_offense > 0 else 0.5
-            # Factor in ~0.25 home ice advantage
             away_score = round(max(0.5, (fair_total - 0.25) * a_share), 2)
             home_score = round(max(0.5, fair_total - away_score), 2)
             
