@@ -49,13 +49,11 @@ def generate_projections():
         
         features = [
             'away_proj_fxGF', 'home_proj_fxGF', 'away_proj_fxGA', 'home_proj_fxGA',
-            'away_proj_sp_fxGF', 'home_proj_sp_fxGF', 'away_proj_sp_fxGA', 'home_proj_sp_fxGA',
-            'away_proj_GSAx', 'home_proj_GSAx'
+            'away_proj_sp_fxGF', 'home_proj_sp_fxGF', 'away_proj_sp_fxGA', 'home_proj_sp_fxGA'
         ]
         post_features = [
             'away_post_proj_fxGF', 'home_post_proj_fxGF', 'away_post_proj_fxGA', 'home_post_proj_fxGA',
-            'away_post_proj_sp_fxGF', 'home_post_proj_sp_fxGF', 'away_post_proj_sp_fxGA', 'home_post_proj_sp_fxGA',
-            'away_post_proj_GSAx', 'home_post_proj_GSAx'
+            'away_post_proj_sp_fxGF', 'home_post_proj_sp_fxGF', 'away_post_proj_sp_fxGA', 'home_post_proj_sp_fxGA'
         ]
         
         us_now = datetime.now(timezone.utc) - timedelta(hours=12)
@@ -88,21 +86,19 @@ def generate_projections():
                         'proj_xGF': last_g.get(post_features[0], last_g[features[0]]),
                         'proj_xGA': last_g.get(post_features[2], last_g[features[2]]),
                         'proj_sp_fxGF': last_g.get(post_features[4], last_g[features[4]]),
-                        'proj_sp_fxGA': last_g.get(post_features[6], last_g[features[6]]),
-                        'proj_GSAx': last_g.get(post_features[8], last_g[features[8]])
+                        'proj_sp_fxGA': last_g.get(post_features[6], last_g[features[6]])
                     }
                 else:
                     team_states[team] = {
                         'proj_xGF': last_g.get(post_features[1], last_g[features[1]]),
                         'proj_xGA': last_g.get(post_features[3], last_g[features[3]]),
                         'proj_sp_fxGF': last_g.get(post_features[5], last_g[features[5]]),
-                        'proj_sp_fxGA': last_g.get(post_features[7], last_g[features[7]]),
-                        'proj_GSAx': last_g.get(post_features[9], last_g[features[9]])
+                        'proj_sp_fxGA': last_g.get(post_features[7], last_g[features[7]])
                     }
             else:
                 team_states[team] = {
                     'proj_xGF': y.mean() / 2.0, 'proj_xGA': y.mean() / 2.0,
-                    'proj_sp_fxGF': 0.5, 'proj_sp_fxGA': 0.5, 'proj_GSAx': 0.0
+                    'proj_sp_fxGF': 0.5, 'proj_sp_fxGA': 0.5
                 }
         
         projections = []
@@ -126,8 +122,8 @@ def generate_projections():
             
             dfo = dfo_full[dfo_full['retrieved_dt'] < lock_cutoff] if not dfo_full.empty else dfo_full
             
-            away_state = team_states.get(away, {'proj_xGF': 2.0, 'proj_xGA': 2.0, 'proj_sp_fxGF': 0.5, 'proj_sp_fxGA': 0.5, 'proj_GSAx': 0.0})
-            home_state = team_states.get(home, {'proj_xGF': 2.0, 'proj_xGA': 2.0, 'proj_sp_fxGF': 0.5, 'proj_sp_fxGA': 0.5, 'proj_GSAx': 0.0})
+            away_state = team_states.get(away, {'proj_xGF': 2.0, 'proj_xGA': 2.0, 'proj_sp_fxGF': 0.5, 'proj_sp_fxGA': 0.5})
+            home_state = team_states.get(home, {'proj_xGF': 2.0, 'proj_xGA': 2.0, 'proj_sp_fxGF': 0.5, 'proj_sp_fxGA': 0.5})
             
             X_pred = pd.DataFrame([{
                 features[0]: away_state['proj_xGF'],
@@ -137,9 +133,7 @@ def generate_projections():
                 features[4]: away_state['proj_sp_fxGF'],
                 features[5]: home_state['proj_sp_fxGF'],
                 features[6]: away_state['proj_sp_fxGA'],
-                features[7]: home_state['proj_sp_fxGA'],
-                features[8]: away_state['proj_GSAx'],
-                features[9]: home_state['proj_GSAx']
+                features[7]: home_state['proj_sp_fxGA']
             }])
             
             fair_total = round(float(model.predict(X_pred)[0]), 2)
