@@ -55,6 +55,9 @@ jobs:
           open('reports/phase4_evaluation.md', 'w').write(report)
           "
 
+      - name: Run Historical Backtest Deep Dive
+        run: python -c "import historical_backtest; historical_backtest.run_backtest_analysis()"
+
       - name: Score forward predictions
         run: python -c "import forward_log; print(forward_log.score())"
 
