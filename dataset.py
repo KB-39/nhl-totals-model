@@ -53,13 +53,16 @@ def build_historical_dataset():
         games['home_5v5_fxGA'] = home_5v5.loc[valid_idx, sv_col_ag]
 
         # Special Teams / Other Situations xG uses RAW Flurry-Adjusted xG (All - 5v5)
-        # We subtract raw 5v5 from raw All because Score/Venue adjustments only apply to 5v5 situations.
         games['away_sp_fxGF'] = away_all.loc[valid_idx, 'flurryAdjustedxGoalsFor'] - away_5v5.loc[valid_idx, 'flurryAdjustedxGoalsFor']
         games['home_sp_fxGF'] = home_all.loc[valid_idx, 'flurryAdjustedxGoalsFor'] - home_5v5.loc[valid_idx, 'flurryAdjustedxGoalsFor']
         games['away_sp_fxGA'] = away_all.loc[valid_idx, 'flurryAdjustedxGoalsAgainst'] - away_5v5.loc[valid_idx, 'flurryAdjustedxGoalsAgainst']
         games['home_sp_fxGA'] = home_all.loc[valid_idx, 'flurryAdjustedxGoalsAgainst'] - home_5v5.loc[valid_idx, 'flurryAdjustedxGoalsAgainst']
         
-        games = games.dropna(subset=['actual_total_goals', 'away_5v5_fxGF', 'home_5v5_fxGA', 'away_sp_fxGF', 'home_sp_fxGA'])
+        # NEW: Team GSAx (Goals Saved Above Expected) -> Expected Goals Against minus Actual Goals Allowed
+        games['away_GSAx'] = away_all.loc[valid_idx, 'flurryAdjustedxGoalsAgainst'] - games['home_goals']
+        games['home_GSAx'] = home_all.loc[valid_idx, 'flurryAdjustedxGoalsAgainst'] - games['away_goals']
+
+        games = games.dropna(subset=['actual_total_goals', 'away_5v5_fxGF', 'home_5v5_fxGA', 'away_sp_fxGF', 'home_sp_fxGA', 'away_GSAx', 'home_GSAx'])
         games = games.sort_values('game_date').reset_index()
         games = games[games['away_team'] != games['home_team']]
         
