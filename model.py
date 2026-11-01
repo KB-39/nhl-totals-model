@@ -11,9 +11,10 @@ def fit_and_evaluate():
         in_path = os.path.join(config.DATA_DIR, "model_features.csv")
         df = pd.read_csv(in_path)
         
-        features = ['away_proj_fxGF', 'home_proj_fxGF', 'away_proj_fxGA', 'home_proj_fxGA']
+        # Added away_b2b and home_b2b to the feature list
+        features = ['away_proj_fxGF', 'home_proj_fxGF', 'away_proj_fxGA', 'home_proj_fxGA', 'away_b2b', 'home_b2b']
         if 'away_proj_fxGF' not in df.columns:
-            features = ['away_proj_xGF', 'home_proj_xGF', 'away_proj_xGA', 'home_proj_xGA']
+            features = ['away_proj_xGF', 'home_proj_xGF', 'away_proj_xGA', 'home_proj_xGA', 'away_b2b', 'home_b2b']
             
         df = df.dropna(subset=features + ['actual_total_goals', 'season', 'game_date'])
         df['season'] = df['season'].astype(int)
