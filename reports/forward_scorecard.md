@@ -1,10 +1,10 @@
 # Forward Scorecard
 
-*Updated: 2026-11-02T20:08:24.535880+00:00*
+*Updated: 2026-11-03T17:59:31.923499+00:00*
 
-- **Predictions logged:** 4
+- **Predictions logged:** 8
 - **Scored (game finished and in dataset):** 4
-- **Pending:** 0
+- **Pending:** 4
 
 ## Total goals accuracy
 - **MAE:** 1.7675
