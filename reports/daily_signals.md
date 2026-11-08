@@ -1,39 +1,32 @@
-# Daily Statistical Signals: 2026-11-07
-*Generated at: 2026-11-08T08:04:05.469415+00:00*
+# Daily Statistical Signals: 2026-11-08
+*Generated at: 2026-11-08T18:59:07.828146+00:00*
 
 *Note: This report filters raw mathematical projections based on historical backtest thresholds. It assumes league-average goaltending.*
 
 ---
 
 ## 🚨 DOUBLE SIGNALS (Extreme Math)
-*None today.*
+### 🔥 HIGH SCORING ENVIRONMENT: PIT @ ANA
+- **Fair Total:** 6.54
+- **Over 5.5:** 63.2% | **Over 6.5:** 50.0%
+- **Goalies:** Sergei Murashov (UNKNOWN) vs Lukas Dostal (UNKNOWN)
 
 ## 📈 HIGH CONFIDENCE OVER 5.5 (>55% Historical Hit Rate)
-- **FLA @ WSH** | Fair: 6.28 | Over 5.5: **59.0%**
-  - *Goalies:* Jacob Markstrom (UNKNOWN) vs Logan Thompson (UNKNOWN)
-- **STL @ NSH** | Fair: 6.38 | Over 5.5: **60.6%**
-  - *Goalies:* Joel Hofer (UNKNOWN) vs Juuse Saros (UNKNOWN)
-- **NYR @ SEA** | Fair: 6.28 | Over 5.5: **59.0%**
-  - *Goalies:* Dylan Garand (UNKNOWN) vs Joey Daccord (UNKNOWN)
-- **MTL @ TOR** | Fair: 6.38 | Over 5.5: **60.6%**
-  - *Goalies:* Jacob Fowler (CONFIRMED) vs Sergei Bobrovsky (CONFIRMED)
-- **CHI @ CAR** | Fair: 6.42 | Over 5.5: **61.3%**
-  - *Goalies:* Spencer Knight (PROJECTED) vs Pyotr Kochetkov (PROJECTED)
-- **SJS @ DAL** | Fair: 6.29 | Over 5.5: **59.1%**
-  - *Goalies:* Alex Nedeljkovic (UNKNOWN) vs Jake Oettinger (CONFIRMED)
-- **TBL @ MIN** | Fair: 6.26 | Over 5.5: **58.6%**
-  - *Goalies:* Dennis Hildeby (CONFIRMED) vs Calvin Pickard (CONFIRMED)
-- **DET @ COL** | Fair: 6.28 | Over 5.5: **59.0%**
-  - *Goalies:* Daniil Tarasov (UNKNOWN) vs Mackenzie Blackwood (CONFIRMED)
-- **PIT @ LAK** | Fair: 6.36 | Over 5.5: **60.3%**
-  - *Goalies:* Sergei Murashov (CONFIRMED) vs Darcy Kuemper (PROJECTED)
-- **VAN @ EDM** | Fair: 6.22 | Over 5.5: **58.0%**
-  - *Goalies:* Leevi Merilainen (PROJECTED) vs Devon Levi (CONFIRMED)
+- **FLA @ BOS** | Fair: 6.13 | Over 5.5: **56.5%**
+  - *Goalies:* Akira Schmid (UNKNOWN) vs Jeremy Swayman (UNKNOWN)
+- **VGK @ BUF** | Fair: 6.11 | Over 5.5: **56.1%**
+  - *Goalies:* Carter Hart (UNKNOWN) vs Colten Ellis (UNKNOWN)
+- **TBL @ WPG** | Fair: 6.21 | Over 5.5: **57.8%**
+  - *Goalies:* Andrei Vasilevskiy (UNKNOWN) vs Stuart Skinner (UNKNOWN)
+- **PHI @ CGY** | Fair: 6.34 | Over 5.5: **60.0%**
+  - *Goalies:* Dan Vladar (UNKNOWN) vs Dustin Wolf (UNKNOWN)
 
 ## 📉 HIGH CONFIDENCE UNDER 6.5 (>55% Historical Hit Rate)
-- **UTA @ OTT** | Fair: 5.95 | Under 6.5: **60.1%**
-  - *Goalies:* Karel Vejmelka (UNKNOWN) vs Samuel Ersson (CONFIRMED)
-- **NJD @ NYI** | Fair: 6.02 | Under 6.5: **58.9%**
-  - *Goalies:* Jake Allen (CONFIRMED) vs Ilya Sorokin (PROJECTED)
-- **VAN @ EDM** | Fair: 6.22 | Under 6.5: **55.5%**
-  - *Goalies:* Leevi Merilainen (PROJECTED) vs Devon Levi (CONFIRMED)
+- **FLA @ BOS** | Fair: 6.13 | Under 6.5: **57.0%**
+  - *Goalies:* Akira Schmid (UNKNOWN) vs Jeremy Swayman (UNKNOWN)
+- **VGK @ BUF** | Fair: 6.11 | Under 6.5: **57.3%**
+  - *Goalies:* Carter Hart (UNKNOWN) vs Colten Ellis (UNKNOWN)
+- **TBL @ WPG** | Fair: 6.21 | Under 6.5: **55.6%**
+  - *Goalies:* Andrei Vasilevskiy (UNKNOWN) vs Stuart Skinner (UNKNOWN)
+- **NJD @ TOR** | Fair: 6.04 | Under 6.5: **58.6%**
+  - *Goalies:* Jake Allen (UNKNOWN) vs Sergei Bobrovsky (UNKNOWN)
