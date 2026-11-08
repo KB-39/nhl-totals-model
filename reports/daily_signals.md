@@ -1,5 +1,5 @@
 # Daily Statistical Signals: 2026-11-07
-*Generated at: 2026-11-08T07:51:31.528015+00:00*
+*Generated at: 2026-11-08T08:04:05.469415+00:00*
 
 *Note: This report filters raw mathematical projections based on historical backtest thresholds. It assumes league-average goaltending.*
 
