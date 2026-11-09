@@ -1,10 +1,10 @@
 # Forward Scorecard
 
-*Updated: 2026-11-08T16:34:35.369608+00:00*
+*Updated: 2026-11-09T10:01:54.294069+00:00*
 
-- **Predictions logged:** 48
+- **Predictions logged:** 53
 - **Scored (game finished and in dataset):** 48
-- **Pending:** 0
+- **Pending:** 5
 
 ## Total goals accuracy
 - **MAE:** 1.8792
@@ -21,4 +21,4 @@
 
 ## How to read this
 - Do not draw conclusions until roughly 300+ games are scored.
-- Holdout reference: RMSE improvement was about +0.32% with 2,840 games.
+- Holdout reference: RMSE improvement was about +0.33% with 2,840 games.
