@@ -84,6 +84,12 @@ def score():
             hist[["gameId", "season", "actual_total_goals"]],
             left_on="game_id", right_on="gameId", how="inner",
         )
+        
+        # --- NEW: Save the merged data to a CSV so you can review it row-by-row! ---
+        if not m.empty:
+            m.to_csv(os.path.join(config.DATA_DIR, "graded_predictions.csv"), index=False)
+        # ---------------------------------------------------------------------------
+
         n = len(m)
         pending = len(log) - n
 
@@ -146,7 +152,7 @@ def score():
 
         lines += ["", "## How to read this",
                   "- Do not draw conclusions until roughly 300+ games are scored.",
-                  "- Holdout reference: RMSE improvement was about +0.32% with 2,840 games."]
+                  "- Holdout reference: RMSE improvement was about +0.33% with 2,840 games."]
 
         with open(out_path, "w") as f:
             f.write("\n".join(lines))
