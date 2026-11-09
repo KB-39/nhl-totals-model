@@ -1,5 +1,5 @@
 # Daily Statistical Signals: 2026-11-08
-*Generated at: 2026-11-08T21:13:10.807283+00:00*
+*Generated at: 2026-11-09T01:16:13.880168+00:00*
 
 *Note: This report filters raw mathematical projections based on historical backtest thresholds. It assumes league-average goaltending.*
 
@@ -9,7 +9,7 @@
 ### 🔥 HIGH SCORING ENVIRONMENT: PIT @ ANA
 - **Fair Total:** 6.54
 - **Over 5.5:** 63.2% | **Over 6.5:** 50.0%
-- **Goalies:** Arturs Silovs (UNKNOWN) vs Ville Husso (UNKNOWN)
+- **Goalies:** Arturs Silovs (CONFIRMED) vs Laurent Brossoit (CONFIRMED)
 
 ## 📈 HIGH CONFIDENCE OVER 5.5 (>55% Historical Hit Rate)
 - **FLA @ BOS** | Fair: 6.13 | Over 5.5: **56.5%**
