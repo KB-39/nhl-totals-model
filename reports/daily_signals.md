@@ -1,35 +1,32 @@
-# Daily Statistical Signals: 2026-11-10
-*Generated at: 2026-11-11T09:35:45.715300+00:00*
+# Daily Statistical Signals: 2026-11-11
+*Generated at: 2026-11-11T22:19:41.723119+00:00*
 
 *Note: This report filters raw mathematical projections based on historical backtest thresholds. It assumes league-average goaltending.*
 
 ---
 
 ## 🚨 DOUBLE SIGNALS (Extreme Math)
-*None today.*
+### 🔥 HIGH SCORING ENVIRONMENT: PIT @ SJS
+- **Fair Total:** 6.58
+- **Over 5.5:** 63.8% | **Over 6.5:** 50.7%
+- **Goalies:** Sergei Murashov (CONFIRMED) vs Yaroslav Askarov (CONFIRMED)
 
 ## 📈 HIGH CONFIDENCE OVER 5.5 (>55% Historical Hit Rate)
-- **COL @ TOR** | Fair: 6.05 | Over 5.5: **55.1%**
-  - *Goalies:* Mackenzie Blackwood (CONFIRMED) vs Sergei Bobrovsky (CONFIRMED)
-- **MIN @ MTL** | Fair: 6.15 | Over 5.5: **56.8%**
-  - *Goalies:* Jesper Wallstedt (CONFIRMED) vs Jacob Fowler (CONFIRMED)
-- **WSH @ OTT** | Fair: 6.3 | Over 5.5: **59.3%**
-  - *Goalies:* Logan Thompson (CONFIRMED) vs Samuel Ersson (CONFIRMED)
-- **FLA @ CBJ** | Fair: 6.16 | Over 5.5: **57.0%**
-  - *Goalies:* Jacob Markstrom (CONFIRMED) vs Cam Talbot (CONFIRMED)
-- **DET @ STL** | Fair: 6.28 | Over 5.5: **59.0%**
-  - *Goalies:* John Gibson (CONFIRMED) vs Joel Hofer (CONFIRMED)
-- **NSH @ LAK** | Fair: 6.19 | Over 5.5: **57.5%**
-  - *Goalies:* Juuse Saros (UNKNOWN) vs Anton Forsberg (CONFIRMED)
+- **TBL @ BUF** | Fair: 6.24 | Over 5.5: **58.3%**
+  - *Goalies:* Andrei Vasilevskiy (PROJECTED) vs Ukko-Pekka Luukkonen (PROJECTED)
+- **NYR @ CGY** | Fair: 6.24 | Over 5.5: **58.3%**
+  - *Goalies:* Joonas Korpisalo (PROJECTED) vs Devin Cooley (CONFIRMED)
+- **UTA @ VGK** | Fair: 6.17 | Over 5.5: **57.1%**
+  - *Goalies:* Sebastian Cossa (PROJECTED) vs Carter Hart (CONFIRMED)
+- **NSH @ ANA** | Fair: 6.34 | Over 5.5: **60.0%**
+  - *Goalies:* Justus Annunen (UNKNOWN) vs Laurent Brossoit (CONFIRMED)
 
 ## 📉 HIGH CONFIDENCE UNDER 6.5 (>55% Historical Hit Rate)
-- **COL @ TOR** | Fair: 6.05 | Under 6.5: **58.4%**
-  - *Goalies:* Mackenzie Blackwood (CONFIRMED) vs Sergei Bobrovsky (CONFIRMED)
-- **MIN @ MTL** | Fair: 6.15 | Under 6.5: **56.6%**
-  - *Goalies:* Jesper Wallstedt (CONFIRMED) vs Jacob Fowler (CONFIRMED)
-- **NJD @ WPG** | Fair: 6.03 | Under 6.5: **58.7%**
-  - *Goalies:* Jake Allen (CONFIRMED) vs Nico Daws (CONFIRMED)
-- **FLA @ CBJ** | Fair: 6.16 | Under 6.5: **56.5%**
-  - *Goalies:* Jacob Markstrom (CONFIRMED) vs Cam Talbot (CONFIRMED)
-- **NSH @ LAK** | Fair: 6.19 | Under 6.5: **56.0%**
-  - *Goalies:* Juuse Saros (UNKNOWN) vs Anton Forsberg (CONFIRMED)
+- **TBL @ BUF** | Fair: 6.24 | Under 6.5: **55.1%**
+  - *Goalies:* Andrei Vasilevskiy (PROJECTED) vs Ukko-Pekka Luukkonen (PROJECTED)
+- **NYR @ CGY** | Fair: 6.24 | Under 6.5: **55.1%**
+  - *Goalies:* Joonas Korpisalo (PROJECTED) vs Devin Cooley (CONFIRMED)
+- **PHI @ EDM** | Fair: 6.02 | Under 6.5: **58.9%**
+  - *Goalies:* Dan Vladar (PROJECTED) vs Tristan Jarry (CONFIRMED)
+- **UTA @ VGK** | Fair: 6.17 | Under 6.5: **56.3%**
+  - *Goalies:* Sebastian Cossa (PROJECTED) vs Carter Hart (CONFIRMED)
