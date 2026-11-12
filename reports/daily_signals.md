@@ -1,32 +1,45 @@
-# Daily Statistical Signals: 2026-11-11
-*Generated at: 2026-11-12T03:08:56.182402+00:00*
+# Daily Statistical Signals: 2026-11-12
+*Generated at: 2026-11-12T17:49:02.484050+00:00*
 
 *Note: This report filters raw mathematical projections based on historical backtest thresholds. It assumes league-average goaltending.*
 
 ---
 
 ## 🚨 DOUBLE SIGNALS (Extreme Math)
-### 🔥 HIGH SCORING ENVIRONMENT: PIT @ SJS
-- **Fair Total:** 6.58
-- **Over 5.5:** 63.8% | **Over 6.5:** 50.7%
-- **Goalies:** Sergei Murashov (CONFIRMED) vs Yaroslav Askarov (CONFIRMED)
+*None today.*
 
 ## 📈 HIGH CONFIDENCE OVER 5.5 (>55% Historical Hit Rate)
-- **TBL @ BUF** | Fair: 6.24 | Over 5.5: **58.3%**
-  - *Goalies:* Andrei Vasilevskiy (PROJECTED) vs Ukko-Pekka Luukkonen (PROJECTED)
-- **NYR @ CGY** | Fair: 6.24 | Over 5.5: **58.3%**
-  - *Goalies:* Joonas Korpisalo (PROJECTED) vs Devin Cooley (CONFIRMED)
-- **UTA @ VGK** | Fair: 6.17 | Over 5.5: **57.1%**
-  - *Goalies:* Sebastian Cossa (PROJECTED) vs Carter Hart (CONFIRMED)
-- **NSH @ ANA** | Fair: 6.34 | Over 5.5: **60.0%**
-  - *Goalies:* Justus Annunen (CONFIRMED) vs Laurent Brossoit (CONFIRMED)
+- **CAR @ SEA** | Fair: 6.23 | Over 5.5: **58.1%**
+  - *Goalies:* UNKNOWN vs UNKNOWN
+- **MTL @ BOS** | Fair: 6.42 | Over 5.5: **61.3%**
+  - *Goalies:* UNKNOWN vs UNKNOWN
+- **MIN @ TOR** | Fair: 6.13 | Over 5.5: **56.5%**
+  - *Goalies:* UNKNOWN vs UNKNOWN
+- **WSH @ NJD** | Fair: 6.4 | Over 5.5: **60.9%**
+  - *Goalies:* UNKNOWN vs UNKNOWN
+- **TBL @ CBJ** | Fair: 6.23 | Over 5.5: **58.1%**
+  - *Goalies:* UNKNOWN vs UNKNOWN
+- **BUF @ CHI** | Fair: 6.42 | Over 5.5: **61.3%**
+  - *Goalies:* UNKNOWN vs UNKNOWN
+- **WPG @ DAL** | Fair: 6.07 | Over 5.5: **55.4%**
+  - *Goalies:* UNKNOWN vs UNKNOWN
+- **STL @ UTA** | Fair: 6.22 | Over 5.5: **58.0%**
+  - *Goalies:* UNKNOWN vs UNKNOWN
+- **NYI @ LAK** | Fair: 6.32 | Over 5.5: **59.6%**
+  - *Goalies:* UNKNOWN vs UNKNOWN
 
 ## 📉 HIGH CONFIDENCE UNDER 6.5 (>55% Historical Hit Rate)
-- **TBL @ BUF** | Fair: 6.24 | Under 6.5: **55.1%**
-  - *Goalies:* Andrei Vasilevskiy (PROJECTED) vs Ukko-Pekka Luukkonen (PROJECTED)
-- **NYR @ CGY** | Fair: 6.24 | Under 6.5: **55.1%**
-  - *Goalies:* Joonas Korpisalo (PROJECTED) vs Devin Cooley (CONFIRMED)
-- **PHI @ EDM** | Fair: 6.02 | Under 6.5: **58.9%**
-  - *Goalies:* Dan Vladar (PROJECTED) vs Tristan Jarry (CONFIRMED)
-- **UTA @ VGK** | Fair: 6.17 | Under 6.5: **56.3%**
-  - *Goalies:* Sebastian Cossa (PROJECTED) vs Carter Hart (CONFIRMED)
+- **CAR @ SEA** | Fair: 6.23 | Under 6.5: **55.3%**
+  - *Goalies:* UNKNOWN vs UNKNOWN
+- **MIN @ TOR** | Fair: 6.13 | Under 6.5: **57.0%**
+  - *Goalies:* UNKNOWN vs UNKNOWN
+- **COL @ OTT** | Fair: 5.92 | Under 6.5: **60.6%**
+  - *Goalies:* UNKNOWN vs UNKNOWN
+- **TBL @ CBJ** | Fair: 6.23 | Under 6.5: **55.3%**
+  - *Goalies:* UNKNOWN vs UNKNOWN
+- **DET @ FLA** | Fair: 6.03 | Under 6.5: **58.7%**
+  - *Goalies:* UNKNOWN vs UNKNOWN
+- **WPG @ DAL** | Fair: 6.07 | Under 6.5: **58.0%**
+  - *Goalies:* UNKNOWN vs UNKNOWN
+- **STL @ UTA** | Fair: 6.22 | Under 6.5: **55.4%**
+  - *Goalies:* UNKNOWN vs UNKNOWN
