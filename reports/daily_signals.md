@@ -1,5 +1,5 @@
 # Daily Statistical Signals: 2026-11-11
-*Generated at: 2026-11-11T22:19:41.723119+00:00*
+*Generated at: 2026-11-12T03:08:56.182402+00:00*
 
 *Note: This report filters raw mathematical projections based on historical backtest thresholds. It assumes league-average goaltending.*
 
@@ -19,7 +19,7 @@
 - **UTA @ VGK** | Fair: 6.17 | Over 5.5: **57.1%**
   - *Goalies:* Sebastian Cossa (PROJECTED) vs Carter Hart (CONFIRMED)
 - **NSH @ ANA** | Fair: 6.34 | Over 5.5: **60.0%**
-  - *Goalies:* Justus Annunen (UNKNOWN) vs Laurent Brossoit (CONFIRMED)
+  - *Goalies:* Justus Annunen (CONFIRMED) vs Laurent Brossoit (CONFIRMED)
 
 ## 📉 HIGH CONFIDENCE UNDER 6.5 (>55% Historical Hit Rate)
 - **TBL @ BUF** | Fair: 6.24 | Under 6.5: **55.1%**
