@@ -1,5 +1,5 @@
 # Daily Statistical Signals: 2026-11-12
-*Generated at: 2026-11-12T21:56:27.458937+00:00*
+*Generated at: 2026-11-13T02:41:32.469096+00:00*
 
 *Note: This report filters raw mathematical projections based on historical backtest thresholds. It assumes league-average goaltending.*
 
@@ -26,7 +26,7 @@
 - **STL @ UTA** | Fair: 6.21 | Over 5.5: **57.8%**
   - *Goalies:* Joel Hofer (CONFIRMED) vs Karel Vejmelka (PROJECTED)
 - **NYI @ LAK** | Fair: 6.32 | Over 5.5: **59.6%**
-  - *Goalies:* Ilya Sorokin (PROJECTED) vs Darcy Kuemper (PROJECTED)
+  - *Goalies:* Ilya Sorokin (CONFIRMED) vs Darcy Kuemper (CONFIRMED)
 
 ## 📉 HIGH CONFIDENCE UNDER 6.5 (>55% Historical Hit Rate)
 - **CAR @ SEA** | Fair: 6.24 | Under 6.5: **55.1%**
