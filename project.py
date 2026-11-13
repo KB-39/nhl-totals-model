@@ -6,6 +6,7 @@ from scipy.optimize import brentq
 import os
 import config
 from datetime import datetime, timezone, timedelta
+from goalies import fetch_and_build_goalie_ratings, get_goalie_delta
 
 MAX_GOALS = 15
 
@@ -46,6 +47,9 @@ def generate_projections():
         
         dfo_path = os.path.join(config.DATA_DIR, "dfo_snapshots.csv")
         dfo_full = pd.read_csv(dfo_path) if os.path.exists(dfo_path) else pd.DataFrame()
+        
+        # Load live goalie ratings
+        goalie_ratings = fetch_and_build_goalie_ratings()
         
         features = [
             'away_proj_fxGF', 'home_proj_fxGF', 'away_proj_fxGA', 'home_proj_fxGA',
@@ -116,7 +120,7 @@ def generate_projections():
             try:
                 scheduled_start = pd.to_datetime(game['start_time_utc'], utc=True)
                 lock_cutoff = scheduled_start + timedelta(minutes=15)
-            except:
+            except Exception:
                 scheduled_start = pd.to_datetime(datetime.now(timezone.utc), utc=True)
                 lock_cutoff = scheduled_start + timedelta(days=1)
             
@@ -136,12 +140,15 @@ def generate_projections():
                 features[7]: home_state['proj_sp_fxGA']
             }])
             
-            fair_total = round(float(model.predict(X_pred)[0]), 2)
+            # 1. Base Pure xG Fair Total
+            fair_total_xg = round(float(model.predict(X_pred)[0]), 2)
             
-            pmf = tilt_pmf_to_mean(base_pmf, fair_total)
-            p_over_55, p_under_55, _ = get_nhl_empirical_probs(pmf, 5.5)
-            p_over_65, p_under_65, _ = get_nhl_empirical_probs(pmf, 6.5)
+            # Base Probs (Pure Team xG)
+            pmf_base = tilt_pmf_to_mean(base_pmf, fair_total_xg)
+            p_o55_xg, p_u55_xg, _ = get_nhl_empirical_probs(pmf_base, 5.5)
+            p_o65_xg, p_u65_xg, _ = get_nhl_empirical_probs(pmf_base, 6.5)
             
+            # 2. Goalie Scrape & Delta Layer
             g_away, g_home = "UNKNOWN", "UNKNOWN"
             if not dfo.empty and 'game_date' in dfo.columns:
                 dfo['game_date_str'] = dfo['game_date'].astype(str)
@@ -150,10 +157,21 @@ def generate_projections():
                 if not dfo_away.empty: g_away = f"{dfo_away['goalie_name'].values[0]} ({dfo_away['status'].values[0]})"
                 if not dfo_home.empty: g_home = f"{dfo_home['goalie_name'].values[0]} ({dfo_home['status'].values[0]})"
             
+            a_gsax, h_gsax, net_goalie_delta = get_goalie_delta(g_away, g_home, goalie_ratings)
+            
+            # Active Goalie-Adjusted Total
+            fair_total_goalie = round(max(3.5, fair_total_xg - net_goalie_delta), 2)
+            
+            # Recalculate Goalie-Adjusted Probs
+            pmf_goalie = tilt_pmf_to_mean(base_pmf, fair_total_goalie)
+            p_o55_g, p_u55_g, _ = get_nhl_empirical_probs(pmf_goalie, 5.5)
+            p_o65_g, p_u65_g, _ = get_nhl_empirical_probs(pmf_goalie, 6.5)
+            
+            # Score Split
             total_offense = away_state['proj_xGF'] + home_state['proj_xGF'] + away_state['proj_sp_fxGF'] + home_state['proj_sp_fxGF']
             a_share = (away_state['proj_xGF'] + away_state['proj_sp_fxGF']) / total_offense if total_offense > 0 else 0.5
-            away_score = round(max(0.5, (fair_total - 0.25) * a_share), 2)
-            home_score = round(max(0.5, fair_total - away_score), 2)
+            away_score = round(max(0.5, (fair_total_goalie - 0.25) * a_share), 2)
+            home_score = round(max(0.5, fair_total_goalie - away_score), 2)
             
             row = {
                 "date": date,
@@ -162,14 +180,20 @@ def generate_projections():
                 "home": home,
                 "away_goalie": g_away,
                 "home_goalie": g_home,
-                "away_xg": round(away_state['proj_xGF'] + away_state['proj_sp_fxGF'], 3),
-                "home_xg": round(home_state['proj_xGF'] + home_state['proj_sp_fxGF'], 3),
+                "away_gsax": a_gsax,
+                "home_gsax": h_gsax,
+                "net_goalie_delta": net_goalie_delta,
+                "fair_total": fair_total_xg,               # Preserves verified base xG
+                "fair_total_goalie": fair_total_goalie,     # Goalie Delta layer
+                "over_55_pct": p_o55_xg,
+                "under_55_pct": p_u55_xg,
+                "over_65_pct": p_o65_xg,
+                "under_65_pct": p_u65_xg,
+                "over_55_goalie_pct": p_o55_g,
+                "under_55_goalie_pct": p_u55_g,
+                "over_65_goalie_pct": p_o65_g,
+                "under_65_goalie_pct": p_u65_g,
                 "expected_score": f"{away} {away_score} - {home} {home_score}",
-                "fair_total": fair_total,
-                "over_55_pct": p_over_55,
-                "under_55_pct": p_under_55,
-                "over_65_pct": p_over_65,
-                "under_65_pct": p_under_65,
                 "projection_timestamp": pred_timestamp
             }
             projections.append(row)
