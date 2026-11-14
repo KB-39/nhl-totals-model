@@ -13,8 +13,10 @@ LOG_FIELDS = [
     "game_id", "game_date", "away_team", "home_team", "start_time_utc",
     "logged_at_utc", "fair_total", "over_55_pct", "under_55_pct",
     "over_65_pct", "under_65_pct",
+    "fair_total_goalie", "over_55_goalie_pct", "under_55_goalie_pct",
+    "over_65_goalie_pct", "under_65_goalie_pct"
 ]
-MAX_PROJECTION_AGE_HOURS = 3
+MAX_PROJECTION_AGE_HOURS = 4
 
 
 def log_predictions(now=None):
@@ -36,6 +38,14 @@ def log_predictions(now=None):
             made_at = pd.to_datetime(r["projection_timestamp"], utc=True, errors="coerce")
             if pd.isna(made_at) or (now - made_at) > timedelta(hours=MAX_PROJECTION_AGE_HOURS):
                 continue  # stale projection file
+
+            # Capture both Pure xG and Active Goalie-Adjusted Math
+            g_fair = r.get("fair_total_goalie", r["fair_total"])
+            g_o55 = r.get("over_55_goalie_pct", r["over_55_pct"])
+            g_u55 = r.get("under_55_goalie_pct", r["under_55_pct"])
+            g_o65 = r.get("over_65_goalie_pct", r["over_65_pct"])
+            g_u65 = r.get("under_65_goalie_pct", r["under_65_pct"])
+
             rows.append({
                 "game_id": r["game_id"],
                 "game_date": r["date"],
@@ -48,10 +58,15 @@ def log_predictions(now=None):
                 "under_55_pct": r["under_55_pct"],
                 "over_65_pct": r["over_65_pct"],
                 "under_65_pct": r["under_65_pct"],
+                "fair_total_goalie": g_fair,
+                "over_55_goalie_pct": g_o55,
+                "under_55_goalie_pct": g_u55,
+                "over_65_goalie_pct": g_o65,
+                "under_65_goalie_pct": g_u65,
             })
 
         os.makedirs(config.DATA_DIR, exist_ok=True)
-        added = append_csv(LOG_PATH, LOG_FIELDS, rows, ["game_id"])  # one row per game, never overwritten
+        added = append_csv(LOG_PATH, LOG_FIELDS, rows, ["game_id"])
         return {"status": "GREEN", "logged": added, "error": ""}
     except Exception as e:
         return {"status": "RED", "logged": 0, "error": str(e)}
@@ -85,10 +100,9 @@ def score():
             left_on="game_id", right_on="gameId", how="inner",
         )
         
-        # --- NEW: Save the merged data to a CSV so you can review it row-by-row! ---
+        # Save graded predictions CSV
         if not m.empty:
             m.to_csv(os.path.join(config.DATA_DIR, "graded_predictions.csv"), index=False)
-        # ---------------------------------------------------------------------------
 
         n = len(m)
         pending = len(log) - n
@@ -110,7 +124,7 @@ def score():
         base = m["season"].map(lambda s: season_mean.get(s - 1, np.nan)).values.astype(float)
 
         err = y - pred
-        lines += ["## Total goals accuracy",
+        lines += ["## Total goals accuracy (Pure xG Baseline)",
                   f"- **MAE:** {np.mean(np.abs(err)):.4f}",
                   f"- **RMSE (model):** {_rmse(err):.4f}",
                   f"- **Bias (mean predicted minus actual):** {np.mean(pred - y):+.4f}"]
@@ -136,6 +150,16 @@ def score():
         if n >= 10 and np.std(pred) > 0:
             lines.append(f"- **Correlation (predicted vs actual):** {np.corrcoef(pred, y)[0, 1]:.4f}")
 
+        # If Goalie Adjusted predictions are present, show their accuracy too!
+        if "fair_total_goalie" in m.columns and m["fair_total_goalie"].notna().sum() >= 10:
+            pred_g = m["fair_total_goalie"].dropna().values.astype(float)
+            y_g = m.loc[m["fair_total_goalie"].notna(), "actual_total_goals"].values.astype(float)
+            err_g = y_g - pred_g
+            lines += ["", "## Total goals accuracy (Goalie-Adjusted Layer)",
+                      f"- **MAE (Goalie Adjusted):** {np.mean(np.abs(err_g)):.4f}",
+                      f"- **RMSE (Goalie Adjusted):** {_rmse(err_g):.4f}",
+                      f"- **Bias (Goalie Adjusted):** {np.mean(pred_g - y_g):+.4f}"]
+
         lines += ["", "## Over/Under probability quality (Brier, lower is better)"]
         for label, col, thresh, rate in [("5.5", "over_55_pct", 5.5, season_over55),
                                          ("6.5", "over_65_pct", 6.5, season_over65)]:
@@ -149,10 +173,6 @@ def score():
                 bconst = float(np.mean((const[ok2] - o[ok2]) ** 2))
                 txt += f" | prior-season-rate baseline Brier {bconst:.4f}"
             lines.append(txt)
-
-        lines += ["", "## How to read this",
-                  "- Do not draw conclusions until roughly 300+ games are scored.",
-                  "- Holdout reference: RMSE improvement was about +0.33% with 2,840 games."]
 
         with open(out_path, "w") as f:
             f.write("\n".join(lines))
