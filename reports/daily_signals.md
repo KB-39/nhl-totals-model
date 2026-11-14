@@ -1,5 +1,5 @@
 # Daily Statistical Signals: 2026-11-14
-*Generated at: 2026-11-14T20:18:07.180500+00:00*
+*Generated at: 2026-11-14T23:44:42.611774+00:00*
 
 *Dual-Engine Active: Tracking Pure xG Baseline and Active Goalie-Adjusted Delta.*
 
@@ -11,9 +11,9 @@
 | **SEA @ CAR** | Joey Daccord (CONFIRMED) (+0.18) | Pyotr Kochetkov (CONFIRMED) (+0.15) | -0.33 goals | 6.38 | **6.05** | 🔒 VERIFIED |
 | **WPG @ CHI** | Stuart Skinner (CONFIRMED) (+0.05) | Spencer Knight (CONFIRMED) (-0.08) | +0.03 goals | 6.35 | **6.38** | 🔒 VERIFIED |
 | **MIN @ BOS** | Jesper Wallstedt (CONFIRMED) (+0.00) | Jeremy Swayman (CONFIRMED) (+0.30) | -0.30 goals | 6.19 | **5.89** | 🔒 VERIFIED |
-| **EDM @ TOR** | Devon Levi (UNKNOWN) (+0.00) | Anthony Stolarz (CONFIRMED) (+0.22) | -0.22 goals | 5.93 | **5.71** | ⏳ UNCONFIRMED |
+| **EDM @ TOR** | Devon Levi (CONFIRMED) (+0.00) | Anthony Stolarz (CONFIRMED) (+0.22) | -0.22 goals | 5.93 | **5.71** | 🔒 VERIFIED |
 | **COL @ MTL** | Mackenzie Blackwood (CONFIRMED) (+0.10) | Jakub Dobes (CONFIRMED) (+0.00) | -0.10 goals | 6.13 | **6.03** | 🔒 VERIFIED |
-| **DET @ TBL** | Daniil Tarasov (PROJECTED) (-0.12) | Andrei Vasilevskiy (PROJECTED) (+0.24) | -0.12 goals | 6.26 | **6.14** | 🔒 VERIFIED |
+| **DET @ TBL** | Daniil Tarasov (CONFIRMED) (-0.12) | Andrei Vasilevskiy (CONFIRMED) (+0.24) | -0.12 goals | 6.26 | **6.14** | 🔒 VERIFIED |
 | **OTT @ PIT** | Linus Ullmark (CONFIRMED) (+0.00) | Sergei Murashov (CONFIRMED) (+0.00) | 0.00 | 6.27 | **6.27** | 🔒 VERIFIED |
 | **NJD @ WSH** | Connor Hellebuyck (CONFIRMED) (+0.42) | Charlie Lindgren (CONFIRMED) (+0.00) | -0.42 goals | 6.16 | **5.74** | 🔒 VERIFIED |
 | **PHI @ CBJ** | Joseph Woll (CONFIRMED) (+0.00) | Jet Greaves (CONFIRMED) (+0.00) | 0.00 | 6.33 | **6.33** | 🔒 VERIFIED |
@@ -21,7 +21,7 @@
 | **BUF @ DAL** | Alex Lyon (CONFIRMED) (+0.00) | Jake Oettinger (CONFIRMED) (+0.22) | -0.22 goals | 6.17 | **5.95** | 🔒 VERIFIED |
 | **SJS @ UTA** | Yaroslav Askarov (CONFIRMED) (+0.00) | Karel Vejmelka (PROJECTED) (+0.02) | -0.02 goals | 6.46 | **6.44** | 🔒 VERIFIED |
 | **NYI @ ANA** | Semyon Varlamov (PROJECTED) (+0.00) | Lukas Dostal (UNKNOWN) (+0.00) | 0.00 | 6.51 | **6.51** | ⏳ UNCONFIRMED |
-| **CGY @ LAK** | Devin Cooley (UNKNOWN) (+0.00) | Anton Forsberg (PROJECTED) (+0.00) | 0.00 | 6.14 | **6.14** | ⏳ UNCONFIRMED |
+| **CGY @ LAK** | Dustin Wolf (CONFIRMED) (+0.10) | Anton Forsberg (CONFIRMED) (+0.00) | -0.10 goals | 6.14 | **6.04** | 🔒 VERIFIED |
 
 ## 🚨 GOALIE TRAP & IMPACT ALERTS
 - 🛑 **CONFIRMED OVER TRAP: NJD @ WSH**
@@ -38,15 +38,14 @@
 - 📈 **OVER 5.5:** **SJS @ UTA** | Active Total: **6.44** | Over 5.5: **61.6%**
 - 📉 **UNDER 6.5:** **SEA @ CAR** | Active Total: **6.05** | Under 6.5: **58.4%**
 - 📉 **UNDER 6.5:** **MIN @ BOS** | Active Total: **5.89** | Under 6.5: **61.2%**
+- 📉 **UNDER 6.5:** **EDM @ TOR** | Active Total: **5.71** | Under 6.5: **64.3%**
 - 📉 **UNDER 6.5:** **COL @ MTL** | Active Total: **6.03** | Under 6.5: **58.7%**
 - 📉 **UNDER 6.5:** **DET @ TBL** | Active Total: **6.14** | Under 6.5: **56.8%**
 - 📉 **UNDER 6.5:** **NJD @ WSH** | Active Total: **5.74** | Under 6.5: **63.7%**
 - 📉 **UNDER 6.5:** **FLA @ STL** | Active Total: **5.99** | Under 6.5: **59.4%**
 - 📉 **UNDER 6.5:** **BUF @ DAL** | Active Total: **5.95** | Under 6.5: **60.1%**
+- 📉 **UNDER 6.5:** **CGY @ LAK** | Active Total: **6.04** | Under 6.5: **58.6%**
 
 ## ⏳ PRELIMINARY SIGNALS (Starters Unconfirmed / Pending Afternoon News)
 *These signals are based on pure team xG. Wait for morning skate/warmup confirmation before trusting.*
 - 📈 *Over 5.5 Lean:* **NYI @ ANA** | Base xG: 6.51 (62.7%) | Goalies: Semyon Varlamov (PROJECTED) vs Lukas Dostal (UNKNOWN)
-- 📈 *Over 5.5 Lean:* **CGY @ LAK** | Base xG: 6.14 (56.6%) | Goalies: Devin Cooley (UNKNOWN) vs Anton Forsberg (PROJECTED)
-- 📉 *Under 6.5 Lean:* **EDM @ TOR** | Base xG: 5.93 (60.5%) | Goalies: Devon Levi (UNKNOWN) vs Anthony Stolarz (CONFIRMED)
-- 📉 *Under 6.5 Lean:* **CGY @ LAK** | Base xG: 6.14 (56.8%) | Goalies: Devin Cooley (UNKNOWN) vs Anton Forsberg (PROJECTED)
