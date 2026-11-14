@@ -29,10 +29,20 @@ def generate_signals_report():
                 "\n---\n"
             ]
             
+            # Helper to check if both netminders are verified
+            def is_fully_confirmed(r):
+                a_stat = str(r['away_goalie']).upper()
+                h_stat = str(r['home_goalie']).upper()
+                a_ok = 'CONFIRMED' in a_stat or 'PROJECTED' in a_stat
+                h_ok = 'CONFIRMED' in h_stat or 'PROJECTED' in h_stat
+                return a_ok and h_ok
+
+            df['both_confirmed'] = df.apply(is_fully_confirmed, axis=1)
+
             # --- 1. GOALIE MATCHUP & DELTA IMPACT TABLE ---
             report.append("## 🥅 GOALIE MATCHUP & IMPACT BREAKDOWN")
-            report.append("| Matchup | Away Goalie (GSAx/60) | Home Goalie (GSAx/60) | Net Impact | Base xG Total | Active Goalie Total |")
-            report.append("|:---|:---|:---|:---:|:---:|:---:|")
+            report.append("| Matchup | Away Goalie (GSAx/60) | Home Goalie (GSAx/60) | Net Impact | Base xG Total | Active Goalie Total | Status |")
+            report.append("|:---|:---|:---|:---:|:---:|:---:|:---:|")
             
             for _, r in df.iterrows():
                 a_gsax = r.get('away_gsax', 0.0)
@@ -44,8 +54,9 @@ def generate_signals_report():
                 a_str = f"{r['away_goalie']} ({a_gsax:+.2f})"
                 h_str = f"{r['home_goalie']} ({h_gsax:+.2f})"
                 delta_str = f"{-net_delta:+.2f} goals" if net_delta != 0 else "0.00"
+                status_icon = "🔒 VERIFIED" if r['both_confirmed'] else "⏳ UNCONFIRMED"
                 
-                report.append(f"| **{r['away']} @ {r['home']}** | {a_str} | {h_str} | {delta_str} | {xg_fair} | **{g_fair}** |")
+                report.append(f"| **{r['away']} @ {r['home']}** | {a_str} | {h_str} | {delta_str} | {xg_fair} | **{g_fair}** | {status_icon} |")
 
             # --- 2. GOALIE TRAP & SHIFT ALERTS ---
             report.append("\n## 🚨 GOALIE TRAP & IMPACT ALERTS")
@@ -56,52 +67,61 @@ def generate_signals_report():
                 xg_fair = r['fair_total']
                 g_fair = r.get('fair_total_goalie', xg_fair)
                 
-                # Trap Alert 1: Elite Goalie Suppression on an Over
-                if r['over_55_pct'] > 0.55 and net_delta >= 0.35:
-                    trap_alerts.append(
-                        f"- 🛑 **OVER TRAP ALERT: {r['away']} @ {r['home']}**\n"
-                        f"  - *Base xG likes Over 5.5 ({round(r['over_55_pct']*100, 1)}%)*, but confirmed netminders provide **-{net_delta:+.2f} goal suppression**.\n"
-                        f"  - Goalie-Adjusted Total drops from **{xg_fair}** $\\rightarrow$ **{g_fair}** *(Over 5.5 drops to {round(r.get('over_55_goalie_pct', 0)*100, 1)}%)*.\n"
-                    )
-                # Trap Alert 2: Leaky Backup threatening an Under
-                elif r['under_65_pct'] > 0.55 and net_delta <= -0.35:
-                    trap_alerts.append(
-                        f"- 🛑 **UNDER VULNERABILITY ALERT: {r['away']} @ {r['home']}**\n"
-                        f"  - *Base xG likes Under 6.5 ({round(r['under_65_pct']*100, 1)}%)*, but confirmed backups leak **+{abs(net_delta):+.2f} extra goals**.\n"
-                        f"  - Goalie-Adjusted Total jumps from **{xg_fair}** $\\rightarrow$ **{g_fair}** *(Under 6.5 drops to {round(r.get('under_65_goalie_pct', 0)*100, 1)}%)*.\n"
-                    )
-                # Green Light Alert: Backups boost an Over
-                elif r['over_55_pct'] > 0.55 and net_delta <= -0.25:
-                    trap_alerts.append(
-                        f"- 🔥 **GREEN LIGHT OVER BOOST: {r['away']} @ {r['home']}**\n"
-                        f"  - High chance-creation environment boosted by backup goaltending (+{abs(net_delta):+.2f} goals).\n"
-                        f"  - Adjusted Total: **{g_fair}** | Goalie Over 5.5: **{round(r.get('over_55_goalie_pct', 0)*100, 1)}%**\n"
-                    )
+                # Only alert if netminders are verified!
+                if r['both_confirmed']:
+                    if r['over_55_pct'] > 0.55 and net_delta >= 0.35:
+                        trap_alerts.append(
+                            f"- 🛑 **CONFIRMED OVER TRAP: {r['away']} @ {r['home']}**\n"
+                            f"  - *Base xG likes Over 5.5 ({round(r['over_55_pct']*100, 1)}%)*, but verified netminders suppress **-{net_delta:+.2f} goals**.\n"
+                            f"  - Total drops from **{xg_fair}** $\\rightarrow$ **{g_fair}** *(Over 5.5 drops to {round(r.get('over_55_goalie_pct', 0)*100, 1)}%)*.\n"
+                        )
+                    elif r['under_65_pct'] > 0.55 and net_delta <= -0.35:
+                        trap_alerts.append(
+                            f"- 🛑 **CONFIRMED UNDER VULNERABILITY: {r['away']} @ {r['home']}**\n"
+                            f"  - *Base xG likes Under 6.5 ({round(r['under_65_pct']*100, 1)}%)*, but backups leak **+{abs(net_delta):+.2f} extra goals**.\n"
+                            f"  - Total jumps from **{xg_fair}** $\\rightarrow$ **{g_fair}** *(Under 6.5 drops to {round(r.get('under_65_goalie_pct', 0)*100, 1)}%)*.\n"
+                        )
+                    elif r['over_55_pct'] > 0.55 and net_delta <= -0.25:
+                        trap_alerts.append(
+                            f"- 🔥 **CONFIRMED GREEN LIGHT OVER: {r['away']} @ {r['home']}**\n"
+                            f"  - High chance-creation boosted by backup netminders (+{abs(net_delta):+.2f} goals).\n"
+                            f"  - Active Total: **{g_fair}** | Goalie Over 5.5: **{round(r.get('over_55_goalie_pct', 0)*100, 1)}%**\n"
+                        )
                     
             if trap_alerts:
                 report.extend(trap_alerts)
             else:
-                report.append("*No extreme goalie traps detected today (netminders tracking near league average).*")
+                report.append("*No extreme goalie traps detected among confirmed starters.*")
 
-            # --- 3. GOALIE-ADJUSTED HIGH CONFIDENCE OVERS ---
-            report.append("\n## 📈 GOALIE-CONFIRMED OVER 5.5 (>55% Probability)")
-            g_o55 = df[df.get('over_55_goalie_pct', df['over_55_pct']) > 0.55]
-            if g_o55.empty:
-                report.append("*None today.*")
+            # --- 3. VERIFIED GOALIE SIGNALS (BOTH CONFIRMED) ---
+            report.append("\n## 🔒 VERIFIED SIGNALS (Both Starters Confirmed by Beat Writers)")
+            conf_df = df[df['both_confirmed']].copy()
+            
+            c_o55 = conf_df[conf_df.get('over_55_goalie_pct', conf_df['over_55_pct']) > 0.55]
+            c_u65 = conf_df[conf_df.get('under_65_goalie_pct', conf_df['under_65_pct']) > 0.55]
+            
+            if c_o55.empty and c_u65.empty:
+                report.append("*No games currently have both starters confirmed. Check back closer to puck drop.*")
             else:
-                for _, r in g_o55.iterrows():
+                for _, r in c_o55.iterrows():
                     pct = round(r.get('over_55_goalie_pct', r['over_55_pct']) * 100, 1)
-                    report.append(f"- **{r['away']} @ {r['home']}** | Active Total: **{r.get('fair_total_goalie', r['fair_total'])}** | Over 5.5: **{pct}%**")
-
-            # --- 4. GOALIE-ADJUSTED HIGH CONFIDENCE UNDERS ---
-            report.append("\n## 📉 GOALIE-CONFIRMED UNDER 6.5 (>55% Probability)")
-            g_u65 = df[df.get('under_65_goalie_pct', df['under_65_pct']) > 0.55]
-            if g_u65.empty:
-                report.append("*None today.*")
-            else:
-                for _, r in g_u65.iterrows():
+                    report.append(f"- 📈 **OVER 5.5:** **{r['away']} @ {r['home']}** | Active Total: **{r.get('fair_total_goalie', r['fair_total'])}** | Over 5.5: **{pct}%**")
+                for _, r in c_u65.iterrows():
                     pct = round(r.get('under_65_goalie_pct', r['under_65_pct']) * 100, 1)
-                    report.append(f"- **{r['away']} @ {r['home']}** | Active Total: **{r.get('fair_total_goalie', r['fair_total'])}** | Under 6.5: **{pct}%**")
+                    report.append(f"- 📉 **UNDER 6.5:** **{r['away']} @ {r['home']}** | Active Total: **{r.get('fair_total_goalie', r['fair_total'])}** | Under 6.5: **{pct}%**")
+
+            # --- 4. PRELIMINARY SIGNALS (PENDING CONFIRMATION) ---
+            report.append("\n## ⏳ PRELIMINARY SIGNALS (Starters Unconfirmed / Pending Afternoon News)")
+            report.append("*These signals are based on pure team xG. Wait for morning skate/warmup confirmation before trusting.*")
+            unconf_df = df[~df['both_confirmed']].copy()
+            
+            p_o55 = unconf_df[unconf_df['over_55_pct'] > 0.55]
+            p_u65 = unconf_df[unconf_df['under_65_pct'] > 0.55]
+            
+            for _, r in p_o55.iterrows():
+                report.append(f"- 📈 *Over 5.5 Lean:* **{r['away']} @ {r['home']}** | Base xG: {r['fair_total']} ({round(r['over_55_pct']*100, 1)}%) | Goalies: {r['away_goalie']} vs {r['home_goalie']}")
+            for _, r in p_u65.iterrows():
+                report.append(f"- 📉 *Under 6.5 Lean:* **{r['away']} @ {r['home']}** | Base xG: {r['fair_total']} ({round(r['under_65_pct']*100, 1)}%) | Goalies: {r['away_goalie']} vs {r['home_goalie']}")
 
             report = "\n".join(report)
 
