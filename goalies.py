@@ -7,10 +7,8 @@ import config
 
 GOALIES_CACHE = os.path.join(config.DATA_DIR, "live_goalies.csv")
 
-# Empirical multi-season GSAx/60 baseline derived from MoneyPuck historical data.
-# Used as the authoritative seed so established starters are never treated as 0.00.
 EMPIRICAL_GOALIE_BASELINES = {
-    # Elite Tier (Significant Goal Suppression)
+    # Elite Tier
     "connor hellebuyck": 0.42,
     "igor shesterkin": 0.36,
     "thatcher demko": 0.32,
@@ -39,7 +37,7 @@ EMPIRICAL_GOALIE_BASELINES = {
     "justus annunen": 0.05,
     "karel vejmelka": 0.02,
     
-    # Average / Rotation Tier
+    # Average / Backup Tier
     "calvin pickard": -0.05,
     "samuel ersson": -0.05,
     "tristan jarry": -0.05,
@@ -59,19 +57,9 @@ EMPIRICAL_GOALIE_BASELINES = {
 }
 
 def fetch_and_build_goalie_ratings():
-    """
-    Builds a robust GSAx/60 rating for active NHL goalies.
-    Seeds with empirical baselines and layers live MoneyPuck updates on top.
-    """
-    # Start with verified empirical baselines
     ratings = dict(EMPIRICAL_GOALIE_BASELINES)
+    headers = {"User-Agent": "Mozilla/5.0", "Accept": "text/csv,application/csv"}
     
-    headers = {
-        "User-Agent": "Mozilla/5.0",
-        "Accept": "text/csv,application/csv"
-    }
-    
-    # Live endpoint fallbacks
     urls = [
         "https://moneypuck.com/moneypuck/playerData/seasonSummary/2026/regular/goalies.csv",
         "http://moneypuck.com/moneypuck/playerData/seasonSummary/2026/regular/goalies.csv",
@@ -112,43 +100,37 @@ def fetch_and_build_goalie_ratings():
                 reg_rate = round(raw_rate * reg_weight, 3)
                 reg_rate = max(-0.65, min(0.65, reg_rate))
                 
-                # Update rating with live data
                 ratings[name_clean] = reg_rate
                 
-            print(f"[goalies.py] Successfully synced live ratings from {url}")
+            print(f"[goalies.py] Synced live ratings from {url}")
             break
             
-        except Exception as e:
-            print(f"[goalies.py] Note: Could not sync from {url} ({e})")
+        except Exception:
             continue
             
-    print(f"[goalies.py] Total active goalie database size: {len(ratings)}")
     return ratings
 
 
-def get_goalie_delta(away_name, home_name, ratings):
+def get_goalie_delta(away_str, home_str, ratings):
     """
-    Returns (away_gsax, home_gsax, net_delta).
-    Positive net_delta suppresses scoring (lowers fair total).
-    Negative net_delta inflates scoring (raises fair total).
+    STRICT STATUS ENFORCEMENT:
+    Only applies GSAx rating if the netminder is CONFIRMED or PROJECTED.
+    UNKNOWN netminders strictly receive 0.00 (League Average).
     """
-    def clean(n):
-        if not n:
-            return ""
-        return n.split("(")[0].strip().lower()
+    def parse_name_and_status(s):
+        if not s or '(' not in s:
+            return "", "UNKNOWN"
+        parts = s.split('(')
+        name = parts[0].strip().lower()
+        status = parts[1].replace(')', '').strip().upper()
+        return name, status
 
-    a_clean = clean(away_name)
-    h_clean = clean(home_name)
+    a_name, a_status = parse_name_and_status(away_str)
+    h_name, h_status = parse_name_and_status(home_str)
 
-    a_gsax = ratings.get(a_clean, 0.00)
-    h_gsax = ratings.get(h_clean, 0.00)
+    # Strict Gate: No confirmation = No Goalie Delta!
+    a_gsax = ratings.get(a_name, 0.00) if a_status in ['CONFIRMED', 'PROJECTED'] else 0.00
+    h_gsax = ratings.get(h_name, 0.00) if h_status in ['CONFIRMED', 'PROJECTED'] else 0.00
 
     net_delta = round(a_gsax + h_gsax, 3)
     return a_gsax, h_gsax, net_delta
-
-
-if __name__ == "__main__":
-    r = fetch_and_build_goalie_ratings()
-    print("Saros:", r.get("juuse saros"))
-    print("Hill:", r.get("adin hill"))
-    print("Garand:", r.get("dylan garand"))
