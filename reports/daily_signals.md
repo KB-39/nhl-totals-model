@@ -1,5 +1,5 @@
 # Daily Statistical Signals: 2026-11-14
-*Generated at: 2026-11-14T20:10:17.788892+00:00*
+*Generated at: 2026-11-14T20:18:07.180500+00:00*
 
 *Dual-Engine Active: Tracking Pure xG Baseline and Active Goalie-Adjusted Delta.*
 
@@ -18,7 +18,7 @@
 | **NJD @ WSH** | Connor Hellebuyck (CONFIRMED) (+0.42) | Charlie Lindgren (CONFIRMED) (+0.00) | -0.42 goals | 6.16 | **5.74** | 🔒 VERIFIED |
 | **PHI @ CBJ** | Joseph Woll (CONFIRMED) (+0.00) | Jet Greaves (CONFIRMED) (+0.00) | 0.00 | 6.33 | **6.33** | 🔒 VERIFIED |
 | **FLA @ STL** | Jacob Markstrom (CONFIRMED) (+0.12) | Joel Hofer (CONFIRMED) (+0.05) | -0.17 goals | 6.16 | **5.99** | 🔒 VERIFIED |
-| **BUF @ DAL** | Alex Lyon (PROJECTED) (+0.00) | Jake Oettinger (CONFIRMED) (+0.22) | -0.22 goals | 6.17 | **5.95** | 🔒 VERIFIED |
+| **BUF @ DAL** | Alex Lyon (CONFIRMED) (+0.00) | Jake Oettinger (CONFIRMED) (+0.22) | -0.22 goals | 6.17 | **5.95** | 🔒 VERIFIED |
 | **SJS @ UTA** | Yaroslav Askarov (CONFIRMED) (+0.00) | Karel Vejmelka (PROJECTED) (+0.02) | -0.02 goals | 6.46 | **6.44** | 🔒 VERIFIED |
 | **NYI @ ANA** | Semyon Varlamov (PROJECTED) (+0.00) | Lukas Dostal (UNKNOWN) (+0.00) | 0.00 | 6.51 | **6.51** | ⏳ UNCONFIRMED |
 | **CGY @ LAK** | Devin Cooley (UNKNOWN) (+0.00) | Anton Forsberg (PROJECTED) (+0.00) | 0.00 | 6.14 | **6.14** | ⏳ UNCONFIRMED |
