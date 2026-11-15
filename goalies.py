@@ -8,6 +8,9 @@ import config
 GOALIES_CACHE = os.path.join(config.DATA_DIR, "live_goalies.csv")
 SOURCE_STATUS_PATH = os.path.join(config.DATA_DIR, "goalie_source.txt")
 
+STABILIZATION_MINS = 1500.0  # ~25 full games required for 50% weight on current season
+MAX_GOALIE_GSAX = 0.45       # Realistic single-goalie GSAx/60 ceiling/floor
+
 EMPIRICAL_GOALIE_BASELINES = {
     # Elite / Above-Average Starters
     "connor hellebuyck": 0.42,
@@ -86,21 +89,13 @@ EMPIRICAL_GOALIE_BASELINES = {
 }
 
 
-def fetch_and_build_goalie_ratings():
-    ratings = dict(EMPIRICAL_GOALIE_BASELINES)
+def _fetch_mp_season(year):
     headers = {"User-Agent": "Mozilla/5.0", "Accept": "text/csv,application/csv"}
-    os.makedirs(config.DATA_DIR, exist_ok=True)
-
     urls = [
-        ("2026", "https://moneypuck.com/moneypuck/playerData/seasonSummary/2026/regular/goalies.csv"),
-        ("2026", "http://moneypuck.com/moneypuck/playerData/seasonSummary/2026/regular/goalies.csv"),
-        ("2025", "https://moneypuck.com/moneypuck/playerData/seasonSummary/2025/regular/goalies.csv"),
-        ("2025", "http://moneypuck.com/moneypuck/playerData/seasonSummary/2025/regular/goalies.csv"),
+        f"https://moneypuck.com/moneypuck/playerData/seasonSummary/{year}/regular/goalies.csv",
+        f"http://moneypuck.com/moneypuck/playerData/seasonSummary/{year}/regular/goalies.csv",
     ]
-
-    synced_msg = "🟡 Empirical Baseline Seed (MoneyPuck live sync unavailable)"
-
-    for yr, url in urls:
+    for url in urls:
         try:
             resp = requests.get(url, headers=headers, timeout=25)
             if resp.status_code != 200 or len(resp.text) < 500:
@@ -117,7 +112,6 @@ def fetch_and_build_goalie_ratings():
             if not toi_col or not name_col:
                 continue
 
-            # MoneyPuck seasonSummary uses either GSAx directly OR xGoals minus goals
             gsax_col = next((c for c in df.columns if ("saved" in c and "expected" in c) or "gsax" in c), None)
             xg_col = next((c for c in df.columns if c in ["flurryadjustedxgoals", "xgoals", "xgoalsagainst"]), None)
             g_col = next((c for c in df.columns if c in ["goals", "goalsagainst"]), None)
@@ -133,29 +127,46 @@ def fetch_and_build_goalie_ratings():
                 continue
 
             df["icetime_mins"] = pd.to_numeric(df[toi_col], errors="coerce").fillna(0) / 60.0
-
-            live_count = 0
-            for _, r in df.iterrows():
-                name_clean = str(r[name_col]).strip().lower()
-                mins = r["icetime_mins"]
-                if mins < 60.0:
-                    continue
-
-                raw_rate = r["raw_gsax"] / (mins / 60.0)
-                reg_weight = min(1.0, mins / 300.0)
-                reg_rate = round(raw_rate * reg_weight, 3)
-                reg_rate = max(-0.65, min(0.65, reg_rate))
-
-                ratings[name_clean] = reg_rate
-                live_count += 1
-
-            if live_count > 0:
-                df[[name_col, "icetime_mins", "raw_gsax"]].to_csv(GOALIES_CACHE, index=False)
-                synced_msg = f"🟢 Live MoneyPuck Synced ({live_count} goalies from {yr} season)"
-                break
-
+            df["name_clean"] = df[name_col].astype(str).str.strip().str.lower()
+            return df[df["icetime_mins"] >= 60.0].copy()
         except Exception:
             continue
+    return None
+
+
+def fetch_and_build_goalie_ratings():
+    os.makedirs(config.DATA_DIR, exist_ok=True)
+    priors = dict(EMPIRICAL_GOALIE_BASELINES)
+
+    # 1. Pull 2025 full-season stats as the Bayesian prior (shrunk toward 0 for small samples)
+    df_2025 = _fetch_mp_season("2025")
+    if df_2025 is not None and not df_2025.empty:
+        for _, r in df_2025.iterrows():
+            mins = float(r["icetime_mins"])
+            raw_rate = float(r["raw_gsax"]) / (mins / 60.0)
+            shrunk = raw_rate * (mins / (mins + 1000.0))
+            priors[r["name_clean"]] = max(-MAX_GOALIE_GSAX, min(MAX_GOALIE_GSAX, round(shrunk, 3)))
+
+    ratings = dict(priors)
+    synced_msg = "🟡 Empirical Baseline Seed (MoneyPuck live sync unavailable)"
+
+    # 2. Pull 2026 live stats and Bayesian-blend with the 2025/empirical prior
+    df_2026 = _fetch_mp_season("2026")
+    if df_2026 is not None and not df_2026.empty:
+        live_count = 0
+        for _, r in df_2026.iterrows():
+            name = r["name_clean"]
+            mins = float(r["icetime_mins"])
+            raw_rate = float(r["raw_gsax"]) / (mins / 60.0)
+            prior_rate = priors.get(name, 0.00)
+
+            blended = ((mins * raw_rate) + (STABILIZATION_MINS * prior_rate)) / (mins + STABILIZATION_MINS)
+            ratings[name] = max(-MAX_GOALIE_GSAX, min(MAX_GOALIE_GSAX, round(blended, 3)))
+            live_count += 1
+
+        if live_count > 0:
+            df_2026[["name_clean", "icetime_mins", "raw_gsax"]].to_csv(GOALIES_CACHE, index=False)
+            synced_msg = f"🟢 Live MoneyPuck Synced ({live_count} goalies, Bayesian 2025+2026 blend)"
 
     try:
         with open(SOURCE_STATUS_PATH, "w", encoding="utf-8") as f:
