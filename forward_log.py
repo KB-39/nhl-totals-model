@@ -1,6 +1,7 @@
 # forward_log.py
 # 1) log_predictions(): saves each game's pregame prediction ONCE, on game day, before puck drop.
 # 2) score(): compares logged predictions to actual totals and writes reports/forward_scorecard.md.
+import csv
 import os
 import numpy as np
 import pandas as pd
@@ -9,18 +10,50 @@ import config
 from archive import append_csv
 
 LOG_PATH = os.path.join(config.DATA_DIR, "predictions_log.csv")
-LOG_FIELDS = [
+OLD_FIELDS = [
     "game_id", "game_date", "away_team", "home_team", "start_time_utc",
     "logged_at_utc", "fair_total", "over_55_pct", "under_55_pct",
     "over_65_pct", "under_65_pct",
+]
+LOG_FIELDS = OLD_FIELDS + [
     "fair_total_goalie", "over_55_goalie_pct", "under_55_goalie_pct",
-    "over_65_goalie_pct", "under_65_goalie_pct"
+    "over_65_goalie_pct", "under_65_goalie_pct",
 ]
 MAX_PROJECTION_AGE_HOURS = 4
 
 
+def _ensure_log_schema():
+    """Safely migrates an older 11-column log to the 16-column dual-model schema."""
+    if not os.path.exists(LOG_PATH):
+        return
+    with open(LOG_PATH, "r", encoding="utf-8") as f:
+        rows = list(csv.reader(f))
+    if not rows:
+        return
+    header = rows[0]
+    needs_rewrite = (header != LOG_FIELDS) or any(len(r) != len(LOG_FIELDS) for r in rows[1:])
+    if not needs_rewrite:
+        return
+
+    clean_rows = []
+    for r in rows[1:]:
+        if len(r) == len(OLD_FIELDS):
+            d = dict(zip(OLD_FIELDS, r))
+            for c in LOG_FIELDS[len(OLD_FIELDS):]:
+                d[c] = ""
+            clean_rows.append(d)
+        elif len(r) == len(LOG_FIELDS):
+            clean_rows.append(dict(zip(LOG_FIELDS, r)))
+
+    with open(LOG_PATH, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=LOG_FIELDS)
+        writer.writeheader()
+        writer.writerows(clean_rows)
+
+
 def log_predictions(now=None):
     try:
+        _ensure_log_schema()
         now = now or datetime.now(timezone.utc)
         today = (now - timedelta(hours=12)).strftime("%Y-%m-%d")
 
@@ -34,17 +67,10 @@ def log_predictions(now=None):
                 continue
             start = pd.to_datetime(r["start_time_utc"], utc=True, errors="coerce")
             if pd.isna(start) or now >= start:
-                continue  # already started (or unknown start): never log after puck drop
+                continue
             made_at = pd.to_datetime(r["projection_timestamp"], utc=True, errors="coerce")
             if pd.isna(made_at) or (now - made_at) > timedelta(hours=MAX_PROJECTION_AGE_HOURS):
-                continue  # stale projection file
-
-            # Capture both Pure xG and Active Goalie-Adjusted Math
-            g_fair = r.get("fair_total_goalie", r["fair_total"])
-            g_o55 = r.get("over_55_goalie_pct", r["over_55_pct"])
-            g_u55 = r.get("under_55_goalie_pct", r["under_55_pct"])
-            g_o65 = r.get("over_65_goalie_pct", r["over_65_pct"])
-            g_u65 = r.get("under_65_goalie_pct", r["under_65_pct"])
+                continue
 
             rows.append({
                 "game_id": r["game_id"],
@@ -58,11 +84,11 @@ def log_predictions(now=None):
                 "under_55_pct": r["under_55_pct"],
                 "over_65_pct": r["over_65_pct"],
                 "under_65_pct": r["under_65_pct"],
-                "fair_total_goalie": g_fair,
-                "over_55_goalie_pct": g_o55,
-                "under_55_goalie_pct": g_u55,
-                "over_65_goalie_pct": g_o65,
-                "under_65_goalie_pct": g_u65,
+                "fair_total_goalie": r.get("fair_total_goalie", r["fair_total"]),
+                "over_55_goalie_pct": r.get("over_55_goalie_pct", r["over_55_pct"]),
+                "under_55_goalie_pct": r.get("under_55_goalie_pct", r["under_55_pct"]),
+                "over_65_goalie_pct": r.get("over_65_goalie_pct", r["over_65_pct"]),
+                "under_65_goalie_pct": r.get("under_65_goalie_pct", r["under_65_pct"]),
             })
 
         os.makedirs(config.DATA_DIR, exist_ok=True)
@@ -76,8 +102,56 @@ def _rmse(x):
     return float(np.sqrt(np.mean(np.square(x))))
 
 
+def compute_signal_stats(df, o55_col="over_55_pct", u65_col="under_65_pct"):
+    """Computes W-L records for >55% and >60% thresholds and Needle Threaders."""
+    sub = df.dropna(subset=[o55_col, u65_col, "actual_total_goals"]).copy()
+    if sub.empty:
+        return {}
+
+    y = sub["actual_total_goals"].astype(float)
+    o55 = sub[o55_col].astype(float)
+    u65 = sub[u65_col].astype(float)
+
+    def wl(mask, won_mask):
+        m_df = sub[mask]
+        w = int(won_mask[mask].sum())
+        l = int(len(m_df) - w)
+        pct = round(w / len(m_df) * 100, 1) if len(m_df) > 0 else 0.0
+        return w, l, pct
+
+    o55_w, o55_l, o55_p = wl(o55 > 0.55, y > 5.5)
+    u65_w, u65_l, u65_p = wl(u65 > 0.55, y < 6.5)
+
+    tot_w = o55_w + u65_w
+    tot_l = o55_l + u65_l
+    tot_p = round(tot_w / (tot_w + tot_l) * 100, 1) if (tot_w + tot_l) > 0 else 0.0
+
+    o60_w, o60_l, o60_p = wl(o55 > 0.60, y > 5.5)
+    u60_w, u60_l, u60_p = wl(u65 > 0.60, y < 6.5)
+
+    nt_mask = (o55 > 0.55) & (u65 > 0.55)
+    nt_o_w = int(((y > 5.5) & nt_mask).sum())
+    nt_u_w = int(((y < 6.5) & nt_mask).sum())
+    nt_n = int(nt_mask.sum())
+    nt_w = nt_o_w + nt_u_w
+    nt_l = (nt_n * 2) - nt_w
+    nt_p = round(nt_w / (nt_w + nt_l) * 100, 1) if (nt_w + nt_l) > 0 else 0.0
+    nt_exact = int(((y == 6.0) & nt_mask).sum())
+
+    return {
+        "n_games": len(sub),
+        "o55": (o55_w, o55_l, o55_p),
+        "u65": (u65_w, u65_l, u65_p),
+        "combined": (tot_w, tot_l, tot_p),
+        "o60": (o60_w, o60_l, o60_p),
+        "u60": (u60_w, u60_l, u60_p),
+        "needle": (nt_w, nt_l, nt_p, nt_n, nt_exact),
+    }
+
+
 def score():
     try:
+        _ensure_log_schema()
         os.makedirs(config.REPORTS_DIR, exist_ok=True)
         out_path = os.path.join(config.REPORTS_DIR, "forward_scorecard.md")
 
@@ -98,20 +172,21 @@ def score():
         m = log.merge(
             hist[["gameId", "season", "actual_total_goals"]],
             left_on="game_id", right_on="gameId", how="inner",
-        )
-        
-        # Save graded predictions CSV
+        ).sort_values(["game_date", "start_time_utc"])
+
         if not m.empty:
             m.to_csv(os.path.join(config.DATA_DIR, "graded_predictions.csv"), index=False)
 
         n = len(m)
         pending = len(log) - n
 
-        lines = ["# Forward Scorecard", "",
-                 f"*Updated: {config.get_utc_timestamp()}*", "",
-                 f"- **Predictions logged:** {len(log)}",
-                 f"- **Scored (game finished and in dataset):** {n}",
-                 f"- **Pending:** {pending}", ""]
+        lines = [
+            "# Forward Scorecard", "",
+            f"*Updated: {config.get_utc_timestamp()}*", "",
+            f"- **Predictions logged:** {len(log)}",
+            f"- **Scored (finished):** {n}",
+            f"- **Pending:** {pending}", ""
+        ]
 
         if n == 0:
             lines.append("Nothing to score yet.")
@@ -119,23 +194,82 @@ def score():
                 f.write("\n".join(lines))
             return {"status": "YELLOW", "scored": 0, "error": ""}
 
+        # --- Signal Win-Loss Record ---
+        base_stats = compute_signal_stats(m, "over_55_pct", "under_65_pct")
+        if base_stats:
+            ow, ol, op = base_stats["o55"]
+            uw, ul, up = base_stats["u65"]
+            cw, cl, cp = base_stats["combined"]
+            o6w, o6l, o6p = base_stats["o60"]
+            u6w, u6l, u6p = base_stats["u60"]
+            nw, nl, npct, nn, nexact = base_stats["needle"]
+
+            lines += [
+                "## 🏆 Live Signal Win-Loss Record (Pure xG Baseline)",
+                f"- **COMBINED HIGH CONFIDENCE (>55%):** **{cw}-{cl} ({cp}%)**",
+                f"- **Over 5.5 (>55%):** {ow}-{ol} ({op}%)",
+                f"- **Under 6.5 (>55%):** {uw}-{ul} ({up}%)",
+                f"- **Extreme Over 5.5 (>60%):** {o6w}-{o6l} ({o6p}%)",
+                f"- **Extreme Under 6.5 (>60%):** {u6w}-{u6l} ({u6p}%)",
+                f"- **Needle Threaders (🎯 6-Goal Window):** {nw}-{nl} ({npct}%) across {nn} games ({nexact} exact 6-goal double hits)",
+                ""
+            ]
+
+        # Goalie-Adjusted A/B Track Record (on games since Goalie Layer went live)
+        if "over_55_goalie_pct" in m.columns and m["over_55_goalie_pct"].notna().sum() > 0:
+            g_df = m[m["over_55_goalie_pct"].notna()]
+            g_stats = compute_signal_stats(g_df, "over_55_goalie_pct", "under_65_goalie_pct")
+            b_sub = compute_signal_stats(g_df, "over_55_pct", "under_65_pct")
+            if g_stats and b_sub:
+                gw, gl, gp = g_stats["combined"]
+                bw, bl, bp = b_sub["combined"]
+                lines += [
+                    f"## 🥅 Goalie-Adjusted vs Pure xG (Live A/B Test — {g_stats['n_games']} Games)",
+                    f"- **Goalie-Adjusted (>55%):** **{gw}-{gl} ({gp}%)**",
+                    f"- **Pure xG Same Games (>55%):** {bw}-{bl} ({bp}%)",
+                    ""
+                ]
+
+        # Latest Completed Slate Recap
+        latest_date = str(m["game_date"].max())
+        recap_df = m[m["game_date"].astype(str) == latest_date]
+        if not recap_df.empty:
+            lines.append(f"## 📅 Latest Completed Slate ({latest_date})")
+            for _, r in recap_df.iterrows():
+                act = float(r["actual_total_goals"])
+                o55_val = float(r["over_55_goalie_pct"]) if pd.notna(r.get("over_55_goalie_pct")) else float(r["over_55_pct"])
+                u65_val = float(r["under_65_goalie_pct"]) if pd.notna(r.get("under_65_goalie_pct")) else float(r["under_65_pct"])
+                fair_val = float(r["fair_total_goalie"]) if pd.notna(r.get("fair_total_goalie")) else float(r["fair_total"])
+                sigs = []
+                if o55_val > 0.55:
+                    sigs.append(f"O5.5 ({round(o55_val*100,1)}%) {'✅' if act > 5.5 else '❌'}")
+                if u65_val > 0.55:
+                    sigs.append(f"U6.5 ({round(u65_val*100,1)}%) {'✅' if act < 6.5 else '❌'}")
+                sig_txt = " | ".join(sigs) if sigs else "No >55% signal"
+                lines.append(f"- **{r['away_team']} @ {r['home_team']}** | Fair: {fair_val:.2f} | Actual: **{int(act)}** | {sig_txt}")
+            lines.append("")
+
         y = m["actual_total_goals"].values.astype(float)
         pred = m["fair_total"].values.astype(float)
         base = m["season"].map(lambda s: season_mean.get(s - 1, np.nan)).values.astype(float)
 
         err = y - pred
-        lines += ["## Total goals accuracy (Pure xG Baseline)",
-                  f"- **MAE:** {np.mean(np.abs(err)):.4f}",
-                  f"- **RMSE (model):** {_rmse(err):.4f}",
-                  f"- **Bias (mean predicted minus actual):** {np.mean(pred - y):+.4f}"]
+        lines += [
+            "## 📊 Total Goals Accuracy (Pure xG Baseline)",
+            f"- **MAE:** {np.mean(np.abs(err)):.4f}",
+            f"- **RMSE (model):** {_rmse(err):.4f}",
+            f"- **Bias (mean predicted minus actual):** {np.mean(pred - y):+.4f}",
+        ]
 
         ok = ~np.isnan(base)
         if ok.sum() > 0:
             base_rmse = _rmse(y[ok] - base[ok])
             mod_rmse = _rmse(y[ok] - pred[ok])
             imp = (base_rmse - mod_rmse) / base_rmse * 100.0
-            lines += [f"- **RMSE (prior-season average baseline):** {base_rmse:.4f}",
-                      f"- **RMSE improvement vs baseline:** {imp:+.2f}%"]
+            lines += [
+                f"- **RMSE (prior-season average baseline):** {base_rmse:.4f}",
+                f"- **RMSE improvement vs baseline:** {imp:+.2f}%",
+            ]
             if ok.sum() >= 30:
                 rng = np.random.default_rng(42)
                 yy, pp, bb = y[ok], pred[ok], base[ok]
@@ -150,17 +284,7 @@ def score():
         if n >= 10 and np.std(pred) > 0:
             lines.append(f"- **Correlation (predicted vs actual):** {np.corrcoef(pred, y)[0, 1]:.4f}")
 
-        # If Goalie Adjusted predictions are present, show their accuracy too!
-        if "fair_total_goalie" in m.columns and m["fair_total_goalie"].notna().sum() >= 10:
-            pred_g = m["fair_total_goalie"].dropna().values.astype(float)
-            y_g = m.loc[m["fair_total_goalie"].notna(), "actual_total_goals"].values.astype(float)
-            err_g = y_g - pred_g
-            lines += ["", "## Total goals accuracy (Goalie-Adjusted Layer)",
-                      f"- **MAE (Goalie Adjusted):** {np.mean(np.abs(err_g)):.4f}",
-                      f"- **RMSE (Goalie Adjusted):** {_rmse(err_g):.4f}",
-                      f"- **Bias (Goalie Adjusted):** {np.mean(pred_g - y_g):+.4f}"]
-
-        lines += ["", "## Over/Under probability quality (Brier, lower is better)"]
+        lines += ["", "## Over/Under Probability Quality (Brier, lower is better)"]
         for label, col, thresh, rate in [("5.5", "over_55_pct", 5.5, season_over55),
                                          ("6.5", "over_65_pct", 6.5, season_over65)]:
             p = m[col].values.astype(float)
