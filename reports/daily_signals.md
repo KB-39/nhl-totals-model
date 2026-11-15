@@ -1,5 +1,5 @@
 # Daily Statistical Signals: 2026-11-14
-*Generated at: 2026-11-15T01:59:28.831077+00:00*
+*Generated at: 2026-11-15T09:37:31.065769+00:00*
 
 *Dual-Engine Active: Tracking Pure xG Baseline and Active Goalie-Adjusted Delta.*
 
