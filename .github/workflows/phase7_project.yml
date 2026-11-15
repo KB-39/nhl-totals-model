@@ -41,7 +41,7 @@ jobs:
           open('reports/projections.md', 'w').write(report)
           "
           
-      # 3. Build Goalie Breakdown & Trap Sentry
+      # 3. Build Goalie Breakdown, Trap Sentry & README Dashboard
       - name: Generate Clean Signals Report
         run: python -c "import signals; print(signals.generate_signals_report())"
         
@@ -49,12 +49,12 @@ jobs:
       - name: Log pregame predictions
         run: python -c "import forward_log; print(forward_log.log_predictions())"
         
-      # 5. Commit Fresh Data & Reports
+      # 5. Commit Fresh Data, Reports & Front-Page README
       - name: Commit and Push
         run: |
           git config user.name "github-actions"
           git config user.email "bot@github.com"
-          git add data/ reports/
-          git diff --quiet && git diff --staged --quiet || git commit -m "Auto-update Live Goalies & Projections"
+          git add data/ reports/ README.md
+          git diff --quiet && git diff --staged --quiet || git commit -m "Auto-update Live Goalies, Projections & Dashboard"
           git pull --rebase origin main
           git push
