@@ -149,6 +149,66 @@ def compute_signal_stats(df, o55_col="over_55_pct", u65_col="under_65_pct"):
     }
 
 
+def compute_tier_breakdown(df, o55_col="over_55_pct", u65_col="under_65_pct"):
+    """Breaks down W-L record and Win % vs Expected % by signal strength tier."""
+    sub = df.dropna(subset=[o55_col, u65_col, "actual_total_goals"]).copy()
+    if sub.empty:
+        return []
+
+    sigs = []
+    for _, r in sub.iterrows():
+        y = float(r["actual_total_goals"])
+        o55 = float(r[o55_col])
+        u65 = float(r[u65_col])
+        if o55 > 0.55:
+            sigs.append((o55, 1 if y > 5.5 else 0))
+        if u65 > 0.55:
+            sigs.append((u65, 1 if y < 6.5 else 0))
+
+    if not sigs:
+        return []
+
+    tiers = [
+        ("🔥🔥 Tier 1 (60.0%+)", 0.60, 1.01, True),
+        ("⚡ Tier 2 (57.5%–59.9%)", 0.575, 0.60, True),
+        ("✅ Tier 3 (55.0%–57.4%)", 0.55, 0.575, False),
+    ]
+    out = []
+    for label, lo, hi, inclusive_lo in tiers:
+        if inclusive_lo:
+            bucket = [s for s in sigs if lo <= s[0] < hi]
+        else:
+            bucket = [s for s in sigs if lo < s[0] < hi]
+        n = len(bucket)
+        if n > 0:
+            w = sum(s[1] for s in bucket)
+            l = n - w
+            win_pct = round(w / n * 100, 1)
+            exp_pct = round(sum(s[0] for s in bucket) / n * 100, 1)
+        else:
+            w, l, win_pct, exp_pct = 0, 0, 0.0, 0.0
+        out.append({
+            "label": label, "w": w, "l": l,
+            "win_pct": win_pct, "exp_pct": exp_pct, "n": n
+        })
+    return out
+
+
+def compute_rolling_stats(df, days=7, o55_col="over_55_pct", u65_col="under_65_pct"):
+    """Computes W-L record over the most recent N days in the graded log."""
+    if df.empty or "game_date" not in df.columns:
+        return None
+    sub = df.copy()
+    sub["dt"] = pd.to_datetime(sub["game_date"], errors="coerce")
+    sub = sub.dropna(subset=["dt"])
+    if sub.empty:
+        return None
+    cutoff = sub["dt"].max() - timedelta(days=days - 1)
+    recent = sub[sub["dt"] >= cutoff]
+    stats = compute_signal_stats(recent, o55_col, u65_col)
+    return stats if stats else None
+
+
 def score():
     try:
         _ensure_log_schema()
@@ -196,6 +256,7 @@ def score():
 
         # --- Signal Win-Loss Record ---
         base_stats = compute_signal_stats(m, "over_55_pct", "under_65_pct")
+        recent_7d = compute_rolling_stats(m, days=7)
         if base_stats:
             ow, ol, op = base_stats["o55"]
             uw, ul, up = base_stats["u65"]
@@ -207,15 +268,28 @@ def score():
             lines += [
                 "## 🏆 Live Signal Win-Loss Record (Pure xG Baseline)",
                 f"- **COMBINED HIGH CONFIDENCE (>55%):** **{cw}-{cl} ({cp}%)**",
-                f"- **Over 5.5 (>55%):** {ow}-{ol} ({op}%)",
-                f"- **Under 6.5 (>55%):** {uw}-{ul} ({up}%)",
-                f"- **Extreme Over 5.5 (>60%):** {o6w}-{o6l} ({o6p}%)",
-                f"- **Extreme Under 6.5 (>60%):** {u6w}-{u6l} ({u6p}%)",
+                f"- **Over 5.5 (>55%):** {ow}-{ol} ({op}%) | **Under 6.5 (>55%):** {uw}-{ul} ({up}%)",
+                f"- **Extreme (>60%):** Over 5.5: {o6w}-{o6l} ({o6p}%) | Under 6.5: {u6w}-{u6l} ({u6p}%)",
                 f"- **Needle Threaders (🎯 6-Goal Window):** {nw}-{nl} ({npct}%) across {nn} games ({nexact} exact 6-goal double hits)",
-                ""
             ]
+            if recent_7d and recent_7d.get("combined"):
+                rw, rl, rp = recent_7d["combined"]
+                lines.append(f"- **Last 7 Days Momentum (>55%):** **{rw}-{rl} ({rp}%)**")
+            lines.append("")
 
-        # Goalie-Adjusted A/B Track Record (on games since Goalie Layer went live)
+        # --- Signal Strength Tier Tracking ---
+        tiers = compute_tier_breakdown(m, "over_55_pct", "under_65_pct")
+        if tiers:
+            lines += [
+                "## 📶 Signal Strength Tracking (Are Higher Percentages Winning More?)",
+                "| Signal Tier | Record | Actual Win % | Expected % |",
+                "|:---|:---:|:---:|:---:|",
+            ]
+            for t in tiers:
+                lines.append(f"| {t['label']} | {t['w']}-{t['l']} | **{t['win_pct']}%** | {t['exp_pct']}% |")
+            lines.append("")
+
+        # Goalie-Adjusted A/B Track Record
         if "over_55_goalie_pct" in m.columns and m["over_55_goalie_pct"].notna().sum() > 0:
             g_df = m[m["over_55_goalie_pct"].notna()]
             g_stats = compute_signal_stats(g_df, "over_55_goalie_pct", "under_65_goalie_pct")
