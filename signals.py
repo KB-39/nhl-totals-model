@@ -3,7 +3,13 @@ import pandas as pd
 import os
 import config
 from datetime import datetime, timezone, timedelta
-from forward_log import compute_signal_stats, compute_tier_breakdown, compute_rolling_stats
+from forward_log import (
+    compute_signal_stats,
+    compute_tier_breakdown,
+    compute_rolling_stats,
+    compute_streak_and_last_n,
+    compute_trap_stats,
+)
 
 try:
     from zoneinfo import ZoneInfo
@@ -28,6 +34,16 @@ def _tier_badge(prob):
     return "✅"
 
 
+def _compact_score(exp_str):
+    try:
+        parts = str(exp_str).split(" - ")
+        a_val = float(parts[0].strip().split()[-1])
+        h_val = float(parts[1].strip().split()[-1])
+        return f"{a_val:.1f}–{h_val:.1f}"
+    except Exception:
+        return "-"
+
+
 def _format_goalie_cell(goalie_str, gsax):
     s = str(goalie_str)
     if "(" in s:
@@ -46,11 +62,11 @@ def _format_goalie_cell(goalie_str, gsax):
     return f"{dot} {name} ({gsax:+.2f})"
 
 
-def _get_b2b_teams(today_str):
-    """Finds teams that played yesterday from schedule.csv or historical_games.csv."""
+def _get_b2b_teams(target_date_str):
+    """Finds teams that played the day before target_date_str."""
     b2b = set()
     try:
-        yesterday = (datetime.strptime(today_str, "%Y-%m-%d") - timedelta(days=1)).strftime("%Y-%m-%d")
+        yesterday = (datetime.strptime(target_date_str, "%Y-%m-%d") - timedelta(days=1)).strftime("%Y-%m-%d")
         sched_path = os.path.join(config.DATA_DIR, "schedule.csv")
         if os.path.exists(sched_path):
             sched = pd.read_csv(sched_path)
@@ -84,18 +100,37 @@ def _build_record_summary_lines():
         ]
 
         r7 = compute_rolling_stats(m, days=7)
+        streak_info = compute_streak_and_last_n(m, n=10)
+        momentum_parts = []
         if r7 and r7.get("combined"):
             rw, rl, rp = r7["combined"]
-            lines.append(f"- **Last 7 Days (>55%):** **{rw}-{rl} ({rp}%)**")
+            momentum_parts.append(f"**Last 7 Days:** {rw}-{rl} ({rp}%)")
+        if streak_info:
+            lnw, lnl, lnp, lnn = streak_info["last_n"]
+            momentum_parts.append(f"**Last {lnn}:** {lnw}-{lnl} ({lnp}%)")
+            momentum_parts.append(f"**Streak:** {streak_info['streak']}")
+        if momentum_parts:
+            lines.append("- " + " | ".join(momentum_parts))
 
         if "over_55_goalie_pct" in m.columns and m["over_55_goalie_pct"].notna().sum() > 0:
             g_df = m[m["over_55_goalie_pct"].notna()]
             gs = compute_signal_stats(g_df, "over_55_goalie_pct", "under_65_goalie_pct")
             if gs:
                 gw, gl, gp = gs["combined"]
-                lines.append(f"- **Goalie-Adjusted Live ({gs['n_games']} games):** **{gw}-{gl} ({gp}%)**")
+                trap_txt = ""
+                ts = compute_trap_stats(g_df)
+                if ts:
+                    ots, ott = ts["over_traps"]
+                    bwon, btot = ts["boosts"]
+                    t_parts = []
+                    if ott > 0:
+                        t_parts.append(f"Traps Defused: {ots}/{ott}")
+                    if btot > 0:
+                        t_parts.append(f"Boosts Won: {bwon}/{btot}")
+                    if t_parts:
+                        trap_txt = " *(" + " | ".join(t_parts) + ")*"
+                lines.append(f"- **Goalie-Adjusted Live ({gs['n_games']} games):** **{gw}-{gl} ({gp}%)**{trap_txt}")
 
-        # Signal Strength Tier Table
         tiers = compute_tier_breakdown(m, "over_55_pct", "under_65_pct")
         if tiers:
             lines += [
@@ -106,7 +141,6 @@ def _build_record_summary_lines():
             for t in tiers:
                 lines.append(f"| {t['label']} | {t['w']}-{t['l']} | **{t['win_pct']}%** | {t['exp_pct']}% |")
 
-        # Collapsible Latest Slate Breakdown
         latest_date = str(m["game_date"].max())
         recap = m[m["game_date"].astype(str) == latest_date]
         if not recap.empty:
@@ -145,30 +179,82 @@ def _build_record_summary_lines():
         return []
 
 
+def _build_tomorrow_lookahead(df_all, tomorrow_str):
+    """Builds a collapsed tap-to-expand preview of tomorrow's early slate."""
+    df_tom = df_all[df_all["date"] == tomorrow_str].copy()
+    if df_tom.empty:
+        return []
+
+    b2b_tom = _get_b2b_teams(tomorrow_str)
+    lines = [
+        "",
+        "<details>",
+        f"<summary>🔮 Tomorrow's Early Lookahead ({tomorrow_str} — {len(df_tom)} Games) — Tap to expand</summary>",
+        "",
+        "*Early pure xG baseline (before tomorrow's goalie news):*",
+        "",
+    ]
+
+    leans = []
+    neutral = []
+    for _, r in df_tom.iterrows():
+        o55 = float(r["over_55_pct"])
+        u65 = float(r["under_65_pct"])
+        b2b_tags = []
+        if str(r["away"]) in b2b_tom:
+            b2b_tags.append(f"{r['away']} B2B")
+        if str(r["home"]) in b2b_tom:
+            b2b_tags.append(f"{r['home']} B2B")
+        b2b_str = f" *(🔋 {', '.join(b2b_tags)})*" if b2b_tags else ""
+        exp_sc = r.get("expected_score", "")
+        sc_str = f" | Proj: {exp_sc}" if exp_sc else ""
+
+        if o55 > 0.55 or u65 > 0.55:
+            if o55 >= u65:
+                leans.append((o55, f"- {_tier_badge(o55)} *Over 5.5:* **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Base: {r['fair_total']} (**{round(o55*100,1)}%**){sc_str}{b2b_str}"))
+            else:
+                leans.append((u65, f"- {_tier_badge(u65)} *Under 6.5:* **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Base: {r['fair_total']} (**{round(u65*100,1)}%**){sc_str}{b2b_str}"))
+        else:
+            neutral.append(f"{r['away']} @ {r['home']} ({r['fair_total']})")
+
+    leans.sort(key=lambda x: x[0], reverse=True)
+    for _, txt in leans:
+        lines.append(txt)
+    if neutral:
+        lines.append(f"- *Coin-flips (50–55%):* {', '.join(neutral)}")
+
+    lines += ["", "</details>"]
+    return lines
+
+
 def generate_signals_report():
     try:
         proj_path = os.path.join(config.DATA_DIR, "projections.csv")
         if not os.path.exists(proj_path):
             return {"status": "YELLOW", "error": "No projections.csv found."}
 
-        df = pd.read_csv(proj_path, dtype={"game_id": str})
-        if df.empty:
+        df_all = pd.read_csv(proj_path, dtype={"game_id": str})
+        if df_all.empty:
             return {"status": "YELLOW", "error": "projections.csv is empty."}
 
         sched_path = os.path.join(config.DATA_DIR, "schedule.csv")
         if os.path.exists(sched_path):
             sched = pd.read_csv(sched_path, dtype={"game_id": str})
-            df = df.merge(sched[["game_id", "start_time_utc"]].drop_duplicates("game_id"), on="game_id", how="left")
-            df["puck_drop_ct"] = df["start_time_utc"].apply(_format_ct_time)
+            df_all = df_all.merge(
+                sched[["game_id", "start_time_utc"]].drop_duplicates("game_id"),
+                on="game_id", how="left"
+            )
+            df_all["puck_drop_ct"] = df_all["start_time_utc"].apply(_format_ct_time)
         else:
-            df["puck_drop_ct"] = "TBD"
+            df_all["puck_drop_ct"] = "TBD"
 
         us_now = datetime.now(timezone.utc) - timedelta(hours=12)
         today = us_now.strftime("%Y-%m-%d")
+        tomorrow = (us_now + timedelta(days=1)).strftime("%Y-%m-%d")
         now_ct = datetime.now(timezone.utc).astimezone(CT_TZ).strftime("%b %d, %I:%M %p").lstrip("0") + " CT"
 
         b2b_teams = _get_b2b_teams(today)
-        df = df[df["date"] == today].copy()
+        df = df_all[df_all["date"] == today].copy()
 
         source_path = os.path.join(config.DATA_DIR, "goalie_source.txt")
         goalie_source_msg = "🟡 Empirical Baseline Seed"
@@ -177,13 +263,14 @@ def generate_signals_report():
                 goalie_source_msg = sf.read().strip()
 
         record_lines = _build_record_summary_lines()
+        tomorrow_lines = _build_tomorrow_lookahead(df_all, tomorrow)
 
         if df.empty:
             report_lines = [
                 f"# 🏒 NHL Totals Dashboard ({today})",
                 f"*Updated: {now_ct} | Goalie Feed: {goalie_source_msg}*",
                 "",
-            ] + record_lines + [f"*No games scheduled for {today}.*", ""]
+            ] + record_lines + [f"*No games scheduled for {today}.*", ""] + tomorrow_lines
             report = "\n".join(report_lines)
         else:
             def is_fully_confirmed(r):
@@ -262,19 +349,21 @@ def generate_signals_report():
                         prob = float(r["active_o55"])
                         badge = _tier_badge(prob)
                         nt = " 🎯 *(6-Goal Window)*" if r["game_id"] in needle_ids else ""
-                        report.append(f"- {badge} **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Total: **{r['active_fair']}** | Over 5.5: **{round(prob*100, 1)}%**{nt}{r['b2b_tag']}")
+                        sc = f" *(Proj: {r['expected_score']})*" if pd.notna(r.get("expected_score")) else ""
+                        report.append(f"- {badge} **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Total: **{r['active_fair']}** | Over 5.5: **{round(prob*100, 1)}%**{nt}{sc}{r['b2b_tag']}")
                 if not c_u65.empty:
                     report.append("### 📉 Verified Under 6.5")
                     for _, r in c_u65.iterrows():
                         prob = float(r["active_u65"])
                         badge = _tier_badge(prob)
                         nt = " 🎯 *(6-Goal Window)*" if r["game_id"] in needle_ids else ""
-                        report.append(f"- {badge} **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Total: **{r['active_fair']}** | Under 6.5: **{round(prob*100, 1)}%**{nt}{r['b2b_tag']}")
+                        sc = f" *(Proj: {r['expected_score']})*" if pd.notna(r.get("expected_score")) else ""
+                        report.append(f"- {badge} **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Total: **{r['active_fair']}** | Under 6.5: **{round(prob*100, 1)}%**{nt}{sc}{r['b2b_tag']}")
 
             # --- 3. MOBILE GOALIE MATCHUP & IMPACT TABLE ---
             report.append("\n## 🥅 GOALIE MATCHUP & IMPACT BREAKDOWN")
-            report.append("| Time | Matchup | Away Goalie | Home Goalie | Impact | Total | Status |")
-            report.append("|:---|:---|:---|:---|:---:|:---:|:---:|")
+            report.append("| Time | Matchup | Away Goalie | Home Goalie | Impact | Total | Score | Status |")
+            report.append("|:---|:---|:---|:---|:---:|:---:|:---:|:---:|")
 
             for _, r in df.iterrows():
                 a_gsax = float(r.get("away_gsax", 0.0))
@@ -285,6 +374,7 @@ def generate_signals_report():
 
                 a_str = _format_goalie_cell(r["away_goalie"], a_gsax)
                 h_str = _format_goalie_cell(r["home_goalie"], h_gsax)
+                sc_compact = _compact_score(r.get("expected_score", ""))
 
                 if net_delta >= 0.20:
                     delta_str = f"🧊 {-net_delta:+.2f}"
@@ -298,7 +388,7 @@ def generate_signals_report():
                 status_icon = "🔒" if r["both_confirmed"] else "⏳"
                 match_label = f"**{r['away']} @ {r['home']}**" + (" 🔋" if r["b2b_tag"] else "")
 
-                report.append(f"| {r['puck_drop_ct']} | {match_label} | {a_str} | {h_str} | {delta_str} | {xg_fair} $\\rightarrow$ **{g_fair}** | {status_icon} |")
+                report.append(f"| {r['puck_drop_ct']} | {match_label} | {a_str} | {h_str} | {delta_str} | {xg_fair} $\\rightarrow$ **{g_fair}** | {sc_compact} | {status_icon} |")
 
             # --- 4. PRELIMINARY SIGNALS (PENDING CONFIRMATION) ---
             unconf_df = df[~df["both_confirmed"]].copy()
@@ -310,13 +400,16 @@ def generate_signals_report():
                 for _, r in p_o55.iterrows():
                     prob = float(r["over_55_pct"])
                     badge = _tier_badge(prob)
-                    report.append(f"- {badge} *Over 5.5:* **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Base: {r['fair_total']} (**{round(prob*100, 1)}%**) | {_format_goalie_cell(r['away_goalie'], float(r.get('away_gsax', 0)))} vs {_format_goalie_cell(r['home_goalie'], float(r.get('home_gsax', 0)))}{r['b2b_tag']}")
+                    sc = f" | Proj: {r['expected_score']}" if pd.notna(r.get("expected_score")) else ""
+                    report.append(f"- {badge} *Over 5.5:* **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Base: {r['fair_total']} (**{round(prob*100, 1)}%**){sc} | {_format_goalie_cell(r['away_goalie'], float(r.get('away_gsax', 0)))} vs {_format_goalie_cell(r['home_goalie'], float(r.get('home_gsax', 0)))}{r['b2b_tag']}")
                 for _, r in p_u65.iterrows():
                     prob = float(r["under_65_pct"])
                     badge = _tier_badge(prob)
-                    report.append(f"- {badge} *Under 6.5:* **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Base: {r['fair_total']} (**{round(prob*100, 1)}%**) | {_format_goalie_cell(r['away_goalie'], float(r.get('away_gsax', 0)))} vs {_format_goalie_cell(r['home_goalie'], float(r.get('home_gsax', 0)))}{r['b2b_tag']}")
+                    sc = f" | Proj: {r['expected_score']}" if pd.notna(r.get("expected_score")) else ""
+                    report.append(f"- {badge} *Under 6.5:* **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Base: {r['fair_total']} (**{round(prob*100, 1)}%**){sc} | {_format_goalie_cell(r['away_goalie'], float(r.get('away_gsax', 0)))} vs {_format_goalie_cell(r['home_goalie'], float(r.get('home_gsax', 0)))}{r['b2b_tag']}")
 
-            # --- 5. COMPACT MOBILE LEGEND ---
+            # --- 5. TOMORROW'S LOOKAHEAD + LEGEND ---
+            report.extend(tomorrow_lines)
             report += [
                 "",
                 "---",
