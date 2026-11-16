@@ -1,10 +1,27 @@
-# 🏒 NHL Totals Signals: 2026-11-15
-*Updated: Nov 16, 03:54 AM CT | Goalie Feed: 🟢 Live MoneyPuck Synced (73 goalies, Bayesian 2025+2026 blend)*
+# 🏒 NHL Totals Signals: 2026-11-16
+*Updated: Nov 16, 12:29 PM CT | Goalie Feed: 🟢 Live MoneyPuck Synced (73 goalies, Bayesian 2025+2026 blend)*
 
-## 🏆 Live Forward Record (95 Graded Games)
-- **Combined High Confidence (>55%):** **77-56 (57.9%)**
-- **Over 5.5 (>55%):** 47-35 (57.3%) | **Under 6.5 (>55%):** 30-21 (58.8%)
-- **Latest Graded Slate (2026-11-14):** **12-8 (60.0%)** *(see [Forward Scorecard](reports/forward_scorecard.md) for game-by-game)*
+## 🏆 Live Forward Record (100 Graded Games)
+- **All-Time (>55%):** **81-57 (58.7%)** *(Over 5.5: 50-35 58.8% | Under 6.5: 31-22 58.5%)*
+- **Last 7 Days (>55%):** **36-29 (55.4%)**
+- **Goalie-Adjusted Live (5 games):** **5-1 (83.3%)**
+
+| Signal Strength Tier | Record | Win % | Expected % |
+|:---|:---:|:---:|:---:|
+| 🔥🔥 Tier 1 (60.0%+) | 21-12 | **63.6%** | 61.3% |
+| ⚡ Tier 2 (57.5%–59.9%) | 23-23 | **50.0%** | 58.8% |
+| ✅ Tier 3 (55.0%–57.4%) | 37-22 | **62.7%** | 56.3% |
+
+<details>
+<summary>📅 Latest Slate (2026-11-15): <strong>5-1 (83.3%)</strong> — Tap to expand games</summary>
+
+- **EDM @ PHI** | Fair: 6.06 | Final: **7** | O5.5 (55.3%) ✅ | U6.5 (58.2%) ❌
+- **FLA @ DAL** | Fair: 5.99 | Final: **3** | U6.5 (59.4%) ✅
+- **CGY @ ANA** | Fair: 6.35 | Final: **7** | O5.5 (60.1%) ✅
+- **VAN @ VGK** | Fair: 6.45 | Final: **9** | O5.5 (61.7%) ✅
+- **NSH @ SJS** | Fair: 6.40 | Final: **6** | O5.5 (60.9%) ✅
+
+</details>
 
 ---
 
@@ -12,22 +29,17 @@
 *No extreme goalie traps detected among confirmed starters.*
 
 ## 🔒 VERIFIED SIGNALS (Sorted Highest % First)
-### 📈 Verified Over 5.5
-- **VAN @ VGK** (8:00 PM CT) | Total: **6.63** | Over 5.5: **64.6%**
-- **NSH @ SJS** (8:00 PM CT) | Total: **6.06** | Over 5.5: **55.3%** 🎯 *(6-Goal Window)*
-### 📉 Verified Under 6.5
-- **EDM @ PHI** (6:30 PM CT) | Total: **5.84** | Under 6.5: **62.0%**
-- **NSH @ SJS** (8:00 PM CT) | Total: **6.06** | Under 6.5: **58.2%** 🎯 *(6-Goal Window)*
+*No games currently have both starters confirmed. Check back closer to puck drop.*
 
 ## 🥅 GOALIE MATCHUP & IMPACT BREAKDOWN
-| Time | Matchup | Away Goalie (GSAx) | Home Goalie (GSAx) | Net Impact | Base $\rightarrow$ Active | Status |
+| Time | Matchup | Away Goalie | Home Goalie | Impact | Total | Status |
 |:---|:---|:---|:---|:---:|:---:|:---:|
-| 6:30 PM CT | **EDM @ PHI** | Tristan Jarry (CONFIRMED) (+0.04) | Dan Vladar (CONFIRMED) (+0.03) | -0.07 | 5.91 $\rightarrow$ **5.84** | 🔒 VERIFIED |
-| 7:00 PM CT | **FLA @ DAL** | Akira Schmid (CONFIRMED) (-0.02) | Casey DeSmith (UNKNOWN) (+0.00) | +0.02 | 5.99 $\rightarrow$ **6.01** | ⏳ PENDING |
-| 7:00 PM CT | **CGY @ ANA** | Devin Cooley (CONFIRMED) (+0.30) | Ville Husso (UNKNOWN) (+0.00) | -0.30 | 6.35 $\rightarrow$ **6.05** | ⏳ PENDING |
-| 8:00 PM CT | **VAN @ VGK** | Leevi Merilainen (CONFIRMED) (-0.12) | Carter Hart (CONFIRMED) (-0.06) | +0.18 | 6.45 $\rightarrow$ **6.63** | 🔒 VERIFIED |
-| 8:00 PM CT | **NSH @ SJS** | Juuse Saros (CONFIRMED) (+0.20) | Alex Nedeljkovic (CONFIRMED) (+0.14) | -0.34 | 6.4 $\rightarrow$ **6.06** | 🔒 VERIFIED |
+| 6:30 PM CT | **MTL @ NYR** | ⚪ Jacob Fowler (+0.00) | ⚪ Dylan Garand (+0.00) | ➖ 0.00 | 6.47 $\rightarrow$ **6.47** | ⏳ |
+| 8:30 PM CT | **VAN @ UTA** 🔋 | ⚪ Leevi Merilainen (+0.00) | ⚪ Karel Vejmelka (+0.00) | ➖ 0.00 | 6.35 $\rightarrow$ **6.35** | ⏳ |
 
 ## ⏳ PRELIMINARY SIGNALS (Pending Goalie Confirmation)
-- 📈 *Over 5.5:* **CGY @ ANA** (7:00 PM CT) | Base: 6.35 (**60.1%**) | Devin Cooley (CONFIRMED) vs Ville Husso (UNKNOWN)
-- 📉 *Under 6.5:* **FLA @ DAL** (7:00 PM CT) | Base: 5.99 (**59.4%**) | Akira Schmid (CONFIRMED) vs Casey DeSmith (UNKNOWN)
+- 🔥🔥 *Over 5.5:* **MTL @ NYR** (6:30 PM CT) | Base: 6.47 (**62.1%**) | ⚪ Jacob Fowler (+0.00) vs ⚪ Dylan Garand (+0.00)
+- 🔥🔥 *Over 5.5:* **VAN @ UTA** (8:30 PM CT) | Base: 6.35 (**60.1%**) | ⚪ Leevi Merilainen (+0.00) vs ⚪ Karel Vejmelka (+0.00) *(🔋 VAN B2B)*
+
+---
+*Legend: 🔥🔥 60.0%+ | ⚡ 57.5–59.9% | ✅ 55.0–57.4% | 🎯 6-Goal Window | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🧊 Goalie Suppression | 🔥 Goalie Boost | 🔋 Back-to-Back*
