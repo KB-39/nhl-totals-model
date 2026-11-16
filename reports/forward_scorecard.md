@@ -1,10 +1,10 @@
 # Forward Scorecard
 
-*Updated: 2026-11-16T18:29:09.045507+00:00*
+*Updated: 2026-11-16T20:09:39.624752+00:00*
 
-- **Predictions logged:** 100
+- **Predictions logged:** 102
 - **Scored (finished):** 100
-- **Pending:** 0
+- **Pending:** 2
 
 ## 🏆 Live Signal Win-Loss Record (Pure xG Baseline)
 - **COMBINED HIGH CONFIDENCE (>55%):** **81-57 (58.7%)**
