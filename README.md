@@ -26,20 +26,24 @@
 ---
 
 ## 🚨 GOALIE TRAP & IMPACT ALERTS
-*No extreme goalie traps detected among confirmed starters.*
+- 🛑 **CONFIRMED OVER TRAP: MTL @ NYR** (6:30 PM CT)
+  - *Base xG liked Over 5.5 (61.9%)*, but confirmed goalies provide **-0.47 goal suppression**.
+  - Active Total drops from **6.46** $\rightarrow$ **5.99** *(Over 5.5 drops to 54.1%)*.
+- 🔥 **CONFIRMED GREEN LIGHT OVER: VAN @ UTA** (8:30 PM CT) *(🔋 VAN B2B)*
+  - High chance-creation boosted by backup netminders (**+0.33 goals**).
+  - Active Total: **6.7** | Over 5.5: **65.6%**
 
 ## 🔒 VERIFIED SIGNALS (Sorted Highest % First)
-*No games currently have both starters confirmed. Check back closer to puck drop.*
+### 📈 Verified Over 5.5
+- 🔥🔥 **VAN @ UTA** (8:30 PM CT) | Total: **6.7** | Over 5.5: **65.6%** *(🔋 VAN B2B)*
+### 📉 Verified Under 6.5
+- ⚡ **MTL @ NYR** (6:30 PM CT) | Total: **5.99** | Under 6.5: **59.4%**
 
 ## 🥅 GOALIE MATCHUP & IMPACT BREAKDOWN
 | Time | Matchup | Away Goalie | Home Goalie | Impact | Total | Status |
 |:---|:---|:---|:---|:---:|:---:|:---:|
-| 6:30 PM CT | **MTL @ NYR** | ⚪ Jacob Fowler (+0.00) | ⚪ Dylan Garand (+0.00) | ➖ 0.00 | 6.47 $\rightarrow$ **6.47** | ⏳ |
-| 8:30 PM CT | **VAN @ UTA** 🔋 | ⚪ Leevi Merilainen (+0.00) | ⚪ Karel Vejmelka (+0.00) | ➖ 0.00 | 6.35 $\rightarrow$ **6.35** | ⏳ |
-
-## ⏳ PRELIMINARY SIGNALS (Pending Goalie Confirmation)
-- 🔥🔥 *Over 5.5:* **MTL @ NYR** (6:30 PM CT) | Base: 6.47 (**62.1%**) | ⚪ Jacob Fowler (+0.00) vs ⚪ Dylan Garand (+0.00)
-- 🔥🔥 *Over 5.5:* **VAN @ UTA** (8:30 PM CT) | Base: 6.35 (**60.1%**) | ⚪ Leevi Merilainen (+0.00) vs ⚪ Karel Vejmelka (+0.00) *(🔋 VAN B2B)*
+| 6:30 PM CT | **MTL @ NYR** | 🟢 Jacob Fowler (+0.45) | 🟢 Joonas Korpisalo (+0.02) | 🧊 -0.47 | 6.46 $\rightarrow$ **5.99** | 🔒 |
+| 8:30 PM CT | **VAN @ UTA** 🔋 | 🟡 Nikita Tolopilo (-0.21) | 🟡 Karel Vejmelka (-0.12) | 🔥 +0.33 | 6.37 $\rightarrow$ **6.7** | 🔒 |
 
 ---
 *Legend: 🔥🔥 60.0%+ | ⚡ 57.5–59.9% | ✅ 55.0–57.4% | 🎯 6-Goal Window | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🧊 Goalie Suppression | 🔥 Goalie Boost | 🔋 Back-to-Back*
