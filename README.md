@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Signals: 2026-11-16
-*Updated: Nov 16, 05:53 PM CT | Goalie Feed: 🟢 Live MoneyPuck Synced (73 goalies, Bayesian 2025+2026 blend)*
+*Updated: Nov 16, 08:10 PM CT | Goalie Feed: 🟢 Live MoneyPuck Synced (73 goalies, Bayesian 2025+2026 blend)*
 
 ## 🏆 Live Forward Record (100 Graded Games)
 - **All-Time (>55%):** **81-57 (58.7%)** *(Over 5.5: 50-35 58.8% | Under 6.5: 31-22 58.5%)*
@@ -43,7 +43,7 @@
 | Time | Matchup | Away Goalie | Home Goalie | Impact | Total | Score | Status |
 |:---|:---|:---|:---|:---:|:---:|:---:|:---:|
 | 6:30 PM CT | **MTL @ NYR** | 🟢 Jacob Fowler (+0.45) | 🟢 Joonas Korpisalo (+0.02) | 🧊 -0.47 | 6.46 $\rightarrow$ **5.99** | 2.8–3.1 | 🔒 |
-| 8:30 PM CT | **VAN @ UTA** 🔋 | 🟡 Nikita Tolopilo (-0.21) | 🟢 Karel Vejmelka (-0.12) | 🔥 +0.33 | 6.37 $\rightarrow$ **6.7** | 2.7–4.0 | 🔒 |
+| 8:30 PM CT | **VAN @ UTA** 🔋 | 🟢 Nikita Tolopilo (-0.21) | 🟢 Karel Vejmelka (-0.12) | 🔥 +0.33 | 6.37 $\rightarrow$ **6.7** | 2.7–4.0 | 🔒 |
 
 <details>
 <summary>🔮 Tomorrow's Early Lookahead (2026-11-17 — 11 Games) — Tap to expand</summary>
