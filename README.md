@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Signals: 2026-11-16
-*Updated: Nov 16, 08:10 PM CT | Goalie Feed: 🟢 Live MoneyPuck Synced (73 goalies, Bayesian 2025+2026 blend)*
+*Updated: Nov 16, 10:37 PM CT | Goalie Feed: 🟢 Live MoneyPuck Synced (73 goalies, Bayesian 2025+2026 blend)*
 
 ## 🏆 Live Forward Record (100 Graded Games)
 - **All-Time (>55%):** **81-57 (58.7%)** *(Over 5.5: 50-35 58.8% | Under 6.5: 31-22 58.5%)*
@@ -27,8 +27,8 @@
 
 ## 🚨 GOALIE TRAP & IMPACT ALERTS
 - 🛑 **CONFIRMED OVER TRAP: MTL @ NYR** (6:30 PM CT)
-  - *Base xG liked Over 5.5 (61.9%)*, but confirmed goalies provide **-0.47 goal suppression**.
-  - Active Total drops from **6.46** $\rightarrow$ **5.99** *(Over 5.5 drops to 54.1%)*.
+  - *Base xG liked Over 5.5 (61.9%)*, but confirmed goalies provide **-0.52 goal suppression**.
+  - Active Total drops from **6.46** $\rightarrow$ **5.94** *(Over 5.5 drops to 53.2%)*.
 - 🔥 **CONFIRMED GREEN LIGHT OVER: VAN @ UTA** (8:30 PM CT) *(🔋 VAN B2B)*
   - High chance-creation boosted by backup netminders (**+0.33 goals**).
   - Active Total: **6.7** | Over 5.5: **65.6%**
@@ -37,12 +37,12 @@
 ### 📈 Verified Over 5.5
 - 🔥🔥 **VAN @ UTA** (8:30 PM CT) | Total: **6.7** | Over 5.5: **65.6%** *(Proj: VAN 2.7 - UTA 4.0)* *(🔋 VAN B2B)*
 ### 📉 Verified Under 6.5
-- ⚡ **MTL @ NYR** (6:30 PM CT) | Total: **5.99** | Under 6.5: **59.4%** *(Proj: MTL 2.84 - NYR 3.15)*
+- 🔥🔥 **MTL @ NYR** (6:30 PM CT) | Total: **5.94** | Under 6.5: **60.3%** *(Proj: MTL 2.82 - NYR 3.12)*
 
 ## 🥅 GOALIE MATCHUP & IMPACT BREAKDOWN
 | Time | Matchup | Away Goalie | Home Goalie | Impact | Total | Score | Status |
 |:---|:---|:---|:---|:---:|:---:|:---:|:---:|
-| 6:30 PM CT | **MTL @ NYR** | 🟢 Jacob Fowler (+0.45) | 🟢 Joonas Korpisalo (+0.02) | 🧊 -0.47 | 6.46 $\rightarrow$ **5.99** | 2.8–3.1 | 🔒 |
+| 6:30 PM CT | **MTL @ NYR** | 🟢 Jacob Fowler (+0.45) | 🟢 Joonas Korpisalo (+0.07) | 🧊 -0.52 | 6.46 $\rightarrow$ **5.94** | 2.8–3.1 | 🔒 |
 | 8:30 PM CT | **VAN @ UTA** 🔋 | 🟢 Nikita Tolopilo (-0.21) | 🟢 Karel Vejmelka (-0.12) | 🔥 +0.33 | 6.37 $\rightarrow$ **6.7** | 2.7–4.0 | 🔒 |
 
 <details>
