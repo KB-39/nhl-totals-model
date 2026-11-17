@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Signals: 2026-11-17
-*Updated: Nov 17, 03:57 PM CT | Goalie Feed: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend)*
+*Updated: Nov 17, 05:12 PM CT | Goalie Feed: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend)*
 
 ## 🏆 Live Forward Record (102 Graded Games)
 - **All-Time (>55%):** **81-59 (57.9%)** *(Over 5.5: 50-37 57.5% | Under 6.5: 31-22 58.5%)*
@@ -26,6 +26,9 @@
 - 🛑 **CONFIRMED OVER TRAP: CBJ @ NYI** (6:00 PM CT)
   - *Base xG liked Over 5.5 (59.8%)*, but confirmed goalies provide **-0.40 goal suppression**.
   - Active Total drops from **6.33** $\rightarrow$ **5.93** *(Over 5.5 drops to 53.0%)*.
+- 🛑 **CONFIRMED OVER TRAP: WSH @ TBL** (6:30 PM CT)
+  - *Base xG liked Over 5.5 (63.0%)*, but confirmed goalies provide **-0.49 goal suppression**.
+  - Active Total drops from **6.53** $\rightarrow$ **6.04** *(Over 5.5 drops to 54.9%)*.
 - 🔥 **CONFIRMED GREEN LIGHT OVER: CGY @ SJS** (9:00 PM CT)
   - High chance-creation boosted by backup netminders (**+0.29 goals**).
   - Active Total: **6.66** | Over 5.5: **65.0%**
@@ -41,6 +44,7 @@
 - 🔥🔥 **OTT @ WPG** (6:00 PM CT) | Total: **5.94** | Under 6.5: **60.3%** *(Proj: OTT 2.87 - WPG 3.07)*
 - ⚡ **BUF @ PHI** (6:00 PM CT) | Total: **5.96** | Under 6.5: **59.9%** *(Proj: BUF 3.01 - PHI 2.95)*
 - ⚡ **DAL @ VGK** (9:00 PM CT) | Total: **5.98** | Under 6.5: **59.6%** *(Proj: DAL 2.7 - VGK 3.28)*
+- ⚡ **WSH @ TBL** (6:30 PM CT) | Total: **6.04** | Under 6.5: **58.5%** *(Proj: WSH 2.82 - TBL 3.22)*
 
 ## 🥅 GOALIE MATCHUP & IMPACT BREAKDOWN
 | Time | Matchup | Away Goalie | Home Goalie | Impact | Total | Score | Status |
@@ -50,7 +54,7 @@
 | 6:00 PM CT | **CBJ @ NYI** | 🟢 Cam Talbot (-0.05) | 🟢 Ilya Sorokin (+0.45) | 🧊 -0.40 | 6.33 $\rightarrow$ **5.93** | 2.8–3.2 | 🔒 |
 | 6:00 PM CT | **BUF @ PHI** | 🟡 Alex Lyon (+0.27) | 🟢 Joseph Woll (+0.04) | 🧊 -0.31 | 6.27 $\rightarrow$ **5.96** | 3.0–3.0 | 🔒 |
 | 6:00 PM CT | **OTT @ WPG** | 🟢 Linus Ullmark (+0.13) | 🟢 Stuart Skinner (+0.04) | -0.17 | 6.11 $\rightarrow$ **5.94** | 2.9–3.1 | 🔒 |
-| 6:30 PM CT | **WSH @ TBL** | ⚪ Logan Thompson (+0.00) | 🟡 Andrei Vasilevskiy (+0.21) | 🧊 -0.21 | 6.53 $\rightarrow$ **6.32** | 3.0–3.4 | ⏳ |
+| 6:30 PM CT | **WSH @ TBL** | 🟢 Logan Thompson (+0.28) | 🟡 Andrei Vasilevskiy (+0.21) | 🧊 -0.49 | 6.53 $\rightarrow$ **6.04** | 2.8–3.2 | 🔒 |
 | 6:30 PM CT | **TOR @ CHI** | 🟢 Sergei Bobrovsky (-0.18) | 🟢 Spencer Knight (+0.04) | +0.14 | 6.29 $\rightarrow$ **6.43** | 3.2–3.2 | 🔒 |
 | 7:00 PM CT | **ANA @ STL** | ⚪ Ville Husso (+0.00) | 🟢 Jordan Binnington (-0.45) | 🔥 +0.45 | 6.35 $\rightarrow$ **6.8** | 3.4–3.4 | ⏳ |
 | 7:00 PM CT | **NSH @ MIN** | ⚪ Juuse Saros (+0.00) | 🟢 Jesper Wallstedt (+0.45) | 🧊 -0.45 | 6.33 $\rightarrow$ **5.88** | 2.6–3.3 | ⏳ |
@@ -58,7 +62,6 @@
 | 9:00 PM CT | **CGY @ SJS** | 🟢 Dustin Wolf (-0.18) | 🟢 Yaroslav Askarov (-0.11) | 🔥 +0.29 | 6.37 $\rightarrow$ **6.66** | 3.1–3.6 | 🔒 |
 
 ## ⏳ PRELIMINARY SIGNALS (Pending Goalie Confirmation)
-- 🔥🔥 *Over 5.5:* **WSH @ TBL** (6:30 PM CT) | Base: 6.53 (**63.0%**) | Proj: WSH 2.96 - TBL 3.36 | ⚪ Logan Thompson (+0.00) vs 🟡 Andrei Vasilevskiy (+0.21)
 - 🔥🔥 *Over 5.5:* **ANA @ STL** (7:00 PM CT) | Base: 6.35 (**60.1%**) | Proj: ANA 3.41 - STL 3.39 | ⚪ Ville Husso (+0.00) vs 🟢 Jordan Binnington (-0.45)
 - ⚡ *Over 5.5:* **NSH @ MIN** (7:00 PM CT) | Base: 6.33 (**59.8%**) | Proj: NSH 2.59 - MIN 3.29 | ⚪ Juuse Saros (+0.00) vs 🟢 Jesper Wallstedt (+0.45)
 
