@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Signals: 2026-11-18
-*Updated: Nov 18, 12:45 PM CT | Goalie Feed: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend)*
+*Updated: Nov 18, 04:43 PM CT | Goalie Feed: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend)*
 
 ## 🏆 Live Forward Record (113 Graded Games)
 - **All-Time (>55%):** **91-63 (59.1%)** *(Over 5.5: 58-39 59.8% | Under 6.5: 33-24 57.9%)*
@@ -32,23 +32,26 @@
 ---
 
 ## 🚨 GOALIE TRAP & IMPACT ALERTS
-*No extreme goalie traps detected among confirmed starters.*
+- 🛑 **CONFIRMED OVER TRAP: MTL @ NJD** (6:30 PM CT)
+  - *Base xG liked Over 5.5 (61.3%)*, but confirmed goalies provide **-0.56 goal suppression**.
+  - Active Total drops from **6.42** $\rightarrow$ **5.86** *(Over 5.5 drops to 51.8%)*.
 
 ## 🔒 VERIFIED SIGNALS (Sorted Highest % First)
-*No games currently have both starters confirmed. Check back closer to puck drop.*
+### 📈 Verified Over 5.5
+- ✅ **COL @ UTA** (9:00 PM CT) | Total: **6.07** | Over 5.5: **55.5%** 🎯 *(6-Goal Window)* *(Proj: COL 2.9 - UTA 3.17)*
+### 📉 Verified Under 6.5
+- 🔥🔥 **MTL @ NJD** (6:30 PM CT) | Total: **5.86** | Under 6.5: **61.6%** *(Proj: MTL 2.7 - NJD 3.16)*
+- ⚡ **COL @ UTA** (9:00 PM CT) | Total: **6.07** | Under 6.5: **58.0%** 🎯 *(6-Goal Window)* *(Proj: COL 2.9 - UTA 3.17)*
 
 ## 🥅 GOALIE MATCHUP & IMPACT BREAKDOWN
 | Time | Matchup | Away Goalie | Home Goalie | Impact | Total | Score | Status |
 |:---|:---|:---|:---|:---:|:---:|:---:|:---:|
 | 6:30 PM CT | **BOS @ DET** 🔋 | ⚪ Jeremy Swayman (+0.00) | 🟢 Daniil Tarasov (+0.26) | 🧊 -0.26 | 6.22 $\rightarrow$ **5.96** | 2.9–3.1 | ⏳ |
-| 6:30 PM CT | **MTL @ NJD** | ⚪ Jacob Fowler (+0.00) | ⚪ Connor Hellebuyck (+0.00) | ➖ 0.00 | 6.42 $\rightarrow$ **6.42** | 3.0–3.5 | ⏳ |
-| 9:00 PM CT | **COL @ UTA** | ⚪ Mackenzie Blackwood (+0.00) | ⚪ Karel Vejmelka (+0.00) | ➖ 0.00 | 6.05 $\rightarrow$ **6.05** | 2.9–3.2 | ⏳ |
+| 6:30 PM CT | **MTL @ NJD** | 🟢 Jacob Fowler (+0.45) | 🟢 Connor Hellebuyck (+0.12) | 🧊 -0.56 | 6.42 $\rightarrow$ **5.86** | 2.7–3.2 | 🔒 |
+| 9:00 PM CT | **COL @ UTA** | 🟢 Mackenzie Blackwood (+0.15) | 🟡 Sebastian Cossa (-0.17) | +0.02 | 6.05 $\rightarrow$ **6.07** | 2.9–3.2 | 🔒 |
 
 ## ⏳ PRELIMINARY SIGNALS (Pending Goalie Confirmation)
-- 🔥🔥 *Over 5.5:* **MTL @ NJD** (6:30 PM CT) | Base: 6.42 (**61.3%**) | Proj: MTL 2.97 - NJD 3.45 | ⚪ Jacob Fowler (+0.00) vs ⚪ Connor Hellebuyck (+0.00)
 - ⚡ *Over 5.5:* **BOS @ DET** (6:30 PM CT) | Base: 6.22 (**58.0%**) | Proj: BOS 2.9 - DET 3.06 | ⚪ Jeremy Swayman (+0.00) vs 🟢 Daniil Tarasov (+0.26) *(🔋 BOS B2B)*
-- ✅ *Over 5.5:* **COL @ UTA** (9:00 PM CT) | Base: 6.05 (**55.1%**) | Proj: COL 2.89 - UTA 3.16 | ⚪ Mackenzie Blackwood (+0.00) vs ⚪ Karel Vejmelka (+0.00)
-- ⚡ *Under 6.5:* **COL @ UTA** (9:00 PM CT) | Base: 6.05 (**58.4%**) | Proj: COL 2.89 - UTA 3.16 | ⚪ Mackenzie Blackwood (+0.00) vs ⚪ Karel Vejmelka (+0.00)
 - ✅ *Under 6.5:* **BOS @ DET** (6:30 PM CT) | Base: 6.22 (**55.4%**) | Proj: BOS 2.9 - DET 3.06 | ⚪ Jeremy Swayman (+0.00) vs 🟢 Daniil Tarasov (+0.26) *(🔋 BOS B2B)*
 
 <details>
