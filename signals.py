@@ -63,7 +63,6 @@ def _format_goalie_cell(goalie_str, gsax):
 
 
 def _get_b2b_teams(target_date_str):
-    """Finds teams that played the day before target_date_str."""
     b2b = set()
     try:
         yesterday = (datetime.strptime(target_date_str, "%Y-%m-%d") - timedelta(days=1)).strftime("%Y-%m-%d")
@@ -96,7 +95,7 @@ def _build_record_summary_lines():
 
         lines = [
             f"## 🏆 Live Forward Record ({stats['n_games']} Graded Games)",
-            f"- **All-Time (>55%):** **{cw}-{cl} ({cp}%)** *(Over 5.5: {ow}-{ol} {op}% | Under 6.5: {uw}-{ul} {up}%)*",
+            f"- **All-Time Pure xG (>55%):** **{cw}-{cl} ({cp}%)** *(Over 5.5: {ow}-{ol} {op}% | Under 6.5: {uw}-{ul} {up}%)*",
         ]
 
         r7 = compute_rolling_stats(m, days=7)
@@ -112,30 +111,31 @@ def _build_record_summary_lines():
         if momentum_parts:
             lines.append("- " + " | ".join(momentum_parts))
 
-        if "over_55_goalie_pct" in m.columns and m["over_55_goalie_pct"].notna().sum() > 0:
-            g_df = m[m["over_55_goalie_pct"].notna()]
-            gs = compute_signal_stats(g_df, "over_55_goalie_pct", "under_65_goalie_pct")
-            if gs:
-                gw, gl, gp = gs["combined"]
-                trap_txt = ""
-                ts = compute_trap_stats(g_df)
-                if ts:
-                    ots, ott = ts["over_traps"]
-                    bwon, btot = ts["boosts"]
-                    t_parts = []
-                    if ott > 0:
-                        t_parts.append(f"Traps Defused: {ots}/{ott}")
-                    if btot > 0:
-                        t_parts.append(f"Boosts Won: {bwon}/{btot}")
-                    if t_parts:
-                        trap_txt = " *(" + " | ".join(t_parts) + ")*"
-                lines.append(f"- **Goalie-Adjusted Live ({gs['n_games']} games):** **{gw}-{gl} ({gp}%)**{trap_txt}")
+        if "goalies_verified" in m.columns:
+            g_df = m[m["goalies_verified"].astype(str).str.lower() == "true"]
+            if not g_df.empty:
+                gs = compute_signal_stats(g_df, "over_55_goalie_pct", "under_65_goalie_pct")
+                if gs:
+                    gw, gl, gp = gs["combined"]
+                    trap_txt = ""
+                    ts = compute_trap_stats(g_df)
+                    if ts:
+                        ots, ott = ts["over_traps"]
+                        bwon, btot = ts["boosts"]
+                        t_parts = []
+                        if ott > 0:
+                            t_parts.append(f"Traps Defused: {ots}/{ott}")
+                        if btot > 0:
+                            t_parts.append(f"Boosts Won: {bwon}/{btot}")
+                        if t_parts:
+                            trap_txt = " *(" + " | ".join(t_parts) + ")*"
+                    lines.append(f"- **Verified Goalie-Adjusted ({gs['n_games']} games):** **{gw}-{gl} ({gp}%)**{trap_txt}")
 
         tiers = compute_tier_breakdown(m, "over_55_pct", "under_65_pct")
         if tiers:
             lines += [
                 "",
-                "| Signal Strength Tier | Record | Win % | Expected % |",
+                "| Signal Strength Tier (Pure xG) | Record | Win % | Expected % |",
                 "|:---|:---:|:---:|:---:|",
             ]
             for t in tiers:
@@ -148,9 +148,9 @@ def _build_record_summary_lines():
             recap_bullets = []
             for _, r in recap.iterrows():
                 act = float(r["actual_total_goals"])
-                o55_v = float(r["over_55_goalie_pct"]) if pd.notna(r.get("over_55_goalie_pct")) else float(r["over_55_pct"])
-                u65_v = float(r["under_65_goalie_pct"]) if pd.notna(r.get("under_65_goalie_pct")) else float(r["under_65_pct"])
-                fair_v = float(r["fair_total_goalie"]) if pd.notna(r.get("fair_total_goalie")) else float(r["fair_total"])
+                o55_v = float(r["over_55_pct"])
+                u65_v = float(r["under_65_pct"])
+                fair_v = float(r["fair_total"])
                 sigs = []
                 if o55_v > 0.55:
                     hit = act > 5.5
@@ -163,13 +163,19 @@ def _build_record_summary_lines():
                     else: rl += 1
                     sigs.append(f"U6.5 ({round(u65_v*100,1)}%) {'✅' if hit else '❌'}")
                 sig_txt = " | ".join(sigs) if sigs else "No >55% signal"
-                recap_bullets.append(f"- **{r['away_team']} @ {r['home_team']}** | Fair: {fair_v:.2f} | Final: **{int(act)}** | {sig_txt}")
+
+                g_note = ""
+                if str(r.get("goalies_verified", "")).lower() == "true":
+                    gf = float(r["fair_total_goalie"])
+                    if abs(gf - fair_v) >= 0.05:
+                        g_note = f" *(🔒 Goalie Adj: {gf:.2f})*"
+                recap_bullets.append(f"- **{r['away_team']} @ {r['home_team']}** | Base: {fair_v:.2f}{g_note} | Final: **{int(act)}** | {sig_txt}")
 
             rpct = round(rw / (rw + rl) * 100, 1) if (rw + rl) > 0 else 0.0
             lines += [
                 "",
                 "<details>",
-                f"<summary>📅 Latest Slate ({latest_date}): <strong>{rw}-{rl} ({rpct}%)</strong> — Tap to expand games</summary>",
+                f"<summary>📅 Latest Slate ({latest_date} Pure xG): <strong>{rw}-{rl} ({rpct}%)</strong> — Tap to expand</summary>",
                 "",
             ] + recap_bullets + ["", "</details>"]
 
@@ -180,7 +186,6 @@ def _build_record_summary_lines():
 
 
 def _build_tomorrow_lookahead(df_all, tomorrow_str):
-    """Builds a collapsed tap-to-expand preview of tomorrow's early slate."""
     df_tom = df_all[df_all["date"] == tomorrow_str].copy()
     if df_tom.empty:
         return []
@@ -300,7 +305,7 @@ def generate_signals_report():
                 "",
             ] + record_lines + ["---", ""]
 
-            # --- 1. GOALIE TRAP & SHIFT ALERTS ---
+            # --- 1. GOALIE TRAP & SHIFT ALERTS (Calibrated for 0.40x Scaling) ---
             report.append("## 🚨 GOALIE TRAP & IMPACT ALERTS")
             trap_alerts = []
             for _, r in df.iterrows():
@@ -308,19 +313,19 @@ def generate_signals_report():
                 xg_fair = r["fair_total"]
                 g_fair = r["active_fair"]
                 if r["both_confirmed"]:
-                    if r["over_55_pct"] > 0.55 and net_delta >= 0.35:
+                    if r["over_55_pct"] > 0.55 and net_delta >= 0.16:
                         trap_alerts.append(
                             f"- 🛑 **CONFIRMED OVER TRAP: {r['away']} @ {r['home']}** ({r['puck_drop_ct']}){r['b2b_tag']}\n"
                             f"  - *Base xG liked Over 5.5 ({round(r['over_55_pct']*100, 1)}%)*, but confirmed goalies provide **-{abs(net_delta):.2f} goal suppression**.\n"
-                            f"  - Active Total drops from **{xg_fair}** $\\rightarrow$ **{g_fair}** *(Over 5.5 drops to {round(r['active_o55']*100, 1)}%)*."
+                            f"  - Active Total drops from **{xg_fair}** $\\rightarrow$ **{g_fair}** *(Over 5.5 adjusts to {round(r['active_o55']*100, 1)}%)*."
                         )
-                    elif r["under_65_pct"] > 0.55 and net_delta <= -0.35:
+                    elif r["under_65_pct"] > 0.55 and net_delta <= -0.16:
                         trap_alerts.append(
                             f"- 🛑 **CONFIRMED UNDER VULNERABILITY: {r['away']} @ {r['home']}** ({r['puck_drop_ct']}){r['b2b_tag']}\n"
-                            f"  - *Base xG liked Under 6.5 ({round(r['under_65_pct']*100, 1)}%)*, but backups leak **+{abs(net_delta):.2f} extra goals**.\n"
-                            f"  - Active Total jumps from **{xg_fair}** $\\rightarrow$ **{g_fair}** *(Under 6.5 drops to {round(r['active_u65']*100, 1)}%)*."
+                            f"  - *Base xG liked Under 6.5 ({round(r['under_65_pct']*100, 1)}%)*, but backups add **+{abs(net_delta):.2f} extra goals**.\n"
+                            f"  - Active Total jumps from **{xg_fair}** $\\rightarrow$ **{g_fair}** *(Under 6.5 adjusts to {round(r['active_u65']*100, 1)}%)*."
                         )
-                    elif r["over_55_pct"] > 0.55 and net_delta <= -0.25:
+                    elif r["over_55_pct"] > 0.55 and net_delta <= -0.12:
                         trap_alerts.append(
                             f"- 🔥 **CONFIRMED GREEN LIGHT OVER: {r['away']} @ {r['home']}** ({r['puck_drop_ct']}){r['b2b_tag']}\n"
                             f"  - High chance-creation boosted by backup netminders (**+{abs(net_delta):.2f} goals**).\n"
@@ -376,9 +381,11 @@ def generate_signals_report():
                 h_str = _format_goalie_cell(r["home_goalie"], h_gsax)
                 sc_compact = _compact_score(r.get("expected_score", ""))
 
-                if net_delta >= 0.20:
+                if not r["both_confirmed"]:
+                    delta_str = "⏳ 0.00"
+                elif net_delta >= 0.12:
                     delta_str = f"🧊 {-net_delta:+.2f}"
-                elif net_delta <= -0.15:
+                elif net_delta <= -0.10:
                     delta_str = f"🔥 {-net_delta:+.2f}"
                 elif net_delta != 0:
                     delta_str = f"{-net_delta:+.2f}"
