@@ -1,22 +1,31 @@
 # 🏒 NHL Totals Signals: 2026-11-18
-*Updated: Nov 18, 08:38 AM CT | Goalie Feed: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend)*
+*Updated: Nov 18, 08:43 AM CT | Goalie Feed: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend)*
 
-## 🏆 Live Forward Record (102 Graded Games)
-- **All-Time (>55%):** **81-59 (57.9%)** *(Over 5.5: 50-37 57.5% | Under 6.5: 31-22 58.5%)*
-- **Last 7 Days:** 35-29 (54.7%) | **Last 10:** 7-3 (70.0%) | **Streak:** ❄️ L1
-- **Goalie-Adjusted Live (7 games):** **6-2 (75.0%)** *(Traps Defused: 1/1 | Boosts Won: 0/1)*
+## 🏆 Live Forward Record (113 Graded Games)
+- **All-Time (>55%):** **91-63 (59.1%)** *(Over 5.5: 58-39 59.8% | Under 6.5: 33-24 57.9%)*
+- **Last 7 Days:** 40-27 (59.7%) | **Last 10:** 5-5 (50.0%) | **Streak:** 🔥 W1
+- **Goalie-Adjusted Live (18 games):** **11-8 (57.9%)** *(Traps Defused: 1/4 | Boosts Won: 2/3)*
 
 | Signal Strength Tier | Record | Win % | Expected % |
 |:---|:---:|:---:|:---:|
-| 🔥🔥 Tier 1 (60.0%+) | 21-14 | **60.0%** | 61.3% |
-| ⚡ Tier 2 (57.5%–59.9%) | 23-23 | **50.0%** | 58.8% |
-| ✅ Tier 3 (55.0%–57.4%) | 37-22 | **62.7%** | 56.3% |
+| 🔥🔥 Tier 1 (60.0%+) | 24-15 | **61.5%** | 61.3% |
+| ⚡ Tier 2 (57.5%–59.9%) | 27-24 | **52.9%** | 58.8% |
+| ✅ Tier 3 (55.0%–57.4%) | 40-24 | **62.5%** | 56.4% |
 
 <details>
-<summary>📅 Latest Slate (2026-11-16): <strong>1-1 (50.0%)</strong> — Tap to expand games</summary>
+<summary>📅 Latest Slate (2026-11-17): <strong>5-6 (45.5%)</strong> — Tap to expand games</summary>
 
-- **MTL @ NYR** | Fair: 5.99 | Final: **4** | U6.5 (59.4%) ✅
-- **VAN @ UTA** | Fair: 6.70 | Final: **5** | O5.5 (65.6%) ❌
+- **LAK @ BOS** | Fair: 6.26 | Final: **3** | O5.5 (58.7%) ❌
+- **EDM @ FLA** | Fair: 5.75 | Final: **7** | U6.5 (63.5%) ❌
+- **CBJ @ NYI** | Fair: 5.93 | Final: **6** | U6.5 (60.4%) ✅
+- **BUF @ PHI** | Fair: 5.96 | Final: **7** | U6.5 (59.9%) ❌
+- **OTT @ WPG** | Fair: 5.94 | Final: **3** | U6.5 (60.3%) ✅
+- **WSH @ TBL** | Fair: 6.04 | Final: **7** | U6.5 (58.5%) ❌
+- **TOR @ CHI** | Fair: 6.43 | Final: **9** | O5.5 (61.4%) ✅
+- **ANA @ STL** | Fair: 6.80 | Final: **14** | O5.5 (67.1%) ✅
+- **NSH @ MIN** | Fair: 5.88 | Final: **10** | U6.5 (61.3%) ❌
+- **DAL @ VGK** | Fair: 5.98 | Final: **7** | U6.5 (59.6%) ❌
+- **CGY @ SJS** | Fair: 6.66 | Final: **7** | O5.5 (65.0%) ✅
 
 </details>
 
