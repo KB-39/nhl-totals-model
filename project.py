@@ -9,12 +9,15 @@ from datetime import datetime, timezone, timedelta
 from goalies import fetch_and_build_goalie_ratings, get_goalie_delta
 
 MAX_GOALS = 15
+GOALIE_TRANSFER_WEIGHT = 0.40  # Empirical regression-to-mean transfer rate for single-game GSAx
+
 
 def build_base_pmf(totals):
     k = np.clip(np.asarray(totals).astype(int), 0, MAX_GOALS)
     pmf = np.bincount(k, minlength=MAX_GOALS + 1).astype(float)
     pmf += 0.5
     return pmf / pmf.sum()
+
 
 def tilt_pmf_to_mean(base_pmf, target_mean):
     g = np.arange(len(base_pmf))
@@ -26,6 +29,7 @@ def tilt_pmf_to_mean(base_pmf, target_mean):
     t = brentq(lambda x: mean_at(x) - target_mean, -3.0, 3.0)
     w = base_pmf * np.exp(t * centered)
     return w / w.sum()
+
 
 def get_nhl_empirical_probs(pmf, line):
     if float(line).is_integer():
@@ -40,17 +44,17 @@ def get_nhl_empirical_probs(pmf, line):
         p_over = float(pmf[k + 1:].sum())
     return round(p_over, 4), round(p_under, 4), round(p_push, 4)
 
+
 def generate_projections():
     try:
         sched = pd.read_csv(os.path.join(config.DATA_DIR, "schedule.csv"))
         df_feat = pd.read_csv(os.path.join(config.DATA_DIR, "model_features.csv"))
-        
+
         dfo_path = os.path.join(config.DATA_DIR, "dfo_snapshots.csv")
         dfo_full = pd.read_csv(dfo_path) if os.path.exists(dfo_path) else pd.DataFrame()
-        
-        # Load live goalie ratings
+
         goalie_ratings = fetch_and_build_goalie_ratings()
-        
+
         features = [
             'away_proj_fxGF', 'home_proj_fxGF', 'away_proj_fxGA', 'home_proj_fxGA',
             'away_proj_sp_fxGF', 'home_proj_sp_fxGF', 'away_proj_sp_fxGA', 'home_proj_sp_fxGA'
@@ -59,26 +63,26 @@ def generate_projections():
             'away_post_proj_fxGF', 'home_post_proj_fxGF', 'away_post_proj_fxGA', 'home_post_proj_fxGA',
             'away_post_proj_sp_fxGF', 'home_post_proj_sp_fxGF', 'away_post_proj_sp_fxGA', 'home_post_proj_sp_fxGA'
         ]
-        
+
         us_now = datetime.now(timezone.utc) - timedelta(hours=12)
         today = us_now.strftime('%Y-%m-%d')
-        
+
         clean_df = df_feat[(df_feat['season'] >= 2021) & (df_feat['game_date'] < today)].dropna(
             subset=features + ['actual_total_goals']
         )
         if clean_df.empty:
             clean_df = df_feat[df_feat['game_date'] < today].dropna(subset=features + ['actual_total_goals'])
-            
+
         X = clean_df[features]
         y = clean_df['actual_total_goals']
         model = Ridge(alpha=1.0)
         model.fit(X, y)
         base_pmf = build_base_pmf(y)
-        
+
         completed_features = df_feat[df_feat['game_date'] < today].sort_values('game_date')
         sched['game_date'] = pd.to_datetime(sched['game_date']).dt.strftime('%Y-%m-%d')
         target_games = sched[sched['game_date'] >= today]
-        
+
         unique_teams = np.unique(sched[['away_team', 'home_team']].values)
         team_states = {}
         for team in unique_teams:
@@ -104,31 +108,31 @@ def generate_projections():
                     'proj_xGF': y.mean() / 2.0, 'proj_xGA': y.mean() / 2.0,
                     'proj_sp_fxGF': 0.5, 'proj_sp_fxGA': 0.5
                 }
-        
+
         projections = []
         pred_timestamp = config.get_utc_timestamp()
-        
+
         if not dfo_full.empty:
             dfo_full['retrieved_dt'] = pd.to_datetime(dfo_full['retrieved_at_utc'], utc=True)
-            
+
         for _, game in target_games.iterrows():
             away = game['away_team']
             home = game['home_team']
             game_id = str(game['game_id'])
             date = str(game['game_date'])
-            
+
             try:
                 scheduled_start = pd.to_datetime(game['start_time_utc'], utc=True)
                 lock_cutoff = scheduled_start + timedelta(minutes=15)
             except Exception:
                 scheduled_start = pd.to_datetime(datetime.now(timezone.utc), utc=True)
                 lock_cutoff = scheduled_start + timedelta(days=1)
-            
+
             dfo = dfo_full[dfo_full['retrieved_dt'] < lock_cutoff] if not dfo_full.empty else dfo_full
-            
+
             away_state = team_states.get(away, {'proj_xGF': 2.0, 'proj_xGA': 2.0, 'proj_sp_fxGF': 0.5, 'proj_sp_fxGA': 0.5})
             home_state = team_states.get(home, {'proj_xGF': 2.0, 'proj_xGA': 2.0, 'proj_sp_fxGF': 0.5, 'proj_sp_fxGA': 0.5})
-            
+
             X_pred = pd.DataFrame([{
                 features[0]: away_state['proj_xGF'],
                 features[1]: home_state['proj_xGF'],
@@ -139,16 +143,12 @@ def generate_projections():
                 features[6]: away_state['proj_sp_fxGA'],
                 features[7]: home_state['proj_sp_fxGA']
             }])
-            
-            # 1. Base Pure xG Fair Total
+
             fair_total_xg = round(float(model.predict(X_pred)[0]), 2)
-            
-            # Base Probs (Pure Team xG)
             pmf_base = tilt_pmf_to_mean(base_pmf, fair_total_xg)
             p_o55_xg, p_u55_xg, _ = get_nhl_empirical_probs(pmf_base, 5.5)
             p_o65_xg, p_u65_xg, _ = get_nhl_empirical_probs(pmf_base, 6.5)
-            
-            # 2. Goalie Scrape & Delta Layer
+
             g_away, g_home = "UNKNOWN", "UNKNOWN"
             if not dfo.empty and 'game_date' in dfo.columns:
                 dfo['game_date_str'] = dfo['game_date'].astype(str)
@@ -156,23 +156,26 @@ def generate_projections():
                 dfo_home = dfo[(dfo['team'] == home) & (dfo['game_date_str'] == date)].sort_values('retrieved_at_utc').tail(1)
                 if not dfo_away.empty: g_away = f"{dfo_away['goalie_name'].values[0]} ({dfo_away['status'].values[0]})"
                 if not dfo_home.empty: g_home = f"{dfo_home['goalie_name'].values[0]} ({dfo_home['status'].values[0]})"
-            
-            a_gsax, h_gsax, net_goalie_delta = get_goalie_delta(g_away, g_home, goalie_ratings)
-            
-            # Active Goalie-Adjusted Total
-            fair_total_goalie = round(max(3.5, fair_total_xg - net_goalie_delta), 2)
-            
-            # Recalculate Goalie-Adjusted Probs
+
+            a_ok = "CONFIRMED" in g_away.upper() or "PROJECTED" in g_away.upper()
+            h_ok = "CONFIRMED" in g_home.upper() or "PROJECTED" in g_home.upper()
+            goalies_verified = a_ok and h_ok
+
+            a_gsax, h_gsax, raw_goalie_delta = get_goalie_delta(g_away, g_home, goalie_ratings)
+
+            # Only shift active total when BOTH starters are verified, scaled by 0.40x
+            active_delta = round(raw_goalie_delta * GOALIE_TRANSFER_WEIGHT, 3) if goalies_verified else 0.0
+            fair_total_goalie = round(max(3.5, fair_total_xg - active_delta), 2)
+
             pmf_goalie = tilt_pmf_to_mean(base_pmf, fair_total_goalie)
             p_o55_g, p_u55_g, _ = get_nhl_empirical_probs(pmf_goalie, 5.5)
             p_o65_g, p_u65_g, _ = get_nhl_empirical_probs(pmf_goalie, 6.5)
-            
-            # Score Split
+
             total_offense = away_state['proj_xGF'] + home_state['proj_xGF'] + away_state['proj_sp_fxGF'] + home_state['proj_sp_fxGF']
             a_share = (away_state['proj_xGF'] + away_state['proj_sp_fxGF']) / total_offense if total_offense > 0 else 0.5
             away_score = round(max(0.5, (fair_total_goalie - 0.25) * a_share), 2)
             home_score = round(max(0.5, fair_total_goalie - away_score), 2)
-            
+
             row = {
                 "date": date,
                 "game_id": game_id,
@@ -180,11 +183,12 @@ def generate_projections():
                 "home": home,
                 "away_goalie": g_away,
                 "home_goalie": g_home,
+                "goalies_verified": goalies_verified,
                 "away_gsax": a_gsax,
                 "home_gsax": h_gsax,
-                "net_goalie_delta": net_goalie_delta,
-                "fair_total": fair_total_xg,               # Preserves verified base xG
-                "fair_total_goalie": fair_total_goalie,     # Goalie Delta layer
+                "net_goalie_delta": active_delta,
+                "fair_total": fair_total_xg,
+                "fair_total_goalie": fair_total_goalie,
                 "over_55_pct": p_o55_xg,
                 "under_55_pct": p_u55_xg,
                 "over_65_pct": p_o65_xg,
@@ -197,17 +201,18 @@ def generate_projections():
                 "projection_timestamp": pred_timestamp
             }
             projections.append(row)
-            
+
         if projections:
             df_proj = pd.DataFrame(projections)
             out_path = os.path.join(config.DATA_DIR, "projections.csv")
             df_proj.to_csv(out_path, index=False)
             return {"status": "GREEN", "games_projected": len(projections), "error": ""}
-            
+
         return {"status": "YELLOW", "games_projected": 0, "error": "No games scheduled"}
-        
+
     except Exception as e:
         return {"status": "RED", "games_projected": 0, "error": str(e)}
+
 
 if __name__ == "__main__":
     print(generate_projections())
