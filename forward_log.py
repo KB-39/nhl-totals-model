@@ -15,20 +15,21 @@ OLD_FIELDS = [
     "logged_at_utc", "fair_total", "over_55_pct", "under_55_pct",
     "over_65_pct", "under_65_pct",
 ]
-LOG_FIELDS = OLD_FIELDS + [
+MID_FIELDS = OLD_FIELDS + [
     "fair_total_goalie", "over_55_goalie_pct", "under_55_goalie_pct",
     "over_65_goalie_pct", "under_65_goalie_pct",
 ]
+LOG_FIELDS = MID_FIELDS + ["goalies_verified"]
 COMPARE_FIELDS = [
     "fair_total", "over_55_pct", "under_55_pct", "over_65_pct", "under_65_pct",
     "fair_total_goalie", "over_55_goalie_pct", "under_55_goalie_pct",
-    "over_65_goalie_pct", "under_65_goalie_pct",
+    "over_65_goalie_pct", "under_65_goalie_pct", "goalies_verified",
 ]
 MAX_PROJECTION_AGE_HOURS = 4
 
 
 def _ensure_log_schema():
-    """Safely migrates an older 11-column log to the 16-column dual-model schema."""
+    """Safely migrates 11-column or 16-column logs to the 17-column schema."""
     if not os.path.exists(LOG_PATH):
         return
     with open(LOG_PATH, "r", encoding="utf-8") as f:
@@ -47,6 +48,10 @@ def _ensure_log_schema():
             for c in LOG_FIELDS[len(OLD_FIELDS):]:
                 d[c] = ""
             clean_rows.append(d)
+        elif len(r) == len(MID_FIELDS):
+            d = dict(zip(MID_FIELDS, r))
+            d["goalies_verified"] = ""
+            clean_rows.append(d)
         elif len(r) == len(LOG_FIELDS):
             clean_rows.append(dict(zip(LOG_FIELDS, r)))
 
@@ -62,6 +67,10 @@ def _row_differs(old_r, new_r):
         nv = str(new_r.get(c, "")).strip()
         if ov == "" and nv != "":
             return True
+        if c == "goalies_verified":
+            if ov.lower() != nv.lower():
+                return True
+            continue
         try:
             if abs(float(ov) - float(nv)) > 1e-6:
                 return True
@@ -87,7 +96,7 @@ def log_predictions(now=None):
                 continue
             start = pd.to_datetime(r["start_time_utc"], utc=True, errors="coerce")
             if pd.isna(start) or now >= start:
-                continue  # Strictly never log or modify after puck drop
+                continue
             made_at = pd.to_datetime(r["projection_timestamp"], utc=True, errors="coerce")
             if pd.isna(made_at) or (now - made_at) > timedelta(hours=MAX_PROJECTION_AGE_HOURS):
                 continue
@@ -110,6 +119,7 @@ def log_predictions(now=None):
                 "under_55_goalie_pct": str(r.get("under_55_goalie_pct", r["under_55_pct"])),
                 "over_65_goalie_pct": str(r.get("over_65_goalie_pct", r["over_65_pct"])),
                 "under_65_goalie_pct": str(r.get("under_65_goalie_pct", r["under_65_pct"])),
+                "goalies_verified": str(r.get("goalies_verified", "False")),
             }
 
         os.makedirs(config.DATA_DIR, exist_ok=True)
@@ -130,7 +140,6 @@ def log_predictions(now=None):
                 idx = existing_map[gid]
                 old_row = existing_df.loc[idx].to_dict()
                 old_start = pd.to_datetime(old_row.get("start_time_utc"), utc=True, errors="coerce")
-                # Double-check pre-puck-drop lock before refreshing pregame goalie data
                 if pd.notna(old_start) and now < old_start and _row_differs(old_row, new_row):
                     for k, v in new_row.items():
                         existing_df.at[idx, k] = v
@@ -151,7 +160,6 @@ def _rmse(x):
 
 
 def compute_signal_stats(df, o55_col="over_55_pct", u65_col="under_65_pct"):
-    """Computes W-L records for >55% and >60% thresholds and Needle Threaders."""
     sub = df.dropna(subset=[o55_col, u65_col, "actual_total_goals"]).copy()
     if sub.empty:
         return {}
@@ -198,7 +206,6 @@ def compute_signal_stats(df, o55_col="over_55_pct", u65_col="under_65_pct"):
 
 
 def compute_tier_breakdown(df, o55_col="over_55_pct", u65_col="under_65_pct"):
-    """Breaks down W-L record and Win % vs Expected % by signal strength tier."""
     sub = df.dropna(subset=[o55_col, u65_col, "actual_total_goals"]).copy()
     if sub.empty:
         return []
@@ -243,7 +250,6 @@ def compute_tier_breakdown(df, o55_col="over_55_pct", u65_col="under_65_pct"):
 
 
 def compute_rolling_stats(df, days=7, o55_col="over_55_pct", u65_col="under_65_pct"):
-    """Computes W-L record over the most recent N days in the graded log."""
     if df.empty or "game_date" not in df.columns:
         return None
     sub = df.copy()
@@ -258,10 +264,10 @@ def compute_rolling_stats(df, days=7, o55_col="over_55_pct", u65_col="under_65_p
 
 
 def compute_streak_and_last_n(df, n=10):
-    """Computes current signal streak and Last N signals W-L chronologically."""
+    """Computes current streak and Last N signals on the consistent Pure xG series."""
     if df.empty:
         return None
-    sub = df.dropna(subset=["actual_total_goals"]).copy()
+    sub = df.dropna(subset=["over_55_pct", "under_65_pct", "actual_total_goals"]).copy()
     sort_cols = [c for c in ["game_date", "start_time_utc", "game_id"] if c in sub.columns]
     if sort_cols:
         sub = sub.sort_values(sort_cols)
@@ -269,8 +275,8 @@ def compute_streak_and_last_n(df, n=10):
     outcomes = []
     for _, r in sub.iterrows():
         y = float(r["actual_total_goals"])
-        o55 = float(r["over_55_goalie_pct"]) if pd.notna(r.get("over_55_goalie_pct")) else float(r["over_55_pct"])
-        u65 = float(r["under_65_goalie_pct"]) if pd.notna(r.get("under_65_goalie_pct")) else float(r["under_65_pct"])
+        o55 = float(r["over_55_pct"])
+        u65 = float(r["under_65_pct"])
         if o55 > 0.55:
             outcomes.append(1 if y > 5.5 else 0)
         if u65 > 0.55:
@@ -300,10 +306,12 @@ def compute_streak_and_last_n(df, n=10):
 
 
 def compute_trap_stats(df):
-    """Evaluates how Goalie Trap Alerts and Green Light Boosts performed."""
+    """Evaluates how Goalie Trap Alerts and Green Light Boosts performed (verified games only)."""
     if "fair_total_goalie" not in df.columns:
         return None
     sub = df.dropna(subset=["fair_total", "fair_total_goalie", "actual_total_goals"]).copy()
+    if "goalies_verified" in sub.columns:
+        sub = sub[sub["goalies_verified"].astype(str).str.lower() == "true"]
     if sub.empty:
         return None
 
@@ -318,22 +326,21 @@ def compute_trap_stats(df):
         u65_base = float(r["under_65_pct"])
         y = float(r["actual_total_goals"])
 
-        net_suppression = base_f - g_f  # > 0 means goalies suppressed scoring
-        if o55_base > 0.55 and net_suppression >= 0.35:
+        net_suppression = base_f - g_f
+        if o55_base > 0.55 and net_suppression >= 0.16:
             over_traps_total += 1
             if y < 5.5:
                 over_traps_saved += 1
-        elif u65_base > 0.55 and net_suppression <= -0.35:
+        elif u65_base > 0.55 and net_suppression <= -0.16:
             under_traps_total += 1
             if y > 6.5:
                 under_traps_saved += 1
-        elif o55_base > 0.55 and net_suppression <= -0.25:
+        elif o55_base > 0.55 and net_suppression <= -0.12:
             boosts_total += 1
             if y > 5.5:
                 boosts_won += 1
 
-    total_events = over_traps_total + under_traps_total + boosts_total
-    if total_events == 0:
+    if (over_traps_total + under_traps_total + boosts_total) == 0:
         return None
 
     return {
@@ -388,7 +395,6 @@ def score():
                 f.write("\n".join(lines))
             return {"status": "YELLOW", "scored": 0, "error": ""}
 
-        # --- Signal Win-Loss Record ---
         base_stats = compute_signal_stats(m, "over_55_pct", "under_65_pct")
         recent_7d = compute_rolling_stats(m, days=7)
         streak_info = compute_streak_and_last_n(m, n=10)
@@ -415,11 +421,10 @@ def score():
                 lines.append(f"- **Last {lnn} Signals:** **{lnw}-{lnl} ({lnp}%)** | **Current Streak:** {streak_info['streak']}")
             lines.append("")
 
-        # --- Signal Strength Tier Tracking ---
         tiers = compute_tier_breakdown(m, "over_55_pct", "under_65_pct")
         if tiers:
             lines += [
-                "## 📶 Signal Strength Tracking (Are Higher Percentages Winning More?)",
+                "## 📶 Signal Strength Tracking (Pure xG Baseline)",
                 "| Signal Tier | Record | Actual Win % | Expected % |",
                 "|:---|:---:|:---:|:---:|",
             ]
@@ -427,49 +432,56 @@ def score():
                 lines.append(f"| {t['label']} | {t['w']}-{t['l']} | **{t['win_pct']}%** | {t['exp_pct']}% |")
             lines.append("")
 
-        # --- Goalie-Adjusted A/B & Trap Alert Tracker ---
-        if "over_55_goalie_pct" in m.columns and m["over_55_goalie_pct"].notna().sum() > 0:
-            g_df = m[m["over_55_goalie_pct"].notna()]
-            g_stats = compute_signal_stats(g_df, "over_55_goalie_pct", "under_65_goalie_pct")
-            b_sub = compute_signal_stats(g_df, "over_55_pct", "under_65_pct")
-            if g_stats and b_sub:
-                gw, gl, gp = g_stats["combined"]
-                bw, bl, bp = b_sub["combined"]
-                lines += [
-                    f"## 🥅 Goalie-Adjusted vs Pure xG (Live A/B Test — {g_stats['n_games']} Games)",
-                    f"- **Goalie-Adjusted (>55%):** **{gw}-{gl} ({gp}%)**",
-                    f"- **Pure xG Same Games (>55%):** {bw}-{bl} ({bp}%)",
-                ]
-                trap_stats = compute_trap_stats(g_df)
-                if trap_stats:
-                    ots, ott = trap_stats["over_traps"]
-                    uts, utt = trap_stats["under_traps"]
-                    bwon, btot = trap_stats["boosts"]
-                    if ott > 0:
-                        lines.append(f"- **🛑 Over Traps Defused (stayed <5.5):** {ots}/{ott} ({round(ots/ott*100,1)}%)")
-                    if utt > 0:
-                        lines.append(f"- **🛑 Under Vulnerabilities Caught (went >6.5):** {uts}/{utt} ({round(uts/utt*100,1)}%)")
-                    if btot > 0:
-                        lines.append(f"- **🔥 Green Light Over Boosts Won:** {bwon}/{btot} ({round(bwon/btot*100,1)}%)")
-                lines.append("")
+        # Verified Goalie-Adjusted A/B Test (strictly where both goalies were confirmed)
+        if "goalies_verified" in m.columns:
+            g_df = m[m["goalies_verified"].astype(str).str.lower() == "true"]
+            if not g_df.empty:
+                g_stats = compute_signal_stats(g_df, "over_55_goalie_pct", "under_65_goalie_pct")
+                b_sub = compute_signal_stats(g_df, "over_55_pct", "under_65_pct")
+                if g_stats and b_sub:
+                    gw, gl, gp = g_stats["combined"]
+                    bw, bl, bp = b_sub["combined"]
+                    lines += [
+                        f"## 🥅 Verified Goalie-Adjusted vs Pure xG (Live A/B Test — {g_stats['n_games']} Verified Games)",
+                        f"- **Goalie-Adjusted (>55%):** **{gw}-{gl} ({gp}%)**",
+                        f"- **Pure xG Same Games (>55%):** {bw}-{bl} ({bp}%)",
+                    ]
+                    trap_stats = compute_trap_stats(g_df)
+                    if trap_stats:
+                        ots, ott = trap_stats["over_traps"]
+                        uts, utt = trap_stats["under_traps"]
+                        bwon, btot = trap_stats["boosts"]
+                        if ott > 0:
+                            lines.append(f"- **🛑 Over Traps Defused (stayed <5.5):** {ots}/{ott} ({round(ots/ott*100,1)}%)")
+                        if utt > 0:
+                            lines.append(f"- **🛑 Under Vulnerabilities Caught (went >6.5):** {uts}/{utt} ({round(uts/utt*100,1)}%)")
+                        if btot > 0:
+                            lines.append(f"- **🔥 Green Light Over Boosts Won:** {bwon}/{btot} ({round(bwon/btot*100,1)}%)")
+                    lines.append("")
 
-        # Latest Completed Slate Recap
+        # Latest Completed Slate Recap (Pure xG consistent with All-Time, plus Verified Goalie note)
         latest_date = str(m["game_date"].max())
         recap_df = m[m["game_date"].astype(str) == latest_date]
         if not recap_df.empty:
-            lines.append(f"## 📅 Latest Completed Slate ({latest_date})")
+            lines.append(f"## 📅 Latest Completed Slate ({latest_date} — Pure xG)")
             for _, r in recap_df.iterrows():
                 act = float(r["actual_total_goals"])
-                o55_val = float(r["over_55_goalie_pct"]) if pd.notna(r.get("over_55_goalie_pct")) else float(r["over_55_pct"])
-                u65_val = float(r["under_65_goalie_pct"]) if pd.notna(r.get("under_65_goalie_pct")) else float(r["under_65_pct"])
-                fair_val = float(r["fair_total_goalie"]) if pd.notna(r.get("fair_total_goalie")) else float(r["fair_total"])
+                o55_val = float(r["over_55_pct"])
+                u65_val = float(r["under_65_pct"])
+                fair_val = float(r["fair_total"])
                 sigs = []
                 if o55_val > 0.55:
                     sigs.append(f"O5.5 ({round(o55_val*100,1)}%) {'✅' if act > 5.5 else '❌'}")
                 if u65_val > 0.55:
                     sigs.append(f"U6.5 ({round(u65_val*100,1)}%) {'✅' if act < 6.5 else '❌'}")
                 sig_txt = " | ".join(sigs) if sigs else "No >55% signal"
-                lines.append(f"- **{r['away_team']} @ {r['home_team']}** | Fair: {fair_val:.2f} | Actual: **{int(act)}** | {sig_txt}")
+
+                g_note = ""
+                if str(r.get("goalies_verified", "")).lower() == "true":
+                    gf = float(r["fair_total_goalie"])
+                    if abs(gf - fair_val) >= 0.05:
+                        g_note = f" *(🔒 Goalie Adj: {gf:.2f})*"
+                lines.append(f"- **{r['away_team']} @ {r['home_team']}** | Base: {fair_val:.2f}{g_note} | Actual: **{int(act)}** | {sig_txt}")
             lines.append("")
 
         y = m["actual_total_goals"].values.astype(float)
