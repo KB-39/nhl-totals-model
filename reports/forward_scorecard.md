@@ -1,6 +1,6 @@
 # Forward Scorecard
 
-*Updated: 2026-11-18T18:45:02.545042+00:00*
+*Updated: 2026-11-18T23:52:23.326974+00:00*
 
 - **Predictions logged:** 116
 - **Scored (finished):** 113
@@ -12,33 +12,27 @@
 - **Extreme (>60%):** Over 5.5: 21-11 (65.6%) | Under 6.5: 3-4 (42.9%)
 - **Needle Threaders (🎯 6-Goal Window):** 46-36 (56.1%) across 41 games (5 exact 6-goal double hits)
 - **Last 7 Days Momentum (>55%):** **40-27 (59.7%)**
-- **Last 10 Signals:** **5-5 (50.0%)** | **Current Streak:** 🔥 W1
+- **Last 10 Signals:** **8-2 (80.0%)** | **Current Streak:** 🔥 W1
 
-## 📶 Signal Strength Tracking (Are Higher Percentages Winning More?)
+## 📶 Signal Strength Tracking (Pure xG Baseline)
 | Signal Tier | Record | Actual Win % | Expected % |
 |:---|:---:|:---:|:---:|
 | 🔥🔥 Tier 1 (60.0%+) | 24-15 | **61.5%** | 61.3% |
 | ⚡ Tier 2 (57.5%–59.9%) | 27-24 | **52.9%** | 58.8% |
 | ✅ Tier 3 (55.0%–57.4%) | 40-24 | **62.5%** | 56.4% |
 
-## 🥅 Goalie-Adjusted vs Pure xG (Live A/B Test — 18 Games)
-- **Goalie-Adjusted (>55%):** **11-8 (57.9%)**
-- **Pure xG Same Games (>55%):** 14-7 (66.7%)
-- **🛑 Over Traps Defused (stayed <5.5):** 1/4 (25.0%)
-- **🔥 Green Light Over Boosts Won:** 2/3 (66.7%)
-
-## 📅 Latest Completed Slate (2026-11-17)
-- **LAK @ BOS** | Fair: 6.26 | Actual: **3** | O5.5 (58.7%) ❌
-- **EDM @ FLA** | Fair: 5.75 | Actual: **7** | U6.5 (63.5%) ❌
-- **CBJ @ NYI** | Fair: 5.93 | Actual: **6** | U6.5 (60.4%) ✅
-- **BUF @ PHI** | Fair: 5.96 | Actual: **7** | U6.5 (59.9%) ❌
-- **OTT @ WPG** | Fair: 5.94 | Actual: **3** | U6.5 (60.3%) ✅
-- **WSH @ TBL** | Fair: 6.04 | Actual: **7** | U6.5 (58.5%) ❌
-- **TOR @ CHI** | Fair: 6.43 | Actual: **9** | O5.5 (61.4%) ✅
-- **ANA @ STL** | Fair: 6.80 | Actual: **14** | O5.5 (67.1%) ✅
-- **NSH @ MIN** | Fair: 5.88 | Actual: **10** | U6.5 (61.3%) ❌
-- **DAL @ VGK** | Fair: 5.98 | Actual: **7** | U6.5 (59.6%) ❌
-- **CGY @ SJS** | Fair: 6.66 | Actual: **7** | O5.5 (65.0%) ✅
+## 📅 Latest Completed Slate (2026-11-17 — Pure xG)
+- **LAK @ BOS** | Base: 6.15 | Actual: **3** | O5.5 (56.8%) ❌ | U6.5 (56.6%) ✅
+- **EDM @ FLA** | Base: 5.77 | Actual: **7** | U6.5 (63.2%) ❌
+- **CBJ @ NYI** | Base: 6.33 | Actual: **6** | O5.5 (59.8%) ✅
+- **BUF @ PHI** | Base: 6.27 | Actual: **7** | O5.5 (58.8%) ✅
+- **OTT @ WPG** | Base: 6.11 | Actual: **3** | O5.5 (56.1%) ❌ | U6.5 (57.3%) ✅
+- **WSH @ TBL** | Base: 6.53 | Actual: **7** | O5.5 (63.0%) ✅
+- **TOR @ CHI** | Base: 6.29 | Actual: **9** | O5.5 (59.1%) ✅
+- **ANA @ STL** | Base: 6.35 | Actual: **14** | O5.5 (60.1%) ✅
+- **NSH @ MIN** | Base: 6.33 | Actual: **10** | O5.5 (59.8%) ✅
+- **DAL @ VGK** | Base: 6.09 | Actual: **7** | O5.5 (55.8%) ✅ | U6.5 (57.7%) ❌
+- **CGY @ SJS** | Base: 6.37 | Actual: **7** | O5.5 (60.5%) ✅
 
 ## 📊 Total Goals Accuracy (Pure xG Baseline)
 - **MAE:** 1.9519

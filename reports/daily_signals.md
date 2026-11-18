@@ -1,31 +1,30 @@
 # 🏒 NHL Totals Signals: 2026-11-18
-*Updated: Nov 18, 05:47 PM CT | Goalie Feed: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend)*
+*Updated: Nov 18, 05:52 PM CT | Goalie Feed: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend)*
 
 ## 🏆 Live Forward Record (113 Graded Games)
-- **All-Time (>55%):** **91-63 (59.1%)** *(Over 5.5: 58-39 59.8% | Under 6.5: 33-24 57.9%)*
-- **Last 7 Days:** 40-27 (59.7%) | **Last 10:** 5-5 (50.0%) | **Streak:** 🔥 W1
-- **Goalie-Adjusted Live (18 games):** **11-8 (57.9%)** *(Traps Defused: 1/4 | Boosts Won: 2/3)*
+- **All-Time Pure xG (>55%):** **91-63 (59.1%)** *(Over 5.5: 58-39 59.8% | Under 6.5: 33-24 57.9%)*
+- **Last 7 Days:** 40-27 (59.7%) | **Last 10:** 8-2 (80.0%) | **Streak:** 🔥 W1
 
-| Signal Strength Tier | Record | Win % | Expected % |
+| Signal Strength Tier (Pure xG) | Record | Win % | Expected % |
 |:---|:---:|:---:|:---:|
 | 🔥🔥 Tier 1 (60.0%+) | 24-15 | **61.5%** | 61.3% |
 | ⚡ Tier 2 (57.5%–59.9%) | 27-24 | **52.9%** | 58.8% |
 | ✅ Tier 3 (55.0%–57.4%) | 40-24 | **62.5%** | 56.4% |
 
 <details>
-<summary>📅 Latest Slate (2026-11-17): <strong>5-6 (45.5%)</strong> — Tap to expand games</summary>
+<summary>📅 Latest Slate (2026-11-17 Pure xG): <strong>10-4 (71.4%)</strong> — Tap to expand</summary>
 
-- **LAK @ BOS** | Fair: 6.26 | Final: **3** | O5.5 (58.7%) ❌
-- **EDM @ FLA** | Fair: 5.75 | Final: **7** | U6.5 (63.5%) ❌
-- **CBJ @ NYI** | Fair: 5.93 | Final: **6** | U6.5 (60.4%) ✅
-- **BUF @ PHI** | Fair: 5.96 | Final: **7** | U6.5 (59.9%) ❌
-- **OTT @ WPG** | Fair: 5.94 | Final: **3** | U6.5 (60.3%) ✅
-- **WSH @ TBL** | Fair: 6.04 | Final: **7** | U6.5 (58.5%) ❌
-- **TOR @ CHI** | Fair: 6.43 | Final: **9** | O5.5 (61.4%) ✅
-- **ANA @ STL** | Fair: 6.80 | Final: **14** | O5.5 (67.1%) ✅
-- **NSH @ MIN** | Fair: 5.88 | Final: **10** | U6.5 (61.3%) ❌
-- **DAL @ VGK** | Fair: 5.98 | Final: **7** | U6.5 (59.6%) ❌
-- **CGY @ SJS** | Fair: 6.66 | Final: **7** | O5.5 (65.0%) ✅
+- **LAK @ BOS** | Base: 6.15 | Final: **3** | O5.5 (56.8%) ❌ | U6.5 (56.6%) ✅
+- **EDM @ FLA** | Base: 5.77 | Final: **7** | U6.5 (63.2%) ❌
+- **CBJ @ NYI** | Base: 6.33 | Final: **6** | O5.5 (59.8%) ✅
+- **BUF @ PHI** | Base: 6.27 | Final: **7** | O5.5 (58.8%) ✅
+- **OTT @ WPG** | Base: 6.11 | Final: **3** | O5.5 (56.1%) ❌ | U6.5 (57.3%) ✅
+- **WSH @ TBL** | Base: 6.53 | Final: **7** | O5.5 (63.0%) ✅
+- **TOR @ CHI** | Base: 6.29 | Final: **9** | O5.5 (59.1%) ✅
+- **ANA @ STL** | Base: 6.35 | Final: **14** | O5.5 (60.1%) ✅
+- **NSH @ MIN** | Base: 6.33 | Final: **10** | O5.5 (59.8%) ✅
+- **DAL @ VGK** | Base: 6.09 | Final: **7** | O5.5 (55.8%) ✅ | U6.5 (57.7%) ❌
+- **CGY @ SJS** | Base: 6.37 | Final: **7** | O5.5 (60.5%) ✅
 
 </details>
 
@@ -34,7 +33,7 @@
 ## 🚨 GOALIE TRAP & IMPACT ALERTS
 - 🛑 **CONFIRMED OVER TRAP: MTL @ NJD** (6:30 PM CT)
   - *Base xG liked Over 5.5 (61.3%)*, but confirmed goalies provide **-0.56 goal suppression**.
-  - Active Total drops from **6.42** $\rightarrow$ **5.86** *(Over 5.5 drops to 51.8%)*.
+  - Active Total drops from **6.42** $\rightarrow$ **5.86** *(Over 5.5 adjusts to 51.8%)*.
 
 ## 🔒 VERIFIED SIGNALS (Sorted Highest % First)
 ### 📈 Verified Over 5.5
@@ -46,7 +45,7 @@
 ## 🥅 GOALIE MATCHUP & IMPACT BREAKDOWN
 | Time | Matchup | Away Goalie | Home Goalie | Impact | Total | Score | Status |
 |:---|:---|:---|:---|:---:|:---:|:---:|:---:|
-| 6:30 PM CT | **BOS @ DET** 🔋 | ⚪ Jeremy Swayman (+0.00) | 🟢 Daniil Tarasov (+0.26) | 🧊 -0.26 | 6.22 $\rightarrow$ **5.96** | 2.9–3.1 | ⏳ |
+| 6:30 PM CT | **BOS @ DET** 🔋 | ⚪ Jeremy Swayman (+0.00) | 🟢 Daniil Tarasov (+0.26) | ⏳ 0.00 | 6.22 $\rightarrow$ **5.96** | 2.9–3.1 | ⏳ |
 | 6:30 PM CT | **MTL @ NJD** | 🟢 Jacob Fowler (+0.45) | 🟢 Connor Hellebuyck (+0.12) | 🧊 -0.56 | 6.42 $\rightarrow$ **5.86** | 2.7–3.2 | 🔒 |
 | 9:00 PM CT | **COL @ UTA** | 🟢 Mackenzie Blackwood (+0.15) | 🟡 Sebastian Cossa (-0.17) | +0.02 | 6.05 $\rightarrow$ **6.07** | 2.9–3.2 | 🔒 |
 
