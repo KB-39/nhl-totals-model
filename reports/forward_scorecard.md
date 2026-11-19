@@ -1,6 +1,6 @@
 # Forward Scorecard
 
-*Updated: 2026-11-19T15:05:38.212696+00:00*
+*Updated: 2026-11-19T21:31:34.081445+00:00*
 
 - **Predictions logged:** 128
 - **Scored (finished):** 116
@@ -9,8 +9,9 @@
 ## 🏆 Live Signal Win-Loss Record (Pure xG Baseline)
 - **COMBINED HIGH CONFIDENCE (>55%):** **93-66 (58.5%)**
 - **Over 5.5 (>55%):** 58-42 (58.0%) | **Under 6.5 (>55%):** 35-24 (59.3%)
+- **PURE DIRECTIONAL (No 6-Goal Toss-Ups):** **45-28 (61.6%)** *(Over: 35-22 | Under: 10-6)*
 - **Extreme (>60%):** Over 5.5: 21-12 (63.6%) | Under 6.5: 3-4 (42.9%)
-- **Needle Threaders (🎯 6-Goal Window):** 48-38 (55.8%) across 43 games (5 exact 6-goal double hits)
+- **6-Goal Middle Toss-Ups:** 48-38 (55.8%) across 43 games (5 exact 6-goal double hits)
 - **Last 7 Days Momentum (>55%):** **37-26 (58.7%)**
 - **Last 10 Signals:** **6-4 (60.0%)** | **Current Streak:** 🔥 W1
 

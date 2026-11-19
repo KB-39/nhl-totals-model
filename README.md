@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Signals: 2026-11-19
-*Updated: Nov 19, 02:47 PM CT | Goalie Feed: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend)*
+*Updated: Nov 19, 03:31 PM CT | 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟡 No Market Lines*
 
 ## 🏆 Live Forward Record (116 Graded Games)
 - **All-Time Pure xG (>55%):** **93-66 (58.5%)** *(Over 5.5: 58-42 58.0% | Under 6.5: 35-24 59.3%)*
@@ -36,7 +36,7 @@
 - ⚡ **STL @ PIT** (6:00 PM CT) | Total: **6.33** | Over 5.5: **59.8%** *(Proj: STL 2.96 - PIT 3.37)*
 - ⚡ **NYI @ WPG** (6:00 PM CT) | Total: **6.3** | Over 5.5: **59.3%** *(Proj: NYI 2.97 - WPG 3.33)*
 
-## 🥅 GOALIE MATCHUP & IMPACT BREAKDOWN
+## 🥅 GOALIE & BOOK LINE BREAKDOWN
 | Time | Matchup | Away Goalie | Home Goalie | Impact | Total | Score | Status |
 |:---|:---|:---|:---|:---:|:---:|:---:|:---:|
 | 6:00 PM CT | **LAK @ TOR** | 🟢 Darcy Kuemper (-0.19) | 🟢 Anthony Stolarz (-0.10) | 🔥 +0.12 | 6.06 $\rightarrow$ **6.18** | 3.1–3.1 | 🔒 |
@@ -58,17 +58,5 @@
 - 🔥🔥 *Over 5.5:* **ANA @ COL** (8:00 PM CT) | Base: 6.38 (**60.6%**) | Proj: ANA 2.98 - COL 3.4 | 🟢 Lukas Dostal (-0.16) vs ⚪ Scott Wedgewood (+0.00) *(🔋 COL B2B)*
 - ⚡ *Under 6.5:* **EDM @ TBL** (6:30 PM CT) | Base: 5.97 (**59.7%**) | Proj: EDM 2.57 - TBL 3.4 | 🟢 Devon Levi (+0.06) vs ⚪ Andrei Vasilevskiy (+0.00)
 
-<details>
-<summary>⚖️ 6-Goal Middle Toss-Ups (4 Skipped Games — No Clear Side)</summary>
-
-*Projected right around 6.05–6.23 where both Over 5.5 and Under 6.5 hover near 55–58%:*
-
-- 🔒 **LAK @ TOR** | Total: **6.18** | O5.5: 57.3% vs U6.5: 56.1%
-- 🔒 **PHI @ OTT** | Total: **6.19** | O5.5: 57.5% vs U6.5: 55.9%
-- 🔒 **MIN @ CGY** | Total: **6.1** | O5.5: 56.0% vs U6.5: 57.5%
-- 🔒 **DAL @ VGK** | Total: **6.05** | O5.5: 55.1% vs U6.5: 58.4%
-
-</details>
-
 ---
-*Legend: 🔥🔥 60.0%+ | ⚡ 57.5–59.9% | ✅ 55.0–57.4% | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🧊 Goalie Suppression | 🔥 Goalie Boost | 🔋 Back-to-Back*
+*Legend: 🔥🔥 60.0%+ | ⚡ 57.5–59.9% | ✅ 55.0–57.4% | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔋 Back-to-Back*
