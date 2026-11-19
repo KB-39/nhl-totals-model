@@ -11,26 +11,31 @@ def generate_features():
         df['game_date'] = pd.to_datetime(df['game_date'])
         df = df.sort_values('game_date').reset_index(drop=True)
 
-        away = df[['gameId', 'season', 'game_date', 'away_team', 'away_5v5_fxGF', 'away_5v5_fxGA', 'away_sp_fxGF', 'away_sp_fxGA']].copy()
-        away.columns = ['gameId', 'season', 'game_date', 'team', 'fxGF', 'fxGA', 'sp_fxGF', 'sp_fxGA']
+        away = df[['gameId', 'season', 'game_date', 'away_team', 'away_5v5_fxGF', 'away_5v5_fxGA', 'away_sp_fxGF', 'away_sp_fxGA', 'away_5v5_pace']].copy()
+        away.columns = ['gameId', 'season', 'game_date', 'team', 'fxGF', 'fxGA', 'sp_fxGF', 'sp_fxGA', 'pace']
 
-        home = df[['gameId', 'season', 'game_date', 'home_team', 'home_5v5_fxGF', 'home_5v5_fxGA', 'home_sp_fxGF', 'home_sp_fxGA']].copy()
-        home.columns = ['gameId', 'season', 'game_date', 'team', 'fxGF', 'fxGA', 'sp_fxGF', 'sp_fxGA']
+        home = df[['gameId', 'season', 'game_date', 'home_team', 'home_5v5_fxGF', 'home_5v5_fxGA', 'home_sp_fxGF', 'home_sp_fxGA', 'home_5v5_pace']].copy()
+        home.columns = ['gameId', 'season', 'game_date', 'team', 'fxGF', 'fxGA', 'sp_fxGF', 'sp_fxGA', 'pace']
 
         team_games = pd.concat([away, home]).sort_values(['game_date', 'team']).reset_index(drop=True)
 
         team_games['games_played_season'] = team_games.groupby(['team', 'season']).cumcount()
         team_games['completed_gp'] = team_games['games_played_season'] + 1
 
-        for col in ['fxGF', 'fxGA', 'sp_fxGF', 'sp_fxGA']:
+        for col in ['fxGF', 'fxGA', 'sp_fxGF', 'sp_fxGA', 'pace']:
             team_games[f'past_{col}'] = team_games.groupby('team')[col].shift(1)
 
-            fill_val = 2.0 if 'sp_' not in col else 0.5
+            if 'sp_' in col:
+                fill_val = 0.5
+            elif col == 'pace':
+                fill_val = 80.0
+            else:
+                fill_val = 2.0
+
             past_clean = team_games[f'past_{col}'].fillna(fill_val)
             team_games[f'trailing_lg_{col}'] = past_clean.expanding(min_periods=1).mean()
             lg_fill = team_games[f'trailing_lg_{col}']
 
-            # Pregame: Exponential recency (halflife=15) blended up to 50/50 with season-to-date
             team_games[f'ewm_{col}'] = team_games.groupby('team')[f'past_{col}'].transform(
                 lambda x: x.ewm(halflife=15, min_periods=1).mean()
             )
@@ -43,7 +48,6 @@ def generate_features():
             std_weight = (team_games['games_played_season'] / 20).clip(upper=1.0) * 0.50
             team_games[f'proj_{col}'] = (team_games[f'std_{col}'] * std_weight) + (team_games[f'ewm_{col}'] * (1 - std_weight))
 
-            # Postgame rolling state (including current completed game)
             team_games[f'post_ewm_{col}'] = team_games.groupby('team')[col].transform(
                 lambda x: x.ewm(halflife=15, min_periods=1).mean()
             )
@@ -58,7 +62,8 @@ def generate_features():
 
         proj_dict = team_games.set_index(['gameId', 'team'])[
             ['proj_fxGF', 'proj_fxGA', 'post_proj_fxGF', 'post_proj_fxGA',
-             'proj_sp_fxGF', 'proj_sp_fxGA', 'post_proj_sp_fxGF', 'post_proj_sp_fxGA']
+             'proj_sp_fxGF', 'proj_sp_fxGA', 'post_proj_sp_fxGF', 'post_proj_sp_fxGA',
+             'proj_pace', 'post_proj_pace']
         ].to_dict('index')
 
         for side in ['away', 'home']:
@@ -72,7 +77,10 @@ def generate_features():
             df[f'{side}_post_proj_sp_fxGF'] = df.apply(lambda r: proj_dict.get((r['gameId'], r[f'{side}_team']), {}).get('post_proj_sp_fxGF', 0.5), axis=1)
             df[f'{side}_post_proj_sp_fxGA'] = df.apply(lambda r: proj_dict.get((r['gameId'], r[f'{side}_team']), {}).get('post_proj_sp_fxGA', 0.5), axis=1)
 
-        df = df.dropna(subset=['away_proj_fxGF', 'home_proj_fxGF', 'away_proj_sp_fxGF'])
+            df[f'{side}_proj_pace'] = df.apply(lambda r: proj_dict.get((r['gameId'], r[f'{side}_team']), {}).get('proj_pace', 80.0), axis=1)
+            df[f'{side}_post_proj_pace'] = df.apply(lambda r: proj_dict.get((r['gameId'], r[f'{side}_team']), {}).get('post_proj_pace', 80.0), axis=1)
+
+        df = df.dropna(subset=['away_proj_fxGF', 'home_proj_fxGF', 'away_proj_sp_fxGF', 'away_proj_pace'])
         df.to_csv(os.path.join(config.DATA_DIR, "model_features.csv"), index=False)
 
         return {"status": "GREEN", "row_count": len(df), "error": ""}
