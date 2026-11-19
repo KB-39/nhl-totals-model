@@ -36,6 +36,13 @@ def _tier_badge(prob):
     return "✅"
 
 
+def _breakeven_american(prob):
+    if prob <= 0.50 or prob >= 0.99:
+        return ""
+    odds = int(round((100.0 * prob) / (1.0 - prob)))
+    return f"-{odds}"
+
+
 def _compact_score(exp_str):
     try:
         parts = str(exp_str).split(" - ")
@@ -398,6 +405,7 @@ def generate_signals_report():
 
             # --- 2. VERIFIED EDGES VS. POSTED BOOK LINE ---
             conf_df = df[df["both_confirmed"]].copy()
+            unconf_df = df[~df["both_confirmed"]].copy()
             if has_book_lines:
                 report.append("\n## 💎 VERIFIED EDGES VS. POSTED BOOK LINE (>55% Win Prob)")
                 book_conf = conf_df[conf_df["book_num"].notna()].copy()
@@ -428,6 +436,40 @@ def generate_signals_report():
                 if not priced_in.empty:
                     pi_list = [f"{r['away']} @ {r['home']} ({r['active_fair']} vs {r['book_num']})" for _, r in priced_in.iterrows()]
                     report.append(f"\n*Market Already Priced In (No >55% Edge): {', '.join(pi_list)}*")
+
+                # --- 2B. ALT 5.5 / 6.5 WATCHLIST (60%+ CONVICTION ONLY) ---
+                alt_conf = []
+                for _, r in book_conf.iterrows():
+                    bk = float(r["book_num"])
+                    o55 = float(r["active_o55"])
+                    u65 = float(r["active_u65"])
+                    if bk > 5.5 and o55 >= 0.60:
+                        be = _breakeven_american(o55)
+                        alt_conf.append((o55, f"- 🔥🔥 **ALT OVER 5.5:** **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Total: **{r['active_fair']}** (Book: {bk}) | Prob: **{round(o55*100, 1)}%** *(Need better than {be})*{r['b2b_tag']}"))
+                    if bk < 6.5 and u65 >= 0.60:
+                        be = _breakeven_american(u65)
+                        alt_conf.append((u65, f"- 🔥🔥 **ALT UNDER 6.5:** **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Total: **{r['active_fair']}** (Book: {bk}) | Prob: **{round(u65*100, 1)}%** *(Need better than {be})*{r['b2b_tag']}"))
+
+                alt_pend = []
+                for _, r in unconf_df[unconf_df["book_num"].notna()].iterrows():
+                    bk = float(r["book_num"])
+                    o55 = float(r["over_55_pct"])
+                    u65 = float(r["under_65_pct"])
+                    if bk > 5.5 and o55 >= 0.60:
+                        be = _breakeven_american(o55)
+                        alt_pend.append((o55, f"- ⏳ *Pending Alt O5.5:* **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Base: **{r['fair_total']}** (Book: {bk}) | Prob: **{round(o55*100, 1)}%** *(Need better than {be})*{r['b2b_tag']}"))
+                    if bk < 6.5 and u65 >= 0.60:
+                        be = _breakeven_american(u65)
+                        alt_pend.append((u65, f"- ⏳ *Pending Alt U6.5:* **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Base: **{r['fair_total']}** (Book: {bk}) | Prob: **{round(u65*100, 1)}%** *(Need better than {be})*{r['b2b_tag']}"))
+
+                alt_conf.sort(key=lambda x: x[0], reverse=True)
+                alt_pend.sort(key=lambda x: x[0], reverse=True)
+                if alt_conf or alt_pend:
+                    report.append("\n### 🎯 Alt Line Watchlist (60%+ Only — Shop Odds)")
+                    for _, txt in alt_conf:
+                        report.append(txt)
+                    for _, txt in alt_pend:
+                        report.append(txt)
             else:
                 report.append("\n## 🔒 VERIFIED SIGNALS (Clear Directional Lean Only)")
                 c_o55 = conf_df[(conf_df["active_o55"] > 0.55) & (conf_df["active_u65"] <= 0.55)].sort_values("active_o55", ascending=False)
@@ -495,7 +537,6 @@ def generate_signals_report():
                     report.append(f"| {r['puck_drop_ct']} | {match_label} | {a_str} | {h_str} | {delta_str} | {xg_fair} $\\rightarrow$ **{g_fair}** | {sc_compact} | {status_icon} |")
 
             # --- 4. PRELIMINARY BOOK EDGES ---
-            unconf_df = df[~df["both_confirmed"]].copy()
             prelim_lines = []
             if has_book_lines:
                 unconf_b = unconf_df[unconf_df["book_num"].notna()].copy()
