@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Signals: 2026-11-19
-*Updated: Nov 19, 03:32 PM CT | 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟢 ESPN Market Lines (12 pregame lines synced)*
+*Updated: Nov 19, 04:12 PM CT | 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟢 ESPN Market Lines (12 pregame lines synced)*
 
 ## 🏆 Live Forward Record (116 Graded Games)
 - **All-Time Pure xG (>55%):** **93-66 (58.5%)** *(Over 5.5: 58-42 58.0% | Under 6.5: 35-24 59.3%)*
