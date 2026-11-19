@@ -1,6 +1,6 @@
 # forward_log.py
 # 1) log_predictions(): saves each game's pregame prediction on game day before puck drop
-#    and allows pregame goalie updates ONLY while now < start_time_utc.
+#    and allows pregame goalie/book-line updates ONLY while now < start_time_utc.
 # 2) score(): compares logged predictions to actual totals and writes reports/forward_scorecard.md.
 import csv
 import os
@@ -19,11 +19,14 @@ MID_FIELDS = OLD_FIELDS + [
     "fair_total_goalie", "over_55_goalie_pct", "under_55_goalie_pct",
     "over_65_goalie_pct", "under_65_goalie_pct",
 ]
-LOG_FIELDS = MID_FIELDS + ["goalies_verified"]
+V3_FIELDS = MID_FIELDS + ["goalies_verified"]
+LOG_FIELDS = V3_FIELDS + ["book_line", "book_over_pct", "book_under_pct"]
+
 COMPARE_FIELDS = [
     "fair_total", "over_55_pct", "under_55_pct", "over_65_pct", "under_65_pct",
     "fair_total_goalie", "over_55_goalie_pct", "under_55_goalie_pct",
     "over_65_goalie_pct", "under_65_goalie_pct", "goalies_verified",
+    "book_line", "book_over_pct", "book_under_pct",
 ]
 MAX_PROJECTION_AGE_HOURS = 4
 
@@ -49,7 +52,13 @@ def _ensure_log_schema():
             clean_rows.append(d)
         elif len(r) == len(MID_FIELDS):
             d = dict(zip(MID_FIELDS, r))
-            d["goalies_verified"] = ""
+            for c in LOG_FIELDS[len(MID_FIELDS):]:
+                d[c] = ""
+            clean_rows.append(d)
+        elif len(r) == len(V3_FIELDS):
+            d = dict(zip(V3_FIELDS, r))
+            for c in LOG_FIELDS[len(V3_FIELDS):]:
+                d[c] = ""
             clean_rows.append(d)
         elif len(r) == len(LOG_FIELDS):
             clean_rows.append(dict(zip(LOG_FIELDS, r)))
@@ -64,6 +73,8 @@ def _row_differs(old_r, new_r):
     for c in COMPARE_FIELDS:
         ov = str(old_r.get(c, "")).strip()
         nv = str(new_r.get(c, "")).strip()
+        if ov == "" and nv == "":
+            continue
         if ov == "" and nv != "":
             return True
         if c == "goalies_verified":
@@ -77,6 +88,10 @@ def _row_differs(old_r, new_r):
             if ov != nv:
                 return True
     return False
+
+
+def _clean_opt(val):
+    return "" if pd.isna(val) or str(val).strip().lower() == "nan" else str(val).strip()
 
 
 def log_predictions(now=None):
@@ -119,6 +134,9 @@ def log_predictions(now=None):
                 "over_65_goalie_pct": str(r.get("over_65_goalie_pct", r["over_65_pct"])),
                 "under_65_goalie_pct": str(r.get("under_65_goalie_pct", r["under_65_pct"])),
                 "goalies_verified": str(r.get("goalies_verified", "False")),
+                "book_line": _clean_opt(r.get("book_line", "")),
+                "book_over_pct": _clean_opt(r.get("book_over_pct", "")),
+                "book_under_pct": _clean_opt(r.get("book_under_pct", "")),
             }
 
         os.makedirs(config.DATA_DIR, exist_ok=True)
@@ -205,7 +223,6 @@ def compute_signal_stats(df, o55_col="over_55_pct", u65_col="under_65_pct"):
 
 
 def compute_directional_stats(df, o55_col="over_55_pct", u65_col="under_65_pct"):
-    """Grades ONLY pure directional signals (excludes dead-even 6-goal middle toss-ups)."""
     sub = df.dropna(subset=[o55_col, u65_col, "actual_total_goals"]).copy()
     if sub.empty:
         return None
@@ -224,6 +241,38 @@ def compute_directional_stats(df, o55_col="over_55_pct", u65_col="under_65_pct")
     tw, tl = ow + uw, ol + ul
     tp = round(tw / (tw + tl) * 100, 1) if (tw + tl) > 0 else 0.0
     return {"o": (ow, ol), "u": (uw, ul), "combined": (tw, tl, tp)}
+
+
+def compute_book_stats(df, verified_only=False):
+    """Grades >55% signals strictly against the actual posted book_line."""
+    if "book_line" not in df.columns:
+        return None
+    sub = df.copy()
+    if verified_only and "goalies_verified" in sub.columns:
+        sub = sub[sub["goalies_verified"].astype(str).str.lower() == "true"]
+    sub["bk"] = pd.to_numeric(sub["book_line"], errors="coerce")
+    sub["bo"] = pd.to_numeric(sub.get("book_over_pct"), errors="coerce")
+    sub["bu"] = pd.to_numeric(sub.get("book_under_pct"), errors="coerce")
+    sub["y"] = pd.to_numeric(sub["actual_total_goals"], errors="coerce")
+    sub = sub.dropna(subset=["bk", "bo", "bu", "y"])
+    if sub.empty:
+        return None
+
+    w, l, pushes = 0, 0, 0
+    for _, r in sub.iterrows():
+        y, bk, bo, bu = r["y"], r["bk"], r["bo"], r["bu"]
+        if bo > 0.55:
+            if y > bk: w += 1
+            elif y < bk: l += 1
+            else: pushes += 1
+        elif bu > 0.55:
+            if y < bk: w += 1
+            elif y > bk: l += 1
+            else: pushes += 1
+    if (w + l) == 0:
+        return None
+    pct = round(w / (w + l) * 100, 1)
+    return {"w": w, "l": l, "pushes": pushes, "pct": pct, "n_games": len(sub)}
 
 
 def compute_tier_breakdown(df, o55_col="over_55_pct", u65_col="under_65_pct"):
@@ -435,7 +484,7 @@ def score():
                 dw, dl, dp = dir_stats["combined"]
                 dow, dol = dir_stats["o"]
                 duw, dul = dir_stats["u"]
-                lines.append(f"- **PURE DIRECTIONAL (No 6-Goal Toss-Ups):** **{dw}-{dl} ({dp}%)** *(Over: {dow}-{dol} | Under: {duw}-{dul})*")
+                lines.append(f"- **PURE DIRECTIONAL (No Toss-Ups):** **{dw}-{dl} ({dp}%)** *(Over: {dow}-{dol} | Under: {duw}-{dul})*")
             lines += [
                 f"- **Extreme (>60%):** Over 5.5: {o6w}-{o6l} ({o6p}%) | Under 6.5: {u6w}-{u6l} ({u6p}%)",
                 f"- **6-Goal Middle Toss-Ups:** {nw}-{nl} ({npct}%) across {nn} games ({nexact} exact 6-goal double hits)",
@@ -446,6 +495,16 @@ def score():
             if streak_info:
                 lnw, lnl, lnp, lnn = streak_info["last_n"]
                 lines.append(f"- **Last {lnn} Signals:** **{lnw}-{lnl} ({lnp}%)** | **Current Streak:** {streak_info['streak']}")
+            lines.append("")
+
+        bk_all = compute_book_stats(m, verified_only=False)
+        bk_ver = compute_book_stats(m, verified_only=True)
+        if bk_all or bk_ver:
+            lines.append("## 💎 Record vs. Posted Book Line (>55% Win Prob)")
+            if bk_ver:
+                lines.append(f"- **Verified Goalie Edges vs. Book:** **{bk_ver['w']}-{bk_ver['l']} ({bk_ver['pct']}%)** *({bk_ver['n_games']} games)*")
+            if bk_all:
+                lines.append(f"- **All Games vs. Book:** {bk_all['w']}-{bk_all['l']} ({bk_all['pct']}%) *({bk_all['n_games']} games)*")
             lines.append("")
 
         tiers = compute_tier_breakdown(m, "over_55_pct", "under_65_pct")
@@ -506,7 +565,9 @@ def score():
                     gf = float(r["fair_total_goalie"])
                     if abs(gf - fair_val) >= 0.05:
                         g_note = f" *(🔒 Goalie Adj: {gf:.2f})*"
-                lines.append(f"- **{r['away_team']} @ {r['home_team']}** | Base: {fair_val:.2f}{g_note} | Actual: **{int(act)}** | {sig_txt}")
+                bk_val = pd.to_numeric(r.get("book_line"), errors="coerce")
+                bk_note = f" | Book: {bk_val}" if pd.notna(bk_val) else ""
+                lines.append(f"- **{r['away_team']} @ {r['home_team']}** | Base: {fair_val:.2f}{g_note}{bk_note} | Actual: **{int(act)}** | {sig_txt}")
             lines.append("")
 
         y = m["actual_total_goals"].values.astype(float)
