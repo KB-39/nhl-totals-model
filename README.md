@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Signals: 2026-11-18
-*Updated: Nov 19, 02:55 AM CT | Goalie Feed: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend)*
+*Updated: Nov 19, 05:35 AM CT | Goalie Feed: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend)*
 
 ## 🏆 Live Forward Record (113 Graded Games)
 - **All-Time Pure xG (>55%):** **91-63 (59.1%)** *(Over 5.5: 58-39 59.8% | Under 6.5: 33-24 57.9%)*
