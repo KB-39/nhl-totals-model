@@ -29,7 +29,6 @@ MAX_PROJECTION_AGE_HOURS = 4
 
 
 def _ensure_log_schema():
-    """Safely migrates 11-column or 16-column logs to the 17-column schema."""
     if not os.path.exists(LOG_PATH):
         return
     with open(LOG_PATH, "r", encoding="utf-8") as f:
@@ -205,6 +204,28 @@ def compute_signal_stats(df, o55_col="over_55_pct", u65_col="under_65_pct"):
     }
 
 
+def compute_directional_stats(df, o55_col="over_55_pct", u65_col="under_65_pct"):
+    """Grades ONLY pure directional signals (excludes dead-even 6-goal middle toss-ups)."""
+    sub = df.dropna(subset=[o55_col, u65_col, "actual_total_goals"]).copy()
+    if sub.empty:
+        return None
+    y = sub["actual_total_goals"].astype(float)
+    o55 = sub[o55_col].astype(float)
+    u65 = sub[u65_col].astype(float)
+
+    pure_over = (o55 > 0.55) & (u65 <= 0.55)
+    pure_under = (u65 > 0.55) & (o55 <= 0.55)
+
+    ow = int(((y > 5.5) & pure_over).sum())
+    ol = int(pure_over.sum()) - ow
+    uw = int(((y < 6.5) & pure_under).sum())
+    ul = int(pure_under.sum()) - uw
+
+    tw, tl = ow + uw, ol + ul
+    tp = round(tw / (tw + tl) * 100, 1) if (tw + tl) > 0 else 0.0
+    return {"o": (ow, ol), "u": (uw, ul), "combined": (tw, tl, tp)}
+
+
 def compute_tier_breakdown(df, o55_col="over_55_pct", u65_col="under_65_pct"):
     sub = df.dropna(subset=[o55_col, u65_col, "actual_total_goals"]).copy()
     if sub.empty:
@@ -264,7 +285,6 @@ def compute_rolling_stats(df, days=7, o55_col="over_55_pct", u65_col="under_65_p
 
 
 def compute_streak_and_last_n(df, n=10):
-    """Computes current streak and Last N signals on the consistent Pure xG series."""
     if df.empty:
         return None
     sub = df.dropna(subset=["over_55_pct", "under_65_pct", "actual_total_goals"]).copy()
@@ -306,7 +326,6 @@ def compute_streak_and_last_n(df, n=10):
 
 
 def compute_trap_stats(df):
-    """Evaluates how Goalie Trap Alerts and Green Light Boosts performed (verified games only)."""
     if "fair_total_goalie" not in df.columns:
         return None
     sub = df.dropna(subset=["fair_total", "fair_total_goalie", "actual_total_goals"]).copy()
@@ -396,6 +415,7 @@ def score():
             return {"status": "YELLOW", "scored": 0, "error": ""}
 
         base_stats = compute_signal_stats(m, "over_55_pct", "under_65_pct")
+        dir_stats = compute_directional_stats(m, "over_55_pct", "under_65_pct")
         recent_7d = compute_rolling_stats(m, days=7)
         streak_info = compute_streak_and_last_n(m, n=10)
         if base_stats:
@@ -410,8 +430,15 @@ def score():
                 "## 🏆 Live Signal Win-Loss Record (Pure xG Baseline)",
                 f"- **COMBINED HIGH CONFIDENCE (>55%):** **{cw}-{cl} ({cp}%)**",
                 f"- **Over 5.5 (>55%):** {ow}-{ol} ({op}%) | **Under 6.5 (>55%):** {uw}-{ul} ({up}%)",
+            ]
+            if dir_stats:
+                dw, dl, dp = dir_stats["combined"]
+                dow, dol = dir_stats["o"]
+                duw, dul = dir_stats["u"]
+                lines.append(f"- **PURE DIRECTIONAL (No 6-Goal Toss-Ups):** **{dw}-{dl} ({dp}%)** *(Over: {dow}-{dol} | Under: {duw}-{dul})*")
+            lines += [
                 f"- **Extreme (>60%):** Over 5.5: {o6w}-{o6l} ({o6p}%) | Under 6.5: {u6w}-{u6l} ({u6p}%)",
-                f"- **Needle Threaders (🎯 6-Goal Window):** {nw}-{nl} ({npct}%) across {nn} games ({nexact} exact 6-goal double hits)",
+                f"- **6-Goal Middle Toss-Ups:** {nw}-{nl} ({npct}%) across {nn} games ({nexact} exact 6-goal double hits)",
             ]
             if recent_7d and recent_7d.get("combined"):
                 rw, rl, rp = recent_7d["combined"]
@@ -432,7 +459,6 @@ def score():
                 lines.append(f"| {t['label']} | {t['w']}-{t['l']} | **{t['win_pct']}%** | {t['exp_pct']}% |")
             lines.append("")
 
-        # Verified Goalie-Adjusted A/B Test (strictly where both goalies were confirmed)
         if "goalies_verified" in m.columns:
             g_df = m[m["goalies_verified"].astype(str).str.lower() == "true"]
             if not g_df.empty:
@@ -459,7 +485,6 @@ def score():
                             lines.append(f"- **🔥 Green Light Over Boosts Won:** {bwon}/{btot} ({round(bwon/btot*100,1)}%)")
                     lines.append("")
 
-        # Latest Completed Slate Recap (Pure xG consistent with All-Time, plus Verified Goalie note)
         latest_date = str(m["game_date"].max())
         recap_df = m[m["game_date"].astype(str) == latest_date]
         if not recap_df.empty:
