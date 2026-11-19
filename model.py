@@ -14,7 +14,8 @@ def fit_and_evaluate():
 
         features = [
             'away_proj_fxGF', 'home_proj_fxGF', 'away_proj_fxGA', 'home_proj_fxGA',
-            'away_proj_sp_fxGF', 'home_proj_sp_fxGF', 'away_proj_sp_fxGA', 'home_proj_sp_fxGA'
+            'away_proj_sp_fxGF', 'home_proj_sp_fxGF', 'away_proj_sp_fxGA', 'home_proj_sp_fxGA',
+            'away_proj_pace', 'home_proj_pace'
         ]
 
         df = df.dropna(subset=features + ['actual_total_goals', 'season', 'game_date'])
