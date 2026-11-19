@@ -5,6 +5,7 @@ import config
 from datetime import datetime, timezone, timedelta
 from forward_log import (
     compute_signal_stats,
+    compute_directional_stats,
     compute_tier_breakdown,
     compute_rolling_stats,
     compute_streak_and_last_n,
@@ -97,6 +98,13 @@ def _build_record_summary_lines():
             f"## 🏆 Live Forward Record ({stats['n_games']} Graded Games)",
             f"- **All-Time Pure xG (>55%):** **{cw}-{cl} ({cp}%)** *(Over 5.5: {ow}-{ol} {op}% | Under 6.5: {uw}-{ul} {up}%)*",
         ]
+
+        dir_stats = compute_directional_stats(m, "over_55_pct", "under_65_pct")
+        if dir_stats:
+            dw, dl, dp = dir_stats["combined"]
+            dow, dol = dir_stats["o"]
+            duw, dul = dir_stats["u"]
+            lines.append(f"- **Pure Directional (No Toss-Ups):** **{dw}-{dl} ({dp}%)** *(Over: {dow}-{dol} | Under: {duw}-{dul})*")
 
         r7 = compute_rolling_stats(m, days=7)
         streak_info = compute_streak_and_last_n(m, n=10)
@@ -214,11 +222,10 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
         exp_sc = r.get("expected_score", "")
         sc_str = f" | Proj: {exp_sc}" if exp_sc else ""
 
-        if o55 > 0.55 or u65 > 0.55:
-            if o55 >= u65:
-                leans.append((o55, f"- {_tier_badge(o55)} *Over 5.5:* **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Base: {r['fair_total']} (**{round(o55*100,1)}%**){sc_str}{b2b_str}"))
-            else:
-                leans.append((u65, f"- {_tier_badge(u65)} *Under 6.5:* **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Base: {r['fair_total']} (**{round(u65*100,1)}%**){sc_str}{b2b_str}"))
+        if o55 > 0.55 and u65 <= 0.55:
+            leans.append((o55, f"- {_tier_badge(o55)} *Over 5.5:* **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Base: {r['fair_total']} (**{round(o55*100,1)}%**){sc_str}{b2b_str}"))
+        elif u65 > 0.55 and o55 <= 0.55:
+            leans.append((u65, f"- {_tier_badge(u65)} *Under 6.5:* **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Base: {r['fair_total']} (**{round(u65*100,1)}%**){sc_str}{b2b_str}"))
         else:
             neutral.append(f"{r['away']} @ {r['home']} ({r['fair_total']})")
 
@@ -226,7 +233,7 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
     for _, txt in leans:
         lines.append(txt)
     if neutral:
-        lines.append(f"- *Coin-flips (50–55%):* {', '.join(neutral)}")
+        lines.append(f"- *Middle Toss-Ups (6.05–6.23):* {', '.join(neutral)}")
 
     lines += ["", "</details>"]
     return lines
@@ -305,7 +312,7 @@ def generate_signals_report():
                 "",
             ] + record_lines + ["---", ""]
 
-            # --- 1. GOALIE TRAP & SHIFT ALERTS (Calibrated for 0.40x Scaling) ---
+            # --- 1. GOALIE TRAP & SHIFT ALERTS ---
             report.append("## 🚨 GOALIE TRAP & IMPACT ALERTS")
             trap_alerts = []
             for _, r in df.iterrows():
@@ -337,33 +344,31 @@ def generate_signals_report():
             else:
                 report.append("*No extreme goalie traps detected among confirmed starters.*")
 
-            # --- 2. VERIFIED SIGNALS (SORTED BY TIER & PROBABILITY) ---
-            report.append("\n## 🔒 VERIFIED SIGNALS (Sorted Highest % First)")
+            # --- 2. VERIFIED PURE DIRECTIONAL SIGNALS (NO MIDDLE TOSS-UPS) ---
+            report.append("\n## 🔒 VERIFIED SIGNALS (Clear Directional Lean Only)")
             conf_df = df[df["both_confirmed"]].copy()
 
-            c_o55 = conf_df[conf_df["active_o55"] > 0.55].sort_values("active_o55", ascending=False)
-            c_u65 = conf_df[conf_df["active_u65"] > 0.55].sort_values("active_u65", ascending=False)
-            needle_ids = set(c_o55["game_id"]).intersection(set(c_u65["game_id"]))
+            c_o55 = conf_df[(conf_df["active_o55"] > 0.55) & (conf_df["active_u65"] <= 0.55)].sort_values("active_o55", ascending=False)
+            c_u65 = conf_df[(conf_df["active_u65"] > 0.55) & (conf_df["active_o55"] <= 0.55)].sort_values("active_u65", ascending=False)
+            c_toss = conf_df[(conf_df["active_o55"] > 0.55) & (conf_df["active_u65"] > 0.55)]
 
             if c_o55.empty and c_u65.empty:
-                report.append("*No games currently have both starters confirmed. Check back closer to puck drop.*")
+                report.append("*No clear verified directional signals yet. Check back closer to puck drop.*")
             else:
                 if not c_o55.empty:
                     report.append("### 📈 Verified Over 5.5")
                     for _, r in c_o55.iterrows():
                         prob = float(r["active_o55"])
                         badge = _tier_badge(prob)
-                        nt = " 🎯 *(6-Goal Window)*" if r["game_id"] in needle_ids else ""
                         sc = f" *(Proj: {r['expected_score']})*" if pd.notna(r.get("expected_score")) else ""
-                        report.append(f"- {badge} **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Total: **{r['active_fair']}** | Over 5.5: **{round(prob*100, 1)}%**{nt}{sc}{r['b2b_tag']}")
+                        report.append(f"- {badge} **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Total: **{r['active_fair']}** | Over 5.5: **{round(prob*100, 1)}%**{sc}{r['b2b_tag']}")
                 if not c_u65.empty:
                     report.append("### 📉 Verified Under 6.5")
                     for _, r in c_u65.iterrows():
                         prob = float(r["active_u65"])
                         badge = _tier_badge(prob)
-                        nt = " 🎯 *(6-Goal Window)*" if r["game_id"] in needle_ids else ""
                         sc = f" *(Proj: {r['expected_score']})*" if pd.notna(r.get("expected_score")) else ""
-                        report.append(f"- {badge} **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Total: **{r['active_fair']}** | Under 6.5: **{round(prob*100, 1)}%**{nt}{sc}{r['b2b_tag']}")
+                        report.append(f"- {badge} **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Total: **{r['active_fair']}** | Under 6.5: **{round(prob*100, 1)}%**{sc}{r['b2b_tag']}")
 
             # --- 3. MOBILE GOALIE MATCHUP & IMPACT TABLE ---
             report.append("\n## 🥅 GOALIE MATCHUP & IMPACT BREAKDOWN")
@@ -397,13 +402,14 @@ def generate_signals_report():
 
                 report.append(f"| {r['puck_drop_ct']} | {match_label} | {a_str} | {h_str} | {delta_str} | {xg_fair} $\\rightarrow$ **{g_fair}** | {sc_compact} | {status_icon} |")
 
-            # --- 4. PRELIMINARY SIGNALS (PENDING CONFIRMATION) ---
+            # --- 4. PRELIMINARY PURE DIRECTIONAL SIGNALS ---
             unconf_df = df[~df["both_confirmed"]].copy()
-            p_o55 = unconf_df[unconf_df["over_55_pct"] > 0.55].sort_values("over_55_pct", ascending=False)
-            p_u65 = unconf_df[unconf_df["under_65_pct"] > 0.55].sort_values("under_65_pct", ascending=False)
+            p_o55 = unconf_df[(unconf_df["over_55_pct"] > 0.55) & (unconf_df["under_65_pct"] <= 0.55)].sort_values("over_55_pct", ascending=False)
+            p_u65 = unconf_df[(unconf_df["under_65_pct"] > 0.55) & (unconf_df["over_55_pct"] <= 0.55)].sort_values("under_65_pct", ascending=False)
+            p_toss = unconf_df[(unconf_df["over_55_pct"] > 0.55) & (unconf_df["under_65_pct"] > 0.55)]
 
             if not p_o55.empty or not p_u65.empty:
-                report.append("\n## ⏳ PRELIMINARY SIGNALS (Pending Goalie Confirmation)")
+                report.append("\n## ⏳ PRELIMINARY SIGNALS (Clear Lean, Pending Goalies)")
                 for _, r in p_o55.iterrows():
                     prob = float(r["over_55_pct"])
                     badge = _tier_badge(prob)
@@ -415,12 +421,29 @@ def generate_signals_report():
                     sc = f" | Proj: {r['expected_score']}" if pd.notna(r.get("expected_score")) else ""
                     report.append(f"- {badge} *Under 6.5:* **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Base: {r['fair_total']} (**{round(prob*100, 1)}%**){sc} | {_format_goalie_cell(r['away_goalie'], float(r.get('away_gsax', 0)))} vs {_format_goalie_cell(r['home_goalie'], float(r.get('home_gsax', 0)))}{r['b2b_tag']}")
 
-            # --- 5. TOMORROW'S LOOKAHEAD + LEGEND ---
+            # --- 5. COLLAPSED MIDDLE TOSS-UPS (6.05–6.23) ---
+            toss_lines = []
+            for _, r in c_toss.iterrows():
+                toss_lines.append(f"- 🔒 **{r['away']} @ {r['home']}** | Total: **{r['active_fair']}** | O5.5: {round(float(r['active_o55'])*100,1)}% vs U6.5: {round(float(r['active_u65'])*100,1)}%")
+            for _, r in p_toss.iterrows():
+                toss_lines.append(f"- ⏳ **{r['away']} @ {r['home']}** | Base: **{r['fair_total']}** | O5.5: {round(float(r['over_55_pct'])*100,1)}% vs U6.5: {round(float(r['under_65_pct'])*100,1)}%")
+
+            if toss_lines:
+                report += [
+                    "",
+                    "<details>",
+                    f"<summary>⚖️ 6-Goal Middle Toss-Ups ({len(toss_lines)} Skipped Games — No Clear Side)</summary>",
+                    "",
+                    "*Projected right around 6.05–6.23 where both Over 5.5 and Under 6.5 hover near 55–58%:*",
+                    "",
+                ] + toss_lines + ["", "</details>"]
+
+            # --- 6. TOMORROW'S LOOKAHEAD + LEGEND ---
             report.extend(tomorrow_lines)
             report += [
                 "",
                 "---",
-                "*Legend: 🔥🔥 60.0%+ | ⚡ 57.5–59.9% | ✅ 55.0–57.4% | 🎯 6-Goal Window | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🧊 Goalie Suppression | 🔥 Goalie Boost | 🔋 Back-to-Back*",
+                "*Legend: 🔥🔥 60.0%+ | ⚡ 57.5–59.9% | ✅ 55.0–57.4% | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🧊 Goalie Suppression | 🔥 Goalie Boost | 🔋 Back-to-Back*",
                 ""
             ]
 
