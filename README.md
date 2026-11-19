@@ -33,7 +33,7 @@
 - ✅ **UNDER 6.5:** **MIN @ CGY** (7:00 PM CT) | Model: **6.14** vs Book: **6.5** (*-0.36*) | Prob: **56.8%** *(Proj: MIN 3.39 - CGY 2.75)*
 - ✅ **UNDER 6.5:** **LAK @ TOR** (6:00 PM CT) | Model: **6.17** vs Book: **6.5** (*-0.33*) | Prob: **56.3%** *(Proj: LAK 3.09 - TOR 3.08)*
 
-*Market Already Priced In (No >55% Edge): STL @ PIT (6.29 vs 6.5), BUF @ WSH (6.34 vs 6.5), NYI @ WPG (6.31 vs 6.5), VAN @ SEA (6.55 vs 6.5), DAL @ VGK (6.02 vs 5.5)*
+*Market Already Priced In (No >55% Edge): STL @ PIT (6.29 vs 6.5), BUF @ WSH (6.34 vs 6.5), MTL @ CAR (6.42 vs 6.5), NYI @ WPG (6.31 vs 6.5), VAN @ SEA (6.55 vs 6.5), DAL @ VGK (6.02 vs 5.5)*
 
 ## 🥅 GOALIE & BOOK LINE BREAKDOWN
 | Time | Matchup | Away Goalie | Home Goalie | Model | Book | Edge | Status |
@@ -42,8 +42,8 @@
 | 6:00 PM CT | **PHI @ OTT** | 🟢 Joseph Woll (+0.02) | 🟢 Samuel Ersson (-0.34) | 6.0 $\rightarrow$ **6.13** | 6.5 | -0.37 | 🔒 |
 | 6:00 PM CT | **STL @ PIT** | 🟢 Joel Hofer (+0.33) | 🟢 Arturs Silovs (-0.21) | **6.29** | 6.5 | -0.21 | 🔒 |
 | 6:00 PM CT | **BUF @ WSH** | 🟢 Ukko-Pekka Luukkonen (+0.05) | 🟢 Logan Thompson (+0.24) | 6.46 $\rightarrow$ **6.34** | 6.5 | -0.16 | 🔒 |
-| 6:00 PM CT | **MTL @ CAR** 🔋 | 🟢 Jakub Dobes (+0.03) | ⚪ Pyotr Kochetkov (+0.00) | **6.53** | 6.5 | +0.03 | ⏳ |
-| 6:00 PM CT | **NYI @ WPG** | 🟡 Semyon Varlamov (+0.26) | 🟡 Nico Daws (-0.01) | 6.41 $\rightarrow$ **6.31** | 6.5 | -0.19 | 🔒 |
+| 6:00 PM CT | **MTL @ CAR** 🔋 | 🟢 Jakub Dobes (+0.03) | 🟢 Pyotr Kochetkov (+0.23) | 6.53 $\rightarrow$ **6.42** | 6.5 | -0.08 | 🔒 |
+| 6:00 PM CT | **NYI @ WPG** | 🟢 Semyon Varlamov (+0.26) | 🟢 Nico Daws (-0.01) | 6.41 $\rightarrow$ **6.31** | 6.5 | -0.19 | 🔒 |
 | 6:30 PM CT | **EDM @ TBL** | 🟢 Devon Levi (+0.06) | ⚪ Andrei Vasilevskiy (+0.00) | **5.97** | 6.5 | 🔥 -0.53 | ⏳ |
 | 7:00 PM CT | **CBJ @ CHI** | 🟢 Cam Talbot (-0.06) | ⚪ Spencer Knight (+0.00) | **6.4** | 5.5 | 🔥 +0.90 | ⏳ |
 | 7:00 PM CT | **MIN @ CGY** | 🟢 Jesper Wallstedt (+0.45) | 🟢 Dustin Wolf (-0.15) | 6.26 $\rightarrow$ **6.14** | 6.5 | -0.36 | 🔒 |
