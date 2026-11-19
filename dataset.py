@@ -58,13 +58,7 @@ def build_historical_dataset():
         games['away_sp_fxGA'] = away_all.loc[valid_idx, 'flurryAdjustedxGoalsAgainst'] - away_5v5.loc[valid_idx, 'flurryAdjustedxGoalsAgainst']
         games['home_sp_fxGA'] = home_all.loc[valid_idx, 'flurryAdjustedxGoalsAgainst'] - home_5v5.loc[valid_idx, 'flurryAdjustedxGoalsAgainst']
 
-        # NEW: 5v5 Pace (Total Unblocked Shot Attempts in game)
-        pace_for = 'unblockedShotAttemptsFor' if 'unblockedShotAttemptsFor' in away_5v5.columns else 'shotAttemptsFor'
-        pace_ag = 'unblockedShotAttemptsAgainst' if 'unblockedShotAttemptsAgainst' in away_5v5.columns else 'shotAttemptsAgainst'
-        games['away_5v5_pace'] = away_5v5.loc[valid_idx, pace_for] + away_5v5.loc[valid_idx, pace_ag]
-        games['home_5v5_pace'] = home_5v5.loc[valid_idx, pace_for] + home_5v5.loc[valid_idx, pace_ag]
-
-        games = games.dropna(subset=['actual_total_goals', 'away_5v5_fxGF', 'home_5v5_fxGA', 'away_sp_fxGF', 'home_sp_fxGA', 'away_5v5_pace', 'home_5v5_pace'])
+        games = games.dropna(subset=['actual_total_goals', 'away_5v5_fxGF', 'home_5v5_fxGA', 'away_sp_fxGF', 'home_sp_fxGA'])
         games = games.sort_values('game_date').reset_index()
         games = games[games['away_team'] != games['home_team']]
 
