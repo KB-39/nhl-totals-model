@@ -7,9 +7,10 @@ import os
 import config
 from datetime import datetime, timezone, timedelta
 from goalies import fetch_and_build_goalie_ratings, get_goalie_delta
+from market_lines import fetch_market_lines
 
 MAX_GOALS = 15
-GOALIE_TRANSFER_WEIGHT = 0.40  # Empirical regression-to-mean transfer rate for single-game GSAx
+GOALIE_TRANSFER_WEIGHT = 0.40
 
 
 def build_base_pmf(totals):
@@ -82,6 +83,9 @@ def generate_projections():
         completed_features = df_feat[df_feat['game_date'] < today].sort_values('game_date')
         sched['game_date'] = pd.to_datetime(sched['game_date']).dt.strftime('%Y-%m-%d')
         target_games = sched[sched['game_date'] >= today]
+
+        # Pull pregame posted book total lines for upcoming dates
+        market_lines = fetch_market_lines(target_games['game_date'].unique())
 
         unique_teams = np.unique(sched[['away_team', 'home_team']].values)
         team_states = {}
@@ -163,13 +167,23 @@ def generate_projections():
 
             a_gsax, h_gsax, raw_goalie_delta = get_goalie_delta(g_away, g_home, goalie_ratings)
 
-            # Only shift active total when BOTH starters are verified, scaled by 0.40x
             active_delta = round(raw_goalie_delta * GOALIE_TRANSFER_WEIGHT, 3) if goalies_verified else 0.0
             fair_total_goalie = round(max(3.5, fair_total_xg - active_delta), 2)
 
             pmf_goalie = tilt_pmf_to_mean(base_pmf, fair_total_goalie)
             p_o55_g, p_u55_g, _ = get_nhl_empirical_probs(pmf_goalie, 5.5)
             p_o65_g, p_u65_g, _ = get_nhl_empirical_probs(pmf_goalie, 6.5)
+
+            # Evaluate against posted book total line (push-free for whole numbers like 6.0)
+            book_line = market_lines.get((date, away, home))
+            if book_line is not None:
+                b_over, b_under, _ = get_nhl_empirical_probs(pmf_goalie, book_line)
+                decisive = b_over + b_under
+                book_over_pct = round(b_over / decisive, 4) if decisive > 0 else 0.5
+                book_under_pct = round(b_under / decisive, 4) if decisive > 0 else 0.5
+                market_edge = round(fair_total_goalie - book_line, 2)
+            else:
+                book_over_pct, book_under_pct, market_edge = np.nan, np.nan, np.nan
 
             total_offense = away_state['proj_xGF'] + home_state['proj_xGF'] + away_state['proj_sp_fxGF'] + home_state['proj_sp_fxGF']
             a_share = (away_state['proj_xGF'] + away_state['proj_sp_fxGF']) / total_offense if total_offense > 0 else 0.5
@@ -189,6 +203,10 @@ def generate_projections():
                 "net_goalie_delta": active_delta,
                 "fair_total": fair_total_xg,
                 "fair_total_goalie": fair_total_goalie,
+                "book_line": book_line if book_line is not None else np.nan,
+                "market_edge": market_edge,
+                "book_over_pct": book_over_pct,
+                "book_under_pct": book_under_pct,
                 "over_55_pct": p_o55_xg,
                 "under_55_pct": p_u55_xg,
                 "over_65_pct": p_o65_xg,
