@@ -2,7 +2,7 @@
 name: Phase 2 Pipeline
 on:
   schedule:
-    - cron: '0 10 * * *' 
+    - cron: '17 14 * * *'
   workflow_dispatch:
 
 concurrency:
