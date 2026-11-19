@@ -2,7 +2,6 @@
 import pandas as pd
 import numpy as np
 from sklearn.linear_model import Ridge
-from sklearn.model_selection import TimeSeriesSplit
 from sklearn.metrics import mean_squared_error
 import os
 import config
@@ -31,28 +30,11 @@ def fit_and_evaluate():
         X_train, y_train = train[features], train['actual_total_goals']
         X_test, y_test = test[features], test['actual_total_goals']
 
-        # Trailing prior-season baseline (S-1)
         season_means = df.groupby('season')['actual_total_goals'].mean().to_dict()
         test['baseline_pred'] = test['season'].apply(lambda s: season_means.get(s - 1, y_train.mean()))
         baseline_rmse = float(np.sqrt(mean_squared_error(y_test, test['baseline_pred'])))
 
-        # Tune Ridge alpha strictly within training seasons via chronological TimeSeriesSplit
-        tscv = TimeSeriesSplit(n_splits=5)
-        alphas = [0.1, 0.5, 1.0, 2.5, 5.0, 10.0, 25.0, 50.0, 100.0, 250.0, 500.0]
-        best_alpha, best_cv_rmse = 1.0, float("inf")
-        for a in alphas:
-            fold_mses = []
-            for tr_idx, va_idx in tscv.split(X_train):
-                m_cv = Ridge(alpha=a)
-                m_cv.fit(X_train.iloc[tr_idx], y_train.iloc[tr_idx])
-                preds = m_cv.predict(X_train.iloc[va_idx])
-                fold_mses.append(mean_squared_error(y_train.iloc[va_idx], preds))
-            cv_rmse = float(np.sqrt(np.mean(fold_mses)))
-            if cv_rmse < best_cv_rmse:
-                best_cv_rmse = cv_rmse
-                best_alpha = a
-
-        model = Ridge(alpha=best_alpha)
+        model = Ridge(alpha=1.0)
         model.fit(X_train, y_train)
 
         test['model_pred'] = model.predict(X_test)
@@ -83,7 +65,6 @@ def fit_and_evaluate():
 
         coeffs = {k: round(float(v), 4) for k, v in zip(features, model.coef_)}
         coeffs['intercept'] = round(float(model.intercept_), 4)
-        coeffs['best_alpha'] = best_alpha
 
         os.makedirs(config.DATA_DIR, exist_ok=True)
         test.to_csv(os.path.join(config.DATA_DIR, "holdout_predictions.csv"), index=False)
