@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Signals: 2026-11-18
-*Updated: Nov 18, 07:00 PM CT | Goalie Feed: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend)*
+*Updated: Nov 19, 02:55 AM CT | Goalie Feed: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend)*
 
 ## 🏆 Live Forward Record (113 Graded Games)
 - **All-Time Pure xG (>55%):** **91-63 (59.1%)** *(Over 5.5: 58-39 59.8% | Under 6.5: 33-24 57.9%)*
@@ -32,27 +32,27 @@
 
 ## 🚨 GOALIE TRAP & IMPACT ALERTS
 - 🛑 **CONFIRMED OVER TRAP: MTL @ NJD** (6:30 PM CT)
-  - *Base xG liked Over 5.5 (61.3%)*, but confirmed goalies provide **-0.23 goal suppression**.
-  - Active Total drops from **6.42** $\rightarrow$ **6.19** *(Over 5.5 adjusts to 57.5%)*.
+  - *Base xG liked Over 5.5 (61.3%)*, but confirmed goalies provide **-0.22 goal suppression**.
+  - Active Total drops from **6.42** $\rightarrow$ **6.2** *(Over 5.5 adjusts to 57.7%)*.
 
 ## 🔒 VERIFIED SIGNALS (Sorted Highest % First)
 ### 📈 Verified Over 5.5
-- ✅ **MTL @ NJD** (6:30 PM CT) | Total: **6.19** | Over 5.5: **57.5%** 🎯 *(6-Goal Window)* *(Proj: MTL 2.86 - NJD 3.33)*
+- ⚡ **MTL @ NJD** (6:30 PM CT) | Total: **6.2** | Over 5.5: **57.7%** 🎯 *(6-Goal Window)* *(Proj: MTL 2.86 - NJD 3.34)*
 - ✅ **COL @ UTA** (9:00 PM CT) | Total: **6.06** | Over 5.5: **55.3%** 🎯 *(6-Goal Window)* *(Proj: COL 2.89 - UTA 3.17)*
 ### 📉 Verified Under 6.5
 - ⚡ **COL @ UTA** (9:00 PM CT) | Total: **6.06** | Under 6.5: **58.2%** 🎯 *(6-Goal Window)* *(Proj: COL 2.89 - UTA 3.17)*
-- ✅ **MTL @ NJD** (6:30 PM CT) | Total: **6.19** | Under 6.5: **55.9%** 🎯 *(6-Goal Window)* *(Proj: MTL 2.86 - NJD 3.33)*
+- ✅ **MTL @ NJD** (6:30 PM CT) | Total: **6.2** | Under 6.5: **55.8%** 🎯 *(6-Goal Window)* *(Proj: MTL 2.86 - NJD 3.34)*
 
 ## 🥅 GOALIE MATCHUP & IMPACT BREAKDOWN
 | Time | Matchup | Away Goalie | Home Goalie | Impact | Total | Score | Status |
 |:---|:---|:---|:---|:---:|:---:|:---:|:---:|
-| 6:30 PM CT | **BOS @ DET** 🔋 | ⚪ Jeremy Swayman (+0.00) | 🟢 Daniil Tarasov (+0.26) | ⏳ 0.00 | 6.22 $\rightarrow$ **6.22** | 3.0–3.2 | ⏳ |
-| 6:30 PM CT | **MTL @ NJD** | 🟢 Jacob Fowler (+0.45) | 🟢 Connor Hellebuyck (+0.12) | 🧊 -0.23 | 6.42 $\rightarrow$ **6.19** | 2.9–3.3 | 🔒 |
+| 6:30 PM CT | **BOS @ DET** 🔋 | ⚪ Jeremy Swayman (+0.00) | 🟢 Daniil Tarasov (+0.21) | ⏳ 0.00 | 6.22 $\rightarrow$ **6.22** | 3.0–3.2 | ⏳ |
+| 6:30 PM CT | **MTL @ NJD** | 🟢 Jacob Fowler (+0.45) | 🟢 Connor Hellebuyck (+0.11) | 🧊 -0.22 | 6.42 $\rightarrow$ **6.2** | 2.9–3.3 | 🔒 |
 | 9:00 PM CT | **COL @ UTA** | 🟢 Mackenzie Blackwood (+0.15) | 🟡 Sebastian Cossa (-0.17) | +0.01 | 6.05 $\rightarrow$ **6.06** | 2.9–3.2 | 🔒 |
 
 ## ⏳ PRELIMINARY SIGNALS (Pending Goalie Confirmation)
-- ⚡ *Over 5.5:* **BOS @ DET** (6:30 PM CT) | Base: 6.22 (**58.0%**) | Proj: BOS 3.03 - DET 3.19 | ⚪ Jeremy Swayman (+0.00) vs 🟢 Daniil Tarasov (+0.26) *(🔋 BOS B2B)*
-- ✅ *Under 6.5:* **BOS @ DET** (6:30 PM CT) | Base: 6.22 (**55.4%**) | Proj: BOS 3.03 - DET 3.19 | ⚪ Jeremy Swayman (+0.00) vs 🟢 Daniil Tarasov (+0.26) *(🔋 BOS B2B)*
+- ⚡ *Over 5.5:* **BOS @ DET** (6:30 PM CT) | Base: 6.22 (**58.0%**) | Proj: BOS 3.03 - DET 3.19 | ⚪ Jeremy Swayman (+0.00) vs 🟢 Daniil Tarasov (+0.21) *(🔋 BOS B2B)*
+- ✅ *Under 6.5:* **BOS @ DET** (6:30 PM CT) | Base: 6.22 (**55.4%**) | Proj: BOS 3.03 - DET 3.19 | ⚪ Jeremy Swayman (+0.00) vs 🟢 Daniil Tarasov (+0.21) *(🔋 BOS B2B)*
 
 <details>
 <summary>🔮 Tomorrow's Early Lookahead (2026-11-19 — 12 Games) — Tap to expand</summary>
