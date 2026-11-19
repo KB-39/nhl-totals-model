@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Signals: 2026-11-19
-*Updated: Nov 19, 03:31 PM CT | 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟡 No Market Lines*
+*Updated: Nov 19, 03:32 PM CT | 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟢 ESPN Market Lines (12 pregame lines synced)*
 
 ## 🏆 Live Forward Record (116 Graded Games)
 - **All-Time Pure xG (>55%):** **93-66 (58.5%)** *(Over 5.5: 58-42 58.0% | Under 6.5: 35-24 59.3%)*
@@ -29,34 +29,35 @@
   - High chance-creation boosted by backup netminders (**+0.13 goals**).
   - Active Total: **6.19** | Over 5.5: **57.5%**
 
-## 🔒 VERIFIED SIGNALS (Clear Directional Lean Only)
-### 📈 Verified Over 5.5
-- 🔥🔥 **VAN @ SEA** (8:40 PM CT) | Total: **6.57** | Over 5.5: **63.6%** *(Proj: VAN 3.07 - SEA 3.5)*
-- 🔥🔥 **BUF @ WSH** (6:00 PM CT) | Total: **6.35** | Over 5.5: **60.1%** *(Proj: BUF 2.91 - WSH 3.44)*
-- ⚡ **STL @ PIT** (6:00 PM CT) | Total: **6.33** | Over 5.5: **59.8%** *(Proj: STL 2.96 - PIT 3.37)*
-- ⚡ **NYI @ WPG** (6:00 PM CT) | Total: **6.3** | Over 5.5: **59.3%** *(Proj: NYI 2.97 - WPG 3.33)*
+## 💎 VERIFIED EDGES VS. POSTED BOOK LINE (>55% Win Prob)
+### 📈 Over vs. Book Line
+- ✅ **OVER 5.5:** **DAL @ VGK** (9:00 PM CT) | Model: **6.05** vs Book: **5.5** (*+0.55*) | Prob: **55.1%** *(Proj: DAL 2.73 - VGK 3.32)*
+### 📉 Under vs. Book Line
+- ✅ **UNDER 6.5:** **MIN @ CGY** (7:00 PM CT) | Model: **6.1** vs Book: **6.5** (*-0.40*) | Prob: **57.5%** *(Proj: MIN 3.39 - CGY 2.71)*
+- ✅ **UNDER 6.5:** **LAK @ TOR** (6:00 PM CT) | Model: **6.18** vs Book: **6.5** (*-0.32*) | Prob: **56.1%** *(Proj: LAK 3.07 - TOR 3.11)*
+- ✅ **UNDER 6.5:** **PHI @ OTT** (6:00 PM CT) | Model: **6.19** vs Book: **6.5** (*-0.31*) | Prob: **55.9%** *(Proj: PHI 2.75 - OTT 3.44)*
+
+*Market Already Priced In (No >55% Edge): STL @ PIT (6.33 vs 6.5), BUF @ WSH (6.35 vs 6.5), NYI @ WPG (6.3 vs 6.5), VAN @ SEA (6.57 vs 6.5)*
 
 ## 🥅 GOALIE & BOOK LINE BREAKDOWN
-| Time | Matchup | Away Goalie | Home Goalie | Impact | Total | Score | Status |
+| Time | Matchup | Away Goalie | Home Goalie | Model | Book | Edge | Status |
 |:---|:---|:---|:---|:---:|:---:|:---:|:---:|
-| 6:00 PM CT | **LAK @ TOR** | 🟢 Darcy Kuemper (-0.19) | 🟢 Anthony Stolarz (-0.10) | 🔥 +0.12 | 6.06 $\rightarrow$ **6.18** | 3.1–3.1 | 🔒 |
-| 6:00 PM CT | **PHI @ OTT** | 🟢 Joseph Woll (+0.02) | 🟢 Samuel Ersson (-0.34) | 🔥 +0.13 | 6.06 $\rightarrow$ **6.19** | 2.8–3.4 | 🔒 |
-| 6:00 PM CT | **STL @ PIT** | 🟢 Joel Hofer (+0.33) | 🟢 Arturs Silovs (-0.21) | -0.05 | 6.38 $\rightarrow$ **6.33** | 3.0–3.4 | 🔒 |
-| 6:00 PM CT | **BUF @ WSH** | 🟢 Ukko-Pekka Luukkonen (+0.05) | 🟢 Logan Thompson (+0.24) | -0.12 | 6.47 $\rightarrow$ **6.35** | 2.9–3.4 | 🔒 |
-| 6:00 PM CT | **MTL @ CAR** 🔋 | 🟢 Jakub Dobes (+0.03) | ⚪ Pyotr Kochetkov (+0.00) | ⏳ 0.00 | 6.5 $\rightarrow$ **6.5** | 2.9–3.6 | ⏳ |
-| 6:00 PM CT | **NYI @ WPG** | 🟡 Semyon Varlamov (+0.26) | 🟡 Nico Daws (-0.01) | -0.10 | 6.4 $\rightarrow$ **6.3** | 3.0–3.3 | 🔒 |
-| 6:30 PM CT | **EDM @ TBL** | 🟢 Devon Levi (+0.06) | ⚪ Andrei Vasilevskiy (+0.00) | ⏳ 0.00 | 5.97 $\rightarrow$ **5.97** | 2.6–3.4 | ⏳ |
-| 7:00 PM CT | **CBJ @ CHI** | 🟢 Cam Talbot (-0.06) | ⚪ Spencer Knight (+0.00) | ⏳ 0.00 | 6.41 $\rightarrow$ **6.41** | 3.2–3.2 | ⏳ |
-| 7:00 PM CT | **MIN @ CGY** | 🟢 Jesper Wallstedt (+0.45) | 🟢 Dustin Wolf (-0.15) | 🧊 -0.12 | 6.22 $\rightarrow$ **6.1** | 3.4–2.7 | 🔒 |
-| 8:00 PM CT | **ANA @ COL** 🔋 | 🟢 Lukas Dostal (-0.16) | ⚪ Scott Wedgewood (+0.00) | ⏳ 0.00 | 6.38 $\rightarrow$ **6.38** | 3.0–3.4 | ⏳ |
-| 8:40 PM CT | **VAN @ SEA** | 🟡 Leevi Merilainen (-0.12) | 🟡 Philipp Grubauer (+0.08) | +0.02 | 6.55 $\rightarrow$ **6.57** | 3.1–3.5 | 🔒 |
-| 9:00 PM CT | **DAL @ VGK** | 🟢 Jake Oettinger (+0.24) | 🟢 Adin Hill (-0.17) | -0.03 | 6.08 $\rightarrow$ **6.05** | 2.7–3.3 | 🔒 |
+| 6:00 PM CT | **LAK @ TOR** | 🟢 Darcy Kuemper (-0.19) | 🟢 Anthony Stolarz (-0.10) | 6.06 $\rightarrow$ **6.18** | 6.5 | -0.32 | 🔒 |
+| 6:00 PM CT | **PHI @ OTT** | 🟢 Joseph Woll (+0.02) | 🟢 Samuel Ersson (-0.34) | 6.06 $\rightarrow$ **6.19** | 6.5 | -0.31 | 🔒 |
+| 6:00 PM CT | **STL @ PIT** | 🟢 Joel Hofer (+0.33) | 🟢 Arturs Silovs (-0.21) | **6.33** | 6.5 | -0.17 | 🔒 |
+| 6:00 PM CT | **BUF @ WSH** | 🟢 Ukko-Pekka Luukkonen (+0.05) | 🟢 Logan Thompson (+0.24) | 6.47 $\rightarrow$ **6.35** | 6.5 | -0.15 | 🔒 |
+| 6:00 PM CT | **MTL @ CAR** 🔋 | 🟢 Jakub Dobes (+0.03) | ⚪ Pyotr Kochetkov (+0.00) | **6.5** | 6.5 | +0.00 | ⏳ |
+| 6:00 PM CT | **NYI @ WPG** | 🟡 Semyon Varlamov (+0.26) | 🟡 Nico Daws (-0.01) | 6.4 $\rightarrow$ **6.3** | 6.5 | -0.20 | 🔒 |
+| 6:30 PM CT | **EDM @ TBL** | 🟢 Devon Levi (+0.06) | ⚪ Andrei Vasilevskiy (+0.00) | **5.97** | 6.5 | 🔥 -0.53 | ⏳ |
+| 7:00 PM CT | **CBJ @ CHI** | 🟢 Cam Talbot (-0.06) | ⚪ Spencer Knight (+0.00) | **6.41** | 5.5 | 🔥 +0.91 | ⏳ |
+| 7:00 PM CT | **MIN @ CGY** | 🟢 Jesper Wallstedt (+0.45) | 🟢 Dustin Wolf (-0.15) | 6.22 $\rightarrow$ **6.1** | 6.5 | 🔥 -0.40 | 🔒 |
+| 8:00 PM CT | **ANA @ COL** 🔋 | 🟢 Lukas Dostal (-0.16) | ⚪ Scott Wedgewood (+0.00) | **6.38** | 6.5 | -0.12 | ⏳ |
+| 8:40 PM CT | **VAN @ SEA** | 🟡 Leevi Merilainen (-0.12) | 🟡 Philipp Grubauer (+0.08) | **6.57** | 6.5 | +0.07 | 🔒 |
+| 9:00 PM CT | **DAL @ VGK** | 🟢 Jake Oettinger (+0.24) | 🟢 Adin Hill (-0.17) | **6.05** | 5.5 | 🔥 +0.55 | 🔒 |
 
-## ⏳ PRELIMINARY SIGNALS (Clear Lean, Pending Goalies)
-- 🔥🔥 *Over 5.5:* **MTL @ CAR** (6:00 PM CT) | Base: 6.5 (**62.5%**) | Proj: MTL 2.87 - CAR 3.63 | 🟢 Jakub Dobes (+0.03) vs ⚪ Pyotr Kochetkov (+0.00) *(🔋 MTL B2B)*
-- 🔥🔥 *Over 5.5:* **CBJ @ CHI** (7:00 PM CT) | Base: 6.41 (**61.1%**) | Proj: CBJ 3.16 - CHI 3.25 | 🟢 Cam Talbot (-0.06) vs ⚪ Spencer Knight (+0.00)
-- 🔥🔥 *Over 5.5:* **ANA @ COL** (8:00 PM CT) | Base: 6.38 (**60.6%**) | Proj: ANA 2.98 - COL 3.4 | 🟢 Lukas Dostal (-0.16) vs ⚪ Scott Wedgewood (+0.00) *(🔋 COL B2B)*
-- ⚡ *Under 6.5:* **EDM @ TBL** (6:30 PM CT) | Base: 5.97 (**59.7%**) | Proj: EDM 2.57 - TBL 3.4 | 🟢 Devon Levi (+0.06) vs ⚪ Andrei Vasilevskiy (+0.00)
+## ⏳ PRELIMINARY BOOK EDGES (Pending Goalies)
+- 🔥🔥 *Over 5.5:* **CBJ @ CHI** (7:00 PM CT) | Base: 6.41 vs Book 5.5 (**61.1%**, *+0.91*) | 🟢 Cam Talbot (-0.06) vs ⚪ Spencer Knight (+0.00)
+- ⚡ *Under 6.5:* **EDM @ TBL** (6:30 PM CT) | Base: 5.97 vs Book 6.5 (**59.7%**, *-0.53*) | 🟢 Devon Levi (+0.06) vs ⚪ Andrei Vasilevskiy (+0.00)
 
 ---
 *Legend: 🔥🔥 60.0%+ | ⚡ 57.5–59.9% | ✅ 55.0–57.4% | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔋 Back-to-Back*
