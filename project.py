@@ -2,54 +2,47 @@
 import pandas as pd
 import numpy as np
 from sklearn.linear_model import Ridge
-from scipy.stats import poisson
+from scipy.optimize import brentq
 import os
 import config
 from datetime import datetime, timezone, timedelta
 from goalies import fetch_and_build_goalie_ratings, get_goalie_delta
 from market_lines import fetch_market_lines
 
-MAX_K = 13  # 0 to 12 goals per team covers 99.99% of probability mass
+MAX_GOALS = 15
 GOALIE_TRANSFER_WEIGHT = 0.40
 
 
-def compute_bivariate_probs(lambda_a, lambda_h):
-    """
-    Constructs a 13x13 joint Poisson probability matrix.
-    Incorporates the NHL regular season tie-resolution rule:
-    Any regulation tie (i == j) goes to OT/Shootout, adding exactly +1 goal to the final total.
-    """
-    p_a = poisson.pmf(np.arange(MAX_K), lambda_a)
-    p_h = poisson.pmf(np.arange(MAX_K), lambda_h)
-    grid = np.outer(p_a, p_h)
-    grid /= grid.sum()  # Normalize to 1.0
-
-    # Total goals matrix: (i + j + 1) if tied after 60 mins; (i + j) if decided in regulation
-    totals_matrix = np.zeros((MAX_K, MAX_K), dtype=float)
-    for i in range(MAX_K):
-        for j in range(MAX_K):
-            totals_matrix[i, j] = (i + j + 1.0) if i == j else (i + j)
-
-    tie_prob = float(np.trace(grid))
-    fair_total = float(np.sum(grid * totals_matrix))
-
-    return grid, totals_matrix, tie_prob, fair_total
+def build_base_pmf(totals):
+    k = np.clip(np.asarray(totals).astype(int), 0, MAX_GOALS)
+    pmf = np.bincount(k, minlength=MAX_GOALS + 1).astype(float)
+    pmf += 0.5
+    return pmf / pmf.sum()
 
 
-def get_grid_probabilities(grid, totals_matrix, line):
-    """Calculates Over / Under / Push probabilities for any line (5.5, 6.0, 6.5, etc.)."""
-    is_integer = float(line).is_integer()
-    if is_integer:
-        k = float(line)
-        p_over = float(grid[totals_matrix > k].sum())
-        p_under = float(grid[totals_matrix < k].sum())
-        p_push = float(grid[totals_matrix == k].sum())
+def tilt_pmf_to_mean(base_pmf, target_mean):
+    g = np.arange(len(base_pmf))
+    centered = g - float(g @ base_pmf)
+    def mean_at(t):
+        w = base_pmf * np.exp(t * centered)
+        w /= w.sum()
+        return float(w @ g)
+    t = brentq(lambda x: mean_at(x) - target_mean, -3.0, 3.0)
+    w = base_pmf * np.exp(t * centered)
+    return w / w.sum()
+
+
+def get_nhl_empirical_probs(pmf, line):
+    if float(line).is_integer():
+        k = int(line)
+        p_push = float(pmf[k]) if k < len(pmf) else 0.0
+        p_under = float(pmf[:k].sum())
+        p_over = float(pmf[k + 1:].sum())
     else:
-        k = float(line)
-        p_over = float(grid[totals_matrix > k].sum())
-        p_under = float(grid[totals_matrix < k].sum())
+        k = int(np.floor(line))
         p_push = 0.0
-
+        p_under = float(pmf[:k + 1].sum())
+        p_over = float(pmf[k + 1:].sum())
     return round(p_over, 4), round(p_under, 4), round(p_push, 4)
 
 
@@ -63,28 +56,31 @@ def generate_projections():
 
         goalie_ratings = fetch_and_build_goalie_ratings()
 
-        away_feats = ['away_proj_fxGF', 'away_proj_sp_fxGF', 'home_proj_fxGA', 'home_proj_sp_fxGA']
-        home_feats = ['home_proj_fxGF', 'home_proj_sp_fxGF', 'away_proj_fxGA', 'away_proj_sp_fxGA']
-        all_feats = away_feats + home_feats
-
-        away_post = ['away_post_proj_fxGF', 'away_post_proj_sp_fxGF', 'home_post_proj_fxGA', 'home_post_proj_sp_fxGA']
-        home_post = ['home_post_proj_fxGF', 'home_post_proj_sp_fxGF', 'away_post_proj_fxGA', 'away_post_proj_sp_fxGA']
+        features = [
+            'away_proj_fxGF', 'home_proj_fxGF', 'away_proj_fxGA', 'home_proj_fxGA',
+            'away_proj_sp_fxGF', 'home_proj_sp_fxGF', 'away_proj_sp_fxGA', 'home_proj_sp_fxGA'
+        ]
+        post_features = [
+            'away_post_proj_fxGF', 'home_post_proj_fxGF', 'away_post_proj_fxGA', 'home_post_proj_fxGA',
+            'away_post_proj_sp_fxGF', 'home_post_proj_sp_fxGF', 'away_post_proj_sp_fxGA', 'home_post_proj_sp_fxGA'
+        ]
 
         us_now = datetime.now(timezone.utc) - timedelta(hours=12)
         today = us_now.strftime('%Y-%m-%d')
 
+        target_col = 'sportsbook_total_goals' if 'sportsbook_total_goals' in df_feat.columns else 'actual_total_goals'
+
         clean_df = df_feat[(df_feat['season'] >= 2021) & (df_feat['game_date'] < today)].dropna(
-            subset=all_feats + ['away_goals', 'home_goals']
+            subset=features + [target_col]
         )
         if clean_df.empty:
-            clean_df = df_feat[df_feat['game_date'] < today].dropna(subset=all_feats + ['away_goals', 'home_goals'])
+            clean_df = df_feat[df_feat['game_date'] < today].dropna(subset=features + [target_col])
 
-        # Train Bivariate Models
-        model_away = Ridge(alpha=1.0)
-        model_away.fit(clean_df[away_feats], clean_df['away_goals'])
-
-        model_home = Ridge(alpha=1.0)
-        model_home.fit(clean_df[home_feats], clean_df['home_goals'])
+        X = clean_df[features]
+        y = clean_df[target_col]
+        model = Ridge(alpha=1.0)
+        model.fit(X, y)
+        base_pmf = build_base_pmf(y)
 
         completed_features = df_feat[df_feat['game_date'] < today].sort_values('game_date')
         sched['game_date'] = pd.to_datetime(sched['game_date']).dt.strftime('%Y-%m-%d')
@@ -100,20 +96,20 @@ def generate_projections():
                 last_g = th.iloc[-1]
                 if last_g['away_team'] == team:
                     team_states[team] = {
-                        'fxGF': last_g.get('away_post_proj_fxGF', last_g.get('away_proj_fxGF', 2.0)),
-                        'sp_fxGF': last_g.get('away_post_proj_sp_fxGF', last_g.get('away_proj_sp_fxGF', 0.5)),
-                        'fxGA': last_g.get('away_post_proj_fxGA', last_g.get('away_proj_fxGA', 2.0)),
-                        'sp_fxGA': last_g.get('away_post_proj_sp_fxGA', last_g.get('away_proj_sp_fxGA', 0.5)),
+                        'proj_xGF': last_g.get(post_features[0], last_g[features[0]]),
+                        'proj_xGA': last_g.get(post_features[2], last_g[features[2]]),
+                        'proj_sp_fxGF': last_g.get(post_features[4], last_g[features[4]]),
+                        'proj_sp_fxGA': last_g.get(post_features[6], last_g[features[6]]),
                     }
                 else:
                     team_states[team] = {
-                        'fxGF': last_g.get('home_post_proj_fxGF', last_g.get('home_proj_fxGF', 2.0)),
-                        'sp_fxGF': last_g.get('home_post_proj_sp_fxGF', last_g.get('home_proj_sp_fxGF', 0.5)),
-                        'fxGA': last_g.get('home_post_proj_fxGA', last_g.get('home_proj_fxGA', 2.0)),
-                        'sp_fxGA': last_g.get('home_post_proj_sp_fxGA', last_g.get('home_proj_sp_fxGA', 0.5)),
+                        'proj_xGF': last_g.get(post_features[1], last_g[features[1]]),
+                        'proj_xGA': last_g.get(post_features[3], last_g[features[3]]),
+                        'proj_sp_fxGF': last_g.get(post_features[5], last_g[features[5]]),
+                        'proj_sp_fxGA': last_g.get(post_features[7], last_g[features[7]]),
                     }
             else:
-                team_states[team] = {'fxGF': 2.0, 'sp_fxGF': 0.5, 'fxGA': 2.0, 'sp_fxGA': 0.5}
+                team_states[team] = {'proj_xGF': 2.0, 'proj_xGA': 2.0, 'proj_sp_fxGF': 0.5, 'proj_sp_fxGA': 0.5}
 
         projections = []
         pred_timestamp = config.get_utc_timestamp()
@@ -136,33 +132,25 @@ def generate_projections():
 
             dfo = dfo_full[dfo_full['retrieved_dt'] < lock_cutoff] if not dfo_full.empty else dfo_full
 
-            away_st = team_states.get(away, {'fxGF': 2.0, 'sp_fxGF': 0.5, 'fxGA': 2.0, 'sp_fxGA': 0.5})
-            home_st = team_states.get(home, {'fxGF': 2.0, 'sp_fxGF': 0.5, 'fxGA': 2.0, 'sp_fxGA': 0.5})
+            away_state = team_states.get(away, {'proj_xGF': 2.0, 'proj_xGA': 2.0, 'proj_sp_fxGF': 0.5, 'proj_sp_fxGA': 0.5})
+            home_state = team_states.get(home, {'proj_xGF': 2.0, 'proj_xGA': 2.0, 'proj_sp_fxGF': 0.5, 'proj_sp_fxGA': 0.5})
 
-            X_away = pd.DataFrame([{
-                away_feats[0]: away_st['fxGF'],
-                away_feats[1]: away_st['sp_fxGF'],
-                away_feats[2]: home_st['fxGA'],
-                away_feats[3]: home_st['sp_fxGA'],
+            X_pred = pd.DataFrame([{
+                features[0]: away_state['proj_xGF'],
+                features[1]: home_state['proj_xGF'],
+                features[2]: away_state['proj_xGA'],
+                features[3]: home_state['proj_xGA'],
+                features[4]: away_state['proj_sp_fxGF'],
+                features[5]: home_state['proj_sp_fxGF'],
+                features[6]: away_state['proj_sp_fxGA'],
+                features[7]: home_state['proj_sp_fxGA']
             }])
 
-            X_home = pd.DataFrame([{
-                home_feats[0]: home_st['fxGF'],
-                home_feats[1]: home_st['sp_fxGF'],
-                home_feats[2]: away_st['fxGA'],
-                home_feats[3]: away_st['sp_fxGA'],
-            }])
+            fair_total_xg = round(float(model.predict(X_pred)[0]), 2)
+            pmf_base = tilt_pmf_to_mean(base_pmf, fair_total_xg)
+            p_o55_xg, p_u55_xg, _ = get_nhl_empirical_probs(pmf_base, 5.5)
+            p_o65_xg, p_u65_xg, _ = get_nhl_empirical_probs(pmf_base, 6.5)
 
-            # Baseline Regulation Scoring Rates
-            lambda_a_base = float(np.clip(model_away.predict(X_away)[0], 0.8, 5.5))
-            lambda_h_base = float(np.clip(model_home.predict(X_home)[0], 0.8, 5.5))
-
-            grid_base, tot_base, _, fair_total_xg = compute_bivariate_probs(lambda_a_base, lambda_h_base)
-            fair_total_xg = round(fair_total_xg, 2)
-            p_o55_xg, p_u55_xg, _ = get_grid_probabilities(grid_base, tot_base, 5.5)
-            p_o65_xg, p_u65_xg, _ = get_grid_probabilities(grid_base, tot_base, 6.5)
-
-            # Goalie Status
             g_away, g_home = "UNKNOWN", "UNKNOWN"
             if not dfo.empty and 'game_date' in dfo.columns:
                 dfo['game_date_str'] = dfo['game_date'].astype(str)
@@ -177,27 +165,35 @@ def generate_projections():
 
             a_gsax, h_gsax, raw_goalie_delta = get_goalie_delta(g_away, g_home, goalie_ratings)
 
-            # STRUCTURAL GOALIE ADJUSTMENT:
-            # Home Goalie directly suppresses Away Scoring Rate (lambda_a)
-            # Away Goalie directly suppresses Home Scoring Rate (lambda_h)
+            # NET-SPECIFIC GOALIE SUPPRESSION:
+            # Home Goalie suppresses Away scoring share; Away Goalie suppresses Home scoring share
+            away_off = away_state['proj_xGF'] + away_state['proj_sp_fxGF']
+            home_off = home_state['proj_xGF'] + home_state['proj_sp_fxGF']
+            total_off = away_off + home_off
+            a_share = (away_off / total_off) if total_off > 0 else 0.50
+
+            # Base regulation score splits (with 0.25 home ice advantage)
+            base_away_score = max(0.5, (fair_total_xg - 0.25) * a_share)
+            base_home_score = max(0.5, fair_total_xg - base_away_score)
+
             if goalies_verified:
-                lambda_a_adj = float(np.clip(lambda_a_base - (h_gsax * GOALIE_TRANSFER_WEIGHT), 0.8, 5.5))
-                lambda_h_adj = float(np.clip(lambda_h_base - (a_gsax * GOALIE_TRANSFER_WEIGHT), 0.8, 5.5))
-                active_delta = round((raw_goalie_delta * GOALIE_TRANSFER_WEIGHT), 3)
+                active_away_score = max(0.5, base_away_score - (h_gsax * GOALIE_TRANSFER_WEIGHT))
+                active_home_score = max(0.5, base_home_score - (a_gsax * GOALIE_TRANSFER_WEIGHT))
+                fair_total_goalie = round(active_away_score + active_home_score, 2)
+                active_delta = round(fair_total_xg - fair_total_goalie, 3)
             else:
-                lambda_a_adj = lambda_a_base
-                lambda_h_adj = lambda_h_base
+                active_away_score = base_away_score
+                active_home_score = base_home_score
+                fair_total_goalie = fair_total_xg
                 active_delta = 0.0
 
-            grid_g, tot_g, tie_prob_g, fair_total_goalie = compute_bivariate_probs(lambda_a_adj, lambda_h_adj)
-            fair_total_goalie = round(fair_total_goalie, 2)
-            p_o55_g, p_u55_g, _ = get_grid_probabilities(grid_g, tot_g, 5.5)
-            p_o65_g, p_u65_g, _ = get_grid_probabilities(grid_g, tot_g, 6.5)
+            pmf_goalie = tilt_pmf_to_mean(base_pmf, fair_total_goalie)
+            p_o55_g, p_u55_g, _ = get_nhl_empirical_probs(pmf_goalie, 5.5)
+            p_o65_g, p_u65_g, _ = get_nhl_empirical_probs(pmf_goalie, 6.5)
 
-            # Actual Book Line Evaluation
             book_line = market_lines.get((date, away, home))
             if book_line is not None:
-                b_over, b_under, _ = get_grid_probabilities(grid_g, tot_g, book_line)
+                b_over, b_under, _ = get_nhl_empirical_probs(pmf_goalie, book_line)
                 decisive = b_over + b_under
                 book_over_pct = round(b_over / decisive, 4) if decisive > 0 else 0.5
                 book_under_pct = round(b_under / decisive, 4) if decisive > 0 else 0.5
@@ -205,7 +201,7 @@ def generate_projections():
             else:
                 book_over_pct, book_under_pct, market_edge = np.nan, np.nan, np.nan
 
-            expected_score_str = f"{away} {lambda_a_adj:.2f} - {home} {lambda_h_adj:.2f}"
+            expected_score_str = f"{away} {active_away_score:.2f} - {home} {active_home_score:.2f}"
 
             row = {
                 "date": date,
