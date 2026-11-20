@@ -1,6 +1,6 @@
 # Forward Scorecard (Sportsbook Settlement Graded)
 
-*Updated: 2026-11-20T01:47:35.624468+00:00*
+*Updated: 2026-11-20T02:02:51.737988+00:00*
 
 - **Predictions logged:** 128
 - **Scored (finished):** 116

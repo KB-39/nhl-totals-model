@@ -1,8 +1,8 @@
 # Historical Backtest (Holdout Seasons 2024-2026)
 
 **Total Games Scored:** 2970
-**Overall Mean Absolute Error (MAE):** 1.866 goals
-**Average actual total:** 6.113 | **Average fair_total:** 6.286
+**Overall Mean Absolute Error (MAE):** 1.864 goals
+**Average actual total:** 6.113 | **Average fair_total:** 6.246
 
 ## Threshold: 5.5 Goals
 
@@ -12,11 +12,11 @@
 
 | Model fair_total group | Games | Avg fair_total | Avg actual total | Over 5.5 hit % |
 |---|---|---|---|---|
-| Low third | 990 | 5.94 | 5.83 | 49.9 |
-| Middle third | 990 | 6.31 | 6.17 | 57.2 |
-| High third | 990 | 6.61 | 6.34 | 60.4 |
+| Low third | 990 | 6.09 | 5.88 | 51.1 |
+| Middle third | 990 | 6.25 | 6.16 | 56.5 |
+| High third | 990 | 6.40 | 6.29 | 59.9 |
 
-- **High third minus Low third (Over 5.5 hit %):** +10.5 points (95% bootstrap CI [+5.9, +14.7])
+- **High third minus Low third (Over 5.5 hit %):** +8.8 points (95% bootstrap CI [+4.7, +12.7])
 - This gap is the model's real signal. A positive gap whose CI excludes 0 means it ranks games correctly.
 
 ## Threshold: 6.5 Goals
@@ -27,9 +27,9 @@
 
 | Model fair_total group | Games | Avg fair_total | Avg actual total | Over 6.5 hit % |
 |---|---|---|---|---|
-| Low third | 990 | 5.94 | 5.83 | 37.5 |
-| Middle third | 990 | 6.31 | 6.17 | 43.1 |
-| High third | 990 | 6.61 | 6.34 | 46.3 |
+| Low third | 990 | 6.09 | 5.88 | 37.6 |
+| Middle third | 990 | 6.25 | 6.16 | 43.7 |
+| High third | 990 | 6.40 | 6.29 | 45.6 |
 
-- **High third minus Low third (Over 6.5 hit %):** +8.8 points (95% bootstrap CI [+4.2, +12.9])
+- **High third minus Low third (Over 6.5 hit %):** +8.0 points (95% bootstrap CI [+3.8, +12.2])
 - This gap is the model's real signal. A positive gap whose CI excludes 0 means it ranks games correctly.
