@@ -1,15 +1,15 @@
 # 🏒 NHL Totals Signals: 2026-11-19
-*Updated: Nov 19, 06:57 PM CT | 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟢 ESPN Market Lines (5 pregame lines synced)*
+*Updated: Nov 19, 07:47 PM CT | 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟢 ESPN Market Lines (5 pregame lines synced)*
 
 ## 🏆 Live Forward Record (116 Graded Games)
-- **All-Time Pure xG (>55%):** **93-66 (58.5%)** *(Over 5.5: 58-42 58.0% | Under 6.5: 35-24 59.3%)*
-- **Pure Directional (No Toss-Ups):** **45-28 (61.6%)** *(Over: 35-22 | Under: 10-6)*
+- **All-Time Pure xG (>55%):** **92-67 (57.9%)** *(Over 5.5: 58-42 58.0% | Under 6.5: 34-25 57.6%)*
+- **Pure Directional (No Toss-Ups):** **44-29 (60.3%)** *(Over: 35-22 | Under: 9-7)*
 - **Last 7 Days:** 37-26 (58.7%) | **Last 10:** 6-4 (60.0%) | **Streak:** 🔥 W1
 - **Verified Goalie-Adjusted (2 games):** **2-2 (50.0%)** *(Traps Defused: 1/1)*
 
 | Signal Strength Tier (Pure xG) | Record | Win % | Expected % |
 |:---|:---:|:---:|:---:|
-| 🔥🔥 Tier 1 (60.0%+) | 24-16 | **60.0%** | 61.3% |
+| 🔥🔥 Tier 1 (60.0%+) | 23-17 | **57.5%** | 61.3% |
 | ⚡ Tier 2 (57.5%–59.9%) | 28-25 | **52.8%** | 58.8% |
 | ✅ Tier 3 (55.0%–57.4%) | 41-25 | **62.1%** | 56.3% |
 
