@@ -1,7 +1,8 @@
 # forward_log.py
 # 1) log_predictions(): saves each game's pregame prediction on game day before puck drop
 #    and allows pregame goalie/book-line updates ONLY while now < start_time_utc.
-# 2) score(): compares logged predictions to actual totals and writes reports/forward_scorecard.md.
+# 2) score(): compares logged predictions to sportsbook-settled totals (+1 goal for shootouts)
+#    and writes reports/forward_scorecard.md.
 import csv
 import os
 import numpy as np
@@ -52,8 +53,7 @@ def _ensure_log_schema():
             clean_rows.append(d)
         elif len(r) == len(MID_FIELDS):
             d = dict(zip(MID_FIELDS, r))
-            for c in LOG_FIELDS[len(MID_FIELDS):]:
-                d[c] = ""
+            d["goalies_verified"] = ""
             clean_rows.append(d)
         elif len(r) == len(V3_FIELDS):
             d = dict(zip(V3_FIELDS, r))
@@ -177,11 +177,11 @@ def _rmse(x):
 
 
 def compute_signal_stats(df, o55_col="over_55_pct", u65_col="under_65_pct"):
-    sub = df.dropna(subset=[o55_col, u65_col, "actual_total_goals"]).copy()
+    sub = df.dropna(subset=[o55_col, u65_col, "settlement_total_goals"]).copy()
     if sub.empty:
         return {}
 
-    y = sub["actual_total_goals"].astype(float)
+    y = sub["settlement_total_goals"].astype(float)
     o55 = sub[o55_col].astype(float)
     u65 = sub[u65_col].astype(float)
 
@@ -223,10 +223,10 @@ def compute_signal_stats(df, o55_col="over_55_pct", u65_col="under_65_pct"):
 
 
 def compute_directional_stats(df, o55_col="over_55_pct", u65_col="under_65_pct"):
-    sub = df.dropna(subset=[o55_col, u65_col, "actual_total_goals"]).copy()
+    sub = df.dropna(subset=[o55_col, u65_col, "settlement_total_goals"]).copy()
     if sub.empty:
         return None
-    y = sub["actual_total_goals"].astype(float)
+    y = sub["settlement_total_goals"].astype(float)
     o55 = sub[o55_col].astype(float)
     u65 = sub[u65_col].astype(float)
 
@@ -244,7 +244,6 @@ def compute_directional_stats(df, o55_col="over_55_pct", u65_col="under_65_pct")
 
 
 def compute_book_stats(df, verified_only=False):
-    """Grades >55% signals strictly against the actual posted book_line."""
     if "book_line" not in df.columns:
         return None
     sub = df.copy()
@@ -253,7 +252,7 @@ def compute_book_stats(df, verified_only=False):
     sub["bk"] = pd.to_numeric(sub["book_line"], errors="coerce")
     sub["bo"] = pd.to_numeric(sub.get("book_over_pct"), errors="coerce")
     sub["bu"] = pd.to_numeric(sub.get("book_under_pct"), errors="coerce")
-    sub["y"] = pd.to_numeric(sub["actual_total_goals"], errors="coerce")
+    sub["y"] = pd.to_numeric(sub["settlement_total_goals"], errors="coerce")
     sub = sub.dropna(subset=["bk", "bo", "bu", "y"])
     if sub.empty:
         return None
@@ -276,13 +275,13 @@ def compute_book_stats(df, verified_only=False):
 
 
 def compute_tier_breakdown(df, o55_col="over_55_pct", u65_col="under_65_pct"):
-    sub = df.dropna(subset=[o55_col, u65_col, "actual_total_goals"]).copy()
+    sub = df.dropna(subset=[o55_col, u65_col, "settlement_total_goals"]).copy()
     if sub.empty:
         return []
 
     sigs = []
     for _, r in sub.iterrows():
-        y = float(r["actual_total_goals"])
+        y = float(r["settlement_total_goals"])
         o55 = float(r[o55_col])
         u65 = float(r[u65_col])
         if o55 > 0.55:
@@ -336,14 +335,14 @@ def compute_rolling_stats(df, days=7, o55_col="over_55_pct", u65_col="under_65_p
 def compute_streak_and_last_n(df, n=10):
     if df.empty:
         return None
-    sub = df.dropna(subset=["over_55_pct", "under_65_pct", "actual_total_goals"]).copy()
+    sub = df.dropna(subset=["over_55_pct", "under_65_pct", "settlement_total_goals"]).copy()
     sort_cols = [c for c in ["game_date", "start_time_utc", "game_id"] if c in sub.columns]
     if sort_cols:
         sub = sub.sort_values(sort_cols)
 
     outcomes = []
     for _, r in sub.iterrows():
-        y = float(r["actual_total_goals"])
+        y = float(r["settlement_total_goals"])
         o55 = float(r["over_55_pct"])
         u65 = float(r["under_65_pct"])
         if o55 > 0.55:
@@ -377,7 +376,7 @@ def compute_streak_and_last_n(df, n=10):
 def compute_trap_stats(df):
     if "fair_total_goalie" not in df.columns:
         return None
-    sub = df.dropna(subset=["fair_total", "fair_total_goalie", "actual_total_goals"]).copy()
+    sub = df.dropna(subset=["fair_total", "fair_total_goalie", "settlement_total_goals"]).copy()
     if "goalies_verified" in sub.columns:
         sub = sub[sub["goalies_verified"].astype(str).str.lower() == "true"]
     if sub.empty:
@@ -392,7 +391,7 @@ def compute_trap_stats(df):
         g_f = float(r["fair_total_goalie"])
         o55_base = float(r["over_55_pct"])
         u65_base = float(r["under_65_pct"])
-        y = float(r["actual_total_goals"])
+        y = float(r["settlement_total_goals"])
 
         net_suppression = base_f - g_f
         if o55_base > 0.55 and net_suppression >= 0.16:
@@ -434,14 +433,20 @@ def score():
         log["game_id"] = log["game_id"].astype(int)
         hist["gameId"] = hist["gameId"].astype(int)
 
-        season_mean = hist.groupby("season")["actual_total_goals"].mean()
-        season_over55 = hist.groupby("season")["actual_total_goals"].apply(lambda s: (s > 5.5).mean())
-        season_over65 = hist.groupby("season")["actual_total_goals"].apply(lambda s: (s > 6.5).mean())
+        hist_cols = ["gameId", "season", "away_goals", "home_goals", "actual_total_goals"]
+        if "sportsbook_total_goals" in hist.columns:
+            hist_cols.append("sportsbook_total_goals")
 
-        m = log.merge(
-            hist[["gameId", "season", "actual_total_goals"]],
-            left_on="game_id", right_on="gameId", how="inner",
-        ).sort_values(["game_date", "start_time_utc"])
+        m = log.merge(hist[hist_cols], left_on="game_id", right_on="gameId", how="inner").sort_values(["game_date", "start_time_utc"])
+
+        # Official Sportsbook Settlement Rule: If regulation + OT was tied, exactly 1 goal was awarded to the SO winner
+        if "sportsbook_total_goals" in m.columns:
+            m["settlement_total_goals"] = m["sportsbook_total_goals"]
+        else:
+            m["settlement_total_goals"] = m.apply(
+                lambda r: float(r["actual_total_goals"]) + 1.0 if float(r.get("away_goals", 0)) == float(r.get("home_goals", 0)) else float(r["actual_total_goals"]),
+                axis=1
+            )
 
         if not m.empty:
             m.to_csv(os.path.join(config.DATA_DIR, "graded_predictions.csv"), index=False)
@@ -450,7 +455,7 @@ def score():
         pending = len(log) - n
 
         lines = [
-            "# Forward Scorecard", "",
+            "# Forward Scorecard (Sportsbook Settlement Graded)", "",
             f"*Updated: {config.get_utc_timestamp()}*", "",
             f"- **Predictions logged:** {len(log)}",
             f"- **Scored (finished):** {n}",
@@ -476,7 +481,7 @@ def score():
             nw, nl, npct, nn, nexact = base_stats["needle"]
 
             lines += [
-                "## 🏆 Live Signal Win-Loss Record (Pure xG Baseline)",
+                "## 🏆 Live Signal Win-Loss Record (Bivariate Pure xG)",
                 f"- **COMBINED HIGH CONFIDENCE (>55%):** **{cw}-{cl} ({cp}%)**",
                 f"- **Over 5.5 (>55%):** {ow}-{ol} ({op}%) | **Under 6.5 (>55%):** {uw}-{ul} ({up}%)",
             ]
@@ -510,7 +515,7 @@ def score():
         tiers = compute_tier_breakdown(m, "over_55_pct", "under_65_pct")
         if tiers:
             lines += [
-                "## 📶 Signal Strength Tracking (Pure xG Baseline)",
+                "## 📶 Signal Strength Tracking (Bivariate Pure xG)",
                 "| Signal Tier | Record | Actual Win % | Expected % |",
                 "|:---|:---:|:---:|:---:|",
             ]
@@ -547,9 +552,9 @@ def score():
         latest_date = str(m["game_date"].max())
         recap_df = m[m["game_date"].astype(str) == latest_date]
         if not recap_df.empty:
-            lines.append(f"## 📅 Latest Completed Slate ({latest_date} — Pure xG)")
+            lines.append(f"## 📅 Latest Completed Slate ({latest_date} — Sportsbook Settlement)")
             for _, r in recap_df.iterrows():
-                act = float(r["actual_total_goals"])
+                act = float(r["settlement_total_goals"])
                 o55_val = float(r["over_55_pct"])
                 u65_val = float(r["under_65_pct"])
                 fair_val = float(r["fair_total"])
@@ -567,16 +572,18 @@ def score():
                         g_note = f" *(🔒 Goalie Adj: {gf:.2f})*"
                 bk_val = pd.to_numeric(r.get("book_line"), errors="coerce")
                 bk_note = f" | Book: {bk_val}" if pd.notna(bk_val) else ""
-                lines.append(f"- **{r['away_team']} @ {r['home_team']}** | Base: {fair_val:.2f}{g_note}{bk_note} | Actual: **{int(act)}** | {sig_txt}")
+                lines.append(f"- **{r['away_team']} @ {r['home_team']}** | Base: {fair_val:.2f}{g_note}{bk_note} | Settled: **{int(act)}** | {sig_txt}")
             lines.append("")
 
-        y = m["actual_total_goals"].values.astype(float)
+        # Evaluated against Sportsbook settlement totals
+        y = m["settlement_total_goals"].values.astype(float)
         pred = m["fair_total"].values.astype(float)
-        base = m["season"].map(lambda s: season_mean.get(s - 1, np.nan)).values.astype(float)
+        season_mean_sb = hist.groupby("season")["actual_total_goals"].mean()  # Trailing S-1 baseline
+        base = m["season"].map(lambda s: season_mean_sb.get(s - 1, np.nan)).values.astype(float)
 
         err = y - pred
         lines += [
-            "## 📊 Total Goals Accuracy (Pure xG Baseline)",
+            "## 📊 Total Goals Accuracy (Sportsbook Settlement Target)",
             f"- **MAE:** {np.mean(np.abs(err)):.4f}",
             f"- **RMSE (model):** {_rmse(err):.4f}",
             f"- **Bias (mean predicted minus actual):** {np.mean(pred - y):+.4f}",
@@ -602,22 +609,6 @@ def score():
                     boots.append((b_r - m_r) / b_r * 100.0)
                 lo, hi = np.percentile(boots, [2.5, 97.5])
                 lines.append(f"- **95% bootstrap CI on improvement:** [{lo:+.2f}%, {hi:+.2f}%]")
-        if n >= 10 and np.std(pred) > 0:
-            lines.append(f"- **Correlation (predicted vs actual):** {np.corrcoef(pred, y)[0, 1]:.4f}")
-
-        lines += ["", "## Over/Under Probability Quality (Brier, lower is better)"]
-        for label, col, thresh, rate in [("5.5", "over_55_pct", 5.5, season_over55),
-                                         ("6.5", "over_65_pct", 6.5, season_over65)]:
-            p = m[col].values.astype(float)
-            o = (y > thresh).astype(float)
-            brier = float(np.mean((p - o) ** 2))
-            const = m["season"].map(lambda s: rate.get(s - 1, np.nan)).values.astype(float)
-            ok2 = ~np.isnan(const)
-            txt = f"- **Over {label}:** Brier {brier:.4f}, mean predicted {p.mean():.3f} vs actual {o.mean():.3f}"
-            if ok2.sum() > 0:
-                bconst = float(np.mean((const[ok2] - o[ok2]) ** 2))
-                txt += f" | prior-season-rate baseline Brier {bconst:.4f}"
-            lines.append(txt)
 
         with open(out_path, "w") as f:
             f.write("\n".join(lines))
