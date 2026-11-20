@@ -1,12 +1,20 @@
-# 🏒 NHL Totals Signals: 2026-11-20
-*Updated: Nov 20, 08:00 AM CT | 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟡 Cached/Fallback Lines (12 total cached)*
+# 🏒 NHL Totals Command Center
+*Date: 2026-11-20 | Updated: Nov 20, 08:18 AM CT | Feeds: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟡 Cached/Fallback Lines (12 total cached)*
 
-## 🏆 Performance HUD (128 Games)
-> **All-Time:** **100-73 (57.8%)** | **Directional:** **50-33 (60.2%)** | **Last 10:** 6-4 (60.0%) | **Streak:** ❄️ L1
-> **Last 7d:** 38-25 (60.3%) | **💎 Verified vs. Book:** **3-1 (75.0%)** | **Goalie A/B:** 10-8 (55.6%) *(Traps: 1/1)*
+[![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
-*No games scheduled for 2026-11-20.*
+## 🏆 Performance HUD (128 Graded Games)
+| All-Time (>55%) | Directional (No Toss) | Last 7 Days | Last 10 | Streak | vs. Book Line |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| **100-73 (57.8%)** | **50-33 (60.2%)** | **38-25 (60.3%)** | **6-4 (60.0%)** | **❄️ L1** | **3-1 (75.0%)** |
 
+---
+
+## 🎯 TODAY'S BOARD: OFF DAY (0 Games Scheduled)
+> *No NHL games are scheduled for today (2026-11-20).*
+> **Next Active Slate:** Tomorrow (2026-11-21) features **14 games**! Check the early lookahead below.
+
+## 📂 Collapsible Drawers (Tap to Expand)
 <details>
 <summary>📅 Latest Slate (2026-11-19): <strong>8-6 (57.1%)</strong> — Tap to expand</summary>
 
@@ -60,12 +68,16 @@
 <details>
 <summary>🧠 Quantitative Model Architecture & Specs — Tap to expand</summary>
 
-- **Core Engine:** 8-feature Joint Ridge Regression trained on modern-era seasons (2021+).
+### Core Engine Specifications
+- **Base Model:** 8-dimension Joint Ridge Regression trained on modern-era seasons (2021+).
 - **Settlement Target:** Sportsbook-Settled Totals (`actual_total_goals` + 1.0 for shootout deciders).
 - **Features:** 5v5 Score-Venue Flurry-Adjusted xGF/xGA & Special Teams xGF/xGA (`All - 5v5`).
-- **Temporal Weighting:** Exponential Moving Average (`halflife=15`) blended 50/50 with season-to-date.
-- **Probability Engine:** Empirical goal distribution exponentially tilted via Brent's method.
-- **Goalie Layer:** Bayesian 2025+2026 GSAx/60 net-specific suppression scaled by `0.40x` transfer weight.
-- **Integrity:** Strict pre-puck-drop freezing (`now < start_time_utc`) with zero look-ahead bias.
+- **Temporal Weighting:** Exponential Moving Average (`halflife=15`) blended 50/50 with season expanding mean.
+- **Probability Engine:** Empirical goal distribution (PMF) exponentially tilted via Brent's method to match expected mean.
+- **Goalie Layer:** Bayesian-stabilized 2025+2026 GSAx/60 net-specific suppression scaled by `0.40x` transfer weight.
+- **Data Integrity:** Strict pre-puck-drop freezing (`now < start_time_utc`) preventing all look-ahead bias.
 
 </details>
+
+---
+*Legend: 🔥🔥 60.0%+ | ⚡ 57.5–59.9% | ✅ 55.0–57.4% | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔋 Back-to-Back*
