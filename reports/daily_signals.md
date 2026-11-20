@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Date: 2026-11-20 | Updated: Nov 20, 03:51 PM CT | Feeds: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟡 Cached/Fallback Lines (12 total cached)*
+*Date: 2026-11-20 | Updated: Nov 20, 04:38 PM CT | Feeds: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟢 ESPN Market Lines (14 pregame lines synced)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -49,19 +49,12 @@
 
 *Early pure xG baseline (before tomorrow's goalie news):*
 
-- 🔥🔥 *Over 5.5:* **PIT @ NSH** (5:00 PM CT) | Base: 6.75 (**65.4%**) | Proj: PIT 3.29 - NSH 3.46
-- 🔥🔥 *Over 5.5:* **WSH @ BOS** (6:00 PM CT) | Base: 6.55 (**62.2%**) | Proj: WSH 3.23 - BOS 3.32
-- 🔥🔥 *Over 5.5:* **CHI @ CGY** (2:30 PM CT) | Base: 6.47 (**60.9%**) | Proj: CHI 3.06 - CGY 3.41
-- 🔥🔥 *Over 5.5:* **SEA @ SJS** (9:00 PM CT) | Base: 6.43 (**60.3%**) | Proj: SEA 2.98 - SJS 3.45
-- ⚡ *Over 5.5:* **ANA @ UTA** (8:00 PM CT) | Base: 6.4 (**59.8%**) | Proj: ANA 3.00 - UTA 3.40
-- ⚡ *Over 5.5:* **NYI @ DET** (6:00 PM CT) | Base: 6.39 (**59.6%**) | Proj: NYI 3.10 - DET 3.29
-- ⚡ *Over 5.5:* **MIN @ VAN** (9:00 PM CT) | Base: 6.37 (**59.3%**) | Proj: MIN 3.61 - VAN 2.76
-- ⚡ *Under 6.5:* **LAK @ OTT** (6:00 PM CT) | Base: 5.97 (**58.6%**) | Proj: LAK 2.74 - OTT 3.23
-- ⚡ *Over 5.5:* **CBJ @ TOR** (6:00 PM CT) | Base: 6.29 (**58.0%**) | Proj: CBJ 3.06 - TOR 3.23
-- ⚡ *Over 5.5:* **PHI @ MTL** (6:00 PM CT) | Base: 6.29 (**58.0%**) | Proj: PHI 2.78 - MTL 3.51
-- ⚡ *Over 5.5:* **NJD @ STL** (6:00 PM CT) | Base: 6.28 (**57.8%**) | Proj: NJD 3.20 - STL 3.08
-- ✅ *Over 5.5:* **VGK @ WPG** (6:00 PM CT) | Base: 6.26 (**57.5%**) | Proj: VGK 3.15 - WPG 3.11
-- *No Clear Edge / Toss-Ups:* EDM @ CAR (6.17), BUF @ FLA (6.17)
+- 🔥🔥 *Over 5.5:* **CHI @ CGY** (2:30 PM CT) | Model: 6.47 vs Book 5.5 (**60.9%**) | Proj: CHI 3.06 - CGY 3.41
+- ⚡ *Over 5.5:* **NYI @ DET** (6:00 PM CT) | Model: 6.39 vs Book 5.5 (**59.6%**) | Proj: NYI 3.10 - DET 3.29
+- ⚡ *Over 5.5:* **PHI @ MTL** (6:00 PM CT) | Model: 6.29 vs Book 5.5 (**58.0%**) | Proj: PHI 2.78 - MTL 3.51
+- ✅ *Under 6.5:* **EDM @ CAR** (12:00 PM CT) | Model: 6.17 vs Book 6.5 (**55.1%**) | Proj: EDM 2.55 - CAR 3.62
+- ✅ *Under 6.5:* **BUF @ FLA** (5:00 PM CT) | Model: 6.17 vs Book 6.5 (**55.1%**) | Proj: BUF 2.92 - FLA 3.25
+- *No Clear Edge / Toss-Ups:* PIT @ NSH (6.75 vs 6.5), WSH @ BOS (6.55 vs 6.5), CBJ @ TOR (6.29 vs 6.5), LAK @ OTT (5.97 vs 5.5), NJD @ STL (6.28 vs 6.5), VGK @ WPG (6.26 vs 6.5), ANA @ UTA (6.4 vs 6.5), MIN @ VAN (6.37 vs 6.5), SEA @ SJS (6.43 vs 6.5)
 
 </details>
 
