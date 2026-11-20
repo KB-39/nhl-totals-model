@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Signals: 2026-11-20
-*Updated: Nov 20, 07:59 AM CT | 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟡 Cached/Fallback Lines (12 total cached)*
+*Updated: Nov 20, 08:00 AM CT | 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟡 Cached/Fallback Lines (12 total cached)*
 
 ## 🏆 Performance HUD (128 Games)
 > **All-Time:** **100-73 (57.8%)** | **Directional:** **50-33 (60.2%)** | **Last 10:** 6-4 (60.0%) | **Streak:** ❄️ L1
@@ -41,19 +41,19 @@
 
 *Early pure xG baseline (before tomorrow's goalie news):*
 
-- 🔥🔥 *Over 5.5:* **PIT @ NSH** (5:00 PM CT) | Base: 6.73 (**65.0%**) | Proj: PIT 3.28 - NSH 3.45
-- 🔥🔥 *Over 5.5:* **WSH @ BOS** (6:00 PM CT) | Base: 6.54 (**62.1%**) | Proj: WSH 3.22 - BOS 3.32
-- 🔥🔥 *Over 5.5:* **CHI @ CGY** (2:30 PM CT) | Base: 6.48 (**61.1%**) | Proj: CHI 3.06 - CGY 3.42
-- ⚡ *Over 5.5:* **ANA @ UTA** (8:00 PM CT) | Base: 6.41 (**59.9%**) | Proj: ANA 3.01 - UTA 3.40
-- ⚡ *Over 5.5:* **SEA @ SJS** (9:00 PM CT) | Base: 6.4 (**59.8%**) | Proj: SEA 2.88 - SJS 3.52
-- ⚡ *Over 5.5:* **NYI @ DET** (6:00 PM CT) | Base: 6.38 (**59.5%**) | Proj: NYI 3.10 - DET 3.28
-- ⚡ *Over 5.5:* **MIN @ VAN** (9:00 PM CT) | Base: 6.36 (**59.1%**) | Proj: MIN 3.61 - VAN 2.75
-- ⚡ *Under 6.5:* **LAK @ OTT** (6:00 PM CT) | Base: 6.0 (**58.1%**) | Proj: LAK 2.75 - OTT 3.25
-- ⚡ *Over 5.5:* **CBJ @ TOR** (6:00 PM CT) | Base: 6.29 (**57.9%**) | Proj: CBJ 3.03 - TOR 3.26
-- ⚡ *Over 5.5:* **PHI @ MTL** (6:00 PM CT) | Base: 6.29 (**57.9%**) | Proj: PHI 2.81 - MTL 3.48
-- ✅ *Over 5.5:* **NJD @ STL** (6:00 PM CT) | Base: 6.24 (**57.1%**) | Proj: NJD 3.21 - STL 3.03
-- ✅ *Over 5.5:* **VGK @ WPG** (6:00 PM CT) | Base: 6.24 (**57.1%**) | Proj: VGK 3.13 - WPG 3.11
-- *No Clear Edge / Toss-Ups:* EDM @ CAR (6.15), BUF @ FLA (6.15)
+- 🔥🔥 *Over 5.5:* **PIT @ NSH** (5:00 PM CT) | Base: 6.75 (**65.4%**) | Proj: PIT 3.29 - NSH 3.46
+- 🔥🔥 *Over 5.5:* **WSH @ BOS** (6:00 PM CT) | Base: 6.55 (**62.2%**) | Proj: WSH 3.23 - BOS 3.32
+- 🔥🔥 *Over 5.5:* **CHI @ CGY** (2:30 PM CT) | Base: 6.47 (**60.9%**) | Proj: CHI 3.06 - CGY 3.41
+- 🔥🔥 *Over 5.5:* **SEA @ SJS** (9:00 PM CT) | Base: 6.43 (**60.3%**) | Proj: SEA 2.98 - SJS 3.45
+- ⚡ *Over 5.5:* **ANA @ UTA** (8:00 PM CT) | Base: 6.4 (**59.8%**) | Proj: ANA 3.00 - UTA 3.40
+- ⚡ *Over 5.5:* **NYI @ DET** (6:00 PM CT) | Base: 6.39 (**59.6%**) | Proj: NYI 3.10 - DET 3.29
+- ⚡ *Over 5.5:* **MIN @ VAN** (9:00 PM CT) | Base: 6.37 (**59.3%**) | Proj: MIN 3.61 - VAN 2.76
+- ⚡ *Under 6.5:* **LAK @ OTT** (6:00 PM CT) | Base: 5.97 (**58.6%**) | Proj: LAK 2.74 - OTT 3.23
+- ⚡ *Over 5.5:* **CBJ @ TOR** (6:00 PM CT) | Base: 6.29 (**58.0%**) | Proj: CBJ 3.06 - TOR 3.23
+- ⚡ *Over 5.5:* **PHI @ MTL** (6:00 PM CT) | Base: 6.29 (**58.0%**) | Proj: PHI 2.78 - MTL 3.51
+- ⚡ *Over 5.5:* **NJD @ STL** (6:00 PM CT) | Base: 6.28 (**57.8%**) | Proj: NJD 3.20 - STL 3.08
+- ✅ *Over 5.5:* **VGK @ WPG** (6:00 PM CT) | Base: 6.26 (**57.5%**) | Proj: VGK 3.15 - WPG 3.11
+- *No Clear Edge / Toss-Ups:* EDM @ CAR (6.17), BUF @ FLA (6.17)
 
 </details>
 
