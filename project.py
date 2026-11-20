@@ -165,14 +165,11 @@ def generate_projections():
 
             a_gsax, h_gsax, raw_goalie_delta = get_goalie_delta(g_away, g_home, goalie_ratings)
 
-            # NET-SPECIFIC GOALIE SUPPRESSION:
-            # Home Goalie suppresses Away scoring share; Away Goalie suppresses Home scoring share
             away_off = away_state['proj_xGF'] + away_state['proj_sp_fxGF']
             home_off = home_state['proj_xGF'] + home_state['proj_sp_fxGF']
             total_off = away_off + home_off
             a_share = (away_off / total_off) if total_off > 0 else 0.50
 
-            # Base regulation score splits (with 0.25 home ice advantage)
             base_away_score = max(0.5, (fair_total_xg - 0.25) * a_share)
             base_home_score = max(0.5, fair_total_xg - base_away_score)
 
