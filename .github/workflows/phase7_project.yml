@@ -23,12 +23,10 @@ jobs:
           python-version: '3.11'
           cache: 'pip'
       - run: pip install -r requirements.txt
-      
-      # 1. Scrape Live Daily Faceoff Goalies & NHL Schedule
+
       - name: Fetch Live Goalies and Schedule
         run: python main.py
-      
-      # 2. Run Math & Active Goalie Deltas
+
       - name: Generate Projections
         run: |
           python -c "
@@ -41,18 +39,18 @@ jobs:
           '''
           open('reports/projections.md', 'w').write(report)
           "
-          
-      # 3. Build Goalie Breakdown, Trap Sentry & README Dashboard
+
       - name: Generate Clean Signals Report
         run: python -c "import signals; print(signals.generate_signals_report())"
-        
-      # 4. Lock in Pre-Game Predictions
+
       - name: Log pregame predictions
         run: python -c "import forward_log; print(forward_log.log_predictions())"
-        
-      # 5. Bulletproof Auto-Commit & Push
-      - name: Commit and push changes
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "Auto-update Live Goalies, Projections & Dashboard"
-          file_pattern: "data/ reports/ README.md"
+
+      - name: Commit and Push
+        run: |
+          git config user.name "github-actions"
+          git config user.email "bot@github.com"
+          git add data/ reports/ README.md
+          git diff --quiet && git diff --staged --quiet || git commit -m "Auto-update Live Goalies, Projections & Dashboard"
+          git pull --rebase origin main
+          git push
