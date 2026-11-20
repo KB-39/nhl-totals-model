@@ -2,11 +2,11 @@
 - **Status:** GREEN
 
 ## Performance vs Trailing Baseline (Sportsbook Settlement Target)
-- **Baseline Total RMSE:** 2.3127
-- **Model Total RMSE:** 2.3026
-- **RMSE Improvement:** 0.44%
+- **Baseline Total RMSE:** 2.312
+- **Model Total RMSE:** 2.302
+- **RMSE Improvement:** 0.43%
 - **95% Bootstrap CI:** [0.2%, 0.7%]
-- **Holdout Correlation:** 0.086
+- **Holdout Correlation:** 0.0856
 
 ## Model Parameters
 - **Coefficients:** {'away_proj_fxGF': 0.4166, 'home_proj_fxGF': 0.1613, 'away_proj_fxGA': 0.5053, 'home_proj_fxGA': 0.51, 'away_proj_sp_fxGF': 0.0179, 'home_proj_sp_fxGF': 0.3771, 'away_proj_sp_fxGA': 0.3118, 'home_proj_sp_fxGA': 0.1759, 'intercept': 2.2323}

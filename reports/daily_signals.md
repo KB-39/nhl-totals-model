@@ -1,18 +1,27 @@
 # 🏒 NHL Totals Signals: 2026-11-20
-*Updated: Nov 20, 07:57 AM CT | 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟡 Cached/Fallback Lines (12 total cached)*
+*Updated: Nov 20, 07:59 AM CT | 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟡 Cached/Fallback Lines (12 total cached)*
 
-## 🏆 Performance HUD (116 Games)
-> **All-Time:** **92-67 (57.9%)** | **Directional:** **44-29 (60.3%)** | **Last 10:** 6-4 (60.0%) | **Streak:** 🔥 W1
-> **Last 7d:** 37-26 (58.7%) | **Goalie A/B:** 2-2 (50.0%) *(Traps: 1/1)*
+## 🏆 Performance HUD (128 Games)
+> **All-Time:** **100-73 (57.8%)** | **Directional:** **50-33 (60.2%)** | **Last 10:** 6-4 (60.0%) | **Streak:** ❄️ L1
+> **Last 7d:** 38-25 (60.3%) | **💎 Verified vs. Book:** **3-1 (75.0%)** | **Goalie A/B:** 10-8 (55.6%) *(Traps: 1/1)*
 
 *No games scheduled for 2026-11-20.*
 
 <details>
-<summary>📅 Latest Slate (2026-11-18): <strong>2-3 (40.0%)</strong> — Tap to expand</summary>
+<summary>📅 Latest Slate (2026-11-19): <strong>8-6 (57.1%)</strong> — Tap to expand</summary>
 
-- **BOS @ DET** | Base: 6.22 | Final: **5** | O5.5 (58.0%) ❌ | U6.5 (55.4%) ✅
-- **MTL @ NJD** | Base: 6.42 *(🔒 Goalie Adj: 6.19)* | Final: **5** | O5.5 (61.3%) ❌
-- **COL @ UTA** | Base: 6.05 | Final: **5** | O5.5 (55.1%) ❌ | U6.5 (58.4%) ✅
+- **LAK @ TOR** | Base: 6.05 *(🔒 Goalie Adj: 6.17)* | Book: 5.5 | Final: **7** | O5.5 (55.1%) ✅ | U6.5 (58.4%) ❌
+- **PHI @ OTT** | Base: 6.00 *(🔒 Goalie Adj: 6.13)* | Book: 5.5 | Final: **11** | U6.5 (59.2%) ❌
+- **STL @ PIT** | Base: 6.34 | Book: 6.5 | Final: **7** | O5.5 (60.0%) ✅
+- **BUF @ WSH** | Base: 6.46 *(🔒 Goalie Adj: 6.34)* | Book: 6.5 | Final: **9** | O5.5 (61.9%) ✅
+- **MTL @ CAR** | Base: 6.53 *(🔒 Goalie Adj: 6.42)* | Book: 6.5 | Final: **3** | O5.5 (63.0%) ❌
+- **NYI @ WPG** | Base: 6.41 *(🔒 Goalie Adj: 6.31)* | Book: 6.5 | Final: **7** | O5.5 (61.1%) ✅
+- **EDM @ TBL** | Base: 5.97 | Book: 6.5 | Final: **4** | U6.5 (59.7%) ✅
+- **CBJ @ CHI** | Base: 6.40 | Book: 6.5 | Final: **6** | O5.5 (60.9%) ✅
+- **MIN @ CGY** | Base: 6.26 *(🔒 Goalie Adj: 6.14)* | Book: 6.5 | Final: **5** | O5.5 (58.6%) ❌
+- **ANA @ COL** | Base: 6.93 | Book: 6.5 | Final: **4** | O5.5 (67.0%) ❌
+- **VAN @ SEA** | Base: 6.59 | Book: 6.5 | Final: **6** | O5.5 (62.9%) ✅
+- **DAL @ VGK** | Base: 6.13 | Book: 5.5 | Final: **7** | O5.5 (55.2%) ✅ | U6.5 (55.8%) ❌
 
 </details>
 
@@ -21,9 +30,9 @@
 
 | Signal Tier (Pure xG) | Record | Win % | Expected % |
 |:---|:---:|:---:|:---:|
-| 🔥🔥 Tier 1 (60.0%+) | 23-17 | **57.5%** | 61.3% |
-| ⚡ Tier 2 (57.5%–59.9%) | 28-25 | **52.8%** | 58.8% |
-| ✅ Tier 3 (55.0%–57.4%) | 41-25 | **62.1%** | 56.3% |
+| 🔥🔥 Tier 1 (60.0%+) | 27-19 | **58.7%** | 61.5% |
+| ⚡ Tier 2 (57.5%–59.9%) | 30-28 | **51.7%** | 58.8% |
+| ✅ Tier 3 (55.0%–57.4%) | 43-26 | **62.3%** | 56.3% |
 
 </details>
 
