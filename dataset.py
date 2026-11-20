@@ -38,10 +38,16 @@ def build_historical_dataset():
         games['away_team'] = away_all.loc[valid_idx, 'team']
         games['home_team'] = home_all.loc[valid_idx, 'team']
 
-        # Target
+        # Targets (Regulation + OT goals)
         games['away_goals'] = away_all.loc[valid_idx, 'goalsFor']
         games['home_goals'] = home_all.loc[valid_idx, 'goalsFor']
         games['actual_total_goals'] = games['away_goals'] + games['home_goals']
+
+        # Sportsbook Settlement Target: If tied after OT, +1 goal is awarded to the Shootout winner!
+        games['sportsbook_total_goals'] = games.apply(
+            lambda r: r['actual_total_goals'] + 1.0 if r['away_goals'] == r['home_goals'] else r['actual_total_goals'],
+            axis=1
+        )
 
         # Base 5v5 (Score-Venue Adjusted)
         sv_col_for = 'flurryScoreVenueAdjustedxGoalsFor' if 'flurryScoreVenueAdjustedxGoalsFor' in away_5v5.columns else 'flurryAdjustedxGoalsFor'
@@ -52,13 +58,13 @@ def build_historical_dataset():
         games['away_5v5_fxGA'] = away_5v5.loc[valid_idx, sv_col_ag]
         games['home_5v5_fxGA'] = home_5v5.loc[valid_idx, sv_col_ag]
 
-        # Special Teams / Other Situations xG (All - 5v5)
+        # Special Teams xG (All - 5v5)
         games['away_sp_fxGF'] = away_all.loc[valid_idx, 'flurryAdjustedxGoalsFor'] - away_5v5.loc[valid_idx, 'flurryAdjustedxGoalsFor']
         games['home_sp_fxGF'] = home_all.loc[valid_idx, 'flurryAdjustedxGoalsFor'] - home_5v5.loc[valid_idx, 'flurryAdjustedxGoalsFor']
         games['away_sp_fxGA'] = away_all.loc[valid_idx, 'flurryAdjustedxGoalsAgainst'] - away_5v5.loc[valid_idx, 'flurryAdjustedxGoalsAgainst']
         games['home_sp_fxGA'] = home_all.loc[valid_idx, 'flurryAdjustedxGoalsAgainst'] - home_5v5.loc[valid_idx, 'flurryAdjustedxGoalsAgainst']
 
-        games = games.dropna(subset=['actual_total_goals', 'away_5v5_fxGF', 'home_5v5_fxGA', 'away_sp_fxGF', 'home_sp_fxGA'])
+        games = games.dropna(subset=['actual_total_goals', 'sportsbook_total_goals', 'away_5v5_fxGF', 'home_5v5_fxGA', 'away_sp_fxGF', 'home_sp_fxGA'])
         games = games.sort_values('game_date').reset_index()
         games = games[games['away_team'] != games['home_team']]
 
