@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Date: 2026-11-21 | Updated: Nov 21, 02:34 PM CT | Feeds: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟢 ESPN Market Lines (18 pregame lines synced)*
+*Date: 2026-11-21 | Updated: Nov 21, 02:41 PM CT | Feeds: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟢 ESPN Market Lines (17 pregame lines synced)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
