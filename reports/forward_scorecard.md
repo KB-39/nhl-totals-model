@@ -1,10 +1,10 @@
 # Forward Scorecard (Sportsbook Settlement Graded)
 
-*Updated: 2026-11-20T21:51:45.685513+00:00*
+*Updated: 2026-11-21T20:34:17.395077+00:00*
 
-- **Predictions logged:** 128
+- **Predictions logged:** 142
 - **Scored (finished):** 128
-- **Pending:** 0
+- **Pending:** 14
 
 ## 🏆 Live Signal Win-Loss Record (Bivariate Pure xG)
 - **COMBINED HIGH CONFIDENCE (>55%):** **100-73 (57.8%)**
