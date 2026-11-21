@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Date: 2026-11-21 | Updated: Nov 21, 02:41 PM CT | Feeds: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟢 ESPN Market Lines (17 pregame lines synced)*
+*Date: 2026-11-21 | Updated: Nov 21, 03:34 PM CT | Feeds: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟢 ESPN Market Lines (17 pregame lines synced)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -15,7 +15,7 @@
 ### 💎 Main Plays (Verified Book Edges >55%)
 - 🔥🔥 **OVER 5.5:** **CHI @ CGY** (2:30 PM CT) | Model: **6.53** vs Book: **5.5** (*+1.03*) | Prob: **61.9%** *(Proj: CHI 3.13 - CGY 3.40)*
 - ✅ **OVER 5.5:** **NYI @ DET** (6:00 PM CT) | Model: **6.25** vs Book: **5.5** (*+0.75*) | Prob: **57.3%** *(Proj: NYI 3.14 - DET 3.11)*
-- ✅ **UNDER 6.5:** **EDM @ CAR** (12:00 PM CT) | Model: **6.04** vs Book: **6.5** (*-0.46*) | Prob: **57.4%** *(Proj: EDM 2.44 - CAR 3.59)*
+- ✅ **UNDER 6.5:** **EDM @ CAR** (12:00 PM CT) | Model: **6.1** vs Book: **6.5** (*-0.40*) | Prob: **56.3%** *(Proj: EDM 2.47 - CAR 3.63)*
 - ✅ **UNDER 6.5:** **BUF @ FLA** (5:00 PM CT) | Model: **6.11** vs Book: **6.5** (*-0.39*) | Prob: **56.1%** *(Proj: BUF 2.95 - FLA 3.16)*
 
 *Market Already Priced In (No Edge): WSH @ BOS (6.47 vs 6.5), CBJ @ TOR (6.34 vs 6.5), PHI @ MTL (6.09 vs 5.5), LAK @ OTT (5.85 vs 5.5), ANA @ UTA (6.52 vs 6.5), MIN @ VAN (6.24 vs 6.5)*
@@ -34,10 +34,10 @@
 ## 🥅 The Goalie & Market Matchup Table
 | Time | Matchup | Away Goalie | Home Goalie | Model | Book | Edge | Status |
 |:---|:---|:---|:---|:---:|:---:|:---:|:---:|
-| 12:00 PM CT | **EDM @ CAR** | 🟢 Devon Levi (+0.07) | 🟢 Pyotr Kochetkov (+0.26) | 6.17 $\rightarrow$ **6.04** | 6.5 | 🔥 -0.46 | 🔒 |
+| 12:00 PM CT | **EDM @ CAR** | 🟢 Devon Levi (-0.01) | 🟢 Pyotr Kochetkov (+0.19) | 6.17 $\rightarrow$ **6.1** | 6.5 | 🔥 -0.40 | 🔒 |
 | 2:30 PM CT | **CHI @ CGY** | 🟢 Spencer Knight (+0.03) | 🟢 Dustin Wolf (-0.17) | 6.47 $\rightarrow$ **6.53** | 5.5 | 🔥 +1.03 | 🔒 |
 | 5:00 PM CT | **BUF @ FLA** | 🟡 Alex Lyon (+0.22) | 🟢 Jacob Markstrom (-0.08) | 6.17 $\rightarrow$ **6.11** | 6.5 | -0.39 | 🔒 |
-| 5:00 PM CT | **PIT @ NSH** | ⚪ Sergei Murashov (+0.00) | ⚪ Juuse Saros (+0.00) | **6.75** | 6.5 | +0.25 | ⏳ |
+| 5:00 PM CT | **PIT @ NSH** | 🟢 Sergei Murashov (-0.14) | ⚪ Juuse Saros (+0.00) | **6.75** | 6.5 | +0.25 | ⏳ |
 | 6:00 PM CT | **WSH @ BOS** | 🟢 Charlie Lindgren (-0.21) | 🟢 Jeremy Swayman (+0.42) | 6.55 $\rightarrow$ **6.47** | 6.5 | -0.03 | 🔒 |
 | 6:00 PM CT | **CBJ @ TOR** | 🟢 Cam Talbot (-0.04) | 🟢 Anthony Stolarz (-0.10) | **6.34** | 6.5 | -0.16 | 🔒 |
 | 6:00 PM CT | **PHI @ MTL** | 🟢 Dan Vladar (+0.05) | 🟢 Jacob Fowler (+0.45) | 6.29 $\rightarrow$ **6.09** | 5.5 | 🔥 +0.59 | 🔒 |
