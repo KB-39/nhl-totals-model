@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Date: 2026-11-21 | Updated: Nov 21, 04:56 PM CT | Feeds: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟢 ESPN Market Lines (17 pregame lines synced)*
+*Date: 2026-11-21 | Updated: Nov 21, 05:42 PM CT | Feeds: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟢 ESPN Market Lines (15 pregame lines synced)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -18,7 +18,7 @@
 - ✅ **UNDER 6.5:** **EDM @ CAR** (12:00 PM CT) | Model: **6.1** vs Book: **6.5** (*-0.40*) | Prob: **56.3%** *(Proj: EDM 2.47 - CAR 3.63)*
 - ✅ **UNDER 6.5:** **BUF @ FLA** (5:00 PM CT) | Model: **6.11** vs Book: **6.5** (*-0.39*) | Prob: **56.1%** *(Proj: BUF 2.95 - FLA 3.16)*
 
-*Market Already Priced In (No Edge): PIT @ NSH (6.74 vs 6.5), WSH @ BOS (6.47 vs 6.5), CBJ @ TOR (6.34 vs 6.5), PHI @ MTL (6.09 vs 5.5), LAK @ OTT (5.85 vs 5.5), ANA @ UTA (6.52 vs 6.5), MIN @ VAN (6.24 vs 6.5)*
+*Market Already Priced In (No Edge): PIT @ NSH (6.74 vs 6.5), WSH @ BOS (6.47 vs 6.5), CBJ @ TOR (6.34 vs 6.5), PHI @ MTL (6.09 vs 5.5), LAK @ OTT (5.85 vs 5.5), NJD @ STL (6.41 vs 6.5), VGK @ WPG (6.27 vs 6.5), ANA @ UTA (6.52 vs 6.5), MIN @ VAN (6.24 vs 6.5)*
 
 ### 🎯 Alt 5.5 Plays (60%+ Value vs 6.5 Book Line)
 - 🔥🔥 **ALT OVER 5.5:** **PIT @ NSH** (5:00 PM CT) | Total: **6.74** (Book: 6.5) | Prob: **65.2%** *(Need better than -187)*
@@ -41,16 +41,13 @@
 | 6:00 PM CT | **WSH @ BOS** | 🟢 Charlie Lindgren (-0.21) | 🟢 Jeremy Swayman (+0.42) | 6.55 $\rightarrow$ **6.47** | 6.5 | -0.03 | 🔒 |
 | 6:00 PM CT | **CBJ @ TOR** | 🟢 Cam Talbot (-0.04) | 🟢 Anthony Stolarz (-0.10) | **6.34** | 6.5 | -0.16 | 🔒 |
 | 6:00 PM CT | **PHI @ MTL** | 🟢 Dan Vladar (+0.05) | 🟢 Jacob Fowler (+0.45) | 6.29 $\rightarrow$ **6.09** | 5.5 | 🔥 +0.59 | 🔒 |
-| 6:00 PM CT | **LAK @ OTT** | 🟡 Anton Forsberg (+0.15) | 🟢 Linus Ullmark (+0.15) | 5.97 $\rightarrow$ **5.85** | 5.5 | +0.35 | 🔒 |
-| 6:00 PM CT | **NYI @ DET** | 🟡 Ilya Sorokin (+0.45) | 🟢 John Gibson (-0.09) | 6.39 $\rightarrow$ **6.25** | 5.5 | 🔥 +0.75 | 🔒 |
-| 6:00 PM CT | **NJD @ STL** | 🟡 Connor Hellebuyck (+0.11) | ⚪ Joel Hofer (+0.00) | **6.28** | 5.5 | 🔥 +0.78 | ⏳ |
-| 6:00 PM CT | **VGK @ WPG** | ⚪ Carter Hart (+0.00) | 🟢 Stuart Skinner (+0.09) | **6.26** | 6.5 | -0.24 | ⏳ |
+| 6:00 PM CT | **LAK @ OTT** | 🟢 Anton Forsberg (+0.15) | 🟢 Linus Ullmark (+0.15) | 5.97 $\rightarrow$ **5.85** | 5.5 | +0.35 | 🔒 |
+| 6:00 PM CT | **NYI @ DET** | 🟢 Ilya Sorokin (+0.45) | 🟢 John Gibson (-0.09) | 6.39 $\rightarrow$ **6.25** | 5.5 | 🔥 +0.75 | 🔒 |
+| 6:00 PM CT | **NJD @ STL** | 🟢 Connor Hellebuyck (+0.11) | 🟢 Jordan Binnington (-0.45) | 6.28 $\rightarrow$ **6.41** | 6.5 | -0.09 | 🔒 |
+| 6:00 PM CT | **VGK @ WPG** | 🟢 Carter Hart (-0.11) | 🟢 Stuart Skinner (+0.09) | **6.27** | 6.5 | -0.23 | 🔒 |
 | 8:00 PM CT | **ANA @ UTA** | 🟢 Ville Husso (-0.18) | 🟡 Sebastian Cossa (-0.12) | 6.4 $\rightarrow$ **6.52** | 6.5 | +0.02 | 🔒 |
 | 9:00 PM CT | **MIN @ VAN** | 🟢 Jesper Wallstedt (+0.45) | 🟡 Leevi Merilainen (-0.12) | 6.37 $\rightarrow$ **6.24** | 6.5 | -0.26 | 🔒 |
 | 9:00 PM CT | **SEA @ SJS** | ⚪ Philipp Grubauer (+0.00) | 🟢 Alex Nedeljkovic (+0.19) | **6.43** | 6.5 | -0.07 | ⏳ |
-
-## ⏳ Preliminary (Games Waiting on Afternoon Goalies)
-- ⚡ *Over 5.5:* **NJD @ STL** (6:00 PM CT) | Base: 6.28 vs Book 5.5 (**57.8%**, *+0.78*) | 🟡 Connor Hellebuyck (+0.11) vs ⚪ Joel Hofer (+0.00)
 
 ## 📂 Collapsible Drawers (Tap to Expand)
 <details>
