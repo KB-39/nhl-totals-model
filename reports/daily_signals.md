@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Date: 2026-11-21 | Updated: Nov 21, 04:15 PM CT | Feeds: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟢 ESPN Market Lines (17 pregame lines synced)*
+*Date: 2026-11-21 | Updated: Nov 21, 04:56 PM CT | Feeds: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟢 ESPN Market Lines (17 pregame lines synced)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -18,13 +18,13 @@
 - ✅ **UNDER 6.5:** **EDM @ CAR** (12:00 PM CT) | Model: **6.1** vs Book: **6.5** (*-0.40*) | Prob: **56.3%** *(Proj: EDM 2.47 - CAR 3.63)*
 - ✅ **UNDER 6.5:** **BUF @ FLA** (5:00 PM CT) | Model: **6.11** vs Book: **6.5** (*-0.39*) | Prob: **56.1%** *(Proj: BUF 2.95 - FLA 3.16)*
 
-*Market Already Priced In (No Edge): WSH @ BOS (6.47 vs 6.5), CBJ @ TOR (6.34 vs 6.5), PHI @ MTL (6.09 vs 5.5), LAK @ OTT (5.85 vs 5.5), ANA @ UTA (6.52 vs 6.5), MIN @ VAN (6.24 vs 6.5)*
+*Market Already Priced In (No Edge): PIT @ NSH (6.74 vs 6.5), WSH @ BOS (6.47 vs 6.5), CBJ @ TOR (6.34 vs 6.5), PHI @ MTL (6.09 vs 5.5), LAK @ OTT (5.85 vs 5.5), ANA @ UTA (6.52 vs 6.5), MIN @ VAN (6.24 vs 6.5)*
 
 ### 🎯 Alt 5.5 Plays (60%+ Value vs 6.5 Book Line)
+- 🔥🔥 **ALT OVER 5.5:** **PIT @ NSH** (5:00 PM CT) | Total: **6.74** (Book: 6.5) | Prob: **65.2%** *(Need better than -187)*
 - 🔥🔥 **ALT OVER 5.5:** **ANA @ UTA** (8:00 PM CT) | Total: **6.52** (Book: 6.5) | Prob: **61.8%** *(Need better than -161)*
 - 🔥🔥 **ALT OVER 5.5:** **WSH @ BOS** (6:00 PM CT) | Total: **6.47** (Book: 6.5) | Prob: **60.9%** *(Need better than -156)*
 - 🔥🔥 **ALT UNDER 6.5:** **LAK @ OTT** (6:00 PM CT) | Total: **5.85** (Book: 5.5) | Prob: **60.7%** *(Need better than -155)*
-- ⏳ *Pending Alt O5.5:* **PIT @ NSH** (5:00 PM CT) | Base: **6.75** (Book: 6.5) | Prob: **65.4%** *(Need better than -189)*
 - ⏳ *Pending Alt O5.5:* **SEA @ SJS** (9:00 PM CT) | Base: **6.43** (Book: 6.5) | Prob: **60.3%** *(Need better than -152)*
 
 ### 🛑 Traps & Fades (Goalie Suppression Warnings)
@@ -36,8 +36,8 @@
 |:---|:---|:---|:---|:---:|:---:|:---:|:---:|
 | 12:00 PM CT | **EDM @ CAR** | 🟢 Devon Levi (-0.01) | 🟢 Pyotr Kochetkov (+0.19) | 6.17 $\rightarrow$ **6.1** | 6.5 | 🔥 -0.40 | 🔒 |
 | 2:30 PM CT | **CHI @ CGY** | 🟢 Spencer Knight (+0.03) | 🟢 Dustin Wolf (-0.17) | 6.47 $\rightarrow$ **6.53** | 5.5 | 🔥 +1.03 | 🔒 |
-| 5:00 PM CT | **BUF @ FLA** | 🟡 Alex Lyon (+0.22) | 🟢 Jacob Markstrom (-0.08) | 6.17 $\rightarrow$ **6.11** | 6.5 | -0.39 | 🔒 |
-| 5:00 PM CT | **PIT @ NSH** | 🟢 Sergei Murashov (-0.14) | ⚪ Juuse Saros (+0.00) | **6.75** | 6.5 | +0.25 | ⏳ |
+| 5:00 PM CT | **BUF @ FLA** | 🟢 Alex Lyon (+0.22) | 🟢 Jacob Markstrom (-0.08) | 6.17 $\rightarrow$ **6.11** | 6.5 | -0.39 | 🔒 |
+| 5:00 PM CT | **PIT @ NSH** | 🟢 Sergei Murashov (-0.14) | 🟢 Juuse Saros (+0.17) | **6.74** | 6.5 | +0.24 | 🔒 |
 | 6:00 PM CT | **WSH @ BOS** | 🟢 Charlie Lindgren (-0.21) | 🟢 Jeremy Swayman (+0.42) | 6.55 $\rightarrow$ **6.47** | 6.5 | -0.03 | 🔒 |
 | 6:00 PM CT | **CBJ @ TOR** | 🟢 Cam Talbot (-0.04) | 🟢 Anthony Stolarz (-0.10) | **6.34** | 6.5 | -0.16 | 🔒 |
 | 6:00 PM CT | **PHI @ MTL** | 🟢 Dan Vladar (+0.05) | 🟢 Jacob Fowler (+0.45) | 6.29 $\rightarrow$ **6.09** | 5.5 | 🔥 +0.59 | 🔒 |
