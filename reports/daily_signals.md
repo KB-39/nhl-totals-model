@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Nov 22, 01:05 PM CT | Feeds: 🟢 Live MoneyPuck & ESPN Synced*
+*Nov 22, 02:42 PM CT | Feeds: 🟢 Live MoneyPuck & ESPN Synced*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -13,6 +13,7 @@
 ## 🎯 Today's Action Card
 > 🧊 **Under 6.5 (57%)** — **CAR @ NYR** (11:30am CT) | Model: **6.08** vs Book: **6.5** *(Proj: CAR 3.11 - NYR 2.96)*
 > 🎯 **Alt O5.5 (62%)** — **CHI @ VAN** (7:00pm CT) | Model: **6.54** vs Book: **6.5** *(Proj: CHI 3.24 - VAN 3.29)*
+> 🛑 **TRAP FADE:** Avoid Over on **EDM @ STL** — Goalies suppress -0.16 (6.16 $\rightarrow$ **6.00**)
 
 ---
 
@@ -21,7 +22,7 @@
 |:---|:---|:---|:---:|:---:|:---|
 | 11:30am CT | **CAR @ NYR** 🔋 | 🟢 Bussi (-0.06) / 🟢 Garand (+0.22) | **6.08** | 6.5 | 🧊 **Under 6.5 (57%)** |
 | 4:00pm CT | **BUF @ TBL** 🔋 | ⚪ Luukkonen (+0.00) / ⚪ Vasilevskiy (+0.00) | **6.32** | 6.5 | ⏳ Pass (No Edge) |
-| 6:00pm CT | **EDM @ STL** 🔋 | ⚪ Jarry (+0.00) / 🟢 Hofer (+0.35) | **6.16** | 5.5 | ⏳ Lean O5.5 (+0.66) |
+| 6:00pm CT | **EDM @ STL** 🔋 | 🟢 Jarry (+0.04) / 🟢 Hofer (+0.35) | **6.00** | 5.5 | ➖ Pass (Priced In) |
 | 6:00pm CT | **PIT @ DAL** 🔋 | ⚪ Silovs (+0.00) / 🟢 Oettinger (+0.27) | **6.34** | 6.5 | ⏳ Pass (No Edge) |
 | 7:00pm CT | **CHI @ VAN** 🔋 | 🟡 Commesso (+0.08) / 🟡 Tolopilo (-0.05) | **6.54** | 6.5 | 🎯 **Alt O5.5 (62%)** |
 
