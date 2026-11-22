@@ -36,13 +36,6 @@ def _tier_badge(prob):
     return "✅"
 
 
-def _breakeven_american(prob):
-    if prob <= 0.50 or prob >= 0.99:
-        return ""
-    odds = int(round((100.0 * prob) / (1.0 - prob)))
-    return f"-{odds}"
-
-
 def _compact_score(exp_str):
     try:
         parts = str(exp_str).split(" - ")
@@ -122,20 +115,11 @@ def _build_hud_table():
         streak_str = streak_info["streak"] if streak_info else "N/A"
         lnw, lnl, lnp, _ = streak_info["last_n"] if streak_info else (0, 0, 0.0, 0)
 
-        bk_ver = compute_book_stats(m, verified_only=True)
-        bk_all = compute_book_stats(m, verified_only=False)
-        if bk_ver:
-            bk_str = f"**{bk_ver['w']}-{bk_ver['l']} ({bk_ver['pct']}%)**"
-        elif bk_all:
-            bk_str = f"**{bk_all['w']}-{bk_all['l']} ({bk_all['pct']}%)**"
-        else:
-            bk_str = "N/A"
-
         lines = [
             f"## 🏆 Performance HUD ({stats['n_games']} Graded Games)",
-            "| All-Time (>55%) | Directional (No Toss) | Last 7 Days | Last 10 | Streak | vs. Book Line |",
-            "|:---:|:---:|:---:|:---:|:---:|:---:|",
-            f"| **{cw}-{cl} ({cp}%)** | **{dw}-{dl} ({dp}%)** | **{rw}-{rl} ({rp}%)** | **{lnw}-{lnl} ({lnp}%)** | **{streak_str}** | {bk_str} |",
+            "| All-Time (>55%) | Directional (No Toss) | Last 7 Days | Last 10 | Streak |",
+            "|:---:|:---:|:---:|:---:|:---:|",
+            f"| **{cw}-{cl} ({cp}%)** | **{dw}-{dl} ({dp}%)** | **{rw}-{rl} ({rp}%)** | **{lnw}-{lnl} ({lnp}%)** | **{streak_str}** |",
             ""
         ]
         return lines
@@ -273,43 +257,22 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
         exp_sc = r.get("expected_score", "")
         sc_str = f" | Proj: {exp_sc}" if pd.notna(exp_sc) and exp_sc else ""
 
-        bk = pd.to_numeric(r.get("book_line"), errors="coerce")
-        if pd.notna(bk):
-            bo = float(r.get("book_over_pct", 0.5))
-            bu = float(r.get("book_under_pct", 0.5))
-            if bo > 0.55:
-                txt = (
-                    f"- {_tier_badge(bo)} *Over {bk}:* **{r['away']} @ {r['home']}** "
-                    f"({r['puck_drop_ct']}) | Model: {r['fair_total']} vs Book {bk} "
-                    f"(**{round(bo*100, 1)}%**){sc_str}{b2b_str}"
-                )
-                leans.append((bo, txt))
-            elif bu > 0.55:
-                txt = (
-                    f"- {_tier_badge(bu)} *Under {bk}:* **{r['away']} @ {r['home']}** "
-                    f"({r['puck_drop_ct']}) | Model: {r['fair_total']} vs Book {bk} "
-                    f"(**{round(bu*100, 1)}%**){sc_str}{b2b_str}"
-                )
-                leans.append((bu, txt))
-            else:
-                neutral.append(f"{r['away']} @ {r['home']} ({r['fair_total']} vs {bk})")
+        if o55 > 0.55 and u65 <= 0.55:
+            txt = (
+                f"- {_tier_badge(o55)} *Over 5.5:* **{r['away']} @ {r['home']}** "
+                f"({r['puck_drop_ct']}) | Base: {r['fair_total']} "
+                f"(**{round(o55*100, 1)}%**){sc_str}{b2b_str}"
+            )
+            leans.append((o55, txt))
+        elif u65 > 0.55 and o55 <= 0.55:
+            txt = (
+                f"- {_tier_badge(u65)} *Under 6.5:* **{r['away']} @ {r['home']}** "
+                f"({r['puck_drop_ct']}) | Base: {r['fair_total']} "
+                f"(**{round(u65*100, 1)}%**){sc_str}{b2b_str}"
+            )
+            leans.append((u65, txt))
         else:
-            if o55 > 0.55 and u65 <= 0.55:
-                txt = (
-                    f"- {_tier_badge(o55)} *Over 5.5:* **{r['away']} @ {r['home']}** "
-                    f"({r['puck_drop_ct']}) | Base: {r['fair_total']} "
-                    f"(**{round(o55*100, 1)}%**){sc_str}{b2b_str}"
-                )
-                leans.append((o55, txt))
-            elif u65 > 0.55 and o55 <= 0.55:
-                txt = (
-                    f"- {_tier_badge(u65)} *Under 6.5:* **{r['away']} @ {r['home']}** "
-                    f"({r['puck_drop_ct']}) | Base: {r['fair_total']} "
-                    f"(**{round(u65*100, 1)}%**){sc_str}{b2b_str}"
-                )
-                leans.append((u65, txt))
-            else:
-                neutral.append(f"{r['away']} @ {r['home']} ({r['fair_total']})")
+            neutral.append(f"{r['away']} @ {r['home']} ({r['fair_total']})")
 
     leans.sort(key=lambda x: x[0], reverse=True)
     for _, txt in leans:
@@ -377,7 +340,6 @@ def generate_signals_report():
         if action_btns:
             header_lines += [action_btns, ""]
 
-        # START REPORT SECTIONS WITH HEADER AND HUD TABLE
         report_sections = list(header_lines) + list(hud_lines)
 
         if df.empty:
@@ -410,265 +372,153 @@ def generate_signals_report():
             df["active_u65"] = df.get("under_65_goalie_pct", df["under_65_pct"])
             df["active_fair"] = df.get("fair_total_goalie", df["fair_total"])
             df["book_num"] = pd.to_numeric(df.get("book_line"), errors="coerce")
-            df["edge_num"] = pd.to_numeric(df.get("market_edge"), errors="coerce")
-            df["b_over_num"] = pd.to_numeric(df.get("book_over_pct"), errors="coerce")
-            df["b_under_num"] = pd.to_numeric(df.get("book_under_pct"), errors="coerce")
             df["b2b_tag"] = df.apply(b2b_note, axis=1)
 
-            has_book_lines = df["book_num"].notna().any()
             conf_df = df[df["both_confirmed"]].copy()
-            unconf_df = df[~df["both_confirmed"]].copy()
 
-            # --- SECTION 1: TONIGHT'S TOP BOARD (ACTION FIRST!) ---
-            report_sections += ["---", "", "## 🎯 TONIGHT'S TOP BOARD (Action First!)", ""]
+            # --- TOP OF BOARD: ZERO HIDDEN PLAYS ---
+            report_sections += ["---", "", "## 🎯 TODAY'S VERIFIED PLAYS (Action First!)", ""]
 
-            # 1A. Verified Main Plays
-            if has_book_lines:
-                book_conf = conf_df[conf_df["book_num"].notna()].copy()
-                b_overs = book_conf[book_conf["b_over_num"] > 0.55].sort_values("b_over_num", ascending=False)
-                b_unders = book_conf[book_conf["b_under_num"] > 0.55].sort_values("b_under_num", ascending=False)
-                priced_in = book_conf[(book_conf["b_over_num"] <= 0.55) & (book_conf["b_under_num"] <= 0.55)]
+            # 1. VERIFIED OVERS (EVERY GAME WHERE OVER 5.5 > 55%)
+            overs_df = conf_df[conf_df["active_o55"] > 0.55].sort_values("active_o55", ascending=False)
+            unders_df = conf_df[conf_df["active_u65"] > 0.55].sort_values("active_u65", ascending=False)
 
-                report_sections.append("### 💎 Main Plays (Verified Book Edges >55%)")
-                if b_overs.empty and b_unders.empty:
-                    report_sections.append("*No verified >55% edges against posted book lines yet. Check back closer to puck drop.*\n")
-                else:
-                    for _, r in b_overs.iterrows():
-                        prob = float(r["b_over_num"])
-                        bk = r["book_num"]
-                        ed = float(r["edge_num"])
-                        sc = f" *(Proj: {r['expected_score']})*" if pd.notna(r.get("expected_score")) else ""
-                        txt = (
-                            f"- {_tier_badge(prob)} **OVER {bk}:** **{r['away']} @ {r['home']}** "
-                            f"({r['puck_drop_ct']}) | Model: **{r['active_fair']}** vs Book: **{bk}** "
-                            f"(*{ed:+.2f}*) | Prob: **{round(prob*100, 1)}%**{sc}{r['b2b_tag']}"
-                        )
-                        report_sections.append(txt)
-                    for _, r in b_unders.iterrows():
-                        prob = float(r["b_under_num"])
-                        bk = r["book_num"]
-                        ed = float(r["edge_num"])
-                        sc = f" *(Proj: {r['expected_score']})*" if pd.notna(r.get("expected_score")) else ""
-                        txt = (
-                            f"- {_tier_badge(prob)} **UNDER {bk}:** **{r['away']} @ {r['home']}** "
-                            f"({r['puck_drop_ct']}) | Model: **{r['active_fair']}** vs Book: **{bk}** "
-                            f"(*{ed:+.2f}*) | Prob: **{round(prob*100, 1)}%**{sc}{r['b2b_tag']}"
-                        )
-                        report_sections.append(txt)
-                    report_sections.append("")
-
-                if not priced_in.empty:
-                    pi_list = [f"{r['away']} @ {r['home']} ({r['active_fair']} vs {r['book_num']})" for _, r in priced_in.iterrows()]
-                    report_sections.append(f"*Market Already Priced In (No Edge): {', '.join(pi_list)}*\n")
-
-                # 1B. Alt 5.5 Watchlist
-                alt_conf = []
-                for _, r in book_conf.iterrows():
-                    bk = float(r["book_num"])
-                    o55 = float(r["active_o55"])
-                    u65 = float(r["active_u65"])
-                    if bk > 5.5 and o55 >= 0.60:
-                        be = _breakeven_american(o55)
-                        alt_conf.append((o55, f"- 🔥🔥 **ALT OVER 5.5:** **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Total: **{r['active_fair']}** (Book: {bk}) | Prob: **{round(o55*100, 1)}%** *(Need better than {be})*{r['b2b_tag']}"))
-                    if bk < 6.5 and u65 >= 0.60:
-                        be = _breakeven_american(u65)
-                        alt_conf.append((u65, f"- 🔥🔥 **ALT UNDER 6.5:** **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Total: **{r['active_fair']}** (Book: {bk}) | Prob: **{round(u65*100, 1)}%** *(Need better than {be})*{r['b2b_tag']}"))
-
-                alt_pend = []
-                for _, r in unconf_df[unconf_df["book_num"].notna()].iterrows():
-                    bk = float(r["book_num"])
-                    o55 = float(r["over_55_pct"])
-                    u65 = float(r["under_65_pct"])
-                    if bk > 5.5 and o55 >= 0.60:
-                        be = _breakeven_american(o55)
-                        alt_pend.append((o55, f"- ⏳ *Pending Alt O5.5:* **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Base: **{r['fair_total']}** (Book: {bk}) | Prob: **{round(o55*100, 1)}%** *(Need better than {be})*{r['b2b_tag']}"))
-                    if bk < 6.5 and u65 >= 0.60:
-                        be = _breakeven_american(u65)
-                        alt_pend.append((u65, f"- ⏳ *Pending Alt U6.5:* **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Base: **{r['fair_total']}** (Book: {bk}) | Prob: **{round(u65*100, 1)}%** *(Need better than {be})*{r['b2b_tag']}"))
-
-                alt_conf.sort(key=lambda x: x[0], reverse=True)
-                alt_pend.sort(key=lambda x: x[0], reverse=True)
-                if alt_conf or alt_pend:
-                    report_sections.append("### 🎯 Alt 5.5 Plays (60%+ Value vs 6.5 Book Line)")
-                    for _, txt in alt_conf:
-                        report_sections.append(txt)
-                    for _, txt in alt_pend:
-                        report_sections.append(txt)
-                    report_sections.append("")
+            if overs_df.empty and unders_df.empty:
+                report_sections.append("*No verified plays yet. Check back closer to puck drop as starting goalies confirm.*\n")
             else:
-                report_sections.append("### 🔒 Verified Signals (Clear Directional Lean Only)")
-                c_o55 = conf_df[(conf_df["active_o55"] > 0.55) & (conf_df["active_u65"] <= 0.55)].sort_values("active_o55", ascending=False)
-                c_u65 = conf_df[(conf_df["active_u65"] > 0.55) & (conf_df["active_o55"] <= 0.55)].sort_values("active_u65", ascending=False)
-                if c_o55.empty and c_u65.empty:
-                    report_sections.append("*No clear verified directional signals yet. Check back closer to puck drop.*\n")
-                else:
-                    for _, r in c_o55.iterrows():
+                if not overs_df.empty:
+                    report_sections.append("### 📈 High-Conviction Overs (Target: Over 5.5)")
+                    for _, r in overs_df.iterrows():
                         prob = float(r["active_o55"])
+                        badge = _tier_badge(prob)
+                        bk = r["book_num"]
+                        fair = float(r["active_fair"])
+                        
+                        # Market context instruction
+                        if pd.notna(bk):
+                            if bk <= 5.5:
+                                mkt_txt = f"**🟢 Straight Play!** (Book: {bk})"
+                            else:
+                                mkt_txt = f"**🎯 Play Alt O5.5 / Shop 5.5** (Book is {bk})"
+                        else:
+                            mkt_txt = f"(Model Total: **{fair}**)"
+
                         sc = f" *(Proj: {r['expected_score']})*" if pd.notna(r.get("expected_score")) else ""
-                        report_sections.append(f"- {_tier_badge(prob)} **OVER 5.5:** **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Total: **{r['active_fair']}** | Over 5.5: **{round(prob*100, 1)}%**{sc}{r['b2b_tag']}")
-                    for _, r in c_u65.iterrows():
-                        prob = float(r["active_u65"])
-                        sc = f" *(Proj: {r['expected_score']})*" if pd.notna(r.get("expected_score")) else ""
-                        report_sections.append(f"- {_tier_badge(prob)} **UNDER 6.5:** **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Total: **{r['active_fair']}** | Under 6.5: **{round(prob*100, 1)}%**{sc}{r['b2b_tag']}")
+                        txt = (
+                            f"- {badge} **OVER 5.5: {r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | "
+                            f"Model: **{fair}** | Win Prob: **{round(prob*100, 1)}%** | {mkt_txt}{sc}{r['b2b_tag']}"
+                        )
+                        report_sections.append(txt)
                     report_sections.append("")
 
-            # 1C. Traps / Fades
+                if not unders_df.empty:
+                    report_sections.append("### 📉 High-Conviction Unders (Target: Under 6.5)")
+                    for _, r in unders_df.iterrows():
+                        prob = float(r["active_u65"])
+                        badge = _tier_badge(prob)
+                        bk = r["book_num"]
+                        fair = float(r["active_fair"])
+                        
+                        if pd.notna(bk):
+                            if bk >= 6.5:
+                                mkt_txt = f"**🟢 Straight Play!** (Book: {bk})"
+                            else:
+                                mkt_txt = f"**🎯 Play Alt U6.5 / Shop 6.5** (Book is {bk})"
+                        else:
+                            mkt_txt = f"(Model Total: **{fair}**)"
+
+                        sc = f" *(Proj: {r['expected_score']})*" if pd.notna(r.get("expected_score")) else ""
+                        txt = (
+                            f"- {badge} **UNDER 6.5: {r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | "
+                            f"Model: **{fair}** | Win Prob: **{round(prob*100, 1)}%** | {mkt_txt}{sc}{r['b2b_tag']}"
+                        )
+                        report_sections.append(txt)
+                    report_sections.append("")
+
+            # --- 2. GOALIE TRAP & IMPACT ALERTS ---
             trap_alerts = []
-            for _, r in df.iterrows():
-                if not r["both_confirmed"]:
-                    continue
+            for _, r in conf_df.iterrows():
                 net_delta = float(r.get("net_goalie_delta", 0.0))
                 xg_fair = float(r["fair_total"])
                 g_fair = float(r["active_fair"])
-                bk = r["book_num"]
 
-                if pd.notna(bk):
-                    b_over = float(r["b_over_num"])
-                    b_under = float(r["b_under_num"])
-                    if xg_fair > bk and net_delta >= 0.16:
-                        txt = (
-                            f"- 🛑 **CONFIRMED OVER TRAP vs Book {bk}: {r['away']} @ {r['home']}** ({r['puck_drop_ct']}){r['b2b_tag']}\n"
-                            f"  - *Base xG ({xg_fair}) leaned Over {bk}*, but goalies provide **-{abs(net_delta):.2f} suppression** $\\rightarrow$ "
-                            f"Active Total **{g_fair}** *(Over {bk} adjusts to {round(b_over*100, 1)}%)*."
-                        )
-                        trap_alerts.append(txt)
-                    elif xg_fair < bk and net_delta <= -0.16:
-                        txt = (
-                            f"- 🛑 **CONFIRMED UNDER VULNERABILITY vs Book {bk}: {r['away']} @ {r['home']}** ({r['puck_drop_ct']}){r['b2b_tag']}\n"
-                            f"  - *Base xG ({xg_fair}) leaned Under {bk}*, but backups add **+{abs(net_delta):.2f} extra goals** $\\rightarrow$ "
-                            f"Active Total **{g_fair}** *(Under {bk} adjusts to {round(b_under*100, 1)}%)*."
-                        )
-                        trap_alerts.append(txt)
-                    elif b_over > 0.55 and net_delta <= -0.12:
-                        txt = (
-                            f"- 🔥 **CONFIRMED GREEN LIGHT OVER {bk}: {r['away']} @ {r['home']}** ({r['puck_drop_ct']}){r['b2b_tag']}\n"
-                            f"  - Model clears Book {bk} (**{g_fair}** vs **{bk}**) boosted by backups (**+{abs(net_delta):.2f} goals**) | "
-                            f"Prob: **{round(b_over*100, 1)}%**."
-                        )
-                        trap_alerts.append(txt)
-                else:
-                    if r["over_55_pct"] > 0.55 and net_delta >= 0.16:
-                        txt = (
-                            f"- 🛑 **CONFIRMED OVER TRAP: {r['away']} @ {r['home']}** ({r['puck_drop_ct']}){r['b2b_tag']}\n"
-                            f"  - *Base xG liked Over 5.5 ({round(r['over_55_pct']*100, 1)}%)*, but goalies provide **-{abs(net_delta):.2f} suppression** $\\rightarrow$ "
-                            f"**{g_fair}** *(Over 5.5: {round(r['active_o55']*100, 1)}%)*."
-                        )
-                        trap_alerts.append(txt)
-                    elif r["under_65_pct"] > 0.55 and net_delta <= -0.16:
-                        txt = (
-                            f"- 🛑 **CONFIRMED UNDER VULNERABILITY: {r['away']} @ {r['home']}** ({r['puck_drop_ct']}){r['b2b_tag']}\n"
-                            f"  - *Base xG liked Under 6.5 ({round(r['under_65_pct']*100, 1)}%)*, but backups add **+{abs(net_delta):.2f} goals** $\\rightarrow$ "
-                            f"**{g_fair}** *(Under 6.5: {round(r['active_u65']*100, 1)}%)*."
-                        )
-                        trap_alerts.append(txt)
-                    elif r["over_55_pct"] > 0.55 and net_delta <= -0.12:
-                        txt = (
-                            f"- 🔥 **CONFIRMED GREEN LIGHT OVER: {r['away']} @ {r['home']}** ({r['puck_drop_ct']}){r['b2b_tag']}\n"
-                            f"  - High chance-creation boosted by backups (**+{abs(net_delta):.2f} goals**) | Total: **{g_fair}** | "
-                            f"Over 5.5: **{round(r['active_o55']*100, 1)}%**."
-                        )
-                        trap_alerts.append(txt)
+                if r["over_55_pct"] > 0.55 and net_delta >= 0.16:
+                    txt = (
+                        f"- 🛑 **CONFIRMED OVER TRAP: {r['away']} @ {r['home']}** ({r['puck_drop_ct']}){r['b2b_tag']}\n"
+                        f"  - *Base xG ({xg_fair}) liked Over 5.5*, but confirmed goalies provide **-{abs(net_delta):.2f} suppression** $\\rightarrow$ "
+                        f"Active Total drops to **{g_fair}** *(Over 5.5 adjusts to {round(float(r['active_o55'])*100, 1)}%)*."
+                    )
+                    trap_alerts.append(txt)
+                elif r["under_65_pct"] > 0.55 and net_delta <= -0.16:
+                    txt = (
+                        f"- 🛑 **CONFIRMED UNDER VULNERABILITY: {r['away']} @ {r['home']}** ({r['puck_drop_ct']}){r['b2b_tag']}\n"
+                        f"  - *Base xG ({xg_fair}) liked Under 6.5*, but backups add **+{abs(net_delta):.2f} extra goals** $\\rightarrow$ "
+                        f"Active Total jumps to **{g_fair}** *(Under 6.5 adjusts to {round(float(r['active_u65'])*100, 1)}%)*."
+                    )
+                    trap_alerts.append(txt)
+                elif r["over_55_pct"] > 0.55 and net_delta <= -0.12:
+                    txt = (
+                        f"- 🔥 **CONFIRMED GREEN LIGHT OVER: {r['away']} @ {r['home']}** ({r['puck_drop_ct']}){r['b2b_tag']}\n"
+                        f"  - High chance-creation boosted by backups (**+{abs(net_delta):.2f} goals**) | Total: **{g_fair}** | "
+                        f"Over 5.5: **{round(float(r['active_o55'])*100, 1)}%**."
+                    )
+                    trap_alerts.append(txt)
 
             if trap_alerts:
                 report_sections.append("### 🛑 Traps & Fades (Goalie Suppression Warnings)")
                 report_sections.extend(trap_alerts + [""])
 
-            # --- SECTION 2: GOALIE & MARKET MATCHUP TABLE ---
+            # --- 3. GOALIE & MARKET MATCHUP TABLE ---
             report_sections.append("## 🥅 The Goalie & Market Matchup Table")
-            if has_book_lines:
-                report_sections.append("| Time | Matchup | Away Goalie | Home Goalie | Model | Book | Edge | Status |")
-                report_sections.append("|:---|:---|:---|:---|:---:|:---:|:---:|:---:|")
-            else:
-                report_sections.append("| Time | Matchup | Away Goalie | Home Goalie | Impact | Total | Score | Status |")
-                report_sections.append("|:---|:---|:---|:---|:---:|:---:|:---:|:---:|")
+            report_sections.append("| Time | Matchup | Away Goalie | Home Goalie | Model | Book | Edge | Status |")
+            report_sections.append("|:---|:---|:---|:---|:---:|:---:|:---:|:---:|")
 
             for _, r in df.iterrows():
                 a_gsax = float(r.get("away_gsax", 0.0))
                 h_gsax = float(r.get("home_gsax", 0.0))
                 net_delta = float(r.get("net_goalie_delta", 0.0))
-                xg_fair = r["fair_total"]
-                g_fair = r["active_fair"]
+                xg_fair = float(r["fair_total"])
+                g_fair = float(r["active_fair"])
 
                 a_str = _format_goalie_cell(r["away_goalie"], a_gsax)
                 h_str = _format_goalie_cell(r["home_goalie"], h_gsax)
                 status_icon = "🔒" if r["both_confirmed"] else "⏳"
                 match_label = f"**{r['away']} @ {r['home']}**" + (" 🔋" if r["b2b_tag"] else "")
 
-                if has_book_lines:
-                    bk = r["book_num"]
-                    ed = r["edge_num"]
-                    bk_str = f"{bk}" if pd.notna(bk) else "-"
-                    if pd.notna(ed):
-                        ed_icon = "🔥 " if abs(ed) >= 0.40 else ""
-                        ed_str = f"{ed_icon}{ed:+.2f}"
-                    else:
-                        ed_str = "-"
-                    model_str = f"{xg_fair} $\\rightarrow$ **{g_fair}**" if r["both_confirmed"] and abs(g_fair - xg_fair) >= 0.05 else f"**{g_fair}**"
-                    report_sections.append(f"| {r['puck_drop_ct']} | {match_label} | {a_str} | {h_str} | {model_str} | {bk_str} | {ed_str} | {status_icon} |")
+                bk = r["book_num"]
+                bk_str = f"{bk:.1f}" if pd.notna(bk) else "-"
+                
+                if pd.notna(bk):
+                    ed = round(g_fair - float(bk), 2)
+                    ed_icon = "🔥 " if abs(ed) >= 0.40 else ""
+                    ed_str = f"{ed_icon}{ed:+.2f}"
                 else:
-                    sc_compact = _compact_score(r.get("expected_score", ""))
-                    if not r["both_confirmed"]:
-                        delta_str = "⏳ 0.00"
-                    elif net_delta >= 0.12:
-                        delta_str = f"🧊 {-net_delta:+.2f}"
-                    elif net_delta <= -0.10:
-                        delta_str = f"🔥 {-net_delta:+.2f}"
-                    elif net_delta != 0:
-                        delta_str = f"{-net_delta:+.2f}"
-                    else:
-                        delta_str = "➖ 0.00"
-                    report_sections.append(f"| {r['puck_drop_ct']} | {match_label} | {a_str} | {h_str} | {delta_str} | {xg_fair} $\\rightarrow$ **{g_fair}** | {sc_compact} | {status_icon} |")
+                    ed_str = "-"
+
+                model_str = f"{xg_fair:.2f} $\\rightarrow$ **{g_fair:.2f}**" if r["both_confirmed"] and abs(g_fair - xg_fair) >= 0.05 else f"**{g_fair:.2f}**"
+                report_sections.append(f"| {r['puck_drop_ct']} | {match_label} | {a_str} | {h_str} | {model_str} | {bk_str} | {ed_str} | {status_icon} |")
             report_sections.append("")
 
-            # --- SECTION 3: PRELIMINARY SIGNALS (PENDING GOALIES) ---
-            prelim_lines = []
-            if has_book_lines:
-                unconf_b = unconf_df[unconf_df["book_num"].notna()].copy()
-                for _, r in unconf_b.iterrows():
-                    bo = float(r["b_over_num"])
-                    bu = float(r["b_under_num"])
-                    bk = r["book_num"]
-                    ed = float(r["edge_num"])
-                    if bo > 0.55:
-                        txt = (
-                            f"- {_tier_badge(bo)} *Over {bk}:* **{r['away']} @ {r['home']}** "
-                            f"({r['puck_drop_ct']}) | Base: {r['fair_total']} vs Book {bk} "
-                            f"(**{round(bo*100, 1)}%**, *{ed:+.2f}*) | "
-                            f"{_format_goalie_cell(r['away_goalie'], float(r.get('away_gsax', 0)))} vs "
-                            f"{_format_goalie_cell(r['home_goalie'], float(r.get('home_gsax', 0)))}{r['b2b_tag']}"
-                        )
-                        prelim_lines.append((bo, txt))
-                    elif bu > 0.55:
-                        txt = (
-                            f"- {_tier_badge(bu)} *Under {bk}:* **{r['away']} @ {r['home']}** "
-                            f"({r['puck_drop_ct']}) | Base: {r['fair_total']} vs Book {bk} "
-                            f"(**{round(bu*100, 1)}%**, *{ed:+.2f}*) | "
-                            f"{_format_goalie_cell(r['away_goalie'], float(r.get('away_gsax', 0)))} vs "
-                            f"{_format_goalie_cell(r['home_goalie'], float(r.get('home_gsax', 0)))}{r['b2b_tag']}"
-                        )
-                        prelim_lines.append((bu, txt))
-                prelim_lines.sort(key=lambda x: x[0], reverse=True)
-                if prelim_lines:
-                    report_sections.append("## ⏳ Preliminary (Games Waiting on Afternoon Goalies)")
-                    for _, txt in prelim_lines:
-                        report_sections.append(txt)
-                    report_sections.append("")
-            else:
-                p_o55 = unconf_df[(unconf_df["over_55_pct"] > 0.55) & (unconf_df["under_65_pct"] <= 0.55)].sort_values("over_55_pct", ascending=False)
-                p_u65 = unconf_df[(unconf_df["under_65_pct"] > 0.55) & (unconf_df["over_55_pct"] <= 0.55)].sort_values("under_65_pct", ascending=False)
-                if not p_o55.empty or not p_u65.empty:
-                    report_sections.append("## ⏳ Preliminary (Games Waiting on Afternoon Goalies)")
-                    for _, r in p_o55.iterrows():
-                        prob = float(r["over_55_pct"])
-                        sc = f" | Proj: {r['expected_score']}" if pd.notna(r.get("expected_score")) else ""
-                        report_sections.append(f"- {_tier_badge(prob)} *Over 5.5:* **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Base: {r['fair_total']} (**{round(prob*100, 1)}%**){sc} | {_format_goalie_cell(r['away_goalie'], float(r.get('away_gsax', 0)))} vs {_format_goalie_cell(r['home_goalie'], float(r.get('home_gsax', 0)))}{r['b2b_tag']}")
-                    for _, r in p_u65.iterrows():
-                        prob = float(r["under_65_pct"])
-                        sc = f" | Proj: {r['expected_score']}" if pd.notna(r.get("expected_score")) else ""
-                        report_sections.append(f"- {_tier_badge(prob)} *Under 6.5:* **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Base: {r['fair_total']} (**{round(prob*100, 1)}%**){sc} | {_format_goalie_cell(r['away_goalie'], float(r.get('away_gsax', 0)))} vs {_format_goalie_cell(r['home_goalie'], float(r.get('home_gsax', 0)))}{r['b2b_tag']}")
-                    report_sections.append("")
+            # --- 4. PRELIMINARY SIGNALS (PENDING GOALIES) ---
+            unconf_df = df[~df["both_confirmed"]].copy()
+            p_o55 = unconf_df[unconf_df["over_55_pct"] > 0.55].sort_values("over_55_pct", ascending=False)
+            p_u65 = unconf_df[unconf_df["under_65_pct"] > 0.55].sort_values("under_65_pct", ascending=False)
 
-        # --- SECTION 4: COLLAPSIBLE DRAWERS ---
+            if not p_o55.empty or not p_u65.empty:
+                report_sections.append("## ⏳ Preliminary (Games Waiting on Afternoon Goalies)")
+                for _, r in p_o55.iterrows():
+                    prob = float(r["over_55_pct"])
+                    badge = _tier_badge(prob)
+                    sc = f" | Proj: {r['expected_score']}" if pd.notna(r.get("expected_score")) else ""
+                    report_sections.append(f"- {badge} *Over 5.5:* **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Base: {r['fair_total']} (**{round(prob*100, 1)}%**){sc} | {_format_goalie_cell(r['away_goalie'], float(r.get('away_gsax', 0)))} vs {_format_goalie_cell(r['home_goalie'], float(r.get('home_gsax', 0)))}{r['b2b_tag']}")
+                for _, r in p_u65.iterrows():
+                    prob = float(r["under_65_pct"])
+                    badge = _tier_badge(prob)
+                    sc = f" | Proj: {r['expected_score']}" if pd.notna(r.get("expected_score")) else ""
+                    report_sections.append(f"- {badge} *Under 6.5:* **{r['away']} @ {r['home']}** ({r['puck_drop_ct']}) | Base: {r['fair_total']} (**{round(prob*100, 1)}%**){sc} | {_format_goalie_cell(r['away_goalie'], float(r.get('away_gsax', 0)))} vs {_format_goalie_cell(r['home_goalie'], float(r.get('home_gsax', 0)))}{r['b2b_tag']}")
+                report_sections.append("")
+
+        # --- SECTION 5: COLLAPSIBLE DRAWERS ---
         report_sections.append("## 📂 Collapsible Drawers (Tap to Expand)")
         report_sections.extend(latest_drawer)
         report_sections.extend(tier_drawer)
