@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Nov 22, 03:43 PM CT | Feeds: 🟢 Live MoneyPuck & ESPN Synced*
+*Nov 22, 04:33 PM CT | Feeds: 🟢 Live MoneyPuck & ESPN Synced*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -24,7 +24,7 @@
 | 11:30am CT | **CAR @ NYR** 🔋 | 🟢 Bussi (-0.02) / 🟢 Garand (+0.19) | **6.07** | 6.5 | 🧊 **Under 6.5 (57%)** |
 | 4:00pm CT | **BUF @ TBL** 🔋 | 🟢 Luukkonen (+0.08) / 🟢 Hildeby (+0.28) | **6.18** | 6.5 | ➖ Pass (Priced In) |
 | 6:00pm CT | **EDM @ STL** 🔋 | 🟢 Jarry (+0.04) / 🟢 Hofer (+0.35) | **6.00** | 6.5 | 🧊 **Under 6.5 (58%)** |
-| 6:00pm CT | **PIT @ DAL** 🔋 | ⚪ Silovs (+0.00) / 🟢 Oettinger (+0.27) | **6.34** | 6.5 | ⏳ Pass (No Edge) |
+| 6:00pm CT | **PIT @ DAL** 🔋 | 🟢 Silovs (-0.22) / 🟢 Oettinger (+0.27) | **6.32** | 6.5 | ➖ Pass (Priced In) |
 | 7:00pm CT | **CHI @ VAN** 🔋 | 🟡 Commesso (+0.08) / 🟡 Tolopilo (-0.05) | **6.54** | 6.5 | 🎯 **Alt O5.5 (62%)** |
 
 ---
