@@ -1,24 +1,19 @@
 # 🏒 NHL Totals Command Center
-*Date: 2026-11-22 | Updated: Nov 22, 09:58 AM CT | Feeds: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟢 ESPN Market Lines (5 pregame lines synced)*
+*Date: 2026-11-22 | Updated: Nov 22, 10:12 AM CT | Feeds: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟢 ESPN Market Lines (5 pregame lines synced)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
 ## 🏆 Performance HUD (142 Graded Games)
-| All-Time (>55%) | Directional (No Toss) | Last 7 Days | Last 10 | Streak | vs. Book Line |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| **112-77 (59.3%)** | **60-35 (63.2%)** | **36-20 (64.3%)** | **8-2 (80.0%)** | **🔥 W2** | **4-4 (50.0%)** |
+| All-Time (>55%) | Directional (No Toss) | Last 7 Days | Last 10 | Streak |
+|:---:|:---:|:---:|:---:|:---:|
+| **112-77 (59.3%)** | **60-35 (63.2%)** | **36-20 (64.3%)** | **8-2 (80.0%)** | **🔥 W2** |
 
 ---
 
-## 🎯 TONIGHT'S TOP BOARD (Action First!)
+## 🎯 TODAY'S VERIFIED PLAYS (Action First!)
 
-### 💎 Main Plays (Verified Book Edges >55%)
-*No verified >55% edges against posted book lines yet. Check back closer to puck drop.*
-
-*Market Already Priced In (No Edge): CHI @ VAN (6.54 vs 6.5)*
-
-### 🎯 Alt 5.5 Plays (60%+ Value vs 6.5 Book Line)
-- 🔥🔥 **ALT OVER 5.5:** **CHI @ VAN** (7:00 PM CT) | Total: **6.54** (Book: 6.5) | Prob: **62.1%** *(Need better than -164)* *(🔋 CHI B2B, VAN B2B)*
+### 📈 High-Conviction Overs (Target: Over 5.5)
+- 🔥🔥 **OVER 5.5: CHI @ VAN** (7:00 PM CT) | Model: **6.54** | Win Prob: **62.1%** | **🎯 Play Alt O5.5 / Shop 5.5** (Book is 6.5) *(Proj: CHI 3.24 - VAN 3.29)* *(🔋 CHI B2B, VAN B2B)*
 
 ## 🥅 The Goalie & Market Matchup Table
 | Time | Matchup | Away Goalie | Home Goalie | Model | Book | Edge | Status |
@@ -30,8 +25,12 @@
 | 7:00 PM CT | **CHI @ VAN** 🔋 | 🟡 Drew Commesso (+0.08) | 🟡 Nikita Tolopilo (-0.05) | **6.54** | 6.5 | +0.04 | 🔒 |
 
 ## ⏳ Preliminary (Games Waiting on Afternoon Goalies)
-- ✅ *Over 5.5:* **EDM @ STL** (6:00 PM CT) | Base: 6.16 vs Book 5.5 (**55.7%**, *+0.66*) | ⚪ Tristan Jarry (+0.00) vs 🟢 Joel Hofer (+0.35) *(🔋 EDM B2B, STL B2B)*
-- ✅ *Under 6.5:* **CAR @ NYR** (11:30 AM CT) | Base: 6.14 vs Book 6.5 (**55.6%**, *-0.36*) | 🟢 Brandon Bussi (-0.06) vs ⚪ Dylan Garand (+0.00) *(🔋 CAR B2B)*
+- ⚡ *Over 5.5:* **PIT @ DAL** (6:00 PM CT) | Base: 6.34 (**58.8%**) | Proj: PIT 3.12 - DAL 3.22 | ⚪ Arturs Silovs (+0.00) vs 🟢 Jake Oettinger (+0.27) *(🔋 PIT B2B)*
+- ⚡ *Over 5.5:* **BUF @ TBL** (4:00 PM CT) | Base: 6.32 (**58.5%**) | Proj: BUF 2.86 - TBL 3.46 | ⚪ Ukko-Pekka Luukkonen (+0.00) vs ⚪ Andrei Vasilevskiy (+0.00) *(🔋 BUF B2B)*
+- ✅ *Over 5.5:* **EDM @ STL** (6:00 PM CT) | Base: 6.16 (**55.7%**) | Proj: EDM 2.85 - STL 3.31 | ⚪ Tristan Jarry (+0.00) vs 🟢 Joel Hofer (+0.35) *(🔋 EDM B2B, STL B2B)*
+- ✅ *Over 5.5:* **CAR @ NYR** (11:30 AM CT) | Base: 6.14 (**55.4%**) | Proj: CAR 3.20 - NYR 2.94 | 🟢 Brandon Bussi (-0.06) vs ⚪ Dylan Garand (+0.00) *(🔋 CAR B2B)*
+- ✅ *Under 6.5:* **CAR @ NYR** (11:30 AM CT) | Base: 6.14 (**55.6%**) | Proj: CAR 3.20 - NYR 2.94 | 🟢 Brandon Bussi (-0.06) vs ⚪ Dylan Garand (+0.00) *(🔋 CAR B2B)*
+- ✅ *Under 6.5:* **EDM @ STL** (6:00 PM CT) | Base: 6.16 (**55.2%**) | Proj: EDM 2.85 - STL 3.31 | ⚪ Tristan Jarry (+0.00) vs 🟢 Joel Hofer (+0.35) *(🔋 EDM B2B, STL B2B)*
 
 ## 📂 Collapsible Drawers (Tap to Expand)
 <details>
