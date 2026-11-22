@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Date: 2026-11-21 | Updated: Nov 21, 05:42 PM CT | Feeds: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟢 ESPN Market Lines (15 pregame lines synced)*
+*Date: 2026-11-21 | Updated: Nov 21, 08:10 PM CT | Feeds: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟢 ESPN Market Lines (7 pregame lines synced)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -45,7 +45,7 @@
 | 6:00 PM CT | **NYI @ DET** | 🟢 Ilya Sorokin (+0.45) | 🟢 John Gibson (-0.09) | 6.39 $\rightarrow$ **6.25** | 5.5 | 🔥 +0.75 | 🔒 |
 | 6:00 PM CT | **NJD @ STL** | 🟢 Connor Hellebuyck (+0.11) | 🟢 Jordan Binnington (-0.45) | 6.28 $\rightarrow$ **6.41** | 6.5 | -0.09 | 🔒 |
 | 6:00 PM CT | **VGK @ WPG** | 🟢 Carter Hart (-0.11) | 🟢 Stuart Skinner (+0.09) | **6.27** | 6.5 | -0.23 | 🔒 |
-| 8:00 PM CT | **ANA @ UTA** | 🟢 Ville Husso (-0.18) | 🟡 Sebastian Cossa (-0.12) | 6.4 $\rightarrow$ **6.52** | 6.5 | +0.02 | 🔒 |
+| 8:00 PM CT | **ANA @ UTA** | 🟢 Ville Husso (-0.18) | 🟢 Sebastian Cossa (-0.12) | 6.4 $\rightarrow$ **6.52** | 6.5 | +0.02 | 🔒 |
 | 9:00 PM CT | **MIN @ VAN** | 🟢 Jesper Wallstedt (+0.45) | 🟡 Leevi Merilainen (-0.12) | 6.37 $\rightarrow$ **6.24** | 6.5 | -0.26 | 🔒 |
 | 9:00 PM CT | **SEA @ SJS** | ⚪ Philipp Grubauer (+0.00) | 🟢 Alex Nedeljkovic (+0.19) | **6.43** | 6.5 | -0.07 | ⏳ |
 
