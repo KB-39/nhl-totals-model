@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Date: 2026-11-22 | Updated: Nov 22, 09:57 AM CT | Feeds: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟢 ESPN Market Lines (5 pregame lines synced)*
+*Date: 2026-11-22 | Updated: Nov 22, 09:58 AM CT | Feeds: 🟢 Live MoneyPuck Synced (74 goalies, Bayesian 2025+2026 blend) | 🟢 ESPN Market Lines (5 pregame lines synced)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -15,23 +15,23 @@
 ### 💎 Main Plays (Verified Book Edges >55%)
 *No verified >55% edges against posted book lines yet. Check back closer to puck drop.*
 
-*Market Already Priced In (No Edge): CHI @ VAN (6.56 vs 6.5)*
+*Market Already Priced In (No Edge): CHI @ VAN (6.54 vs 6.5)*
 
 ### 🎯 Alt 5.5 Plays (60%+ Value vs 6.5 Book Line)
-- 🔥🔥 **ALT OVER 5.5:** **CHI @ VAN** (7:00 PM CT) | Total: **6.56** (Book: 6.5) | Prob: **62.4%** *(Need better than -166)* *(🔋 CHI B2B, VAN B2B)*
+- 🔥🔥 **ALT OVER 5.5:** **CHI @ VAN** (7:00 PM CT) | Total: **6.54** (Book: 6.5) | Prob: **62.1%** *(Need better than -164)* *(🔋 CHI B2B, VAN B2B)*
 
 ## 🥅 The Goalie & Market Matchup Table
 | Time | Matchup | Away Goalie | Home Goalie | Model | Book | Edge | Status |
 |:---|:---|:---|:---|:---:|:---:|:---:|:---:|
-| 11:30 AM CT | **CAR @ NYR** 🔋 | ⚪ Pyotr Kochetkov (+0.00) | ⚪ Dylan Garand (+0.00) | **6.16** | 6.5 | -0.34 | ⏳ |
-| 4:00 PM CT | **BUF @ TBL** 🔋 | ⚪ Alex Lyon (+0.00) | ⚪ Andrei Vasilevskiy (+0.00) | **6.32** | 6.5 | -0.18 | ⏳ |
-| 6:00 PM CT | **EDM @ STL** 🔋 | ⚪ Tristan Jarry (+0.00) | ⚪ Jordan Binnington (+0.00) | **6.11** | 6.5 | -0.39 | ⏳ |
-| 6:00 PM CT | **PIT @ DAL** 🔋 | ⚪ Sergei Murashov (+0.00) | ⚪ Jake Oettinger (+0.00) | **6.36** | 6.5 | -0.14 | ⏳ |
-| 7:00 PM CT | **CHI @ VAN** 🔋 | 🟡 Drew Commesso (+0.08) | 🟡 Nikita Tolopilo (-0.05) | **6.56** | 6.5 | +0.06 | 🔒 |
+| 11:30 AM CT | **CAR @ NYR** 🔋 | 🟢 Brandon Bussi (-0.06) | ⚪ Dylan Garand (+0.00) | **6.14** | 6.5 | -0.36 | ⏳ |
+| 4:00 PM CT | **BUF @ TBL** 🔋 | ⚪ Ukko-Pekka Luukkonen (+0.00) | ⚪ Andrei Vasilevskiy (+0.00) | **6.32** | 6.5 | -0.18 | ⏳ |
+| 6:00 PM CT | **EDM @ STL** 🔋 | ⚪ Tristan Jarry (+0.00) | 🟢 Joel Hofer (+0.35) | **6.16** | 5.5 | 🔥 +0.66 | ⏳ |
+| 6:00 PM CT | **PIT @ DAL** 🔋 | ⚪ Arturs Silovs (+0.00) | 🟢 Jake Oettinger (+0.27) | **6.34** | 6.5 | -0.16 | ⏳ |
+| 7:00 PM CT | **CHI @ VAN** 🔋 | 🟡 Drew Commesso (+0.08) | 🟡 Nikita Tolopilo (-0.05) | **6.54** | 6.5 | +0.04 | 🔒 |
 
 ## ⏳ Preliminary (Games Waiting on Afternoon Goalies)
-- ✅ *Under 6.5:* **EDM @ STL** (6:00 PM CT) | Base: 6.11 vs Book 6.5 (**56.1%**, *-0.39*) | ⚪ Tristan Jarry (+0.00) vs ⚪ Jordan Binnington (+0.00) *(🔋 EDM B2B, STL B2B)*
-- ✅ *Under 6.5:* **CAR @ NYR** (11:30 AM CT) | Base: 6.16 vs Book 6.5 (**55.2%**, *-0.34*) | ⚪ Pyotr Kochetkov (+0.00) vs ⚪ Dylan Garand (+0.00) *(🔋 CAR B2B)*
+- ✅ *Over 5.5:* **EDM @ STL** (6:00 PM CT) | Base: 6.16 vs Book 5.5 (**55.7%**, *+0.66*) | ⚪ Tristan Jarry (+0.00) vs 🟢 Joel Hofer (+0.35) *(🔋 EDM B2B, STL B2B)*
+- ✅ *Under 6.5:* **CAR @ NYR** (11:30 AM CT) | Base: 6.14 vs Book 6.5 (**55.6%**, *-0.36*) | 🟢 Brandon Bussi (-0.06) vs ⚪ Dylan Garand (+0.00) *(🔋 CAR B2B)*
 
 ## 📂 Collapsible Drawers (Tap to Expand)
 <details>
@@ -70,13 +70,13 @@
 
 *Early pure xG baseline (before tomorrow's goalie news):*
 
-- 🔥🔥 *Over 5.5:* **ANA @ SEA** (8:40 PM CT) | Base: 6.55 (**62.2%**) | Proj: ANA 3.44 - SEA 3.11
-- 🔥🔥 *Over 5.5:* **TOR @ NYI** (6:30 PM CT) | Base: 6.44 (**60.5%**) | Proj: TOR 2.98 - NYI 3.46
-- 🔥🔥 *Over 5.5:* **CBJ @ NJD** (6:00 PM CT) | Base: 6.42 (**60.1%**) | Proj: CBJ 2.78 - NJD 3.64
-- ⚡ *Over 5.5:* **UTA @ WPG** (6:30 PM CT) | Base: 6.34 (**58.8%**) | Proj: UTA 3.22 - WPG 3.12
-- ⚡ *Over 5.5:* **MIN @ SJS** (9:00 PM CT) | Base: 6.29 (**58.0%**) | Proj: MIN 3.34 - SJS 2.95
-- ✅ *Over 5.5:* **LAK @ MTL** (6:30 PM CT) | Base: 6.24 (**57.1%**) | Proj: LAK 2.85 - MTL 3.39
-- *No Clear Edge / Toss-Ups:* CGY @ OTT (6.14)
+- 🔥🔥 *Over 5.5:* **ANA @ SEA** (8:40 PM CT) | Base: 6.53 (**61.9%**) | Proj: ANA 3.39 - SEA 3.14
+- 🔥🔥 *Over 5.5:* **TOR @ NYI** (6:30 PM CT) | Base: 6.44 (**60.4%**) | Proj: TOR 2.97 - NYI 3.47
+- 🔥🔥 *Over 5.5:* **CBJ @ NJD** (6:00 PM CT) | Base: 6.42 (**60.1%**) | Proj: CBJ 2.77 - NJD 3.65
+- ⚡ *Over 5.5:* **UTA @ WPG** (6:30 PM CT) | Base: 6.33 (**58.6%**) | Proj: UTA 3.18 - WPG 3.15
+- ⚡ *Over 5.5:* **MIN @ SJS** (9:00 PM CT) | Base: 6.27 (**57.6%**) | Proj: MIN 3.32 - SJS 2.95
+- ✅ *Over 5.5:* **LAK @ MTL** (6:30 PM CT) | Base: 6.23 (**56.9%**) | Proj: LAK 2.85 - MTL 3.38
+- ✅ *Under 6.5:* **CGY @ OTT** (6:30 PM CT) | Base: 6.11 (**56.1%**) | Proj: CGY 2.65 - OTT 3.46
 
 </details>
 
