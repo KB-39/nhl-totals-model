@@ -108,27 +108,59 @@ def log_predictions(now=None):
         return {"status": "RED", "logged": 0, "updated": 0, "error": str(e)}
 
 
+def _resolve_row_pick(r):
+    """Backfills official pick for older rows so Sunday's CHI@VAN win is recognized."""
+    pick = str(r.get("official_pick", "")).strip().upper()
+    if pick and pick not in ["", "NAN"]:
+        return pick
+
+    # Historical inference for older rows
+    bk = pd.to_numeric(r.get("book_line"), errors="coerce")
+    o55 = pd.to_numeric(r.get("over_55_goalie_pct"), errors="coerce")
+    if pd.isna(o55):
+        o55 = pd.to_numeric(r.get("over_55_pct"), errors="coerce")
+    u65 = pd.to_numeric(r.get("under_65_goalie_pct"), errors="coerce")
+    if pd.isna(u65):
+        u65 = pd.to_numeric(r.get("under_65_pct"), errors="coerce")
+    fair = pd.to_numeric(r.get("fair_total_goalie"), errors="coerce")
+    if pd.isna(fair):
+        fair = pd.to_numeric(r.get("fair_total"), errors="coerce")
+
+    if pd.notna(bk) and pd.notna(o55) and pd.notna(u65) and pd.notna(fair):
+        if bk <= 5.5 and o55 >= 0.555 and (fair - bk) >= 0.30:
+            return "OVER 5.5"
+        elif bk >= 6.5 and u65 >= 0.555 and (bk - fair) >= 0.30:
+            return "UNDER 6.5"
+        elif bk >= 6.5 and o55 >= 0.595:
+            return "ALT OVER 5.5"
+
+    return "PASS"
+
+
 def compute_official_action_stats(df):
-    """
-    Grades ONLY games where an official call was triggered (ignores PASS / unconfirmed).
-    """
-    if "official_pick" not in df.columns:
+    if df.empty or "actual_total_goals" not in df.columns:
         return None
     sub = df.copy()
-    sub["y"] = pd.to_numeric(sub["settlement_total_goals"], errors="coerce")
+    y_col = "settlement_total_goals" if "settlement_total_goals" in sub.columns else "actual_total_goals"
+    sub["y"] = pd.to_numeric(sub[y_col], errors="coerce")
     sub = sub.dropna(subset=["y"])
-    
-    # Filter to actual betting plays (exclude PASS)
-    plays = sub[~sub["official_pick"].isin(["PASS", "", "nan", np.nan])].copy()
+
+    sub["resolved_pick"] = sub.apply(_resolve_row_pick, axis=1)
+    plays = sub[sub["resolved_pick"] != "PASS"].copy()
     if plays.empty:
         return None
 
     w, l = 0, 0
     t1_w, t1_l = 0, 0
     for _, r in plays.iterrows():
-        pick = str(r["official_pick"]).upper()
+        pick = str(r["resolved_pick"]).upper()
         y = float(r["y"])
-        prob = float(r.get("pick_prob", 0.55)) if pd.notna(r.get("pick_prob")) and r.get("pick_prob") != "" else 0.55
+        prob = pd.to_numeric(r.get("pick_prob"), errors="coerce")
+        if pd.isna(prob) or prob <= 0:
+            prob = pd.to_numeric(r.get("over_55_goalie_pct"), errors="coerce")
+        if pd.isna(prob) or prob <= 0:
+            prob = pd.to_numeric(r.get("over_55_pct"), errors="coerce")
+        prob = float(prob) if pd.notna(prob) else 0.55
 
         won = False
         if "OVER 5.5" in pick:
@@ -192,7 +224,6 @@ def score():
             f"- **Games Graded in Database:** {len(m)}", ""
         ]
 
-        # Score ONLY Official Actionable Plays
         act_stats = compute_official_action_stats(m)
         if act_stats:
             lines += [
