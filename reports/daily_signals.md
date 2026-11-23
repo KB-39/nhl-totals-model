@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Nov 23, 12:43 PM CT | Feeds: 🟢 Live MoneyPuck & ESPN Synced*
+*Nov 23, 02:55 PM CT | Feeds: 🟢 Live MoneyPuck & ESPN Synced*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -24,7 +24,7 @@
 | 6:30pm CT | **TOR @ NYI** | 🟢 Stolarz (-0.12) / 🟡 Sorokin (+0.45) | **6.31** | 6.5 | ➖ Pass (Priced In) |
 | 6:30pm CT | **UTA @ WPG** | 🟢 Cossa (-0.11) / 🟡 Skinner (+0.10) | **6.33** | 6.5 | ➖ Pass (Priced In) |
 | 8:40pm CT | **ANA @ SEA** | ⚪ Dostal (+0.00) / 🟡 Daccord (-0.19) | **6.54** | 6.5 | ⏳ Pass (No Edge) |
-| 9:00pm CT | **MIN @ SJS** | ⚪ Wallstedt (+0.00) / ⚪ Askarov (+0.00) | **6.28** | 6.5 | ⏳ Pass (No Edge) |
+| 9:00pm CT | **MIN @ SJS** | 🟢 Gustavsson (+0.02) / 🟢 Askarov (-0.14) | **6.33** | 6.5 | ➖ Pass (Priced In) |
 
 ---
 
