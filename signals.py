@@ -4,7 +4,7 @@ import numpy as np
 import os
 import config
 from datetime import datetime, timezone, timedelta
-from forward_log import compute_official_action_stats
+from forward_log import compute_official_action_stats, _resolve_row_pick
 
 try:
     from zoneinfo import ZoneInfo
@@ -63,15 +63,11 @@ def _build_hud_table():
         if m.empty: return []
 
         stats = compute_official_action_stats(m)
-        if not stats:
-            # Fallback if no official plays graded yet
-            return [
-                "## 🏆 Performance HUD",
-                "> *Tracking active official plays from this point forward.*", ""
-            ]
+        if not stats or stats["total"] == 0:
+            return []
 
         return [
-            f"## 🏆 Official Plays Record ({stats['total']} Plays)",
+            f"## 🏆 Official Actionable Record ({stats['total']} Plays)",
             "| Official Plays Record | Win % | 🔥🔥 Tier 1 Record | Tier 1 Win % |",
             "|:---:|:---:|:---:|:---:|",
             f"| **{stats['w']}-{stats['l']}** | **{stats['pct']}%** | **{stats['t1_w']}-{stats['t1_l']}** | **{stats['t1_pct']}%** |",
@@ -88,21 +84,27 @@ def _build_latest_slate_drawer():
         m = pd.read_csv(graded_path)
         if m.empty: return []
         latest_date = str(m["game_date"].max())
-        recap = m[m["game_date"].astype(str) == latest_date]
+        recap = m[m["game_date"].astype(str) == latest_date].copy()
         if recap.empty: return []
+
+        y_col = "settlement_total_goals" if "settlement_total_goals" in recap.columns else "actual_total_goals"
+        recap["resolved_pick"] = recap.apply(_resolve_row_pick, axis=1)
+        action_recap = recap[recap["resolved_pick"] != "PASS"].copy()
+
+        if action_recap.empty:
+            return [
+                "<details>",
+                f"<summary>📅 Latest Slate ({latest_date}): <em>0 Official Plays (Disciplined Passes Only)</em></summary>",
+                "", "*All games on this slate were disciplined market passes.*", "", "</details>", ""
+            ]
 
         rw, rl = 0, 0
         recap_bullets = []
-        y_col = "settlement_total_goals" if "settlement_total_goals" in recap.columns else "actual_total_goals"
-
-        for _, r in recap.iterrows():
+        for _, r in action_recap.iterrows():
             act = float(r[y_col])
-            pick = str(r.get("official_pick", "")).upper()
+            pick = str(r["resolved_pick"]).upper()
             fair_v = float(r["fair_total"])
             g_fair = float(r.get("fair_total_goalie", fair_v))
-
-            if pick in ["PASS", "", "NAN"]:
-                continue
 
             hit = False
             if "OVER 5.5" in pick:
@@ -113,16 +115,11 @@ def _build_latest_slate_drawer():
             if hit: rw += 1
             else: rl += 1
 
-            sig_txt = f"{r.get('call_display', pick)} {'✅' if hit else '❌'}"
+            sig_disp = r.get("call_display", pick)
+            if not sig_disp or sig_disp == "PASS":
+                sig_disp = pick
             bk_val = r.get("book_line", "-")
-            recap_bullets.append(f"- **{r['away_team']} @ {r['home_team']}** | Model: {g_fair:.2f} (Book: {bk_val}) | Final: **{int(act)}** | {sig_txt}")
-
-        if not recap_bullets:
-            return [
-                "<details>",
-                f"<summary>📅 Latest Slate ({latest_date}): <em>No official plays active (0 bets taken)</em></summary>",
-                "", "*All games on this slate were disciplined passes.*", "", "</details>", ""
-            ]
+            recap_bullets.append(f"- **{r['away_team']} @ {r['home_team']}** | Model: {g_fair:.2f} (Book: {bk_val}) | Final: **{int(act)}** | {sig_disp} {'✅' if hit else '❌'}")
 
         rpct = round(rw / (rw + rl) * 100, 1) if (rw + rl) > 0 else 0.0
         return [
@@ -152,11 +149,11 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
         fair = float(r["fair_total"])
         tm = _format_ct_time(r.get("start_time_utc", ""))
 
-        if o55 >= 0.60: lean = f"🔥🔥 **Over 5.5 ({round(o55*100)}%)**"
-        elif o55 > 0.55: lean = f"⚡ Over 5.5 ({round(o55*100)}%)"
-        elif u65 >= 0.60: lean = f"🔥🔥 **Under 6.5 ({round(u65*100)}%)**"
-        elif u65 > 0.55: lean = f"⚡ Under 6.5 ({round(u65*100)}%)"
-        else: lean = "➖ Toss-Up"
+        if o55 >= 0.595: lean = f"🔥🔥 **Over 5.5 ({round(o55*100)}%)**"
+        elif o55 >= 0.555: lean = f"⚡ Over 5.5 ({round(o55*100)}%)"
+        elif u65 >= 0.595: lean = f"🔥🔥 **Under 6.5 ({round(u65*100)}%)**"
+        elif u65 >= 0.555: lean = f"⚡ Under 6.5 ({round(u65*100)}%)"
+        else: lean = "➖ Pass (Toss-Up)"
 
         lines.append(f"| {tm} | **{r['away']} @ {r['home']}** | {fair:.2f} | {lean} |")
 
@@ -221,7 +218,7 @@ def generate_signals_report():
                     sc = f" *(Proj: {best['expected_score']})*" if pd.notna(best.get("expected_score")) else ""
                     report.append(f"> {best['call_display']} — **{best['away']} @ {best['home']}** ({_format_ct_time(best.get('start_time_utc',''))}) | Model: **{float(best['fair_total_goalie']):.2f}** vs Book: **{best['book_line']}**{sc}")
             else:
-                report.append("> *No official plays active today. All games are disciplined passes or awaiting goalie confirmation.*")
+                report.append("> *No official plays active right now. Check table below as starting goalies confirm.*")
             report.append("\n---\n")
 
             # MASTER SLATE TABLE
