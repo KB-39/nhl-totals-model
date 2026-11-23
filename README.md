@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Nov 23, 05:23 AM CT | Feeds: 🟢 Live MoneyPuck & ESPN Synced*
+*Nov 23, 06:30 AM CT | Feeds: 🟢 Live MoneyPuck & ESPN Synced*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -11,19 +11,20 @@
 ---
 
 ## 🎯 Today's Action Card
-> 🧊 **Under 6.5 (57%)** — **CAR @ NYR** (11:30am CT) | Model: **6.07** vs Book: **6.5** *(Proj: CAR 3.12 - NYR 2.95)*
-> 🎯 **Alt O5.5 (63%)** — **CHI @ VAN** (7:00pm CT) | Model: **6.58** vs Book: **6.5** *(Proj: CHI 3.29 - VAN 3.29)*
+> *No verified edges active right now. Check table below as goalies confirm.*
 
 ---
 
 ## 📋 Today's Master Slate Table
 | Time | Matchup | Goalies (Away / Home) | Model | Book | Model Call |
 |:---|:---|:---|:---:|:---:|:---|
-| 11:30am CT | **CAR @ NYR** 🔋 | 🟢 Bussi (-0.02) / 🟢 Garand (+0.19) | **6.07** | 6.5 | 🧊 **Under 6.5 (57%)** |
-| 4:00pm CT | **BUF @ TBL** 🔋 | 🟢 Luukkonen (+0.11) / 🟢 Hildeby (+0.17) | **6.21** | 6.5 | ➖ Pass (Priced In) |
-| 6:00pm CT | **EDM @ STL** 🔋 | 🟢 Jarry (+0.00) / 🟢 Hofer (+0.33) | **6.03** | 5.5 | ➖ Pass (Priced In) |
-| 6:00pm CT | **PIT @ DAL** 🔋 | 🟢 Silovs (-0.18) / 🟢 Oettinger (+0.34) | **6.28** | 6.5 | ➖ Pass (Priced In) |
-| 7:00pm CT | **CHI @ VAN** 🔋 | 🟢 Commesso (+0.10) / 🟢 Tolopilo (-0.17) | **6.58** | 6.5 | 🎯 **Alt O5.5 (63%)** |
+| 6:00pm CT | **CBJ @ NJD** | ⚪ Talbot (+0.00) / ⚪ Hellebuyck (+0.00) | **6.42** | 6.5 | ⏳ Pass (No Edge) |
+| 6:30pm CT | **LAK @ MTL** | ⚪ Forsberg (+0.00) / ⚪ Fowler (+0.00) | **6.23** | 6.5 | ⏳ Pass (No Edge) |
+| 6:30pm CT | **CGY @ OTT** | ⚪ Wolf (+0.00) / ⚪ Ullmark (+0.00) | **6.11** | 5.5 | ⏳ Lean O5.5 (+0.61) |
+| 6:30pm CT | **TOR @ NYI** | ⚪ Stolarz (+0.00) / ⚪ Sorokin (+0.00) | **6.44** | 6.5 | ⏳ Pass (No Edge) |
+| 6:30pm CT | **UTA @ WPG** | ⚪ Cossa (+0.00) / ⚪ Skinner (+0.00) | **6.33** | 6.5 | ⏳ Pass (No Edge) |
+| 8:40pm CT | **ANA @ SEA** | ⚪ Husso (+0.00) / ⚪ Grubauer (+0.00) | **6.53** | 6.5 | ⏳ Pass (No Edge) |
+| 9:00pm CT | **MIN @ SJS** | ⚪ Wallstedt (+0.00) / ⚪ Nedeljkovic (+0.00) | **6.27** | 6.5 | ⏳ Pass (No Edge) |
 
 ---
 
@@ -60,17 +61,11 @@
 </details>
 
 <details>
-<summary>🔮 Tomorrow's Early Lookahead (2026-11-23 — 7 Games) — Tap to expand</summary>
+<summary>🔮 Tomorrow's Early Lookahead (2026-11-24 — 1 Games) — Tap to expand</summary>
 
 | Time | Matchup | Base xG | Early Lean |
 |:---|:---|:---:|:---|
-| 6:00pm CT | **CBJ @ NJD** | 6.42 | 🔥🔥 **Over 5.5 (60.1%)** |
-| 6:30pm CT | **LAK @ MTL** | 6.23 | ⚡ Over 5.5 (56.9%) |
-| 6:30pm CT | **CGY @ OTT** | 6.11 | ⚡ Under 6.5 (56.1%) |
-| 6:30pm CT | **TOR @ NYI** | 6.44 | 🔥🔥 **Over 5.5 (60.4%)** |
-| 6:30pm CT | **UTA @ WPG** | 6.33 | ⚡ Over 5.5 (58.6%) |
-| 8:40pm CT | **ANA @ SEA** | 6.53 | 🔥🔥 **Over 5.5 (61.9%)** |
-| 9:00pm CT | **MIN @ SJS** | 6.27 | ⚡ Over 5.5 (57.6%) |
+| 7:00pm CT | **VGK @ EDM** | 5.99 | ⚡ Under 6.5 (58.2%) |
 
 </details>
 
