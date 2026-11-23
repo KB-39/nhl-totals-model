@@ -1,12 +1,12 @@
 # 🏒 NHL Totals Command Center
-*Nov 23, 06:30 AM CT | Feeds: 🟢 Live MoneyPuck & ESPN Synced*
+*Nov 23, 12:43 PM CT | Feeds: 🟢 Live MoneyPuck & ESPN Synced*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
-## 🏆 Performance HUD (142 Graded Games)
+## 🏆 Performance HUD (147 Graded Games)
 | All-Time (>55%) | Directional | Last 7 Days | Last 10 | Streak |
 |:---:|:---:|:---:|:---:|:---:|
-| **112-77 (59.3%)** | **60-35 (63.2%)** | **36-20 (64.3%)** | **8-2 (80.0%)** | **🔥 W2** |
+| **116-80 (59.2%)** | **62-36 (63.3%)** | **36-22 (62.1%)** | **6-4 (60.0%)** | **🔥 W1** |
 
 ---
 
@@ -30,22 +30,13 @@
 
 ## 📂 Archive & Deep Dives (Tap to Expand)
 <details>
-<summary>📅 Latest Slate (2026-11-21): <strong>12-4 (75.0%)</strong> — Tap to expand</summary>
+<summary>📅 Latest Slate (2026-11-22): <strong>4-3 (57.1%)</strong> — Tap to expand</summary>
 
-- **EDM @ CAR** | Fair: 6.17 | Final: **11** | O5.5 (55.9%) ✅ | U6.5 (55.1%) ❌
-- **CHI @ CGY** | Fair: 6.47 | Final: **7** | O5.5 (60.9%) ✅
-- **BUF @ FLA** | Fair: 6.17 | Final: **7** | O5.5 (55.9%) ✅ | U6.5 (55.1%) ❌
-- **PIT @ NSH** | Fair: 6.75 | Final: **7** | O5.5 (65.4%) ✅
-- **WSH @ BOS** | Fair: 6.55 | Final: **12** | O5.5 (62.2%) ✅
-- **CBJ @ TOR** | Fair: 6.29 | Final: **7** | O5.5 (58.0%) ✅
-- **PHI @ MTL** | Fair: 6.29 | Final: **7** | O5.5 (58.0%) ✅
-- **LAK @ OTT** | Fair: 5.97 | Final: **6** | U6.5 (58.6%) ✅
-- **NYI @ DET** | Fair: 6.39 | Final: **5** | O5.5 (59.6%) ❌
-- **NJD @ STL** | Fair: 6.28 | Final: **15** | O5.5 (57.8%) ✅
-- **VGK @ WPG** | Fair: 6.26 | Final: **9** | O5.5 (57.5%) ✅
-- **ANA @ UTA** | Fair: 6.40 | Final: **5** | O5.5 (59.8%) ❌
-- **MIN @ VAN** | Fair: 6.37 | Final: **7** | O5.5 (59.3%) ✅
-- **SEA @ SJS** | Fair: 6.43 | Final: **7** | O5.5 (60.3%) ✅
+- **CAR @ NYR** | Fair: 6.14 | Final: **7** | O5.5 (55.4%) ✅ | U6.5 (55.6%) ❌
+- **BUF @ TBL** | Fair: 6.32 | Final: **8** | O5.5 (58.5%) ✅
+- **EDM @ STL** | Fair: 6.16 | Final: **9** | O5.5 (55.7%) ✅ | U6.5 (55.2%) ❌
+- **PIT @ DAL** | Fair: 6.34 | Final: **1** | O5.5 (58.8%) ❌
+- **CHI @ VAN** | Fair: 6.55 | Final: **9** | O5.5 (62.2%) ✅
 
 </details>
 
@@ -54,9 +45,9 @@
 
 | Signal Tier (Pure xG) | Record | Win % | Expected % |
 |:---|:---:|:---:|:---:|
-| 🔥🔥 Tier 1 (60.0%+) | 31-19 | **62.0%** | 61.6% |
-| ⚡ Tier 2 (57.5%–59.9%) | 35-30 | **53.8%** | 58.8% |
-| ✅ Tier 3 (55.0%–57.4%) | 46-28 | **62.2%** | 56.3% |
+| 🔥🔥 Tier 1 (60.0%+) | 32-19 | **62.7%** | 61.6% |
+| ⚡ Tier 2 (57.5%–59.9%) | 36-31 | **53.7%** | 58.8% |
+| ✅ Tier 3 (55.0%–57.4%) | 48-30 | **61.5%** | 56.2% |
 
 </details>
 
