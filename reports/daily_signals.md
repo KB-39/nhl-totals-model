@@ -11,20 +11,20 @@
 ---
 
 ## 🎯 Today's Action Card
-> *No verified edges active right now. Check table below as goalies confirm.*
+> 🎯 **Alt O5.5 (60%)** — **CBJ @ NJD** (6:00pm CT) | Model: **6.43** vs Book: **6.5** *(Proj: CBJ 2.76 - NJD 3.67)*
 
 ---
 
 ## 📋 Today's Master Slate Table
 | Time | Matchup | Goalies (Away / Home) | Model | Book | Model Call |
 |:---|:---|:---|:---:|:---:|:---|
-| 6:00pm CT | **CBJ @ NJD** | ⚪ Talbot (+0.00) / ⚪ Hellebuyck (+0.00) | **6.42** | 6.5 | ⏳ Pass (No Edge) |
-| 6:30pm CT | **LAK @ MTL** | ⚪ Forsberg (+0.00) / ⚪ Fowler (+0.00) | **6.23** | 6.5 | ⏳ Pass (No Edge) |
-| 6:30pm CT | **CGY @ OTT** | ⚪ Wolf (+0.00) / ⚪ Ullmark (+0.00) | **6.11** | 5.5 | ⏳ Lean O5.5 (+0.61) |
-| 6:30pm CT | **TOR @ NYI** | ⚪ Stolarz (+0.00) / ⚪ Sorokin (+0.00) | **6.44** | 6.5 | ⏳ Pass (No Edge) |
-| 6:30pm CT | **UTA @ WPG** | ⚪ Cossa (+0.00) / ⚪ Skinner (+0.00) | **6.33** | 6.5 | ⏳ Pass (No Edge) |
-| 8:40pm CT | **ANA @ SEA** | ⚪ Husso (+0.00) / ⚪ Grubauer (+0.00) | **6.53** | 6.5 | ⏳ Pass (No Edge) |
-| 9:00pm CT | **MIN @ SJS** | ⚪ Wallstedt (+0.00) / ⚪ Nedeljkovic (+0.00) | **6.27** | 6.5 | ⏳ Pass (No Edge) |
+| 6:00pm CT | **CBJ @ NJD** | 🟢 Talbot (-0.04) / 🟢 Hellebuyck (+0.02) | **6.43** | 6.5 | 🎯 **Alt O5.5 (60%)** |
+| 6:30pm CT | **LAK @ MTL** | ⚪ Kuemper (+0.00) / 🟢 Dobes (+0.09) | **6.23** | 6.5 | ⏳ Pass (No Edge) |
+| 6:30pm CT | **CGY @ OTT** | 🟢 Cooley (+0.32) / 🟢 Ullmark (+0.15) | **5.91** | 5.5 | ➖ Pass (Priced In) |
+| 6:30pm CT | **TOR @ NYI** | 🟢 Stolarz (-0.12) / 🟡 Sorokin (+0.45) | **6.31** | 6.5 | ➖ Pass (Priced In) |
+| 6:30pm CT | **UTA @ WPG** | 🟢 Cossa (-0.11) / 🟡 Skinner (+0.10) | **6.33** | 6.5 | ➖ Pass (Priced In) |
+| 8:40pm CT | **ANA @ SEA** | ⚪ Dostal (+0.00) / 🟡 Daccord (-0.19) | **6.54** | 6.5 | ⏳ Pass (No Edge) |
+| 9:00pm CT | **MIN @ SJS** | ⚪ Wallstedt (+0.00) / ⚪ Askarov (+0.00) | **6.28** | 6.5 | ⏳ Pass (No Edge) |
 
 ---
 
@@ -56,7 +56,7 @@
 
 | Time | Matchup | Base xG | Early Lean |
 |:---|:---|:---:|:---|
-| 7:00pm CT | **VGK @ EDM** | 5.99 | ⚡ Under 6.5 (58.2%) |
+| 7:00pm CT | **VGK @ EDM** | 6.00 | ⚡ Under 6.5 (58.1%) |
 
 </details>
 
