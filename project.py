@@ -46,6 +46,30 @@ def get_nhl_empirical_probs(pmf, line):
     return round(p_over, 4), round(p_under, 4), round(p_push, 4)
 
 
+def determine_official_call(fair_total, book_line, o55, u65, confirmed):
+    """
+    Strict, institutional decision rule:
+    Only outputs an actionable PLAY if criteria are met; otherwise PASS.
+    """
+    if not confirmed or pd.isna(book_line):
+        return "PASS", "PASS", 0.0
+
+    bk = float(book_line)
+    fair = float(fair_total)
+
+    # 1. Straight Book Line Edges (Edge >= 0.40 goals & Prob >= 55%)
+    if bk <= 5.5 and o55 >= 0.55 and (fair - bk) >= 0.40:
+        return "OVER 5.5", f"🔥 Over 5.5 ({round(o55*100)}%)", o55
+    elif bk >= 6.5 and u65 >= 0.55 and (bk - fair) >= 0.40:
+        return "UNDER 6.5", f"🧊 Under 6.5 ({round(u65*100)}%)", u65
+
+    # 2. High-Conviction Alt Over 5.5 (Book hung 6.5, but Model >= 6.45 & O55 >= 60%)
+    elif bk >= 6.5 and o55 >= 0.60 and fair >= 6.45:
+        return "ALT OVER 5.5", f"🎯 Alt O5.5 ({round(o55*100)}%)", o55
+
+    return "PASS", f"➖ Pass ({fair:.2f} vs {bk:.1f})", 0.0
+
+
 def generate_projections():
     try:
         sched = pd.read_csv(os.path.join(config.DATA_DIR, "schedule.csv"))
@@ -198,6 +222,11 @@ def generate_projections():
             else:
                 book_over_pct, book_under_pct, market_edge = np.nan, np.nan, np.nan
 
+            # DETERMINE OFFICIAL ACTIONABLE CALL
+            official_pick, call_display, pick_prob = determine_official_call(
+                fair_total_goalie, book_line, p_o55_g, p_u65_g, goalies_verified
+            )
+
             expected_score_str = f"{away} {active_away_score:.2f} - {home} {active_home_score:.2f}"
 
             row = {
@@ -225,6 +254,9 @@ def generate_projections():
                 "under_55_goalie_pct": p_u55_g,
                 "over_65_goalie_pct": p_o65_g,
                 "under_65_goalie_pct": p_u65_g,
+                "official_pick": official_pick,
+                "call_display": call_display,
+                "pick_prob": pick_prob,
                 "expected_score": expected_score_str,
                 "projection_timestamp": pred_timestamp
             }
