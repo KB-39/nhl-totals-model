@@ -11,6 +11,9 @@ from market_lines import fetch_market_lines
 
 MAX_GOALS = 15
 GOALIE_TRANSFER_WEIGHT = 0.40
+MIN_STRAIGHT_EDGE = 0.30       # Calibrated 0.30 goal discrepancy over market line
+MIN_STRAIGHT_PROB = 0.555      # 55.5% minimum win probability for straight plays
+MIN_ALT_OVER_PROB = 0.595      # 59.5% minimum probability to justify Alt 5.5 juice
 
 
 def build_base_pmf(totals):
@@ -48,23 +51,39 @@ def get_nhl_empirical_probs(pmf, line):
 
 def determine_official_call(fair_total, book_line, o55, u65, confirmed):
     """
-    Strict, institutional decision rule:
-    Only outputs an actionable PLAY if criteria are met; otherwise PASS.
+    Calibrated Decision Engine:
+    - Straight plays require >= 0.30 goal edge & >= 55.5% prob.
+    - Alt Over 5.5 requires >= 59.5% prob against a 6.5 book line.
+    - Unconfirmed games are tagged as Pending, never raw PASS.
     """
-    if not confirmed or pd.isna(book_line):
-        return "PASS", "PASS", 0.0
+    if pd.isna(book_line):
+        if not confirmed:
+            return "PASS", "⏳ Pending Goalies", 0.0
+        if o55 >= 0.58:
+            return "OVER 5.5", f"🔥 Over 5.5 ({round(o55*100)}%)", o55
+        elif u65 >= 0.58:
+            return "UNDER 6.5", f"🧊 Under 6.5 ({round(u65*100)}%)", u65
+        return "PASS", "➖ Pass (Toss-Up)", 0.0
 
     bk = float(book_line)
     fair = float(fair_total)
 
-    # 1. Straight Book Line Edges (Edge >= 0.40 goals & Prob >= 55%)
-    if bk <= 5.5 and o55 >= 0.55 and (fair - bk) >= 0.40:
+    if not confirmed:
+        diff = fair - bk
+        if diff >= 0.40:
+            return "PASS", f"⏳ Pending (Lean O{bk:.1f})", o55
+        elif diff <= -0.40:
+            return "PASS", f"⏳ Pending (Lean U{bk:.1f})", u65
+        return "PASS", "⏳ Pending Goalies", 0.0
+
+    # 1. Straight Book Line Edges
+    if bk <= 5.5 and o55 >= MIN_STRAIGHT_PROB and (fair - bk) >= MIN_STRAIGHT_EDGE:
         return "OVER 5.5", f"🔥 Over 5.5 ({round(o55*100)}%)", o55
-    elif bk >= 6.5 and u65 >= 0.55 and (bk - fair) >= 0.40:
+    elif bk >= 6.5 and u65 >= MIN_STRAIGHT_PROB and (bk - fair) >= MIN_STRAIGHT_EDGE:
         return "UNDER 6.5", f"🧊 Under 6.5 ({round(u65*100)}%)", u65
 
-    # 2. High-Conviction Alt Over 5.5 (Book hung 6.5, but Model >= 6.45 & O55 >= 60%)
-    elif bk >= 6.5 and o55 >= 0.60 and fair >= 6.45:
+    # 2. High-Conviction Alt Over 5.5 (Single clean probability gate)
+    elif bk >= 6.5 and o55 >= MIN_ALT_OVER_PROB:
         return "ALT OVER 5.5", f"🎯 Alt O5.5 ({round(o55*100)}%)", o55
 
     return "PASS", f"➖ Pass ({fair:.2f} vs {bk:.1f})", 0.0
@@ -222,7 +241,7 @@ def generate_projections():
             else:
                 book_over_pct, book_under_pct, market_edge = np.nan, np.nan, np.nan
 
-            # DETERMINE OFFICIAL ACTIONABLE CALL
+            # Determine official actionable call with balanced calibration
             official_pick, call_display, pick_prob = determine_official_call(
                 fair_total_goalie, book_line, p_o55_g, p_u65_g, goalies_verified
             )
