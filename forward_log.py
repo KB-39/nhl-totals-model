@@ -1,11 +1,12 @@
 # forward_log.py
 # 1) log_predictions(): saves each game's pregame prediction and official actionable call.
-# 2) score(): grades ONLY official actionable plays against sportsbook settlement totals.
+# 2) score(): grades official actionable plays against sportsbook settlement totals.
 import csv
 import os
+import re
+from datetime import datetime, timezone, timedelta
 import numpy as np
 import pandas as pd
-from datetime import datetime, timezone, timedelta
 import config
 
 LOG_PATH = os.path.join(config.DATA_DIR, "predictions_log.csv")
@@ -15,7 +16,8 @@ LOG_FIELDS = [
     "over_65_pct", "under_65_pct", "fair_total_goalie",
     "over_55_goalie_pct", "under_55_goalie_pct", "over_65_goalie_pct",
     "under_65_goalie_pct", "goalies_verified", "book_line",
-    "book_over_pct", "book_under_pct", "official_pick", "call_display", "pick_prob"
+    "book_over_pct", "book_under_pct", "official_pick", "call_display",
+    "pick_prob", "over_odds", "under_odds"
 ]
 MAX_PROJECTION_AGE_HOURS = 4
 
@@ -49,11 +51,11 @@ def log_predictions(now=None):
     try:
         _ensure_log_schema()
         now = now or datetime.now(timezone.utc)
-        today = (now - timedelta(hours=12)).strftime("%Y-%m-%d")
+        today = config.get_nhl_date(now=now)
 
         proj = pd.read_csv(os.path.join(config.DATA_DIR, "projections.csv"), dtype={"game_id": str})
         sched = pd.read_csv(os.path.join(config.DATA_DIR, "schedule.csv"), dtype={"game_id": str})
-        merged = proj.merge(sched[["game_id", "start_time_utc"]], on="game_id", how="left")
+        merged = proj.merge(sched[["game_id", "start_time_utc"]].drop_duplicates("game_id"), on="game_id", how="left")
 
         candidates = {}
         for _, r in merged.iterrows():
@@ -67,13 +69,17 @@ def log_predictions(now=None):
                 continue
 
             gid = str(r["game_id"])
-            candidates[gid] = {k: str(r.get(k, "")) if pd.notna(r.get(k)) else "" for k in LOG_FIELDS}
-            candidates[gid]["game_id"] = gid
-            candidates[gid]["game_date"] = str(r["date"])
-            candidates[gid]["away_team"] = str(r["away"])
-            candidates[gid]["home_team"] = str(r["home"])
-            candidates[gid]["start_time_utc"] = str(r["start_time_utc"])
-            candidates[gid]["logged_at_utc"] = now.isoformat()
+            row_dict = {}
+            for k in LOG_FIELDS:
+                val = r.get(k, "")
+                row_dict[k] = "" if pd.isna(val) else str(val)
+            row_dict["game_id"] = gid
+            row_dict["game_date"] = str(r["date"])
+            row_dict["away_team"] = str(r["away"])
+            row_dict["home_team"] = str(r["home"])
+            row_dict["start_time_utc"] = str(r["start_time_utc"])
+            row_dict["logged_at_utc"] = now.isoformat()
+            candidates[gid] = row_dict
 
         os.makedirs(config.DATA_DIR, exist_ok=True)
         if os.path.exists(LOG_PATH):
@@ -108,33 +114,83 @@ def log_predictions(now=None):
         return {"status": "RED", "logged": 0, "updated": 0, "error": str(e)}
 
 
+def _is_verified_flag(val):
+    return str(val).strip().lower() == "true"
+
+
 def _resolve_row_pick(r):
-    """Backfills official pick for older rows so Sunday's CHI@VAN win is recognized."""
+    """
+    Returns logged official_pick, or infers straight priced picks for older
+    rows ONLY when goalies_verified is True (never fabricates unverified or alt picks).
+    """
     pick = str(r.get("official_pick", "")).strip().upper()
-    if pick and pick not in ["", "NAN"]:
+    if pick and pick not in ("", "NAN", "NONE"):
         return pick
 
-    # Historical inference for older rows
+    if not _is_verified_flag(r.get("goalies_verified", "")):
+        return "PASS"
+
     bk = pd.to_numeric(r.get("book_line"), errors="coerce")
-    o55 = pd.to_numeric(r.get("over_55_goalie_pct"), errors="coerce")
-    if pd.isna(o55):
-        o55 = pd.to_numeric(r.get("over_55_pct"), errors="coerce")
-    u65 = pd.to_numeric(r.get("under_65_goalie_pct"), errors="coerce")
-    if pd.isna(u65):
-        u65 = pd.to_numeric(r.get("under_65_pct"), errors="coerce")
     fair = pd.to_numeric(r.get("fair_total_goalie"), errors="coerce")
     if pd.isna(fair):
         fair = pd.to_numeric(r.get("fair_total"), errors="coerce")
 
-    if pd.notna(bk) and pd.notna(o55) and pd.notna(u65) and pd.notna(fair):
-        if bk <= 5.5 and o55 >= 0.555 and (fair - bk) >= 0.30:
-            return "OVER 5.5"
-        elif bk >= 6.5 and u65 >= 0.555 and (bk - fair) >= 0.30:
-            return "UNDER 6.5"
-        elif bk >= 6.5 and o55 >= 0.595:
-            return "ALT OVER 5.5"
+    b_over = pd.to_numeric(r.get("book_over_pct"), errors="coerce")
+    if pd.isna(b_over) and pd.notna(bk) and float(bk) <= 5.5:
+        b_over = pd.to_numeric(r.get("over_55_goalie_pct"), errors="coerce")
+
+    b_under = pd.to_numeric(r.get("book_under_pct"), errors="coerce")
+    if pd.isna(b_under) and pd.notna(bk) and float(bk) >= 6.5:
+        b_under = pd.to_numeric(r.get("under_65_goalie_pct"), errors="coerce")
+
+    if pd.notna(bk) and pd.notna(fair):
+        bk_f = float(bk)
+        fair_f = float(fair)
+        if pd.notna(b_over) and float(b_over) >= 0.555 and (fair_f - bk_f) >= 0.30:
+            return f"OVER {bk_f:.1f}"
+        if pd.notna(b_under) and float(b_under) >= 0.555 and (bk_f - fair_f) >= 0.30:
+            return f"UNDER {bk_f:.1f}"
 
     return "PASS"
+
+
+def grade_pick_outcome(pick, y):
+    p = str(pick).upper()
+    m = re.search(r"(\d+(?:\.\d+)?)", p)
+    if not m:
+        return None
+    thresh = float(m.group(1))
+    if "OVER" in p:
+        if y > thresh:
+            return "W"
+        if y < thresh:
+            return "L"
+        return "P"
+    if "UNDER" in p:
+        if y < thresh:
+            return "W"
+        if y > thresh:
+            return "L"
+        return "P"
+    return None
+
+
+def _pick_probability(r, pick):
+    p = str(pick).upper()
+    prob = pd.to_numeric(r.get("pick_prob"), errors="coerce")
+    if pd.notna(prob) and prob > 0:
+        return float(prob)
+    if "UNDER" in p:
+        for col in ("book_under_pct", "under_65_goalie_pct", "under_65_pct"):
+            v = pd.to_numeric(r.get(col), errors="coerce")
+            if pd.notna(v) and v > 0:
+                return float(v)
+    elif "OVER" in p:
+        for col in ("book_over_pct", "over_55_goalie_pct", "over_55_pct"):
+            v = pd.to_numeric(r.get(col), errors="coerce")
+            if pd.notna(v) and v > 0:
+                return float(v)
+    return 0.55
 
 
 def compute_official_action_stats(df):
@@ -150,37 +206,45 @@ def compute_official_action_stats(df):
     if plays.empty:
         return None
 
-    w, l = 0, 0
-    t1_w, t1_l = 0, 0
+    w, l, p = 0, 0, 0
+    sw, sl, sp = 0, 0, 0
+    t1_w, t1_l, t1_p = 0, 0, 0
+
     for _, r in plays.iterrows():
         pick = str(r["resolved_pick"]).upper()
-        y = float(r["y"])
-        prob = pd.to_numeric(r.get("pick_prob"), errors="coerce")
-        if pd.isna(prob) or prob <= 0:
-            prob = pd.to_numeric(r.get("over_55_goalie_pct"), errors="coerce")
-        if pd.isna(prob) or prob <= 0:
-            prob = pd.to_numeric(r.get("over_55_pct"), errors="coerce")
-        prob = float(prob) if pd.notna(prob) else 0.55
+        res = grade_pick_outcome(pick, float(r["y"]))
+        if res is None:
+            continue
+        prob = _pick_probability(r, pick)
+        is_straight = not pick.startswith("ALT ")
 
-        won = False
-        if "OVER 5.5" in pick:
-            won = (y > 5.5)
-        elif "UNDER 6.5" in pick:
-            won = (y < 6.5)
-
-        if won:
+        if res == "W":
             w += 1
-            if prob >= 0.60: t1_w += 1
-        else:
+            if is_straight:
+                sw += 1
+            if prob >= 0.60:
+                t1_w += 1
+        elif res == "L":
             l += 1
-            if prob >= 0.60: t1_l += 1
+            if is_straight:
+                sl += 1
+            if prob >= 0.60:
+                t1_l += 1
+        else:
+            p += 1
+            if is_straight:
+                sp += 1
+            if prob >= 0.60:
+                t1_p += 1
 
     pct = round(w / (w + l) * 100, 1) if (w + l) > 0 else 0.0
+    s_pct = round(sw / (sw + sl) * 100, 1) if (sw + sl) > 0 else 0.0
     t1_pct = round(t1_w / (t1_w + t1_l) * 100, 1) if (t1_w + t1_l) > 0 else 0.0
 
     return {
-        "w": w, "l": l, "pct": pct, "total": (w + l),
-        "t1_w": t1_w, "t1_l": t1_l, "t1_pct": t1_pct
+        "w": w, "l": l, "p": p, "pct": pct, "total": (w + l + p),
+        "sw": sw, "sl": sl, "sp": sp, "s_pct": s_pct, "s_total": (sw + sl + sp),
+        "t1_w": t1_w, "t1_l": t1_l, "t1_p": t1_p, "t1_pct": t1_pct
     }
 
 
@@ -197,6 +261,11 @@ def score():
 
         log = pd.read_csv(LOG_PATH)
         hist = pd.read_csv(os.path.join(config.DATA_DIR, "historical_games.csv"))
+
+        log["game_id"] = pd.to_numeric(log["game_id"], errors="coerce")
+        hist["gameId"] = pd.to_numeric(hist["gameId"], errors="coerce")
+        log = log.dropna(subset=["game_id"]).copy()
+        hist = hist.dropna(subset=["gameId"]).copy()
         log["game_id"] = log["game_id"].astype(int)
         hist["gameId"] = hist["gameId"].astype(int)
 
@@ -206,7 +275,6 @@ def score():
 
         m = log.merge(hist[hist_cols], left_on="game_id", right_on="gameId", how="inner").sort_values(["game_date", "start_time_utc"])
 
-        # Sportsbook Settlement: Shootout winner gets +1 goal
         if "sportsbook_total_goals" in m.columns:
             m["settlement_total_goals"] = m["sportsbook_total_goals"]
         else:
@@ -226,10 +294,14 @@ def score():
 
         act_stats = compute_official_action_stats(m)
         if act_stats:
+            rec = f"{act_stats['w']}-{act_stats['l']}" + (f"-{act_stats['p']}" if act_stats["p"] else "")
+            s_rec = f"{act_stats['sw']}-{act_stats['sl']}" + (f"-{act_stats['sp']}" if act_stats["sp"] else "")
+            t1_rec = f"{act_stats['t1_w']}-{act_stats['t1_l']}" + (f"-{act_stats['t1_p']}" if act_stats["t1_p"] else "")
             lines += [
                 "## 🏆 Official Actionable Record",
-                f"- **All Official Plays:** **{act_stats['w']}-{act_stats['l']} ({act_stats['pct']}%)** across {act_stats['total']} plays",
-                f"- **🔥🔥 Tier 1 Plays (60%+):** **{act_stats['t1_w']}-{act_stats['t1_l']} ({act_stats['t1_pct']}%)**",
+                f"- **All Verified Plays:** **{rec} ({act_stats['pct']}%)** across {act_stats['total']} plays",
+                f"- **Straight Priced Plays:** **{s_rec} ({act_stats['s_pct']}%)** across {act_stats['s_total']} plays",
+                f"- **🔥🔥 Tier 1 Plays (60%+):** **{t1_rec} ({act_stats['t1_pct']}%)**",
                 ""
             ]
 
