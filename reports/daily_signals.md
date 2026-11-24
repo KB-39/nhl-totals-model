@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Nov 23, 06:19 PM CT | Feeds: 🟢 Live MoneyPuck & ESPN Synced*
+*Nov 23, 07:43 PM CT | Feeds: 🟢 Live MoneyPuck & ESPN Synced*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -32,8 +32,8 @@
 <details>
 <summary>📅 Latest Slate (2026-11-22): <strong>1-1 (50.0%)</strong> — Tap to expand</summary>
 
-- **CAR @ NYR** | Model: 6.14 (Book: 6.5) | Final: **7** | UNDER 6.5 ❌
-- **CHI @ VAN** | Model: 6.54 (Book: 6.5) | Final: **9** | ALT OVER 5.5 ✅
+- **CAR @ NYR** | Model: 6.14 (Book: 6.5) | Final: **7** | nan ❌
+- **CHI @ VAN** | Model: 6.54 (Book: 6.5) | Final: **9** | nan ✅
 
 </details>
 
