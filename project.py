@@ -10,6 +10,7 @@ from goalies import fetch_and_build_goalie_ratings, get_goalie_delta
 from market_lines import american_to_implied_prob, fetch_market_quotes
 
 MAX_GOALS = 15
+RIDGE_ALPHA = 10.0
 GOALIE_TRANSFER_WEIGHT = 0.40
 MIN_STRAIGHT_EDGE = 0.30
 MIN_STRAIGHT_PROB = 0.555
@@ -107,15 +108,18 @@ def generate_projections():
 
         features = [
             "away_proj_fxGF", "home_proj_fxGF", "away_proj_fxGA", "home_proj_fxGA",
-            "away_proj_sp_fxGF", "home_proj_sp_fxGF", "away_proj_sp_fxGA", "home_proj_sp_fxGA"
+            "away_proj_sp_fxGF", "home_proj_sp_fxGF", "away_proj_sp_fxGA", "home_proj_sp_fxGA",
+            "away_proj_hdGF", "home_proj_hdGF", "away_proj_hdGA", "home_proj_hdGA"
         ]
         post_features = [
             "away_post_proj_fxGF", "home_post_proj_fxGF", "away_post_proj_fxGA", "home_post_proj_fxGA",
-            "away_post_proj_sp_fxGF", "home_post_proj_sp_fxGF", "away_post_proj_sp_fxGA", "home_post_proj_sp_fxGA"
+            "away_post_proj_sp_fxGF", "home_post_proj_sp_fxGF", "away_post_proj_sp_fxGA", "home_post_proj_sp_fxGA",
+            "away_post_proj_hdGF", "home_post_proj_hdGF", "away_post_proj_hdGA", "home_post_proj_hdGA"
         ]
         post_ewm_features = [
             "away_post_ewm_fxGF", "home_post_ewm_fxGF", "away_post_ewm_fxGA", "home_post_ewm_fxGA",
-            "away_post_ewm_sp_fxGF", "home_post_ewm_sp_fxGF", "away_post_ewm_sp_fxGA", "home_post_ewm_sp_fxGA"
+            "away_post_ewm_sp_fxGF", "home_post_ewm_sp_fxGF", "away_post_ewm_sp_fxGA", "home_post_ewm_sp_fxGA",
+            "away_post_ewm_hdGF", "home_post_ewm_hdGF", "away_post_ewm_hdGA", "home_post_ewm_hdGA"
         ]
 
         today = config.get_nhl_date()
@@ -130,13 +134,12 @@ def generate_projections():
 
         X = clean_df[features]
         y = clean_df[target_col]
-        model = Ridge(alpha=1.0)
+        model = Ridge(alpha=RIDGE_ALPHA)
         model.fit(X, y)
         base_pmf = build_base_pmf(y)
 
-        # Data-derived auxiliary team score regressions (replaces hardcoded home/away split)
-        away_split_model = Ridge(alpha=1.0).fit(X, clean_df["away_goals"])
-        home_split_model = Ridge(alpha=1.0).fit(X, clean_df["home_goals"])
+        away_split_model = Ridge(alpha=RIDGE_ALPHA).fit(X, clean_df["away_goals"])
+        home_split_model = Ridge(alpha=RIDGE_ALPHA).fit(X, clean_df["home_goals"])
 
         completed_features = df_feat[df_feat["game_date"] < today].sort_values("game_date")
         sched["game_date"] = pd.to_datetime(sched["game_date"]).dt.strftime("%Y-%m-%d")
@@ -158,6 +161,8 @@ def generate_projections():
                         "proj_xGA": last_g.get(src[2], last_g[features[2]]),
                         "proj_sp_fxGF": last_g.get(src[4], last_g[features[4]]),
                         "proj_sp_fxGA": last_g.get(src[6], last_g[features[6]]),
+                        "proj_hdGF": last_g.get(src[8], last_g[features[8]]),
+                        "proj_hdGA": last_g.get(src[10], last_g[features[10]]),
                     }
                 else:
                     team_states[team] = {
@@ -165,6 +170,8 @@ def generate_projections():
                         "proj_xGA": last_g.get(src[3], last_g[features[3]]),
                         "proj_sp_fxGF": last_g.get(src[5], last_g[features[5]]),
                         "proj_sp_fxGA": last_g.get(src[7], last_g[features[7]]),
+                        "proj_hdGF": last_g.get(src[9], last_g[features[9]]),
+                        "proj_hdGA": last_g.get(src[11], last_g[features[11]]),
                     }
             else:
                 team_states[team] = {
@@ -172,6 +179,8 @@ def generate_projections():
                     "proj_xGA": float(clean_df[features[2]].mean()),
                     "proj_sp_fxGF": float(clean_df[features[4]].mean()),
                     "proj_sp_fxGA": float(clean_df[features[6]].mean()),
+                    "proj_hdGF": float(clean_df[features[8]].mean()),
+                    "proj_hdGA": float(clean_df[features[10]].mean()),
                 }
 
         projections = []
@@ -192,7 +201,6 @@ def generate_projections():
             except Exception:
                 scheduled_start = pd.to_datetime(datetime.now(timezone.utc), utc=True)
 
-            # Strict pre-puck-drop lock (zero post-start leakage)
             dfo = dfo_full[dfo_full["retrieved_dt"] < scheduled_start].copy() if not dfo_full.empty else dfo_full
 
             away_state = team_states[away]
@@ -206,7 +214,11 @@ def generate_projections():
                 features[4]: away_state["proj_sp_fxGF"],
                 features[5]: home_state["proj_sp_fxGF"],
                 features[6]: away_state["proj_sp_fxGA"],
-                features[7]: home_state["proj_sp_fxGA"]
+                features[7]: home_state["proj_sp_fxGA"],
+                features[8]: away_state["proj_hdGF"],
+                features[9]: home_state["proj_hdGF"],
+                features[10]: away_state["proj_hdGA"],
+                features[11]: home_state["proj_hdGA"],
             }])
 
             fair_total_xg = round(float(model.predict(X_pred)[0]), 2)
