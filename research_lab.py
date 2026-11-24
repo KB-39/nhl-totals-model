@@ -6,6 +6,14 @@ import requests
 import config
 
 
+def _df_md(df):
+    cols = list(df.columns)
+    lines = ["| " + " | ".join(cols) + " |", "|" + "|".join(["---"] * len(cols)) + "|"]
+    for _, r in df.iterrows():
+        lines.append("| " + " | ".join(str(r[c]) for c in cols) + " |")
+    return "\n".join(lines)
+
+
 def probe_skater_schema():
     lines = ["# Free Skater & Injury Feed Schema Inspection", ""]
     headers = {"User-Agent": "Mozilla/5.0"}
@@ -22,7 +30,7 @@ def probe_skater_schema():
     sub = sk[sk["situation"] == "all"].sort_values("icetime", ascending=False).head(5)
     show_cols = [c for c in ["name", "team", "position", "games_played", "icetime", "onIce_F_xGoals", "onIce_A_xGoals", "offIce_F_xGoals", "offIce_A_xGoals"] if c in sub.columns]
     lines.append("\nTop 5 TOI Skaters (`situation == all`):")
-    lines.append(sub[show_cols].to_markdown(index=False))
+    lines.append(_df_md(sub[show_cols]))
 
     # 2. ESPN NHL Injuries sample
     r2 = requests.get("https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries", headers=headers, timeout=15)
@@ -44,7 +52,20 @@ def probe_skater_schema():
         if len(rows) >= 15:
             break
     if rows:
-        lines.append(pd.DataFrame(rows).to_markdown(index=False))
+        lines.append(_df_md(pd.DataFrame(rows)))
+
+    # 3. Single NHL API boxscore check for 2026 historical roster verification
+    hist = pd.read_csv(os.path.join(config.DATA_DIR, "historical_games.csv"))
+    g26 = hist[hist["season"] == 2026]
+    if not g26.empty:
+        gid = int(g26.iloc[-1]["gameId"])
+        rb = requests.get(f"https://api-web.nhle.com/v1/gamecenter/{gid}/boxscore", headers=headers, timeout=15)
+        if rb.status_code == 200:
+            pb = rb.json().get("playerByGameStats", {})
+            away_fw = pb.get("awayTeam", {}).get("forwards", [])
+            sample_names = [f.get("name", {}).get("default", "") for f in away_fw[:4]]
+            lines.append(f"\n## 3. NHL Boxscore Probe (`{gid}`)")
+            lines.append(f"- **Status:** 200 OK | **Away Forwards Count:** {len(away_fw)} | **Sample:** `{sample_names}`")
 
     os.makedirs(config.REPORTS_DIR, exist_ok=True)
     out_path = os.path.join(config.REPORTS_DIR, "research_lab.md")
