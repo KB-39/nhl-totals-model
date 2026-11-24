@@ -1,18 +1,18 @@
 # Official Action Scorecard
 
-*Updated: 2026-11-24T16:46:25.241694+00:00*
+*Updated: 2026-11-24T20:27:49.344160+00:00*
 
 - **Total Games Graded in Database:** 154
 
-## 🏆 v2.0 Official Record (Since 2026-11-24)
+## 🏆 Official Record (Since 2026-11-24)
 - **Official Plays:** **0-0 (0.0%)** across 0 plays
 - **🔥🔥 Tier 1 Plays (60%+):** **0-0 (0.0%)**
 
 ## 📦 Legacy v1 Archive (Pre-2026-11-24)
 - **Verified Plays:** **4-5 (44.4%)** | Straight Priced: **4-4 (50.0%)**
 
-## 📊 Base xG vs. Goalie-Adjusted Accuracy — All Graded Games w/ Goalies (59 Games)
-| Metric | Base xG (`fair_total`) | Goalie-Adjusted (`fair_total_goalie`) | Goalie Edge |
+## 📊 Model Layer Accuracy — All Graded Games w/ Goalies (59 Games)
+| Metric | Base xG | + Goalies | Goalie Edge |
 |:---|---:|---:|---:|
 | **RMSE** | 2.6291 | 2.6098 | -0.0193 |
 | **MAE** | 1.9292 | 1.9288 | -0.0004 |
