@@ -52,7 +52,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Nov 24, 02:50 AM CT | Feeds: 🟢 Live MoneyPuck & ESPN Synced*
+*Nov 24, 07:39 AM CT | Feeds: 🟢 Live MoneyPuck & ESPN Synced*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -64,24 +64,14 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 ---
 
 ## 🎯 Today's Official Plays
-### 🔥🔥 CBJ @ NJD — 🎯 **ALT OVER 5.5 (`60%`)**
-**6:00pm CT** | Model: **`6.43`** vs Book: **`6.5`** | Proj: `CBJ 2.76 - NJD 3.68` | 🟢 Talbot / 🟢 Hellebuyck
-
-### 🔥🔥 ANA @ SEA — 🎯 **ALT OVER 5.5 (`64%`)**
-**8:40pm CT** | Model: **`6.69`** vs Book: **`6.5`** | Proj: `ANA 3.47 - SEA 3.22` | 🟢 Dostal / 🟢 Daccord
+*No official plays active right now. Check the table below as starting goalies confirm.*
 
 ---
 
 ## 📋 Today's Master Slate Table
 | Time | Matchup | Goalies (Away / Home) | Model | Book | Model Call |
 |:---|:---|:---|:---:|:---:|:---|
-| 6:00pm CT | **CBJ @ NJD** | 🟢 Talbot / 🟢 Hellebuyck | **6.43** | 6.5 | 🔥🔥 🎯 **ALT O5.5 (60%)** |
-| 6:30pm CT | **LAK @ MTL** | 🟢 Kuemper / 🟢 Dobes | **6.25** | 6.5 | *Pass (6.25 vs 6.5)* |
-| 6:30pm CT | **CGY @ OTT** | 🟢 Cooley / 🟢 Ullmark | **5.88** | 5.5 | *Pass (5.88 vs 5.5)* |
-| 6:30pm CT | **TOR @ NYI** | 🟢 Stolarz / 🟢 Sorokin | **6.31** | 6.5 | *Pass (6.31 vs 6.5)* |
-| 6:30pm CT | **UTA @ WPG** | 🟢 Cossa / 🟢 Skinner | **6.34** | 6.5 | *Pass (6.34 vs 6.5)* |
-| 8:40pm CT | **ANA @ SEA** | 🟢 Dostal / 🟢 Daccord | **6.69** | 6.5 | 🔥🔥 🎯 **ALT O5.5 (64%)** |
-| 9:00pm CT | **MIN @ SJS** | 🟢 Gustavsson / 🟢 Askarov | **6.33** | 6.5 | *Pass (6.33 vs 6.5)* |
+| 7:00pm CT | **VGK @ EDM** | ⚪ Hill / ⚪ Levi | **6.00** | 6.5 | *⏳ Pending (Lean U6.5)* |
 
 ---
 
@@ -95,11 +85,24 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 </details>
 
 <details>
-<summary>🔮 Tomorrow's Early Lookahead (2026-11-24 — 1 Games) — Tap to expand</summary>
+<summary>🔮 Tomorrow's Early Lookahead (2026-11-25 — 14 Games) — Tap to expand</summary>
 
 | Time | Matchup | Base xG | Early Lean |
 |:---|:---|:---:|:---|
-| 7:00pm CT | **VGK @ EDM** | 6.00 | ⚡ Under 6.5 (58%) |
+| 6:00pm CT | **WPG @ BOS** | 6.40 | 🔥🔥 **Over 5.5 (60%)** |
+| 6:00pm CT | **NYR @ BUF** | 6.30 | ⚡ Over 5.5 (58%) |
+| 6:00pm CT | **CAR @ TBL** | 6.19 | ⚡ Over 5.5 (56%) |
+| 6:00pm CT | **OTT @ FLA** | 5.93 | ⚡ Under 6.5 (59%) |
+| 6:00pm CT | **STL @ NYI** | 6.43 | 🔥🔥 **Over 5.5 (60%)** |
+| 6:00pm CT | **CGY @ PIT** | 6.46 | 🔥🔥 **Over 5.5 (61%)** |
+| 6:00pm CT | **PHI @ WSH** | 6.38 | ⚡ Over 5.5 (59%) |
+| 6:00pm CT | **NJD @ CBJ** | 6.33 | ⚡ Over 5.5 (59%) |
+| 6:30pm CT | **VAN @ DET** | 6.51 | 🔥🔥 **Over 5.5 (62%)** |
+| 7:00pm CT | **NSH @ DAL** | 6.22 | ⚡ Over 5.5 (57%) |
+| 7:00pm CT | **UTA @ MIN** | 6.27 | ⚡ Over 5.5 (58%) |
+| 8:30pm CT | **MTL @ COL** | 6.47 | 🔥🔥 **Over 5.5 (61%)** |
+| 8:40pm CT | **CHI @ SEA** | 6.52 | 🔥🔥 **Over 5.5 (62%)** |
+| 9:00pm CT | **SJS @ ANA** | 6.75 | 🔥🔥 **Over 5.5 (65%)** |
 
 </details>
 
@@ -2547,7 +2550,7 @@ jobs:
 
 --- START OF FILE reports/daily_signals.md ---
 # 🏒 NHL Totals Command Center
-*Nov 24, 02:50 AM CT | Feeds: 🟢 Live MoneyPuck & ESPN Synced*
+*Nov 24, 07:39 AM CT | Feeds: 🟢 Live MoneyPuck & ESPN Synced*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -2559,24 +2562,14 @@ jobs:
 ---
 
 ## 🎯 Today's Official Plays
-### 🔥🔥 CBJ @ NJD — 🎯 **ALT OVER 5.5 (`60%`)**
-**6:00pm CT** | Model: **`6.43`** vs Book: **`6.5`** | Proj: `CBJ 2.76 - NJD 3.68` | 🟢 Talbot / 🟢 Hellebuyck
-
-### 🔥🔥 ANA @ SEA — 🎯 **ALT OVER 5.5 (`64%`)**
-**8:40pm CT** | Model: **`6.69`** vs Book: **`6.5`** | Proj: `ANA 3.47 - SEA 3.22` | 🟢 Dostal / 🟢 Daccord
+*No official plays active right now. Check the table below as starting goalies confirm.*
 
 ---
 
 ## 📋 Today's Master Slate Table
 | Time | Matchup | Goalies (Away / Home) | Model | Book | Model Call |
 |:---|:---|:---|:---:|:---:|:---|
-| 6:00pm CT | **CBJ @ NJD** | 🟢 Talbot / 🟢 Hellebuyck | **6.43** | 6.5 | 🔥🔥 🎯 **ALT O5.5 (60%)** |
-| 6:30pm CT | **LAK @ MTL** | 🟢 Kuemper / 🟢 Dobes | **6.25** | 6.5 | *Pass (6.25 vs 6.5)* |
-| 6:30pm CT | **CGY @ OTT** | 🟢 Cooley / 🟢 Ullmark | **5.88** | 5.5 | *Pass (5.88 vs 5.5)* |
-| 6:30pm CT | **TOR @ NYI** | 🟢 Stolarz / 🟢 Sorokin | **6.31** | 6.5 | *Pass (6.31 vs 6.5)* |
-| 6:30pm CT | **UTA @ WPG** | 🟢 Cossa / 🟢 Skinner | **6.34** | 6.5 | *Pass (6.34 vs 6.5)* |
-| 8:40pm CT | **ANA @ SEA** | 🟢 Dostal / 🟢 Daccord | **6.69** | 6.5 | 🔥🔥 🎯 **ALT O5.5 (64%)** |
-| 9:00pm CT | **MIN @ SJS** | 🟢 Gustavsson / 🟢 Askarov | **6.33** | 6.5 | *Pass (6.33 vs 6.5)* |
+| 7:00pm CT | **VGK @ EDM** | ⚪ Hill / ⚪ Levi | **6.00** | 6.5 | *⏳ Pending (Lean U6.5)* |
 
 ---
 
@@ -2590,11 +2583,24 @@ jobs:
 </details>
 
 <details>
-<summary>🔮 Tomorrow's Early Lookahead (2026-11-24 — 1 Games) — Tap to expand</summary>
+<summary>🔮 Tomorrow's Early Lookahead (2026-11-25 — 14 Games) — Tap to expand</summary>
 
 | Time | Matchup | Base xG | Early Lean |
 |:---|:---|:---:|:---|
-| 7:00pm CT | **VGK @ EDM** | 6.00 | ⚡ Under 6.5 (58%) |
+| 6:00pm CT | **WPG @ BOS** | 6.40 | 🔥🔥 **Over 5.5 (60%)** |
+| 6:00pm CT | **NYR @ BUF** | 6.30 | ⚡ Over 5.5 (58%) |
+| 6:00pm CT | **CAR @ TBL** | 6.19 | ⚡ Over 5.5 (56%) |
+| 6:00pm CT | **OTT @ FLA** | 5.93 | ⚡ Under 6.5 (59%) |
+| 6:00pm CT | **STL @ NYI** | 6.43 | 🔥🔥 **Over 5.5 (60%)** |
+| 6:00pm CT | **CGY @ PIT** | 6.46 | 🔥🔥 **Over 5.5 (61%)** |
+| 6:00pm CT | **PHI @ WSH** | 6.38 | ⚡ Over 5.5 (59%) |
+| 6:00pm CT | **NJD @ CBJ** | 6.33 | ⚡ Over 5.5 (59%) |
+| 6:30pm CT | **VAN @ DET** | 6.51 | 🔥🔥 **Over 5.5 (62%)** |
+| 7:00pm CT | **NSH @ DAL** | 6.22 | ⚡ Over 5.5 (57%) |
+| 7:00pm CT | **UTA @ MIN** | 6.27 | ⚡ Over 5.5 (58%) |
+| 8:30pm CT | **MTL @ COL** | 6.47 | 🔥🔥 **Over 5.5 (61%)** |
+| 8:40pm CT | **CHI @ SEA** | 6.52 | 🔥🔥 **Over 5.5 (62%)** |
+| 9:00pm CT | **SJS @ ANA** | 6.75 | 🔥🔥 **Over 5.5 (65%)** |
 
 </details>
 
@@ -2650,7 +2656,7 @@ jobs:
 - This gap is the model's real signal. A positive gap whose CI excludes 0 means it ranks games correctly.
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-11-24T08:50:14.431583+00:00
+### Run Time: 2026-11-24T13:39:04.187073+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (2 new rows)
 
@@ -2691,11 +2697,11 @@ jobs:
 --- START OF FILE reports/projections.md ---
 # Pure Projection Engine
 - **Status:** GREEN
-- **Games Projected:** 52
+- **Games Projected:** 45
 - **Error:**
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 4593 lines]
+# [TRUNCATED to first 4 of 4595 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -2726,8 +2732,8 @@ gameId,season,game_date,away_team,home_team,away_goals,home_goals,actual_total_g
 # [TRUNCATED to first 4 of 76 lines]
 name_clean,icetime_mins,raw_gsax
 igor shesterkin,267.68333333333334,4.949999999999999
-daniil tarasov,545.4333333333333,9.11
-colten ellis,407.1166666666667,-0.4499999999999993
+karel vejmelka,915.9666666666667,-7.049999999999997
+jake oettinger,1071.1,12.270000000000003
 
 --- START OF FILE data/market_lines.csv ---
 # [TRUNCATED to first 4 of 40 lines]
@@ -2744,18 +2750,18 @@ gameId,season,game_date,away_team,home_team,away_goals,home_goals,actual_total_g
 2008020003,2008,2008-10-05,TBL,NYR,1.0,2.0,3.0,3.0,0.803,1.102,1.102,0.803,0.1129999999999999,0.6020000000000001,0.6020000000000001,0.1129999999999999,1.559,1.764,1.1727045043427915,1.425735954861016,0.891,0.5930000000000002,0.4934631010300155,0.5975987559006813,1.764,1.559,1.425735954861016,1.1727045043427915,0.5930000000000002,0.891,0.5975987559006813,0.4934631010300155
 
 --- START OF FILE data/predictions_log.csv ---
-# [TRUNCATED to first 4 of 155 lines]
+# [TRUNCATED to first 4 of 156 lines]
 game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,over_55_pct,under_55_pct,over_65_pct,under_65_pct,fair_total_goalie,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,goalies_verified,book_line,book_over_pct,book_under_pct,official_pick,call_display,pick_prob
 2026020228,2026-11-01,MIN,WSH,2026-11-01T20:30:00Z,2026-11-01T19:53:47.126570+00:00,6.24,0.5832,0.4168,0.4489,0.5511,,,,,,,,,,,,
 2026020229,2026-11-01,UTA,PHI,2026-11-01T21:00:00Z,2026-11-01T19:53:47.126570+00:00,6.11,0.5613,0.4387,0.4265,0.5735,,,,,,,,,,,,
 2026020230,2026-11-01,EDM,NYR,2026-11-01T23:00:00Z,2026-11-01T19:53:47.126570+00:00,6.01,0.5441,0.4559,0.4091,0.5909,,,,,,,,,,,,
 
 --- START OF FILE data/projections.csv ---
-# [TRUNCATED to first 4 of 53 lines]
+# [TRUNCATED to first 4 of 46 lines]
 date,game_id,away,home,away_goalie,home_goalie,goalies_verified,away_gsax,home_gsax,net_goalie_delta,fair_total,fair_total_goalie,book_line,market_edge,book_over_pct,book_under_pct,over_55_pct,under_55_pct,over_65_pct,under_65_pct,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,official_pick,call_display,pick_prob,expected_score,projection_timestamp
-2026-11-23,2026020378,CBJ,NJD,Cam Talbot (CONFIRMED),Connor Hellebuyck (CONFIRMED),True,-0.055,0.018,-0.01,6.42,6.43,6.5,-0.07,0.4948,0.5052,0.6013,0.3987,0.493,0.507,0.6029,0.3971,0.4948,0.5052,ALT OVER 5.5,🎯 Alt O5.5 (60%),0.6029,CBJ 2.76 - NJD 3.68,2026-11-24T08:50:16.571073+00:00
-2026-11-23,2026020379,LAK,MTL,Darcy Kuemper (CONFIRMED),Jakub Dobes (CONFIRMED),True,-0.144,0.087,-0.02,6.23,6.25,6.5,-0.25,0.4635,0.5365,0.5695,0.4305,0.46,0.54,0.5729,0.4271,0.4635,0.5365,PASS,➖ Pass (6.25 vs 6.5),0.0,LAK 2.82 - MTL 3.43,2026-11-24T08:50:16.571073+00:00
-2026-11-23,2026020380,CGY,OTT,Devin Cooley (CONFIRMED),Linus Ullmark (CONFIRMED),True,0.367,0.193,0.22,6.1,5.88,5.5,0.38,0.5082,0.4918,0.5471,0.4529,0.4372,0.5628,0.5082,0.4918,0.3983,0.6017,PASS,➖ Pass (5.88 vs 5.5),0.0,CGY 2.57 - OTT 3.31,2026-11-24T08:50:16.571073+00:00
+2026-11-24,2026020385,VGK,EDM,Adin Hill (UNKNOWN),Devon Levi (UNKNOWN),False,0.0,0.0,0.0,6.0,6.0,6.5,-0.5,0.4195,0.5805,0.5295,0.4705,0.4195,0.5805,0.5295,0.4705,0.4195,0.5805,PASS,⏳ Pending (Lean U6.5),0.5805,VGK 3.12 - EDM 2.88,2026-11-24T13:39:06.926284+00:00
+2026-11-25,2026020386,WPG,BOS,UNKNOWN,UNKNOWN,False,0.0,0.0,0.0,6.4,6.4,,,,,0.598,0.402,0.4896,0.5104,0.598,0.402,0.4896,0.5104,PASS,⏳ Pending Goalies,0.0,WPG 3.05 - BOS 3.35,2026-11-24T13:39:06.926284+00:00
+2026-11-25,2026020387,NYR,BUF,UNKNOWN,UNKNOWN,False,0.0,0.0,0.0,6.3,6.3,,,,,0.5813,0.4187,0.4722,0.5278,0.5813,0.4187,0.4722,0.5278,PASS,⏳ Pending Goalies,0.0,NYR 3.11 - BUF 3.19,2026-11-24T13:39:06.926284+00:00
 
 --- START OF FILE data/schedule.csv ---
 # [TRUNCATED to first 4 of 422 lines]
