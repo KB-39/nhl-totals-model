@@ -1,14 +1,14 @@
 # 🏒 NHL Totals Command Center
-*Nov 24, 8:43 AM CT | 🟢 Live MoneyPuck Synced (79 goalies, EB K=9189m) | 🟢 ESPN Market Lines (1 pregame lines, 1 w/ vig)*
+*Nov 24, 9:24 AM CT | 🟢 Live MoneyPuck Synced (79 goalies, EB K=9189m) | 🟢 ESPN Market Lines (1 pregame lines, 1 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
-## 🏆 Official Actionable Record (9 Verified Plays)
-| Verified Record | Win % | 🔥🔥 Tier 1 (60%+) | Tier 1 Win % |
+## 🏆 v2.0 Official Record (Since 2026-11-24 — 0 Plays)
+| Official Record | Win % | 🔥🔥 Tier 1 (60%+) | Tier 1 Win % |
 |:---:|:---:|:---:|:---:|
-| **4-5** | **44.4%** | **1-1** | **50.0%** |
+| **0-0** | **—** | **0-0** | **—** |
 
-*Straight Priced Plays (excl. legacy Alt): **4-4 (50.0%)***
+*Legacy v1 Archive (Pre-2026-11-24): **4-5 (44.4%)** | Straight Priced: **4-4 (50.0%)***
 
 ---
 
@@ -25,6 +25,19 @@
 ---
 
 ## 📂 Archive & Deep Dives (Tap to Expand)
+<details>
+<summary>📊 Model Accuracy: Base xG vs. Goalie-Adjusted (59 Games) — Tap to expand</summary>
+
+**All Graded Pregame Logs w/ Goalies (59 Games)**
+| Metric | Base xG | Goalie-Adj | Goalie Edge |
+|:---|---:|---:|---:|
+| RMSE | 2.6291 | 2.6098 | -0.0193 |
+| MAE | 1.9292 | 1.9288 | -0.0004 |
+| Brier (O5.5) | 0.22850 | 0.23040 | +0.00190 |
+| Brier (U6.5) | 0.25848 | 0.25855 | +0.00007 |
+
+</details>
+
 <details>
 <summary>📅 Latest Slate (2026-11-23): <strong>0-1 (0.0%)</strong> — Tap to expand</summary>
 
