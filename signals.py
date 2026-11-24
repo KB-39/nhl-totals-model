@@ -54,6 +54,13 @@ def _tier_badge(prob):
     return "✅"
 
 
+def _call_prefix(prob, is_over):
+    badge = _tier_badge(prob)
+    if is_over:
+        return "🔥🔥" if prob >= 0.60 else f"{badge} 🔥"
+    return f"{badge} 🧊"
+
+
 def _compact_goalie(goalie_str):
     s = str(goalie_str)
     if "(" in s:
@@ -110,13 +117,13 @@ def _format_master_call(r):
         odds_val = r.get("over_odds")
         ev_pct, _, _ = _calc_ev_and_fair_odds(prob, odds_val)
         ev_str = f"<br>*EV {ev_pct:+.1f}%*" if ev_pct is not None else ""
-        return f"{_tier_badge(prob)} 🔥 **{pick} ({round(prob * 100)}%)**{_format_odds_tag(odds_val)}{ev_str}"
+        return f"{_call_prefix(prob, True)} **{pick} ({round(prob * 100)}%)**{_format_odds_tag(odds_val)}{ev_str}"
 
     if pick.startswith("UNDER "):
         odds_val = r.get("under_odds")
         ev_pct, _, _ = _calc_ev_and_fair_odds(prob, odds_val)
         ev_str = f"<br>*EV {ev_pct:+.1f}%*" if ev_pct is not None else ""
-        return f"{_tier_badge(prob)} 🧊 **{pick} ({round(prob * 100)}%)**{_format_odds_tag(odds_val)}{ev_str}"
+        return f"{_call_prefix(prob, False)} **{pick} ({round(prob * 100)}%)**{_format_odds_tag(odds_val)}{ev_str}"
 
     bk = pd.to_numeric(r.get("book_line"), errors="coerce")
     bo = pd.to_numeric(r.get("book_over_pct"), errors="coerce")
@@ -202,12 +209,6 @@ def _build_hud_table():
         prob_txt = f" · Prob CLV: **{clv['avg_prob_clv_pct']:+.2f}%**" if clv["avg_prob_clv_pct"] is not None else ""
         lines.append(f"\n*CLV ({clv['n']} plays): Line CLV **{clv['avg_line_clv']:+.3f}**{prob_txt}*")
 
-    leg = compute_official_action_stats(m, max_date=V2_START_DATE)
-    if leg and leg["total"] > 0:
-        l_rec = _fmt_record(leg["w"], leg["l"], leg["p"])
-        ls_rec = _fmt_record(leg["sw"], leg["sl"], leg["sp"])
-        lines.append(f"\n*Legacy v1 (Pre-{V2_START_DATE}): **{l_rec} ({leg['pct']}%)** · Straight: **{ls_rec} ({leg['s_pct']}%)***")
-
     lines.append("")
     return lines
 
@@ -245,13 +246,8 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
 
     day_lbl = _format_day_label(tomorrow_str)
     short_md = _format_short_md(tomorrow_str)
-    lines = [
-        "<details>",
-        f"<summary>🔮 Tomorrow's Market Lookahead ({day_lbl} — {len(df_tom)} Games) — Tap to expand</summary>",
-        "",
-        "| Matchup | Fair / Book | Market Lean (Unverified Goalies) |",
-        "|:---|:---:|:---|",
-    ]
+    table_rows = []
+    lean_count = 0
 
     for _, r in df_tom.sort_values("start_time_utc").iterrows():
         fair = _get_fair_total(r)
@@ -275,13 +271,15 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
             req_u = max(MIN_STRAIGHT_PROB, be_u + MIN_EV_PROB_BUFFER) if be_u is not None else MIN_STRAIGHT_PROB
 
             if bo_f >= req_o and (fair - bk_f) >= MIN_STRAIGHT_EDGE:
+                lean_count += 1
                 ev_pct, _, _ = _calc_ev_and_fair_odds(bo_f, o_odds)
                 ev_s = f" *(EV {ev_pct:+.1f}%)*" if ev_pct is not None else ""
-                lean = f"{_tier_badge(bo_f)} 🔥 **O{bk_f:.1f} ({round(bo_f * 100)}%)**{_format_odds_tag(o_odds)}{ev_s}"
+                lean = f"{_call_prefix(bo_f, True)} **O{bk_f:.1f} ({round(bo_f * 100)}%)**{_format_odds_tag(o_odds)}{ev_s}"
             elif bu_f >= req_u and (bk_f - fair) >= MIN_STRAIGHT_EDGE:
+                lean_count += 1
                 ev_pct, _, _ = _calc_ev_and_fair_odds(bu_f, u_odds)
                 ev_s = f" *(EV {ev_pct:+.1f}%)*" if ev_pct is not None else ""
-                lean = f"{_tier_badge(bu_f)} 🧊 **U{bk_f:.1f} ({round(bu_f * 100)}%)**{_format_odds_tag(u_odds)}{ev_s}"
+                lean = f"{_call_prefix(bu_f, False)} **U{bk_f:.1f} ({round(bu_f * 100)}%)**{_format_odds_tag(u_odds)}{ev_s}"
             else:
                 side, sp, s_o = ("O", bo_f, o_odds) if bo_f >= bu_f else ("U", bu_f, u_odds)
                 ev_pct, _, _ = _calc_ev_and_fair_odds(sp, s_o)
@@ -292,15 +290,23 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
             u65 = float(pd.to_numeric(r.get("under_65_final_pct"), errors="coerce") or r["under_65_pct"])
             fb_str = f"**{fair:.2f}** vs -{inj_note}"
             if o55 >= 0.555:
-                lean = f"⚡ O5.5 ({round(o55 * 100)}%)"
+                lean_count += 1
+                lean = f"{_call_prefix(o55, True)} O5.5 ({round(o55 * 100)}%)"
             elif u65 >= 0.555:
-                lean = f"⚡ U6.5 ({round(u65 * 100)}%)"
+                lean_count += 1
+                lean = f"{_call_prefix(u65, False)} U6.5 ({round(u65 * 100)}%)"
             else:
                 lean = "➖ Pass"
 
-        lines.append(f"| **{r['away']} @ {r['home']}**<br>{short_md} · {tm} | {fb_str} | {lean} |")
+        table_rows.append(f"| **{r['away']} @ {r['home']}**<br>{short_md} · {tm} | {fb_str} | {lean} |")
 
-    lines += ["", "</details>", ""]
+    lines = [
+        "<details>",
+        f"<summary>🔮 Tomorrow's Market Lookahead ({day_lbl} — {len(df_tom)} Games · {lean_count} Leans) — Tap to expand</summary>",
+        "",
+        "| Matchup | Fair / Book | Market Lean (Unverified Goalies) |",
+        "|:---|:---:|:---|",
+    ] + table_rows + ["", "</details>", ""]
     return lines
 
 
@@ -321,8 +327,10 @@ def _build_latest_slate_drawer():
         m = pd.read_csv(graded_path)
         if m.empty:
             return []
-        latest_date = str(m["game_date"].max())
-        recap = m[m["game_date"].astype(str) == latest_date].copy()
+        m_v4 = m[m["game_date"].astype(str) >= V2_START_DATE]
+        pool = m_v4 if not m_v4.empty else m
+        latest_date = str(pool["game_date"].max())
+        recap = pool[pool["game_date"].astype(str) == latest_date].copy()
         if recap.empty:
             return []
 
@@ -390,7 +398,7 @@ def _build_accuracy_drawer():
 
         lines = [
             "<details>",
-            f"<summary>📊 Model Layer Accuracy: Base xG vs. Goalies vs. Skaters ({active['n']} Games) — Tap to expand</summary>",
+            f"<summary>📊 Model Layer Accuracy ({active['n']} Games) — Tap to expand</summary>",
             "",
         ]
         blocks = []
@@ -485,7 +493,6 @@ def generate_signals_report():
                 for _, best in official_plays.sort_values("start_time_utc").iterrows():
                     pick = str(best.get("official_pick", "")).upper()
                     prob = float(pd.to_numeric(best.get("pick_prob"), errors="coerce") or 0.0)
-                    badge = _tier_badge(prob)
                     tm = _format_ct_time(best.get("start_time_utc", ""))
                     fair = _get_fair_total(best)
                     bk = best["book_line"]
@@ -496,10 +503,10 @@ def generate_signals_report():
                     inj_str = f" | 🏥 `{sk_n}`" if sk_n and sk_n.lower() != "nan" else ""
                     b2b = " 🔋" if (str(best["away"]) in b2b_teams or str(best["home"]) in b2b_teams) else ""
 
-                    odds_val = best.get("over_odds") if pick.startswith("OVER ") else best.get("under_odds")
+                    is_over = pick.startswith("OVER ")
+                    odds_val = best.get("over_odds") if is_over else best.get("under_odds")
                     ev_pct, be_pct, fair_odds = _calc_ev_and_fair_odds(prob, odds_val)
-                    icon = "🔥" if pick.startswith("OVER ") else "🧊"
-                    label = f"{icon} **{pick} (`{round(prob * 100)}%`)**{_format_odds_tag(odds_val)}"
+                    label = f"**{pick} (`{round(prob * 100)}%`)**{_format_odds_tag(odds_val)}"
 
                     ev_bits = []
                     if ev_pct is not None:
@@ -511,7 +518,7 @@ def generate_signals_report():
                     ev_line = (" | " + " · ".join(ev_bits)) if ev_bits else ""
 
                     report.append(
-                        f"### {badge} {best['away']} @ {best['home']}{b2b} — {label}\n"
+                        f"### {_call_prefix(prob, is_over)} {best['away']} @ {best['home']}{b2b} — {label}\n"
                         f"**{tm}** | Model: **`{fair:.2f}`** vs Book: **`{bk}`**{ev_line}\n"
                         f"{g_a} / {g_h}{sc}{inj_str}\n"
                     )
