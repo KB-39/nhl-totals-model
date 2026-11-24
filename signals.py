@@ -1,22 +1,18 @@
 # signals.py
-import pandas as pd
-import numpy as np
 import os
+from datetime import datetime, timedelta
+import numpy as np
+import pandas as pd
 import config
-from datetime import datetime, timezone, timedelta
-from forward_log import compute_official_action_stats, _resolve_row_pick
-
-try:
-    from zoneinfo import ZoneInfo
-    CT_TZ = ZoneInfo("America/Chicago")
-except Exception:
-    CT_TZ = timezone(timedelta(hours=-6))
+from forward_log import compute_official_action_stats, grade_pick_outcome, _pick_probability, _resolve_row_pick
 
 
 def _format_ct_time(utc_str):
     try:
         dt = pd.to_datetime(utc_str, utc=True)
-        return dt.astimezone(CT_TZ).strftime("%I:%M%p").lstrip("0").lower() + " CT"
+        ct = dt.astimezone(config.CT_TZ)
+        hour = ct.strftime("%I").lstrip("0") or "12"
+        return f"{hour}:{ct.strftime('%M%p').lower()} CT"
     except Exception:
         return "TBD"
 
@@ -24,7 +20,7 @@ def _format_ct_time(utc_str):
 def _tier_badge(prob):
     if prob >= 0.60:
         return "🔥🔥"
-    elif prob >= 0.575:
+    if prob >= 0.575:
         return "⚡"
     return "✅"
 
@@ -41,22 +37,30 @@ def _compact_goalie(goalie_str):
     return f"{dot} {last_name}"
 
 
-def _format_table_call(r):
-    pick = str(r.get("official_pick", "PASS")).upper()
-    prob = float(r.get("pick_prob", 0) or 0)
-    disp = str(r.get("call_display", "Pass"))
+def _format_odds_tag(odds_val):
+    v = pd.to_numeric(odds_val, errors="coerce")
+    if pd.isna(v):
+        return ""
+    iv = int(round(float(v)))
+    return f" `{iv:+d}`"
 
-    if pick == "OVER 5.5":
-        return f"{_tier_badge(prob)} 🔥 **OVER 5.5 ({round(prob*100)}%)**"
-    elif pick == "UNDER 6.5":
-        return f"{_tier_badge(prob)} 🧊 **UNDER 6.5 ({round(prob*100)}%)**"
-    elif pick == "ALT OVER 5.5":
-        return f"{_tier_badge(prob)} 🎯 **ALT O5.5 ({round(prob*100)}%)**"
-    elif "Pending" in disp:
+
+def _format_table_call(r):
+    pick = str(r.get("official_pick", "PASS")).strip().upper()
+    prob = float(pd.to_numeric(r.get("pick_prob"), errors="coerce") or 0.0)
+    disp = str(r.get("call_display", "Pass"))
+    if disp.lower() in ("", "nan", "none"):
+        disp = "Pass"
+
+    if pick.startswith("OVER "):
+        odds_tag = _format_odds_tag(r.get("over_odds"))
+        return f"{_tier_badge(prob)} 🔥 **{pick} ({round(prob * 100)}%)**{odds_tag}"
+    if pick.startswith("UNDER "):
+        odds_tag = _format_odds_tag(r.get("under_odds"))
+        return f"{_tier_badge(prob)} 🧊 **{pick} ({round(prob * 100)}%)**{odds_tag}"
+    if "Pending" in disp:
         return f"*{disp}*"
-    else:
-        clean_disp = disp.replace("➖ ", "")
-        return f"*{clean_disp}*"
+    return f"*{disp.replace('➖ ', '')}*"
 
 
 def _get_b2b_teams(target_date_str):
@@ -75,6 +79,25 @@ def _get_b2b_teams(target_date_str):
     return b2b
 
 
+def _read_feed_status():
+    parts = []
+    for fname in ("goalie_source.txt", "market_source.txt"):
+        fpath = os.path.join(config.DATA_DIR, fname)
+        if os.path.exists(fpath):
+            try:
+                with open(fpath, "r", encoding="utf-8") as f:
+                    txt = f.read().strip()
+                if txt:
+                    parts.append(txt)
+            except Exception:
+                pass
+    return " | ".join(parts) if parts else "🟡 Feed Status Unknown"
+
+
+def _fmt_record(w, l, p):
+    return f"{w}-{l}" + (f"-{p}" if p > 0 else "")
+
+
 def _build_hud_table():
     graded_path = os.path.join(config.DATA_DIR, "graded_predictions.csv")
     if not os.path.exists(graded_path):
@@ -88,15 +111,30 @@ def _build_hud_table():
         if not stats or stats["total"] == 0:
             return []
 
-        return [
-            f"## 🏆 Official Actionable Record ({stats['total']} Plays)",
-            "| Official Plays Record | Win % | 🔥🔥 Tier 1 Record | Tier 1 Win % |",
+        rec = _fmt_record(stats["w"], stats["l"], stats["p"])
+        t1_rec = _fmt_record(stats["t1_w"], stats["t1_l"], stats["t1_p"])
+        lines = [
+            f"## 🏆 Official Actionable Record ({stats['total']} Verified Plays)",
+            "| Verified Record | Win % | 🔥🔥 Tier 1 (60%+) | Tier 1 Win % |",
             "|:---:|:---:|:---:|:---:|",
-            f"| **{stats['w']}-{stats['l']}** | **{stats['pct']}%** | **{stats['t1_w']}-{stats['t1_l']}** | **{stats['t1_pct']}%** |",
-            ""
+            f"| **{rec}** | **{stats['pct']}%** | **{t1_rec}** | **{stats['t1_pct']}%** |",
         ]
+        if stats["s_total"] != stats["total"] and stats["s_total"] > 0:
+            s_rec = _fmt_record(stats["sw"], stats["sl"], stats["sp"])
+            lines.append(f"\n*Straight Priced Plays (excl. legacy Alt): **{s_rec} ({stats['s_pct']}%)***")
+        lines.append("")
+        return lines
     except Exception:
         return []
+
+
+def _format_recap_call(r, pick):
+    disp = str(r.get("call_display", "")).strip()
+    if disp and disp.lower() not in ("nan", "none", "pass", ""):
+        return disp
+    prob = _pick_probability(r, pick)
+    icon = "🔥" if "OVER" in pick else ("🧊" if "UNDER" in pick else "🎯")
+    return f"{icon} {pick} ({round(prob * 100)}%)"
 
 
 def _build_latest_slate_drawer():
@@ -123,37 +161,38 @@ def _build_latest_slate_drawer():
                 "", "*All games on this slate were disciplined market passes.*", "", "</details>", ""
             ]
 
-        rw, rl = 0, 0
+        rw, rl, rp = 0, 0, 0
         recap_bullets = []
         for _, r in action_recap.iterrows():
             act = float(r[y_col])
             pick = str(r["resolved_pick"]).upper()
             fair_v = float(r["fair_total"])
-            g_fair = float(r.get("fair_total_goalie", fair_v))
+            g_fair_raw = pd.to_numeric(r.get("fair_total_goalie"), errors="coerce")
+            g_fair = float(g_fair_raw) if pd.notna(g_fair_raw) else fair_v
 
-            hit = False
-            if "OVER 5.5" in pick:
-                hit = (act > 5.5)
-            elif "UNDER 6.5" in pick:
-                hit = (act < 6.5)
-
-            if hit:
+            res = grade_pick_outcome(pick, act)
+            if res == "W":
                 rw += 1
-            else:
+                badge = "✅"
+            elif res == "L":
                 rl += 1
+                badge = "❌"
+            else:
+                rp += 1
+                badge = "🅿️"
 
-            sig_disp = r.get("call_display", pick)
-            if not sig_disp or sig_disp == "PASS":
-                sig_disp = pick
-            bk_val = r.get("book_line", "-")
+            sig_disp = _format_recap_call(r, pick)
+            bk_raw = pd.to_numeric(r.get("book_line"), errors="coerce")
+            bk_val = f"{float(bk_raw):.1f}" if pd.notna(bk_raw) else "-"
             recap_bullets.append(
-                f"- **{r['away_team']} @ {r['home_team']}** | Model: {g_fair:.2f} (Book: {bk_val}) | Final: **{int(act)}** | {sig_disp} {'✅' if hit else '❌'}"
+                f"- **{r['away_team']} @ {r['home_team']}** | Model: {g_fair:.2f} (Book: {bk_val}) | Final: **{int(act)}** | {sig_disp} {badge}"
             )
 
         rpct = round(rw / (rw + rl) * 100, 1) if (rw + rl) > 0 else 0.0
+        rec_str = _fmt_record(rw, rl, rp)
         return [
             "<details>",
-            f"<summary>📅 Latest Slate ({latest_date}): <strong>{rw}-{rl} ({rpct}%)</strong> — Tap to expand</summary>",
+            f"<summary>📅 Latest Slate ({latest_date}): <strong>{rec_str} ({rpct}%)</strong> — Tap to expand</summary>",
             "",
         ] + recap_bullets + ["", "</details>", ""]
     except Exception:
@@ -180,13 +219,13 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
         tm = _format_ct_time(r.get("start_time_utc", ""))
 
         if o55 >= 0.595:
-            lean = f"🔥🔥 **Over 5.5 ({round(o55*100)}%)**"
+            lean = f"🔥🔥 **Over 5.5 ({round(o55 * 100)}%)**"
         elif o55 >= 0.555:
-            lean = f"⚡ Over 5.5 ({round(o55*100)}%)"
+            lean = f"⚡ Over 5.5 ({round(o55 * 100)}%)"
         elif u65 >= 0.595:
-            lean = f"🔥🔥 **Under 6.5 ({round(u65*100)}%)**"
+            lean = f"🔥🔥 **Under 6.5 ({round(u65 * 100)}%)**"
         elif u65 >= 0.555:
-            lean = f"⚡ Under 6.5 ({round(u65*100)}%)"
+            lean = f"⚡ Under 6.5 ({round(u65 * 100)}%)"
         else:
             lean = "➖ Pass (Toss-Up)"
 
@@ -211,17 +250,17 @@ def generate_signals_report():
             sched = pd.read_csv(sched_path, dtype={"game_id": str})
             df_all = df_all.merge(sched[["game_id", "start_time_utc"]].drop_duplicates("game_id"), on="game_id", how="left")
 
-        us_now = datetime.now(timezone.utc) - timedelta(hours=12)
-        today = us_now.strftime("%Y-%m-%d")
-        tomorrow = (us_now + timedelta(days=1)).strftime("%Y-%m-%d")
-        now_ct = datetime.now(timezone.utc).astimezone(CT_TZ).strftime("%b %d, %I:%M %p").lstrip("0") + " CT"
+        today = config.get_nhl_date()
+        tomorrow = (datetime.strptime(today, "%Y-%m-%d") + timedelta(days=1)).strftime("%Y-%m-%d")
+        now_ct = config.format_ct_timestamp()
+        feed_status = _read_feed_status()
 
         b2b_teams = _get_b2b_teams(today)
         df = df_all[df_all["date"] == today].copy()
 
         report = [
-            f"# 🏒 NHL Totals Command Center",
-            f"*{now_ct} | Feeds: 🟢 Live MoneyPuck & ESPN Synced*",
+            "# 🏒 NHL Totals Command Center",
+            f"*{now_ct} | {feed_status}*",
             "",
         ]
 
@@ -243,14 +282,14 @@ def generate_signals_report():
                 f"*No NHL games scheduled for today ({today}).*\n",
             ]
         else:
-            # TODAY'S OFFICIAL PLAYS (HIGH-CONTRAST HEADINGS, NO DIM BLOCKQUOTES)
-            official_plays = df[df["official_pick"].isin(["OVER 5.5", "UNDER 6.5", "ALT OVER 5.5"])].copy()
+            official_mask = df["official_pick"].astype(str).str.upper().str.startswith(("OVER ", "UNDER "))
+            official_plays = df[official_mask].copy()
 
             report.append("## 🎯 Today's Official Plays")
             if not official_plays.empty:
                 for _, best in official_plays.iterrows():
                     pick = str(best.get("official_pick", "")).upper()
-                    prob = float(best.get("pick_prob", 0) or 0)
+                    prob = float(pd.to_numeric(best.get("pick_prob"), errors="coerce") or 0.0)
                     badge = _tier_badge(prob)
                     tm = _format_ct_time(best.get("start_time_utc", ""))
                     fair = float(best["fair_total_goalie"])
@@ -260,12 +299,12 @@ def generate_signals_report():
                     sc = f" | Proj: `{best['expected_score']}`" if pd.notna(best.get("expected_score")) else ""
                     b2b = " 🔋" if (str(best["away"]) in b2b_teams or str(best["home"]) in b2b_teams) else ""
 
-                    if pick == "ALT OVER 5.5":
-                        label = f"🎯 **ALT OVER 5.5 (`{round(prob*100)}%`)**"
-                    elif pick == "OVER 5.5":
-                        label = f"🔥 **OVER 5.5 (`{round(prob*100)}%`)**"
+                    if pick.startswith("OVER "):
+                        odds_tag = _format_odds_tag(best.get("over_odds"))
+                        label = f"🔥 **{pick} (`{round(prob * 100)}%`)**{odds_tag}"
                     else:
-                        label = f"🧊 **UNDER 6.5 (`{round(prob*100)}%`)**"
+                        odds_tag = _format_odds_tag(best.get("under_odds"))
+                        label = f"🧊 **{pick} (`{round(prob * 100)}%`)**{odds_tag}"
 
                     report.append(
                         f"### {badge} {best['away']} @ {best['home']}{b2b} — {label}\n"
@@ -275,7 +314,6 @@ def generate_signals_report():
                 report.append("*No official plays active right now. Check the table below as starting goalies confirm.*\n")
             report.append("---\n")
 
-            # MASTER SLATE TABLE
             report.append("## 📋 Today's Master Slate Table")
             report.append("| Time | Matchup | Goalies (Away / Home) | Model | Book | Model Call |")
             report.append("|:---|:---|:---|:---:|:---:|:---|")
@@ -288,20 +326,19 @@ def generate_signals_report():
                 match_str = f"**{r['away']} @ {r['home']}**{b2b}"
 
                 fair_str = f"**{float(r['fair_total_goalie']):.2f}**"
-                bk_val = r["book_line"]
-                bk_str = f"{float(bk_val):.1f}" if pd.notna(bk_val) and bk_val != "" else "-"
+                bk_val = pd.to_numeric(r.get("book_line"), errors="coerce")
+                bk_str = f"{float(bk_val):.1f}" if pd.notna(bk_val) else "-"
 
                 call_str = _format_table_call(r)
                 report.append(f"| {tm} | {match_str} | {g_str} | {fair_str} | {bk_str} | {call_str} |")
 
             report.append("\n---\n")
 
-        # DRAWERS
         report.append("## 📂 Archive & Deep Dives (Tap to Expand)")
         report.extend(_build_latest_slate_drawer())
         report.extend(_build_tomorrow_lookahead(df_all, tomorrow))
 
-        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 🎯 Alt Line | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔋 Back-to-Back*\n")
+        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔋 Back-to-Back*\n")
 
         full_output = "\n".join(report)
 
