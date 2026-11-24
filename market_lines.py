@@ -7,6 +7,7 @@ from teams import normalize_team
 
 CACHE_PATH = os.path.join(config.DATA_DIR, "market_lines.csv")
 STATUS_PATH = os.path.join(config.DATA_DIR, "market_source.txt")
+CACHE_COLS = ["retrieved_at_utc", "game_date", "away_team", "home_team", "book_line", "over_odds", "under_odds"]
 
 ESPN_ABBREV_MAP = {
     "LA": "LAK",
@@ -33,7 +34,48 @@ def _norm_espn_team(display_name, abbrev):
     return ESPN_ABBREV_MAP.get(ab, ab)
 
 
-def _load_cached_lines():
+def _parse_american_odds(val):
+    if val is None or (isinstance(val, float) and pd.isna(val)):
+        return None
+    s = str(val).strip().upper()
+    if s in ("", "NAN", "NONE", "NULL"):
+        return None
+    if s in ("EVEN", "EV", "PK"):
+        return 100.0
+    try:
+        num = float(s.replace("+", ""))
+        if abs(num) < 100.0:
+            return None
+        return num
+    except Exception:
+        return None
+
+
+def american_to_implied_prob(odds):
+    """Exact no-guess implied break-even probability from American odds."""
+    if odds is None or pd.isna(odds):
+        return None
+    o = float(odds)
+    if o < 0:
+        return abs(o) / (abs(o) + 100.0)
+    if o > 0:
+        return 100.0 / (o + 100.0)
+    return None
+
+
+def _extract_odds_from_espn(odd_dict):
+    over_val = odd_dict.get("overOdds")
+    under_val = odd_dict.get("underOdds")
+
+    if over_val is None:
+        over_val = odd_dict.get("total", {}).get("over", {}).get("close", {}).get("odds")
+    if under_val is None:
+        under_val = odd_dict.get("total", {}).get("under", {}).get("close", {}).get("odds")
+
+    return _parse_american_odds(over_val), _parse_american_odds(under_val)
+
+
+def _load_cached_quotes():
     cached = {}
     if not os.path.exists(CACHE_PATH):
         return cached
@@ -43,21 +85,26 @@ def _load_cached_lines():
             key = (str(r["game_date"]), str(r["away_team"]), str(r["home_team"]))
             val = pd.to_numeric(r["book_line"], errors="coerce")
             if pd.notna(val) and val > 0:
-                cached[key] = float(val)
+                cached[key] = {
+                    "book_line": float(val),
+                    "over_odds": _parse_american_odds(r.get("over_odds")),
+                    "under_odds": _parse_american_odds(r.get("under_odds")),
+                }
     except Exception:
         pass
     return cached
 
 
-def fetch_market_lines(target_dates):
+def fetch_market_quotes(target_dates):
     """
-    Fetches pregame consensus Over/Under lines (5.5, 6.0, 6.5) from ESPN's public scoreboard API.
-    Strictly ignores live/in-game lines ('state != pre') and falls back to cached pregame lines.
+    Fetches pregame consensus Over/Under lines and American odds (when provided)
+    from ESPN's public scoreboard API. Strictly ignores live/in-game lines ('state != pre').
     """
     os.makedirs(config.DATA_DIR, exist_ok=True)
-    lines = _load_cached_lines()
+    quotes = _load_cached_quotes()
     fresh_rows = []
     live_count = 0
+    odds_count = 0
     now_utc = config.get_utc_timestamp()
     headers = {"User-Agent": "Mozilla/5.0"}
 
@@ -77,7 +124,6 @@ def fetch_market_lines(target_dates):
                     continue
                 comp = comps[0]
 
-                # Anti-lookahead: never pull live in-play or post-game odds
                 state = str(event.get("status", {}).get("type", {}).get("state", "")).lower()
                 if state != "pre":
                     continue
@@ -94,33 +140,45 @@ def fetch_market_lines(target_dates):
                 if not away_team or not home_team:
                     continue
 
-                book_total = None
+                book_total, over_odds, under_odds = None, None, None
                 for odd in comp.get("odds", []):
                     val = pd.to_numeric(odd.get("overUnder"), errors="coerce")
                     if pd.notna(val) and 3.0 <= float(val) <= 10.0:
                         book_total = float(val)
+                        over_odds, under_odds = _extract_odds_from_espn(odd)
                         break
 
                 if book_total is not None:
                     key = (date_str, away_team, home_team)
-                    lines[key] = book_total
+                    quotes[key] = {
+                        "book_line": book_total,
+                        "over_odds": over_odds,
+                        "under_odds": under_odds,
+                    }
                     live_count += 1
+                    if over_odds is not None and under_odds is not None:
+                        odds_count += 1
                     fresh_rows.append({
                         "retrieved_at_utc": now_utc,
                         "game_date": date_str,
                         "away_team": away_team,
                         "home_team": home_team,
                         "book_line": book_total,
+                        "over_odds": over_odds,
+                        "under_odds": under_odds,
                     })
         except Exception:
             continue
 
     if fresh_rows:
         try:
-            df_new = pd.DataFrame(fresh_rows)
+            df_new = pd.DataFrame(fresh_rows, columns=CACHE_COLS)
             if os.path.exists(CACHE_PATH):
                 df_old = pd.read_csv(CACHE_PATH)
-                df_all = pd.concat([df_old, df_new], ignore_index=True)
+                for col in CACHE_COLS:
+                    if col not in df_old.columns:
+                        df_old[col] = None
+                df_all = pd.concat([df_old[CACHE_COLS], df_new], ignore_index=True)
             else:
                 df_all = df_new
             df_all = df_all.drop_duplicates(subset=["game_date", "away_team", "home_team"], keep="last")
@@ -128,22 +186,28 @@ def fetch_market_lines(target_dates):
         except Exception:
             pass
 
-    status_msg = (
-        f"🟢 ESPN Market Lines ({live_count} pregame lines synced)"
-        if live_count > 0
-        else f"🟡 Cached/Fallback Lines ({len(lines)} total cached)"
-    )
+    if live_count > 0:
+        odds_note = f", {odds_count} w/ vig" if odds_count > 0 else ""
+        status_msg = f"🟢 ESPN Market Lines ({live_count} pregame lines{odds_note})"
+    else:
+        status_msg = f"🟡 Cached ESPN Lines ({len(quotes)} cached, no live pregame feed)"
+
     try:
         with open(STATUS_PATH, "w", encoding="utf-8") as f:
             f.write(status_msg)
     except Exception:
         pass
 
-    return lines
+    return quotes
+
+
+def fetch_market_lines(target_dates):
+    """Backward-compatible wrapper returning {key: float_book_line}."""
+    quotes = fetch_market_quotes(target_dates)
+    return {k: v["book_line"] for k, v in quotes.items()}
 
 
 if __name__ == "__main__":
-    from datetime import datetime, timezone, timedelta
-    today = (datetime.now(timezone.utc) - timedelta(hours=12)).strftime("%Y-%m-%d")
-    res = fetch_market_lines([today])
-    print(f"Found {len(res)} lines. Sample:", list(res.items())[:5])
+    today = config.get_nhl_date()
+    res = fetch_market_quotes([today])
+    print(f"Found {len(res)} quotes for {today}. Sample:", list(res.items())[:5])
