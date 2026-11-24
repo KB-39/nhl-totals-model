@@ -1,95 +1,106 @@
 # goalies.py
+import os
+import re
+import unicodedata
+from io import StringIO
+import numpy as np
 import pandas as pd
 import requests
-from io import StringIO
-import os
+from scipy.optimize import minimize_scalar
 import config
 
 GOALIES_CACHE = os.path.join(config.DATA_DIR, "live_goalies.csv")
 SOURCE_STATUS_PATH = os.path.join(config.DATA_DIR, "goalie_source.txt")
+SEASON_YEARS = ["2022", "2023", "2024", "2025", "2026"]
 
-STABILIZATION_MINS = 1500.0  # ~25 full games required for 50% weight on current season
-MAX_GOALIE_GSAX = 0.45       # Realistic single-goalie GSAx/60 ceiling/floor
-
-EMPIRICAL_GOALIE_BASELINES = {
-    # Elite / Above-Average Starters
-    "connor hellebuyck": 0.42,
-    "igor shesterkin": 0.36,
-    "thatcher demko": 0.32,
-    "jeremy swayman": 0.30,
-    "ilya sorokin": 0.29,
-    "juuse saros": 0.28,
-    "andrei vasilevskiy": 0.24,
-    "jake oettinger": 0.22,
-    "anthony stolarz": 0.22,
-    "linus ullmark": 0.22,
-    "sergei bobrovsky": 0.20,
-    "frederik andersen": 0.20,
-    "joseph woll": 0.18,
-    "logan thompson": 0.18,
-    "joey daccord": 0.18,
-    "adin hill": 0.16,
-    "pyotr kochetkov": 0.15,
-    "ukko-pekka luukkonen": 0.15,
-    "darcy kuemper": 0.14,
-    "lukas dostal": 0.14,
-    "jordan binnington": 0.12,
-    "jacob markstrom": 0.12,
-    "laurent brossoit": 0.12,
-    "semyon varlamov": 0.12,
-    "mackenzie blackwood": 0.10,
-    "dustin wolf": 0.10,
-    "kevin lankinen": 0.10,
-    "charlie lindgren": 0.08,
-    "cam talbot": 0.08,
-    "connor ingram": 0.08,
-    "jonathan quick": 0.08,
-    "sam montembeault": 0.06,
-    "stuart skinner": 0.05,
-    "joel hofer": 0.05,
-    "justus annunen": 0.05,
-    "scott wedgewood": 0.05,
-    "john gibson": 0.05,
-    "yaroslav askarov": 0.05,
-    "alex lyon": 0.04,
-    "jesper wallstedt": 0.04,
-    "marc-andre fleury": 0.04,
-    "karel vejmelka": 0.02,
-    "jake allen": 0.02,
-    "jakub dobes": 0.02,
-    "casey desmith": 0.02,
-
-    # Average / Volatile / Backup Tier
-    "devon levi": -0.02,
-    "anton forsberg": -0.04,
-    "calvin pickard": -0.05,
-    "samuel ersson": -0.05,
-    "tristan jarry": -0.05,
-    "devin cooley": -0.05,
-    "spencer knight": -0.08,
-    "akira schmid": -0.08,
-    "dennis hildeby": -0.08,
-    "vitek vanecek": -0.08,
-    "alex nedeljkovic": -0.10,
-    "dylan garand": -0.10,
-    "james reimer": -0.10,
-    "leevi merilainen": -0.12,
-    "petr mrazek": -0.12,
-    "daniil tarasov": -0.12,
-    "joonas korpisalo": -0.12,
-    "dan vladar": -0.15,
-    "arturs silovs": -0.15,
-    "ivan fedotov": -0.15,
-    "ville husso": -0.15,
-    "kaapo kahkonen": -0.15,
-    "phillip grubauer": -0.18,
-    "elvis merzlikins": -0.20,
-    "cayden primeau": -0.25,
-    "arvid soderblom": -0.32,
+# Common first-name variants between Daily Faceoff and MoneyPuck
+FIRST_NAME_ALIASES = {
+    "alex": "alexander",
+    "alexander": "alex",
+    "dan": "daniel",
+    "daniel": "dan",
+    "sam": "samuel",
+    "samuel": "sam",
+    "matt": "matthew",
+    "matthew": "matt",
+    "mike": "michael",
+    "michael": "mike",
+    "cam": "cameron",
+    "cameron": "cam",
+    "phil": "phillip",
+    "phillip": "phil",
+    "jon": "jonathan",
+    "jonathan": "jon",
+    "joe": "joseph",
+    "joseph": "joe",
+    "chris": "christopher",
+    "christopher": "chris",
+    "nik": "nikita",
+    "nikita": "nik",
 }
 
 
+def normalize_goalie_name(name):
+    if not name:
+        return ""
+    s = unicodedata.normalize("NFKD", str(name))
+    s = "".join(ch for ch in s if not unicodedata.combining(ch))
+    s = s.lower().strip()
+    s = s.replace("'", "").replace(".", "")
+    s = re.sub(r"\s+", " ", s)
+    return s
+
+
+def _candidate_names(name):
+    norm = normalize_goalie_name(name)
+    if not norm:
+        return []
+    candidates = [norm]
+    parts = norm.split(" ", 1)
+    if len(parts) == 2:
+        first, rest = parts
+        if first in FIRST_NAME_ALIASES:
+            candidates.append(f"{FIRST_NAME_ALIASES[first]} {rest}")
+        if "-" in first:
+            candidates.append(f"{first.replace('-', ' ')} {rest}")
+    return candidates
+
+
+def _parse_mp_goalies_csv(csv_text):
+    df = pd.read_csv(StringIO(csv_text))
+    df.columns = [str(c).strip().lower() for c in df.columns]
+
+    if "situation" in df.columns:
+        df = df[df["situation"].astype(str).str.lower() == "all"].copy()
+
+    toi_col = next((c for c in df.columns if c in ["icetime", "timeonice"]), None)
+    name_col = next((c for c in df.columns if c in ["name", "player", "goalie"]), None)
+    if not toi_col or not name_col:
+        return None
+
+    gsax_col = next((c for c in df.columns if ("saved" in c and "expected" in c) or "gsax" in c), None)
+    xg_col = next((c for c in df.columns if c in ["flurryadjustedxgoals", "xgoals", "xgoalsagainst"]), None)
+    g_col = next((c for c in df.columns if c in ["goals", "goalsagainst"]), None)
+
+    if gsax_col:
+        df["raw_gsax"] = pd.to_numeric(df[gsax_col], errors="coerce").fillna(0.0)
+    elif xg_col and g_col:
+        df["raw_gsax"] = (
+            pd.to_numeric(df[xg_col], errors="coerce").fillna(0.0)
+            - pd.to_numeric(df[g_col], errors="coerce").fillna(0.0)
+        )
+    else:
+        return None
+
+    df["icetime_mins"] = pd.to_numeric(df[toi_col], errors="coerce").fillna(0.0) / 60.0
+    df["name_clean"] = df[name_col].apply(normalize_goalie_name)
+    df = df[df["icetime_mins"] >= 10.0].copy()
+    return df[["name_clean", "icetime_mins", "raw_gsax"]].reset_index(drop=True)
+
+
 def _fetch_mp_season(year):
+    os.makedirs(config.DATA_DIR, exist_ok=True)
+    cache_file = os.path.join(config.DATA_DIR, f"goalies_season_{year}.csv")
     headers = {"User-Agent": "Mozilla/5.0", "Accept": "text/csv,application/csv"}
     urls = [
         f"https://moneypuck.com/moneypuck/playerData/seasonSummary/{year}/regular/goalies.csv",
@@ -100,73 +111,114 @@ def _fetch_mp_season(year):
             resp = requests.get(url, headers=headers, timeout=25)
             if resp.status_code != 200 or len(resp.text) < 500:
                 continue
-
-            df = pd.read_csv(StringIO(resp.text))
-            df.columns = [str(c).strip().lower() for c in df.columns]
-
-            if "situation" in df.columns:
-                df = df[df["situation"].astype(str).str.lower() == "all"].copy()
-
-            toi_col = next((c for c in df.columns if c in ["icetime", "timeonice"]), None)
-            name_col = next((c for c in df.columns if c in ["name", "player", "goalie"]), None)
-            if not toi_col or not name_col:
-                continue
-
-            gsax_col = next((c for c in df.columns if ("saved" in c and "expected" in c) or "gsax" in c), None)
-            xg_col = next((c for c in df.columns if c in ["flurryadjustedxgoals", "xgoals", "xgoalsagainst"]), None)
-            g_col = next((c for c in df.columns if c in ["goals", "goalsagainst"]), None)
-
-            if gsax_col:
-                df["raw_gsax"] = pd.to_numeric(df[gsax_col], errors="coerce").fillna(0)
-            elif xg_col and g_col:
-                df["raw_gsax"] = (
-                    pd.to_numeric(df[xg_col], errors="coerce").fillna(0)
-                    - pd.to_numeric(df[g_col], errors="coerce").fillna(0)
-                )
-            else:
-                continue
-
-            df["icetime_mins"] = pd.to_numeric(df[toi_col], errors="coerce").fillna(0) / 60.0
-            df["name_clean"] = df[name_col].astype(str).str.strip().str.lower()
-            return df[df["icetime_mins"] >= 60.0].copy()
+            parsed = _parse_mp_goalies_csv(resp.text)
+            if parsed is not None and not parsed.empty:
+                parsed.to_csv(cache_file, index=False)
+                return parsed, True
         except Exception:
             continue
-    return None
+
+    if os.path.exists(cache_file):
+        try:
+            cached = pd.read_csv(cache_file)
+            if not cached.empty:
+                cached["name_clean"] = cached["name_clean"].apply(normalize_goalie_name)
+                return cached, False
+        except Exception:
+            pass
+    return None, False
+
+
+def _derive_empirical_bayes_k(season_dfs):
+    """
+    Derives optimal Bayesian stabilization minutes K directly from historical
+    year-over-year MoneyPuck goalie transitions (2022->2023->2024->2025) by
+    minimizing minute-weighted prediction error on next-season GSAx/60.
+    """
+    pairs = []
+    hist_years = ["2022", "2023", "2024", "2025"]
+    for idx in range(len(hist_years) - 1):
+        y_prev, y_next = hist_years[idx], hist_years[idx + 1]
+        df_p = season_dfs.get(y_prev)
+        df_n = season_dfs.get(y_next)
+        if df_p is None or df_n is None or df_p.empty or df_n.empty:
+            continue
+
+        p_sub = df_p[df_p["icetime_mins"] >= 180.0].copy()
+        n_sub = df_n[df_n["icetime_mins"] >= 180.0].copy()
+        merged = n_sub.merge(p_sub, on="name_clean", suffixes=("_next", "_prev"))
+        for _, r in merged.iterrows():
+            m_prev = float(r["icetime_mins_prev"])
+            m_next = float(r["icetime_mins_next"])
+            r_next = float(r["raw_gsax_next"]) / (m_next / 60.0)
+            pairs.append((m_prev, float(r["raw_gsax_prev"]), m_next, r_next))
+
+    if len(pairs) < 15:
+        return None
+
+    m_prev_arr = np.array([p[0] for p in pairs])
+    gsax_prev_arr = np.array([p[1] for p in pairs])
+    m_next_arr = np.array([p[2] for p in pairs])
+    r_next_arr = np.array([p[3] for p in pairs])
+
+    def loss(k_mins):
+        pred = gsax_prev_arr / ((m_prev_arr / 60.0) + (k_mins / 60.0))
+        return float(np.sum(m_next_arr * ((r_next_arr - pred) ** 2)))
+
+    res = minimize_scalar(loss, bounds=(300.0, 12000.0), method="bounded")
+    return round(float(res.x), 1) if res.success else None
 
 
 def fetch_and_build_goalie_ratings():
     os.makedirs(config.DATA_DIR, exist_ok=True)
-    priors = dict(EMPIRICAL_GOALIE_BASELINES)
+    season_dfs = {}
+    live_flags = {}
 
-    # 1. Pull 2025 full-season stats as the Bayesian prior (shrunk toward 0 for small samples)
-    df_2025 = _fetch_mp_season("2025")
-    if df_2025 is not None and not df_2025.empty:
-        for _, r in df_2025.iterrows():
-            mins = float(r["icetime_mins"])
-            raw_rate = float(r["raw_gsax"]) / (mins / 60.0)
-            shrunk = raw_rate * (mins / (mins + 1000.0))
-            priors[r["name_clean"]] = max(-MAX_GOALIE_GSAX, min(MAX_GOALIE_GSAX, round(shrunk, 3)))
+    for yr in SEASON_YEARS:
+        df_yr, is_live = _fetch_mp_season(yr)
+        if df_yr is not None and not df_yr.empty:
+            season_dfs[yr] = df_yr
+            live_flags[yr] = is_live
 
-    ratings = dict(priors)
-    synced_msg = "🟡 Empirical Baseline Seed (MoneyPuck live sync unavailable)"
+    if not season_dfs:
+        try:
+            with open(SOURCE_STATUS_PATH, "w", encoding="utf-8") as f:
+                f.write("🔴 MoneyPuck Goalies Unavailable (Using 0.00 League Average)")
+        except Exception:
+            pass
+        return {}
 
-    # 2. Pull 2026 live stats and Bayesian-blend with the 2025/empirical prior
-    df_2026 = _fetch_mp_season("2026")
-    if df_2026 is not None and not df_2026.empty:
-        live_count = 0
-        for _, r in df_2026.iterrows():
+    derived_k = _derive_empirical_bayes_k(season_dfs)
+    # If historical transition pairs are unavailable (e.g. offline first run), fallback to 0-shrinkage-free neutral estimate
+    if derived_k is None:
+        # Estimate total-sample variance fallback from available season minutes
+        all_mins = pd.concat([d["icetime_mins"] for d in season_dfs.values()], ignore_index=True)
+        k_mins = float(all_mins.median()) if not all_mins.empty else 1500.0
+        k_label = f"median={round(k_mins)}m"
+    else:
+        k_mins = derived_k
+        k_label = f"EB K={round(k_mins)}m"
+
+    # Sequential Bayesian update across real MoneyPuck seasons starting from 0.00
+    ratings = {}
+    for yr in sorted(season_dfs.keys()):
+        df_yr = season_dfs[yr]
+        for _, r in df_yr.iterrows():
             name = r["name_clean"]
             mins = float(r["icetime_mins"])
             raw_rate = float(r["raw_gsax"]) / (mins / 60.0)
-            prior_rate = priors.get(name, 0.00)
+            prior_rate = ratings.get(name, 0.0)
+            updated = ((mins * raw_rate) + (k_mins * prior_rate)) / (mins + k_mins)
+            ratings[name] = round(float(updated), 4)
 
-            blended = ((mins * raw_rate) + (STABILIZATION_MINS * prior_rate)) / (mins + STABILIZATION_MINS)
-            ratings[name] = max(-MAX_GOALIE_GSAX, min(MAX_GOALIE_GSAX, round(blended, 3)))
-            live_count += 1
-
-        if live_count > 0:
-            df_2026[["name_clean", "icetime_mins", "raw_gsax"]].to_csv(GOALIES_CACHE, index=False)
-            synced_msg = f"🟢 Live MoneyPuck Synced ({live_count} goalies, Bayesian 2025+2026 blend)"
+    df_2026 = season_dfs.get("2026")
+    if df_2026 is not None and not df_2026.empty:
+        df_2026[["name_clean", "icetime_mins", "raw_gsax"]].to_csv(GOALIES_CACHE, index=False)
+        live_26 = live_flags.get("2026", False)
+        prefix = "🟢 Live MoneyPuck Synced" if live_26 else "🟡 Cached MoneyPuck Used"
+        synced_msg = f"{prefix} ({len(df_2026)} goalies, {k_label})"
+    else:
+        synced_msg = f"🟡 Historical MoneyPuck Only ({len(ratings)} goalies, {k_label})"
 
     try:
         with open(SOURCE_STATUS_PATH, "w", encoding="utf-8") as f:
@@ -175,6 +227,15 @@ def fetch_and_build_goalie_ratings():
         pass
 
     return ratings
+
+
+def lookup_goalie_gsax(goalie_name, ratings):
+    if not ratings or not goalie_name:
+        return 0.0
+    for cand in _candidate_names(goalie_name):
+        if cand in ratings:
+            return float(ratings[cand])
+    return 0.0
 
 
 def get_goalie_delta(away_str, home_str, ratings):
@@ -186,15 +247,15 @@ def get_goalie_delta(away_str, home_str, ratings):
         if not s or "(" not in s:
             return "", "UNKNOWN"
         parts = s.split("(")
-        name = parts[0].strip().lower()
+        name = parts[0].strip()
         status = parts[1].replace(")", "").strip().upper()
         return name, status
 
     a_name, a_status = parse_name_and_status(away_str)
     h_name, h_status = parse_name_and_status(home_str)
 
-    a_gsax = ratings.get(a_name, 0.00) if a_status in ["CONFIRMED", "PROJECTED"] else 0.00
-    h_gsax = ratings.get(h_name, 0.00) if h_status in ["CONFIRMED", "PROJECTED"] else 0.00
+    a_gsax = lookup_goalie_gsax(a_name, ratings) if a_status in ("CONFIRMED", "PROJECTED") else 0.0
+    h_gsax = lookup_goalie_gsax(h_name, ratings) if h_status in ("CONFIRMED", "PROJECTED") else 0.0
 
     net_delta = round(a_gsax + h_gsax, 3)
     return a_gsax, h_gsax, net_delta
