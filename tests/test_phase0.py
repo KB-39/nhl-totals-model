@@ -1,16 +1,19 @@
 import os
+from datetime import datetime, timezone
 import pandas as pd
 import numpy as np
 import pytest
 
 import config
 import features
+import forward_log
 from archive import append_csv
 from dailyfaceoff import _parse_status
-from forward_log import _resolve_row_pick, compute_official_action_stats, grade_pick_outcome
+from forward_log import _resolve_row_pick, compute_clv_stats, compute_official_action_stats, grade_pick_outcome
 from goalies import lookup_goalie_gsax, normalize_goalie_name
 from market_lines import american_to_implied_prob
 from project import build_base_pmf, determine_official_call, get_nhl_empirical_probs, tilt_pmf_to_mean
+from skaters import get_game_skater_delta
 from teams import normalize_team
 
 
@@ -85,6 +88,68 @@ def test_official_call_rules():
 
     pick, _, _ = determine_official_call(6.65, 6.5, 0.52, 0.48, -110, -110, True)
     assert pick == "PASS"
+
+
+def test_skater_injury_delta_and_decay():
+    skater_map = {
+        ("COL", "nathan mackinnon"): {"name": "Nathan MacKinnon", "gp": 20.0, "imp": 0.60},
+        ("COL", "old ir"): {"name": "Old IR", "gp": 2.0, "imp": 0.50},
+    }
+    team_gp_map = {"COL": 20, "MTL": 20}
+    injuries = {
+        "COL": [
+            ("Nathan MacKinnon", "nathan mackinnon", "Out"),
+            ("Old IR", "old ir", "Injured Reserve"),
+        ]
+    }
+    delta, notes = get_game_skater_delta("MTL", "COL", skater_map, team_gp_map, injuries, transfer_weight=0.50)
+    # Only MacKinnon (gp >= 3) applies: -0.60 * 1.0 * 0.50 = -0.30
+    assert delta == pytest.approx(-0.30, abs=1e-4)
+    assert "COL:MacKinnon(-0.30)" in notes
+
+
+def test_clv_trigger_preservation(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "DATA_DIR", str(tmp_path))
+    monkeypatch.setattr(forward_log, "LOG_PATH", str(tmp_path / "predictions_log.csv"))
+
+    sched = pd.DataFrame([{
+        "game_id": "2026020999",
+        "game_date": "2026-11-24",
+        "start_time_utc": "2026-11-25T01:00:00Z",
+        "away_team": "VGK",
+        "home_team": "EDM",
+        "status": "FUT",
+    }])
+    sched.to_csv(tmp_path / "schedule.csv", index=False)
+
+    t1 = datetime(2026, 11, 24, 18, 0, tzinfo=timezone.utc)
+    proj1 = pd.DataFrame([{
+        "date": "2026-11-24", "game_id": "2026020999", "away": "VGK", "home": "EDM",
+        "fair_total": 6.20, "fair_total_goalie": 6.20, "fair_total_final": 6.20,
+        "goalies_verified": True, "book_line": 5.5, "over_odds": -110, "under_odds": -110,
+        "book_over_pct": 0.58, "book_under_pct": 0.42,
+        "official_pick": "OVER 5.5", "call_display": "🔥 Over 5.5 (58%)", "pick_prob": 0.58,
+        "projection_timestamp": t1.isoformat(),
+    }])
+    proj1.to_csv(tmp_path / "projections.csv", index=False)
+    res1 = forward_log.log_predictions(now=t1)
+    assert res1["logged"] == 1
+
+    # Market moves from 5.5 -> 6.0 before puck drop; trigger_book_line must stay 5.5 while closing updates to 6.0
+    t2 = datetime(2026, 11, 25, 0, 45, tzinfo=timezone.utc)
+    proj2 = proj1.copy()
+    proj2["book_line"] = 6.0
+    proj2["projection_timestamp"] = t2.isoformat()
+    proj2.to_csv(tmp_path / "projections.csv", index=False)
+    res2 = forward_log.log_predictions(now=t2)
+    assert res2["updated"] == 1
+
+    logged = pd.read_csv(tmp_path / "predictions_log.csv")
+    assert float(logged.iloc[0]["trigger_book_line"]) == pytest.approx(5.5)
+    assert float(logged.iloc[0]["closing_book_line"]) == pytest.approx(6.0)
+    logged["game_date"] = "2026-11-24"
+    clv = compute_clv_stats(logged, min_date="2026-11-24")
+    assert clv["avg_line_clv"] == pytest.approx(0.5)
 
 
 def test_forward_log_gate_and_push_grading():
