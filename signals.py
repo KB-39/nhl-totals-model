@@ -15,6 +15,10 @@ from forward_log import (
 )
 from market_lines import american_to_implied_prob
 
+MIN_STRAIGHT_EDGE = 0.30
+MIN_STRAIGHT_PROB = 0.555
+MIN_EV_PROB_BUFFER = 0.03
+
 
 def _format_ct_time(utc_str):
     try:
@@ -24,6 +28,22 @@ def _format_ct_time(utc_str):
         return f"{hour}:{ct.strftime('%M%p').lower()} CT"
     except Exception:
         return "TBD"
+
+
+def _format_day_label(date_str):
+    try:
+        dt = datetime.strptime(str(date_str), "%Y-%m-%d")
+        return f"{dt.strftime('%a, %b')} {dt.day}"
+    except Exception:
+        return str(date_str)
+
+
+def _format_short_md(date_str):
+    try:
+        dt = datetime.strptime(str(date_str), "%Y-%m-%d")
+        return f"{dt.month}/{dt.day}"
+    except Exception:
+        return str(date_str)
 
 
 def _tier_badge(prob):
@@ -108,8 +128,10 @@ def _format_master_call(r):
         else:
             side, sp, s_odds = "U", float(bu), r.get("under_odds")
         odds_tag = _format_odds_tag(s_odds)
+        ev_pct, _, _ = _calc_ev_and_fair_odds(sp, s_odds)
+        ev_tag = f" *(EV {ev_pct:+.1f}%)*" if ev_pct is not None else ""
         prefix = "⏳ Pending" if "Pending" in disp else "Pass"
-        return f"*{prefix} · {side}{float(bk):.1f} {round(sp * 100)}%*{odds_tag}"
+        return f"*{prefix} · {side}{float(bk):.1f} {round(sp * 100)}%*{odds_tag}{ev_tag}"
 
     if "Pending" in disp:
         return f"*{disp}*"
@@ -208,7 +230,7 @@ def _build_injury_drawer(df_all, today, tomorrow):
         "|:---|:---|---:|:---|",
     ]
     for _, r in impacted.iterrows():
-        d_short = str(r["date"])[5:]
+        d_short = _format_short_md(r["date"])
         sd = float(r["skater_delta"])
         lines.append(f"| {d_short} | **{r['away']} @ {r['home']}** | `{sd:+.2f}` | {r['notes_clean']} |")
 
@@ -221,9 +243,11 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
     if df_tom.empty:
         return []
 
+    day_lbl = _format_day_label(tomorrow_str)
+    short_md = _format_short_md(tomorrow_str)
     lines = [
         "<details>",
-        f"<summary>🔮 Tomorrow's Market Lookahead ({tomorrow_str} — {len(df_tom)} Games) — Tap to expand</summary>",
+        f"<summary>🔮 Tomorrow's Market Lookahead ({day_lbl} — {len(df_tom)} Games) — Tap to expand</summary>",
         "",
         "| Matchup | Fair / Book | Market Lean (Unverified Goalies) |",
         "|:---|:---:|:---|",
@@ -232,7 +256,7 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
     for _, r in df_tom.sort_values("start_time_utc").iterrows():
         fair = _get_fair_total(r)
         sk_d = pd.to_numeric(r.get("skater_delta"), errors="coerce")
-        inj_note = f" *(🏥{float(sk_d):+.2f})*" if pd.notna(sk_d) and abs(float(sk_d)) >= 0.05 else ""
+        inj_note = f"<br>*(🏥{float(sk_d):+.2f})*" if pd.notna(sk_d) and abs(float(sk_d)) >= 0.05 else ""
         tm = _format_ct_time(r.get("start_time_utc", ""))
 
         bk = pd.to_numeric(r.get("book_line"), errors="coerce")
@@ -242,17 +266,27 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
         if pd.notna(bk) and pd.notna(bo) and pd.notna(bu):
             bk_f, bo_f, bu_f = float(bk), float(bo), float(bu)
             fb_str = f"**{fair:.2f}** vs {bk_f:.1f}{inj_note}"
-            if bo_f >= 0.595 and (fair - bk_f) >= 0.30:
-                lean = f"🔥🔥 **O{bk_f:.1f} ({round(bo_f * 100)}%)**{_format_odds_tag(r.get('over_odds'))}"
-            elif bo_f >= 0.555 and (fair - bk_f) >= 0.30:
-                lean = f"⚡ O{bk_f:.1f} ({round(bo_f * 100)}%){_format_odds_tag(r.get('over_odds'))}"
-            elif bu_f >= 0.595 and (bk_f - fair) >= 0.30:
-                lean = f"🔥🔥 **U{bk_f:.1f} ({round(bu_f * 100)}%)**{_format_odds_tag(r.get('under_odds'))}"
-            elif bu_f >= 0.555 and (bk_f - fair) >= 0.30:
-                lean = f"⚡ U{bk_f:.1f} ({round(bu_f * 100)}%){_format_odds_tag(r.get('under_odds'))}"
+
+            o_odds = r.get("over_odds")
+            u_odds = r.get("under_odds")
+            be_o = american_to_implied_prob(pd.to_numeric(o_odds, errors="coerce"))
+            be_u = american_to_implied_prob(pd.to_numeric(u_odds, errors="coerce"))
+            req_o = max(MIN_STRAIGHT_PROB, be_o + MIN_EV_PROB_BUFFER) if be_o is not None else MIN_STRAIGHT_PROB
+            req_u = max(MIN_STRAIGHT_PROB, be_u + MIN_EV_PROB_BUFFER) if be_u is not None else MIN_STRAIGHT_PROB
+
+            if bo_f >= req_o and (fair - bk_f) >= MIN_STRAIGHT_EDGE:
+                ev_pct, _, _ = _calc_ev_and_fair_odds(bo_f, o_odds)
+                ev_s = f" *(EV {ev_pct:+.1f}%)*" if ev_pct is not None else ""
+                lean = f"{_tier_badge(bo_f)} 🔥 **O{bk_f:.1f} ({round(bo_f * 100)}%)**{_format_odds_tag(o_odds)}{ev_s}"
+            elif bu_f >= req_u and (bk_f - fair) >= MIN_STRAIGHT_EDGE:
+                ev_pct, _, _ = _calc_ev_and_fair_odds(bu_f, u_odds)
+                ev_s = f" *(EV {ev_pct:+.1f}%)*" if ev_pct is not None else ""
+                lean = f"{_tier_badge(bu_f)} 🧊 **U{bk_f:.1f} ({round(bu_f * 100)}%)**{_format_odds_tag(u_odds)}{ev_s}"
             else:
-                side, sp, s_o = ("O", bo_f, r.get("over_odds")) if bo_f >= bu_f else ("U", bu_f, r.get("under_odds"))
-                lean = f"➖ Pass · {side}{bk_f:.1f} {round(sp * 100)}%{_format_odds_tag(s_o)}"
+                side, sp, s_o = ("O", bo_f, o_odds) if bo_f >= bu_f else ("U", bu_f, u_odds)
+                ev_pct, _, _ = _calc_ev_and_fair_odds(sp, s_o)
+                ev_s = f" *(EV {ev_pct:+.1f}%)*" if ev_pct is not None else ""
+                lean = f"➖ Pass · {side}{bk_f:.1f} {round(sp * 100)}%{_format_odds_tag(s_o)}{ev_s}"
         else:
             o55 = float(pd.to_numeric(r.get("over_55_final_pct"), errors="coerce") or r["over_55_pct"])
             u65 = float(pd.to_numeric(r.get("under_65_final_pct"), errors="coerce") or r["under_65_pct"])
@@ -264,7 +298,7 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
             else:
                 lean = "➖ Pass"
 
-        lines.append(f"| **{r['away']} @ {r['home']}**<br>{tm} | {fb_str} | {lean} |")
+        lines.append(f"| **{r['away']} @ {r['home']}**<br>{short_md} · {tm} | {fb_str} | {lean} |")
 
     lines += ["", "</details>", ""]
     return lines
@@ -411,6 +445,7 @@ def generate_signals_report():
 
         today = config.get_nhl_date()
         tomorrow = (datetime.strptime(today, "%Y-%m-%d") + timedelta(days=1)).strftime("%Y-%m-%d")
+        today_lbl = _format_day_label(today)
         now_ct = config.format_ct_timestamp()
         feed_status = _read_feed_status()
 
@@ -438,14 +473,14 @@ def generate_signals_report():
 
         if df.empty:
             report += [
-                "## 🎯 TODAY'S BOARD: OFF DAY (0 Games Scheduled)",
-                f"*No NHL games scheduled for today ({today}).*\n",
+                f"## 🎯 TODAY'S BOARD ({today_lbl}): OFF DAY",
+                f"*No NHL games scheduled for {today_lbl}.*\n",
             ]
         else:
             official_mask = df["official_pick"].astype(str).str.upper().str.startswith(("OVER ", "UNDER "))
             official_plays = df[official_mask].copy()
 
-            report.append("## 🎯 Today's Official Plays")
+            report.append(f"## 🎯 Today's Official Plays ({today_lbl})")
             if not official_plays.empty:
                 for _, best in official_plays.sort_values("start_time_utc").iterrows():
                     pick = str(best.get("official_pick", "")).upper()
@@ -484,7 +519,7 @@ def generate_signals_report():
                 report.append("*No official plays active right now. Check the slate below for leans and pending goalie locks.*\n")
             report.append("---\n")
 
-            report.append("## 📋 Today's Slate")
+            report.append(f"## 📋 Today's Slate ({today_lbl})")
             report.append("| Matchup | Goalies | Fair / Book | Call |")
             report.append("|:---|:---|:---:|:---|")
 
