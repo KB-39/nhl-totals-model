@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Nov 23, 05:51 PM CT | Feeds: 🟢 Live MoneyPuck & ESPN Synced*
+*Nov 23, 06:19 PM CT | Feeds: 🟢 Live MoneyPuck & ESPN Synced*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -19,10 +19,10 @@
 | Time | Matchup | Goalies (Away / Home) | Model | Book | Model Call |
 |:---|:---|:---|:---:|:---:|:---|
 | 6:00pm CT | **CBJ @ NJD** | 🟢 Talbot / 🟢 Hellebuyck | **6.43** | 6.5 | 🎯 Alt O5.5 (60%) |
-| 6:30pm CT | **LAK @ MTL** | ⚪ Kuemper / 🟢 Dobes | **6.23** | 6.5 | ⏳ Pending Goalies |
+| 6:30pm CT | **LAK @ MTL** | 🟢 Kuemper / 🟢 Dobes | **6.27** | 6.5 | ➖ Pass (6.27 vs 6.5) |
 | 6:30pm CT | **CGY @ OTT** | 🟢 Cooley / 🟢 Ullmark | **5.91** | 5.5 | ➖ Pass (5.91 vs 5.5) |
-| 6:30pm CT | **TOR @ NYI** | 🟢 Stolarz / 🟡 Sorokin | **6.31** | 6.5 | ➖ Pass (6.31 vs 6.5) |
-| 6:30pm CT | **UTA @ WPG** | 🟢 Cossa / 🟡 Skinner | **6.33** | 6.5 | ➖ Pass (6.33 vs 6.5) |
+| 6:30pm CT | **TOR @ NYI** | 🟢 Stolarz / 🟢 Sorokin | **6.31** | 6.5 | ➖ Pass (6.31 vs 6.5) |
+| 6:30pm CT | **UTA @ WPG** | 🟢 Cossa / 🟢 Skinner | **6.33** | 6.5 | ➖ Pass (6.33 vs 6.5) |
 | 8:40pm CT | **ANA @ SEA** | ⚪ Dostal / 🟡 Daccord | **6.54** | 6.5 | ⏳ Pending Goalies |
 | 9:00pm CT | **MIN @ SJS** | 🟢 Gustavsson / 🟢 Askarov | **6.33** | 6.5 | ➖ Pass (6.33 vs 6.5) |
 
