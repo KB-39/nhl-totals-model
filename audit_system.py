@@ -41,20 +41,21 @@ def audit():
         else:
             report.append("- **Status**: GREEN (Zero systematic look-ahead bias detected in shift(1) features)")
 
-    # 3. Production Model State (8-Feature Joint Ridge on 2021+ sportsbook_total_goals)
-    report.append("\n## 3. Production Model State")
+    # 3. Production Model State (v3.0 12-Feature Joint Ridge alpha=10.0)
+    report.append("\n## 3. Production Model State (v3.0)")
     if os.path.exists(feat_path):
         features = [
             "away_proj_fxGF", "home_proj_fxGF", "away_proj_fxGA", "home_proj_fxGA",
-            "away_proj_sp_fxGF", "home_proj_sp_fxGF", "away_proj_sp_fxGA", "home_proj_sp_fxGA"
+            "away_proj_sp_fxGF", "home_proj_sp_fxGF", "away_proj_sp_fxGA", "home_proj_sp_fxGA",
+            "away_proj_hdGF", "home_proj_hdGF", "away_proj_hdGA", "home_proj_hdGA"
         ]
         target_col = "sportsbook_total_goals" if "sportsbook_total_goals" in df_feat.columns else "actual_total_goals"
         clean_df = df_feat[df_feat["season"] >= 2021].dropna(subset=features + [target_col])
 
-        model = Ridge(alpha=1.0)
+        model = Ridge(alpha=10.0)
         model.fit(clean_df[features], clean_df[target_col])
 
-        report.append("- **Algorithm**: Ridge Regression (alpha=1.0)")
+        report.append("- **Algorithm**: Ridge Regression (alpha=10.0, 12-Feature HD hl=25)")
         report.append(f"- **Target**: `{target_col}`")
         report.append(f"- **Training Sample (2021+)**: {len(clean_df)} games")
         for f, c in zip(features, model.coef_):
