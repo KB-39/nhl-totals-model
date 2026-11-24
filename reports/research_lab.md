@@ -1,20 +1,27 @@
-# NHL Totals R&D Lab Round 2 — High-Danger & PMF Optimization
+# Per-Season Drift & Bias Audit (2024 vs 2025 vs 2026)
 
-- **Columns Detected:** `mediumDanger=True`, `rebounds=True (reboundxGoalsFor)`
-- **Holdout Games Evaluated:** 3008
+## 1. Feature Mean Shift (2021-2025 vs 2026)
+| Feature | 2021-2025 Mean | 2026 Mean | Diff |
+|:---|---:|---:|---:|
+| away_proj_fxGF | 1.9953 | 2.0041 | +0.0088 |
+| away_proj_sp_fxGF | 0.9720 | 1.0361 | +0.0641 |
+| away_proj_hdGF | 0.5419 | 0.4879 | -0.0541 |
+| home_proj_fxGF | 1.9956 | 1.9907 | -0.0048 |
+| home_proj_hdGF | 0.5419 | 0.4825 | -0.0595 |
+| sportsbook_total_goals | 6.2418 | 6.3828 | +0.1410 |
 
-| Experiment | RMSE | Imp % | 95% Boot CI | Brier O5.5 | Brier U6.5 |
-|:---|---:|---:|:---:|---:|---:|
-| 0. Old Champion (8-feat a=1) | 2.3077 | +0.43% | [+0.17%, +0.68%] | 0.24511 | 0.24665 |
-| C1. Champ + 5v5 HD xG (a=1) | 2.3050 | +0.54% | [+0.19%, +0.88%] | 0.24452 | 0.24613 |
-| C2. Champ + 5v5 HD xG (a=5) | 2.3045 | +0.57% | [+0.23%, +0.89%] | 0.24449 | 0.24605 |
-| C3. Champ + 5v5 HD xG (a=10) | 2.3044 | +0.57% | [+0.26%, +0.87%] | 0.24452 | 0.24604 |
-| C4. Champ + 5v5 HD xG (a=20) | 2.3047 | +0.56% | [+0.29%, +0.83%] | 0.24463 | 0.24612 |
-| C5. Champ + 5v5 HD xG (a=35) | 2.3055 | +0.52% | [+0.29%, +0.76%] | 0.24482 | 0.24627 |
-| C_hl10. HD halflife=10 (a=10) | 2.3047 | +0.56% | [+0.25%, +0.86%] | 0.24459 | 0.24611 |
-| C_hl25. HD halflife=25 (a=10) | 2.3043 | +0.58% | [+0.27%, +0.87%] | 0.24448 | 0.24603 |
-| C_all. Champ + All-Sit HD (a=10) | 2.3044 | +0.57% | [+0.20%, +0.91%] | 0.24430 | 0.24579 |
-| C_reb. HD 5v5 + Rebounds (a=10) | 2.3062 | +0.49% | [+0.16%, +0.79%] | 0.24467 | 0.24623 |
-| C_md. HD 5v5 + Med-Danger (a=10) | 2.3045 | +0.57% | [+0.28%, +0.86%] | 0.24452 | 0.24608 |
-| PMF_nb. HD (a=10) + NegBinom PMF | 2.3044 | +0.57% | [+0.26%, +0.87%] | 0.24502 | 0.24686 |
-| PMF_mix. HD (a=10) + 50/50 PMF | 2.3044 | +0.57% | [+0.26%, +0.87%] | 0.24468 | 0.24623 |
+## 2. Walk-Forward Per-Season Bias & RMSE
+| Model | Season | Games | Avg Actual | Avg Pred | Bias (Pred-Act) | RMSE |
+|:---|---:|---:|---:|---:|---:|---:|
+| v2 (8-feat Ridge a=1) | 2024 | 1312 | 6.081 | 6.242 | +0.162 | 2.3181 |
+| v2 (8-feat Ridge a=1) | 2025 | 1312 | 6.254 | 6.165 | -0.089 | 2.2932 |
+| v2 (8-feat Ridge a=1) | 2026 | 384 | 6.383 | 6.296 | -0.087 | 2.3240 |
+| **v2 (8-feat Ridge a=1)** | **ALL** | **3008** | **6.195** | **6.216** | **+0.021** | **2.3080** |
+| v3 (12-feat Ridge a=10) | 2024 | 1312 | 6.081 | 6.130 | +0.049 | 2.3128 |
+| v3 (12-feat Ridge a=10) | 2025 | 1312 | 6.254 | 6.145 | -0.109 | 2.2932 |
+| v3 (12-feat Ridge a=10) | 2026 | 384 | 6.383 | 6.413 | +0.030 | 2.3157 |
+| **v3 (12-feat Ridge a=10)** | **ALL** | **3008** | **6.195** | **6.173** | **-0.022** | **2.3047** |
+| v3_scaled (12-feat StandardScaler+RidgeCV) | 2024 | 1312 | 6.081 | 6.169 | +0.088 | 2.3142 |
+| v3_scaled (12-feat StandardScaler+RidgeCV) | 2025 | 1312 | 6.254 | 6.147 | -0.107 | 2.2935 |
+| v3_scaled (12-feat StandardScaler+RidgeCV) | 2026 | 384 | 6.383 | 6.411 | +0.028 | 2.3160 |
+| **v3_scaled (12-feat StandardScaler+RidgeCV)** | **ALL** | **3008** | **6.195** | **6.190** | **-0.005** | **2.3054** |
