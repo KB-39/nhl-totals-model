@@ -4,7 +4,14 @@ from datetime import datetime, timedelta
 import numpy as np
 import pandas as pd
 import config
-from forward_log import compute_official_action_stats, grade_pick_outcome, _pick_probability, _resolve_row_pick
+from forward_log import (
+    V2_START_DATE,
+    compute_model_comparison_stats,
+    compute_official_action_stats,
+    grade_pick_outcome,
+    _pick_probability,
+    _resolve_row_pick,
+)
 
 
 def _format_ct_time(utc_str):
@@ -100,6 +107,39 @@ def _fmt_record(w, l, p):
 
 def _build_hud_table():
     graded_path = os.path.join(config.DATA_DIR, "graded_predictions.csv")
+    if os.path.exists(graded_path):
+        try:
+            m = pd.read_csv(graded_path)
+        except Exception:
+            m = pd.DataFrame()
+    else:
+        m = pd.DataFrame()
+
+    stats = compute_official_action_stats(m, min_date=V2_START_DATE)
+    rec = _fmt_record(stats["w"], stats["l"], stats["p"])
+    t1_rec = _fmt_record(stats["t1_w"], stats["t1_l"], stats["t1_p"])
+    pct_str = f"{stats['pct']}%" if (stats["w"] + stats["l"]) > 0 else "—"
+    t1_pct_str = f"{stats['t1_pct']}%" if (stats["t1_w"] + stats["t1_l"]) > 0 else "—"
+
+    lines = [
+        f"## 🏆 v2.0 Official Record (Since {V2_START_DATE} — {stats['total']} Plays)",
+        "| Official Record | Win % | 🔥🔥 Tier 1 (60%+) | Tier 1 Win % |",
+        "|:---:|:---:|:---:|:---:|",
+        f"| **{rec}** | **{pct_str}** | **{t1_rec}** | **{t1_pct_str}** |",
+    ]
+
+    leg = compute_official_action_stats(m, max_date=V2_START_DATE)
+    if leg and leg["total"] > 0:
+        l_rec = _fmt_record(leg["w"], leg["l"], leg["p"])
+        ls_rec = _fmt_record(leg["sw"], leg["sl"], leg["sp"])
+        lines.append(f"\n*Legacy v1 Archive (Pre-{V2_START_DATE}): **{l_rec} ({leg['pct']}%)** | Straight Priced: **{ls_rec} ({leg['s_pct']}%)***")
+
+    lines.append("")
+    return lines
+
+
+def _build_accuracy_drawer():
+    graded_path = os.path.join(config.DATA_DIR, "graded_predictions.csv")
     if not os.path.exists(graded_path):
         return []
     try:
@@ -107,22 +147,35 @@ def _build_hud_table():
         if m.empty:
             return []
 
-        stats = compute_official_action_stats(m)
-        if not stats or stats["total"] == 0:
+        comp_v2 = compute_model_comparison_stats(m, min_date=V2_START_DATE)
+        comp_all = compute_model_comparison_stats(m, min_date=None)
+        active = comp_v2 or comp_all
+        if not active:
             return []
 
-        rec = _fmt_record(stats["w"], stats["l"], stats["p"])
-        t1_rec = _fmt_record(stats["t1_w"], stats["t1_l"], stats["t1_p"])
         lines = [
-            f"## 🏆 Official Actionable Record ({stats['total']} Verified Plays)",
-            "| Verified Record | Win % | 🔥🔥 Tier 1 (60%+) | Tier 1 Win % |",
-            "|:---:|:---:|:---:|:---:|",
-            f"| **{rec}** | **{stats['pct']}%** | **{t1_rec}** | **{stats['t1_pct']}%** |",
+            "<details>",
+            f"<summary>📊 Model Accuracy: Base xG vs. Goalie-Adjusted ({active['n']} Games) — Tap to expand</summary>",
+            "",
         ]
-        if stats["s_total"] != stats["total"] and stats["s_total"] > 0:
-            s_rec = _fmt_record(stats["sw"], stats["sl"], stats["sp"])
-            lines.append(f"\n*Straight Priced Plays (excl. legacy Alt): **{s_rec} ({stats['s_pct']}%)***")
-        lines.append("")
+        blocks = []
+        if comp_v2:
+            blocks.append((f"v2.0 Since {V2_START_DATE} ({comp_v2['n']} Games)", comp_v2))
+        if comp_all:
+            blocks.append((f"All Graded Pregame Logs w/ Goalies ({comp_all['n']} Games)", comp_all))
+
+        for title, c in blocks:
+            lines += [
+                f"**{title}**",
+                "| Metric | Base xG | Goalie-Adj | Goalie Edge |",
+                "|:---|---:|---:|---:|",
+                f"| RMSE | {c['base_rmse']:.4f} | {c['goalie_rmse']:.4f} | {c['goalie_rmse'] - c['base_rmse']:+.4f} |",
+                f"| MAE | {c['base_mae']:.4f} | {c['goalie_mae']:.4f} | {c['goalie_mae'] - c['base_mae']:+.4f} |",
+                f"| Brier (O5.5) | {c['base_brier_o55']:.5f} | {c['goalie_brier_o55']:.5f} | {c['goalie_brier_o55'] - c['base_brier_o55']:+.5f} |",
+                f"| Brier (U6.5) | {c['base_brier_u65']:.5f} | {c['goalie_brier_u65']:.5f} | {c['goalie_brier_u65'] - c['base_brier_u65']:+.5f} |",
+                "",
+            ]
+        lines += ["</details>", ""]
         return lines
     except Exception:
         return []
@@ -335,6 +388,7 @@ def generate_signals_report():
             report.append("\n---\n")
 
         report.append("## 📂 Archive & Deep Dives (Tap to Expand)")
+        report.extend(_build_accuracy_drawer())
         report.extend(_build_latest_slate_drawer())
         report.extend(_build_tomorrow_lookahead(df_all, tomorrow))
 
