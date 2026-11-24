@@ -70,24 +70,19 @@ def test_pmf_tilting_and_integer_line_probs():
 
 
 def test_official_call_rules():
-    # Unconfirmed goalies -> PASS
     pick, _, _ = determine_official_call(6.60, 5.5, 0.62, 0.38, -110, -110, False)
     assert pick == "PASS"
 
-    # Missing market line -> PASS
     pick, _, _ = determine_official_call(6.60, np.nan, np.nan, np.nan, None, None, True)
     assert pick == "PASS"
 
-    # Heavy vig (-140 -> 58.3% break-even + 3% buffer = 61.3%) blocks a 57% Over 5.5
     pick, _, _ = determine_official_call(6.10, 5.5, 0.57, 0.43, -140, 120, True)
     assert pick == "PASS"
 
-    # Fair -110 juice + >= 0.30 edge + >= 55.5% clears on 6.0 line
     pick, _, prob = determine_official_call(6.45, 6.0, 0.58, 0.42, -110, -110, True)
     assert pick == "OVER 6.0"
     assert prob == pytest.approx(0.58)
 
-    # No unpriced Alt Over 5.5 when book is 6.5 and Under has no edge
     pick, _, _ = determine_official_call(6.65, 6.5, 0.52, 0.48, -110, -110, True)
     assert pick == "PASS"
 
@@ -133,11 +128,13 @@ def test_features_no_lookahead(tmp_path, monkeypatch):
         {"gameId": 1, "season": 2026, "game_date": "2026-10-10", "away_team": "BOS", "home_team": "NYR",
          "away_goals": 2, "home_goals": 3, "actual_total_goals": 5, "sportsbook_total_goals": 5,
          "away_5v5_fxGF": 1.5, "home_5v5_fxGF": 2.2, "away_5v5_fxGA": 2.2, "home_5v5_fxGA": 1.5,
-         "away_sp_fxGF": 0.4, "home_sp_fxGF": 0.6, "away_sp_fxGA": 0.6, "home_sp_fxGA": 0.4},
+         "away_sp_fxGF": 0.4, "home_sp_fxGF": 0.6, "away_sp_fxGA": 0.6, "home_sp_fxGA": 0.4,
+         "away_5v5_hdGF": 0.6, "home_5v5_hdGF": 1.1, "away_5v5_hdGA": 1.1, "home_5v5_hdGA": 0.6},
         {"gameId": 2, "season": 2026, "game_date": "2026-10-12", "away_team": "NYR", "home_team": "BOS",
          "away_goals": 8, "home_goals": 7, "actual_total_goals": 15, "sportsbook_total_goals": 15,
          "away_5v5_fxGF": 5.0, "home_5v5_fxGF": 4.5, "away_5v5_fxGA": 4.5, "home_5v5_fxGA": 5.0,
-         "away_sp_fxGF": 2.0, "home_sp_fxGF": 2.0, "away_sp_fxGA": 2.0, "home_sp_fxGA": 2.0},
+         "away_sp_fxGF": 2.0, "home_sp_fxGF": 2.0, "away_sp_fxGA": 2.0, "home_sp_fxGA": 2.0,
+         "away_5v5_hdGF": 2.5, "home_5v5_hdGF": 2.2, "away_5v5_hdGA": 2.2, "home_5v5_hdGA": 2.5},
     ]
     pd.DataFrame(rows).to_csv(os.path.join(tmp_path, "historical_games.csv"), index=False)
     res = features.generate_features()
@@ -145,5 +142,5 @@ def test_features_no_lookahead(tmp_path, monkeypatch):
 
     df_out = pd.read_csv(os.path.join(tmp_path, "model_features.csv"))
     g2 = df_out[df_out["gameId"] == 2].iloc[0]
-    # NYR was home in game 1 with 2.2 xGF -> entering game 2 (away), proj_fxGF must equal game 1's 2.2, unaffected by game 2's 5.0
     assert g2["away_proj_fxGF"] == pytest.approx(2.2, abs=1e-6)
+    assert g2["away_proj_hdGF"] == pytest.approx(1.1, abs=1e-6)
