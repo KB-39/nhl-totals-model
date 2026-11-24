@@ -59,7 +59,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Nov 24, 2:43 PM CT*
+*Nov 24, 2:54 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (120 listed, K=245m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -73,15 +73,15 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 ---
 
-## 🎯 Today's Official Plays
+## 🎯 Today's Official Plays (Tue, Nov 24)
 *No official plays active right now. Check the slate below for leans and pending goalie locks.*
 
 ---
 
-## 📋 Today's Slate
+## 📋 Today's Slate (Tue, Nov 24)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **VGK @ EDM**<br>7:00pm CT | 🟡 Hart / 🟢 Levi<br>🏥 *-0.07* | **6.16** vs 6.5<br>*(-0.34)* | *Pass · U6.5 55%* `-125` |
+| **VGK @ EDM**<br>7:00pm CT | 🟡 Hart / 🟢 Levi<br>🏥 *-0.07* | **6.16** vs 6.5<br>*(-0.34)* | *Pass · U6.5 55%* `-125` *(EV -0.6%)* |
 
 ---
 
@@ -91,39 +91,39 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 | Date | Matchup | Adj | Missing Impact Players |
 |:---|:---|---:|:---|
-| 11-25 | **MTL @ COL** | `-0.55` | MTL:Kreider(-0.04), COL:Makar(-0.24), COL:MacKinnon(-0.27) |
-| 11-25 | **CAR @ TBL** | `-0.29` | CAR:Ehlers(-0.09), TBL:Geekie(+0.09), TBL:Hagel(-0.30) |
-| 11-25 | **WPG @ BOS** | `+0.19` | WPG:DeMelo(+0.06), WPG:Rosen(+0.09) |
-| 11-25 | **STL @ NYI** | `-0.17` | NYI:Palmieri(-0.13) |
-| 11-25 | **NSH @ DAL** | `+0.11` | DAL:Bichsel(+0.11) |
-| 11-25 | **CGY @ PIT** | `+0.09` | CGY:Pospisil(+0.07), PIT:Robertson(+0.07) |
-| 11-25 | **PHI @ WSH** | `-0.09` | WSH:Kyrou(-0.10) |
-| 11-25 | **NJD @ CBJ** | `+0.08` | NJD:Kovacevic(+0.05) |
-| 11-24 | **VGK @ EDM** | `-0.07` | EDM:Hyman(-0.07) |
-| 11-25 | **OTT @ FLA** | `+0.05` | OTT:Foegele(+0.04) |
-| 11-25 | **VAN @ DET** | `+0.05` | VAN:Gallagher(+0.05) |
+| 11/25 | **MTL @ COL** | `-0.55` | MTL:Kreider(-0.04), COL:Makar(-0.24), COL:MacKinnon(-0.27) |
+| 11/25 | **CAR @ TBL** | `-0.29` | CAR:Ehlers(-0.09), TBL:Geekie(+0.09), TBL:Hagel(-0.30) |
+| 11/25 | **WPG @ BOS** | `+0.19` | WPG:DeMelo(+0.06), WPG:Rosen(+0.09) |
+| 11/25 | **STL @ NYI** | `-0.17` | NYI:Palmieri(-0.13) |
+| 11/25 | **NSH @ DAL** | `+0.11` | DAL:Bichsel(+0.11) |
+| 11/25 | **CGY @ PIT** | `+0.09` | CGY:Pospisil(+0.07), PIT:Robertson(+0.07) |
+| 11/25 | **PHI @ WSH** | `-0.09` | WSH:Kyrou(-0.10) |
+| 11/25 | **NJD @ CBJ** | `+0.08` | NJD:Kovacevic(+0.05) |
+| 11/24 | **VGK @ EDM** | `-0.07` | EDM:Hyman(-0.07) |
+| 11/25 | **OTT @ FLA** | `+0.05` | OTT:Foegele(+0.04) |
+| 11/25 | **VAN @ DET** | `+0.05` | VAN:Gallagher(+0.05) |
 
 </details>
 
 <details>
-<summary>🔮 Tomorrow's Market Lookahead (2026-11-25 — 14 Games) — Tap to expand</summary>
+<summary>🔮 Tomorrow's Market Lookahead (Wed, Nov 25 — 14 Games) — Tap to expand</summary>
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
-| **WPG @ BOS**<br>6:00pm CT | **6.83** vs 6.5 *(🏥+0.19)* | ⚡ O6.5 (56%) `-110` |
-| **NYR @ BUF**<br>6:00pm CT | **6.42** vs 6.5 | ➖ Pass · U6.5 51% `-125` |
-| **CAR @ TBL**<br>6:00pm CT | **6.13** vs 6.5 *(🏥-0.29)* | ⚡ U6.5 (56%) `-118` |
-| **OTT @ FLA**<br>6:00pm CT | **6.23** vs 5.5 | ⚡ O5.5 (57%) `-120` |
-| **STL @ NYI**<br>6:00pm CT | **6.36** vs 5.5 *(🏥-0.17)* | ⚡ O5.5 (59%) `-122` |
-| **CGY @ PIT**<br>6:00pm CT | **6.97** vs 5.5 *(🏥+0.09)* | 🔥🔥 **O5.5 (69%)** `-135` |
-| **PHI @ WSH**<br>6:00pm CT | **6.44** vs 6.5 *(🏥-0.09)* | ➖ Pass · U6.5 50% `-118` |
-| **NJD @ CBJ**<br>6:00pm CT | **6.68** vs 6.5 *(🏥+0.08)* | ➖ Pass · O6.5 54% `+110` |
-| **VAN @ DET**<br>6:30pm CT | **6.74** vs 6.5 | ➖ Pass · O6.5 55% `+100` |
-| **NSH @ DAL**<br>7:00pm CT | **6.47** vs 5.5 *(🏥+0.11)* | 🔥🔥 **O5.5 (61%)** `-118` |
-| **UTA @ MIN**<br>7:00pm CT | **6.49** vs 6.5 | ➖ Pass · O6.5 50% `+100` |
-| **MTL @ COL**<br>8:30pm CT | **6.20** vs 6.5 *(🏥-0.55)* | ➖ Pass · U6.5 55% `-118` |
-| **CHI @ SEA**<br>8:40pm CT | **6.79** vs 6.5 | ➖ Pass · O6.5 56% `-105` |
-| **SJS @ ANA**<br>9:00pm CT | **6.83** vs 6.5 | ⚡ O6.5 (56%) `-130` |
+| **WPG @ BOS**<br>11/25 · 6:00pm CT | **6.83** vs 6.5<br>*(🏥+0.19)* | ✅ 🔥 **O6.5 (56%)** `-110` *(EV +7.3%)* |
+| **NYR @ BUF**<br>11/25 · 6:00pm CT | **6.42** vs 6.5 | ➖ Pass · U6.5 51% `-125` *(EV -8.7%)* |
+| **CAR @ TBL**<br>11/25 · 6:00pm CT | **6.13** vs 6.5<br>*(🏥-0.29)* | ➖ Pass · U6.5 56% `-118` *(EV +3.0%)* |
+| **OTT @ FLA**<br>11/25 · 6:00pm CT | **6.23** vs 5.5 | ➖ Pass · O5.5 57% `-120` *(EV +4.4%)* |
+| **STL @ NYI**<br>11/25 · 6:00pm CT | **6.36** vs 5.5<br>*(🏥-0.17)* | ⚡ 🔥 **O5.5 (59%)** `-122` *(EV +7.6%)* |
+| **CGY @ PIT**<br>11/25 · 6:00pm CT | **6.97** vs 5.5<br>*(🏥+0.09)* | 🔥🔥 🔥 **O5.5 (69%)** `-135` *(EV +19.4%)* |
+| **PHI @ WSH**<br>11/25 · 6:00pm CT | **6.44** vs 6.5<br>*(🏥-0.09)* | ➖ Pass · U6.5 50% `-118` *(EV -7.0%)* |
+| **NJD @ CBJ**<br>11/25 · 6:00pm CT | **6.68** vs 6.5<br>*(🏥+0.08)* | ➖ Pass · O6.5 54% `+110` *(EV +12.8%)* |
+| **VAN @ DET**<br>11/25 · 6:30pm CT | **6.74** vs 6.5 | ➖ Pass · O6.5 55% `+100` *(EV +9.4%)* |
+| **NSH @ DAL**<br>11/25 · 7:00pm CT | **6.47** vs 5.5<br>*(🏥+0.11)* | 🔥🔥 🔥 **O5.5 (61%)** `-118` *(EV +12.6%)* |
+| **UTA @ MIN**<br>11/25 · 7:00pm CT | **6.49** vs 6.5 | ➖ Pass · O6.5 50% `+100` *(EV +1.0%)* |
+| **MTL @ COL**<br>11/25 · 8:30pm CT | **6.20** vs 6.5<br>*(🏥-0.55)* | ➖ Pass · U6.5 55% `-118` *(EV +0.8%)* |
+| **CHI @ SEA**<br>11/25 · 8:40pm CT | **6.79** vs 6.5 | ➖ Pass · O6.5 56% `-105` *(EV +8.5%)* |
+| **SJS @ ANA**<br>11/25 · 9:00pm CT | **6.83** vs 6.5 | ➖ Pass · O6.5 56% `-130` *(EV -0.6%)* |
 
 </details>
 
@@ -2915,6 +2915,10 @@ from forward_log import (
 )
 from market_lines import american_to_implied_prob
 
+MIN_STRAIGHT_EDGE = 0.30
+MIN_STRAIGHT_PROB = 0.555
+MIN_EV_PROB_BUFFER = 0.03
+
 
 def _format_ct_time(utc_str):
     try:
@@ -2924,6 +2928,22 @@ def _format_ct_time(utc_str):
         return f"{hour}:{ct.strftime('%M%p').lower()} CT"
     except Exception:
         return "TBD"
+
+
+def _format_day_label(date_str):
+    try:
+        dt = datetime.strptime(str(date_str), "%Y-%m-%d")
+        return f"{dt.strftime('%a, %b')} {dt.day}"
+    except Exception:
+        return str(date_str)
+
+
+def _format_short_md(date_str):
+    try:
+        dt = datetime.strptime(str(date_str), "%Y-%m-%d")
+        return f"{dt.month}/{dt.day}"
+    except Exception:
+        return str(date_str)
 
 
 def _tier_badge(prob):
@@ -3008,8 +3028,10 @@ def _format_master_call(r):
         else:
             side, sp, s_odds = "U", float(bu), r.get("under_odds")
         odds_tag = _format_odds_tag(s_odds)
+        ev_pct, _, _ = _calc_ev_and_fair_odds(sp, s_odds)
+        ev_tag = f" *(EV {ev_pct:+.1f}%)*" if ev_pct is not None else ""
         prefix = "⏳ Pending" if "Pending" in disp else "Pass"
-        return f"*{prefix} · {side}{float(bk):.1f} {round(sp * 100)}%*{odds_tag}"
+        return f"*{prefix} · {side}{float(bk):.1f} {round(sp * 100)}%*{odds_tag}{ev_tag}"
 
     if "Pending" in disp:
         return f"*{disp}*"
@@ -3108,7 +3130,7 @@ def _build_injury_drawer(df_all, today, tomorrow):
         "|:---|:---|---:|:---|",
     ]
     for _, r in impacted.iterrows():
-        d_short = str(r["date"])[5:]
+        d_short = _format_short_md(r["date"])
         sd = float(r["skater_delta"])
         lines.append(f"| {d_short} | **{r['away']} @ {r['home']}** | `{sd:+.2f}` | {r['notes_clean']} |")
 
@@ -3121,9 +3143,11 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
     if df_tom.empty:
         return []
 
+    day_lbl = _format_day_label(tomorrow_str)
+    short_md = _format_short_md(tomorrow_str)
     lines = [
         "<details>",
-        f"<summary>🔮 Tomorrow's Market Lookahead ({tomorrow_str} — {len(df_tom)} Games) — Tap to expand</summary>",
+        f"<summary>🔮 Tomorrow's Market Lookahead ({day_lbl} — {len(df_tom)} Games) — Tap to expand</summary>",
         "",
         "| Matchup | Fair / Book | Market Lean (Unverified Goalies) |",
         "|:---|:---:|:---|",
@@ -3132,7 +3156,7 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
     for _, r in df_tom.sort_values("start_time_utc").iterrows():
         fair = _get_fair_total(r)
         sk_d = pd.to_numeric(r.get("skater_delta"), errors="coerce")
-        inj_note = f" *(🏥{float(sk_d):+.2f})*" if pd.notna(sk_d) and abs(float(sk_d)) >= 0.05 else ""
+        inj_note = f"<br>*(🏥{float(sk_d):+.2f})*" if pd.notna(sk_d) and abs(float(sk_d)) >= 0.05 else ""
         tm = _format_ct_time(r.get("start_time_utc", ""))
 
         bk = pd.to_numeric(r.get("book_line"), errors="coerce")
@@ -3142,17 +3166,27 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
         if pd.notna(bk) and pd.notna(bo) and pd.notna(bu):
             bk_f, bo_f, bu_f = float(bk), float(bo), float(bu)
             fb_str = f"**{fair:.2f}** vs {bk_f:.1f}{inj_note}"
-            if bo_f >= 0.595 and (fair - bk_f) >= 0.30:
-                lean = f"🔥🔥 **O{bk_f:.1f} ({round(bo_f * 100)}%)**{_format_odds_tag(r.get('over_odds'))}"
-            elif bo_f >= 0.555 and (fair - bk_f) >= 0.30:
-                lean = f"⚡ O{bk_f:.1f} ({round(bo_f * 100)}%){_format_odds_tag(r.get('over_odds'))}"
-            elif bu_f >= 0.595 and (bk_f - fair) >= 0.30:
-                lean = f"🔥🔥 **U{bk_f:.1f} ({round(bu_f * 100)}%)**{_format_odds_tag(r.get('under_odds'))}"
-            elif bu_f >= 0.555 and (bk_f - fair) >= 0.30:
-                lean = f"⚡ U{bk_f:.1f} ({round(bu_f * 100)}%){_format_odds_tag(r.get('under_odds'))}"
+
+            o_odds = r.get("over_odds")
+            u_odds = r.get("under_odds")
+            be_o = american_to_implied_prob(pd.to_numeric(o_odds, errors="coerce"))
+            be_u = american_to_implied_prob(pd.to_numeric(u_odds, errors="coerce"))
+            req_o = max(MIN_STRAIGHT_PROB, be_o + MIN_EV_PROB_BUFFER) if be_o is not None else MIN_STRAIGHT_PROB
+            req_u = max(MIN_STRAIGHT_PROB, be_u + MIN_EV_PROB_BUFFER) if be_u is not None else MIN_STRAIGHT_PROB
+
+            if bo_f >= req_o and (fair - bk_f) >= MIN_STRAIGHT_EDGE:
+                ev_pct, _, _ = _calc_ev_and_fair_odds(bo_f, o_odds)
+                ev_s = f" *(EV {ev_pct:+.1f}%)*" if ev_pct is not None else ""
+                lean = f"{_tier_badge(bo_f)} 🔥 **O{bk_f:.1f} ({round(bo_f * 100)}%)**{_format_odds_tag(o_odds)}{ev_s}"
+            elif bu_f >= req_u and (bk_f - fair) >= MIN_STRAIGHT_EDGE:
+                ev_pct, _, _ = _calc_ev_and_fair_odds(bu_f, u_odds)
+                ev_s = f" *(EV {ev_pct:+.1f}%)*" if ev_pct is not None else ""
+                lean = f"{_tier_badge(bu_f)} 🧊 **U{bk_f:.1f} ({round(bu_f * 100)}%)**{_format_odds_tag(u_odds)}{ev_s}"
             else:
-                side, sp, s_o = ("O", bo_f, r.get("over_odds")) if bo_f >= bu_f else ("U", bu_f, r.get("under_odds"))
-                lean = f"➖ Pass · {side}{bk_f:.1f} {round(sp * 100)}%{_format_odds_tag(s_o)}"
+                side, sp, s_o = ("O", bo_f, o_odds) if bo_f >= bu_f else ("U", bu_f, u_odds)
+                ev_pct, _, _ = _calc_ev_and_fair_odds(sp, s_o)
+                ev_s = f" *(EV {ev_pct:+.1f}%)*" if ev_pct is not None else ""
+                lean = f"➖ Pass · {side}{bk_f:.1f} {round(sp * 100)}%{_format_odds_tag(s_o)}{ev_s}"
         else:
             o55 = float(pd.to_numeric(r.get("over_55_final_pct"), errors="coerce") or r["over_55_pct"])
             u65 = float(pd.to_numeric(r.get("under_65_final_pct"), errors="coerce") or r["under_65_pct"])
@@ -3164,7 +3198,7 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
             else:
                 lean = "➖ Pass"
 
-        lines.append(f"| **{r['away']} @ {r['home']}**<br>{tm} | {fb_str} | {lean} |")
+        lines.append(f"| **{r['away']} @ {r['home']}**<br>{short_md} · {tm} | {fb_str} | {lean} |")
 
     lines += ["", "</details>", ""]
     return lines
@@ -3311,6 +3345,7 @@ def generate_signals_report():
 
         today = config.get_nhl_date()
         tomorrow = (datetime.strptime(today, "%Y-%m-%d") + timedelta(days=1)).strftime("%Y-%m-%d")
+        today_lbl = _format_day_label(today)
         now_ct = config.format_ct_timestamp()
         feed_status = _read_feed_status()
 
@@ -3338,14 +3373,14 @@ def generate_signals_report():
 
         if df.empty:
             report += [
-                "## 🎯 TODAY'S BOARD: OFF DAY (0 Games Scheduled)",
-                f"*No NHL games scheduled for today ({today}).*\n",
+                f"## 🎯 TODAY'S BOARD ({today_lbl}): OFF DAY",
+                f"*No NHL games scheduled for {today_lbl}.*\n",
             ]
         else:
             official_mask = df["official_pick"].astype(str).str.upper().str.startswith(("OVER ", "UNDER "))
             official_plays = df[official_mask].copy()
 
-            report.append("## 🎯 Today's Official Plays")
+            report.append(f"## 🎯 Today's Official Plays ({today_lbl})")
             if not official_plays.empty:
                 for _, best in official_plays.sort_values("start_time_utc").iterrows():
                     pick = str(best.get("official_pick", "")).upper()
@@ -3384,7 +3419,7 @@ def generate_signals_report():
                 report.append("*No official plays active right now. Check the slate below for leans and pending goalie locks.*\n")
             report.append("---\n")
 
-            report.append("## 📋 Today's Slate")
+            report.append(f"## 📋 Today's Slate ({today_lbl})")
             report.append("| Matchup | Goalies | Fair / Book | Call |")
             report.append("|:---|:---|:---:|:---|")
 
@@ -4252,7 +4287,7 @@ jobs:
 
 --- START OF FILE reports/daily_signals.md ---
 # 🏒 NHL Totals Command Center
-*Nov 24, 2:43 PM CT*
+*Nov 24, 2:54 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (120 listed, K=245m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -4266,15 +4301,15 @@ jobs:
 
 ---
 
-## 🎯 Today's Official Plays
+## 🎯 Today's Official Plays (Tue, Nov 24)
 *No official plays active right now. Check the slate below for leans and pending goalie locks.*
 
 ---
 
-## 📋 Today's Slate
+## 📋 Today's Slate (Tue, Nov 24)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **VGK @ EDM**<br>7:00pm CT | 🟡 Hart / 🟢 Levi<br>🏥 *-0.07* | **6.16** vs 6.5<br>*(-0.34)* | *Pass · U6.5 55%* `-125` |
+| **VGK @ EDM**<br>7:00pm CT | 🟡 Hart / 🟢 Levi<br>🏥 *-0.07* | **6.16** vs 6.5<br>*(-0.34)* | *Pass · U6.5 55%* `-125` *(EV -0.6%)* |
 
 ---
 
@@ -4284,39 +4319,39 @@ jobs:
 
 | Date | Matchup | Adj | Missing Impact Players |
 |:---|:---|---:|:---|
-| 11-25 | **MTL @ COL** | `-0.55` | MTL:Kreider(-0.04), COL:Makar(-0.24), COL:MacKinnon(-0.27) |
-| 11-25 | **CAR @ TBL** | `-0.29` | CAR:Ehlers(-0.09), TBL:Geekie(+0.09), TBL:Hagel(-0.30) |
-| 11-25 | **WPG @ BOS** | `+0.19` | WPG:DeMelo(+0.06), WPG:Rosen(+0.09) |
-| 11-25 | **STL @ NYI** | `-0.17` | NYI:Palmieri(-0.13) |
-| 11-25 | **NSH @ DAL** | `+0.11` | DAL:Bichsel(+0.11) |
-| 11-25 | **CGY @ PIT** | `+0.09` | CGY:Pospisil(+0.07), PIT:Robertson(+0.07) |
-| 11-25 | **PHI @ WSH** | `-0.09` | WSH:Kyrou(-0.10) |
-| 11-25 | **NJD @ CBJ** | `+0.08` | NJD:Kovacevic(+0.05) |
-| 11-24 | **VGK @ EDM** | `-0.07` | EDM:Hyman(-0.07) |
-| 11-25 | **OTT @ FLA** | `+0.05` | OTT:Foegele(+0.04) |
-| 11-25 | **VAN @ DET** | `+0.05` | VAN:Gallagher(+0.05) |
+| 11/25 | **MTL @ COL** | `-0.55` | MTL:Kreider(-0.04), COL:Makar(-0.24), COL:MacKinnon(-0.27) |
+| 11/25 | **CAR @ TBL** | `-0.29` | CAR:Ehlers(-0.09), TBL:Geekie(+0.09), TBL:Hagel(-0.30) |
+| 11/25 | **WPG @ BOS** | `+0.19` | WPG:DeMelo(+0.06), WPG:Rosen(+0.09) |
+| 11/25 | **STL @ NYI** | `-0.17` | NYI:Palmieri(-0.13) |
+| 11/25 | **NSH @ DAL** | `+0.11` | DAL:Bichsel(+0.11) |
+| 11/25 | **CGY @ PIT** | `+0.09` | CGY:Pospisil(+0.07), PIT:Robertson(+0.07) |
+| 11/25 | **PHI @ WSH** | `-0.09` | WSH:Kyrou(-0.10) |
+| 11/25 | **NJD @ CBJ** | `+0.08` | NJD:Kovacevic(+0.05) |
+| 11/24 | **VGK @ EDM** | `-0.07` | EDM:Hyman(-0.07) |
+| 11/25 | **OTT @ FLA** | `+0.05` | OTT:Foegele(+0.04) |
+| 11/25 | **VAN @ DET** | `+0.05` | VAN:Gallagher(+0.05) |
 
 </details>
 
 <details>
-<summary>🔮 Tomorrow's Market Lookahead (2026-11-25 — 14 Games) — Tap to expand</summary>
+<summary>🔮 Tomorrow's Market Lookahead (Wed, Nov 25 — 14 Games) — Tap to expand</summary>
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
-| **WPG @ BOS**<br>6:00pm CT | **6.83** vs 6.5 *(🏥+0.19)* | ⚡ O6.5 (56%) `-110` |
-| **NYR @ BUF**<br>6:00pm CT | **6.42** vs 6.5 | ➖ Pass · U6.5 51% `-125` |
-| **CAR @ TBL**<br>6:00pm CT | **6.13** vs 6.5 *(🏥-0.29)* | ⚡ U6.5 (56%) `-118` |
-| **OTT @ FLA**<br>6:00pm CT | **6.23** vs 5.5 | ⚡ O5.5 (57%) `-120` |
-| **STL @ NYI**<br>6:00pm CT | **6.36** vs 5.5 *(🏥-0.17)* | ⚡ O5.5 (59%) `-122` |
-| **CGY @ PIT**<br>6:00pm CT | **6.97** vs 5.5 *(🏥+0.09)* | 🔥🔥 **O5.5 (69%)** `-135` |
-| **PHI @ WSH**<br>6:00pm CT | **6.44** vs 6.5 *(🏥-0.09)* | ➖ Pass · U6.5 50% `-118` |
-| **NJD @ CBJ**<br>6:00pm CT | **6.68** vs 6.5 *(🏥+0.08)* | ➖ Pass · O6.5 54% `+110` |
-| **VAN @ DET**<br>6:30pm CT | **6.74** vs 6.5 | ➖ Pass · O6.5 55% `+100` |
-| **NSH @ DAL**<br>7:00pm CT | **6.47** vs 5.5 *(🏥+0.11)* | 🔥🔥 **O5.5 (61%)** `-118` |
-| **UTA @ MIN**<br>7:00pm CT | **6.49** vs 6.5 | ➖ Pass · O6.5 50% `+100` |
-| **MTL @ COL**<br>8:30pm CT | **6.20** vs 6.5 *(🏥-0.55)* | ➖ Pass · U6.5 55% `-118` |
-| **CHI @ SEA**<br>8:40pm CT | **6.79** vs 6.5 | ➖ Pass · O6.5 56% `-105` |
-| **SJS @ ANA**<br>9:00pm CT | **6.83** vs 6.5 | ⚡ O6.5 (56%) `-130` |
+| **WPG @ BOS**<br>11/25 · 6:00pm CT | **6.83** vs 6.5<br>*(🏥+0.19)* | ✅ 🔥 **O6.5 (56%)** `-110` *(EV +7.3%)* |
+| **NYR @ BUF**<br>11/25 · 6:00pm CT | **6.42** vs 6.5 | ➖ Pass · U6.5 51% `-125` *(EV -8.7%)* |
+| **CAR @ TBL**<br>11/25 · 6:00pm CT | **6.13** vs 6.5<br>*(🏥-0.29)* | ➖ Pass · U6.5 56% `-118` *(EV +3.0%)* |
+| **OTT @ FLA**<br>11/25 · 6:00pm CT | **6.23** vs 5.5 | ➖ Pass · O5.5 57% `-120` *(EV +4.4%)* |
+| **STL @ NYI**<br>11/25 · 6:00pm CT | **6.36** vs 5.5<br>*(🏥-0.17)* | ⚡ 🔥 **O5.5 (59%)** `-122` *(EV +7.6%)* |
+| **CGY @ PIT**<br>11/25 · 6:00pm CT | **6.97** vs 5.5<br>*(🏥+0.09)* | 🔥🔥 🔥 **O5.5 (69%)** `-135` *(EV +19.4%)* |
+| **PHI @ WSH**<br>11/25 · 6:00pm CT | **6.44** vs 6.5<br>*(🏥-0.09)* | ➖ Pass · U6.5 50% `-118` *(EV -7.0%)* |
+| **NJD @ CBJ**<br>11/25 · 6:00pm CT | **6.68** vs 6.5<br>*(🏥+0.08)* | ➖ Pass · O6.5 54% `+110` *(EV +12.8%)* |
+| **VAN @ DET**<br>11/25 · 6:30pm CT | **6.74** vs 6.5 | ➖ Pass · O6.5 55% `+100` *(EV +9.4%)* |
+| **NSH @ DAL**<br>11/25 · 7:00pm CT | **6.47** vs 5.5<br>*(🏥+0.11)* | 🔥🔥 🔥 **O5.5 (61%)** `-118` *(EV +12.6%)* |
+| **UTA @ MIN**<br>11/25 · 7:00pm CT | **6.49** vs 6.5 | ➖ Pass · O6.5 50% `+100` *(EV +1.0%)* |
+| **MTL @ COL**<br>11/25 · 8:30pm CT | **6.20** vs 6.5<br>*(🏥-0.55)* | ➖ Pass · U6.5 55% `-118` *(EV +0.8%)* |
+| **CHI @ SEA**<br>11/25 · 8:40pm CT | **6.79** vs 6.5 | ➖ Pass · O6.5 56% `-105` *(EV +8.5%)* |
+| **SJS @ ANA**<br>11/25 · 9:00pm CT | **6.83** vs 6.5 | ➖ Pass · O6.5 56% `-130` *(EV -0.6%)* |
 
 </details>
 
@@ -4437,7 +4472,7 @@ jobs:
 - **RMSE (Weight=0.077 / Empirical Fit):** 2.3149
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-11-24T20:43:51.929037+00:00
+### Run Time: 2026-11-24T20:54:42.438886+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (2 new rows)
 
@@ -4607,7 +4642,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 4609 lines]
+# [TRUNCATED to first 4 of 4611 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -4700,9 +4735,9 @@ game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,ov
 --- START OF FILE data/projections.csv ---
 # [TRUNCATED to first 4 of 52 lines]
 date,game_id,away,home,away_goalie,home_goalie,goalies_verified,away_gsax,home_gsax,net_goalie_delta,skater_delta,skater_notes,fair_total,fair_total_goalie,fair_total_final,book_line,over_odds,under_odds,market_edge,book_over_pct,book_under_pct,over_55_pct,under_55_pct,over_65_pct,under_65_pct,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,official_pick,call_display,pick_prob,expected_score,projection_timestamp
-2026-11-24,2026020385,VGK,EDM,Carter Hart (PROJECTED),Devon Levi (CONFIRMED),True,0.0007,0.0222,0.01,-0.073,EDM:Hyman(-0.07),6.24,6.23,6.16,6.5,105.0,-125.0,-0.34,0.4476,0.5524,0.5712,0.4288,0.4616,0.5384,0.5695,0.4305,0.4599,0.5401,0.5575,0.4425,0.4476,0.5524,PASS,➖ Pass (6.16 vs 6.5),0.0,VGK 3.28 - EDM 2.88,2026-11-24T20:43:57.199090+00:00
-2026-11-25,2026020386,WPG,BOS,UNKNOWN,UNKNOWN,False,0.0,0.0,0.0,0.188,"WPG:DeMelo(+0.06), WPG:Rosen(+0.09)",6.64,6.64,6.83,6.5,-110.0,-110.0,0.33,0.562,0.438,0.6366,0.3634,0.5305,0.4695,0.6366,0.3634,0.5305,0.4695,0.6656,0.3344,0.562,0.438,PASS,⏳ Pending Goalies,0.0,WPG 3.21 - BOS 3.62,2026-11-24T20:43:57.199090+00:00
-2026-11-25,2026020387,NYR,BUF,UNKNOWN,UNKNOWN,False,0.0,0.0,0.0,-0.015,"NYR:Dorofeyev(-0.15), NYR:Bjorkstrand(+0.04), NYR:Smits(+0.06)",6.43,6.43,6.42,6.5,105.0,-125.0,-0.08,0.4929,0.5071,0.603,0.397,0.4947,0.5053,0.603,0.397,0.4947,0.5053,0.6013,0.3987,0.4929,0.5071,PASS,⏳ Pending Goalies,0.0,NYR 3.23 - BUF 3.19,2026-11-24T20:43:57.199090+00:00
+2026-11-24,2026020385,VGK,EDM,Carter Hart (PROJECTED),Devon Levi (CONFIRMED),True,0.0007,0.0222,0.01,-0.073,EDM:Hyman(-0.07),6.24,6.23,6.16,6.5,105.0,-125.0,-0.34,0.4476,0.5524,0.5712,0.4288,0.4616,0.5384,0.5695,0.4305,0.4599,0.5401,0.5575,0.4425,0.4476,0.5524,PASS,➖ Pass (6.16 vs 6.5),0.0,VGK 3.28 - EDM 2.88,2026-11-24T20:54:46.787990+00:00
+2026-11-25,2026020386,WPG,BOS,UNKNOWN,UNKNOWN,False,0.0,0.0,0.0,0.188,"WPG:DeMelo(+0.06), WPG:Rosen(+0.09)",6.64,6.64,6.83,6.5,-110.0,-110.0,0.33,0.562,0.438,0.6366,0.3634,0.5305,0.4695,0.6366,0.3634,0.5305,0.4695,0.6656,0.3344,0.562,0.438,PASS,⏳ Pending Goalies,0.0,WPG 3.21 - BOS 3.62,2026-11-24T20:54:46.787990+00:00
+2026-11-25,2026020387,NYR,BUF,UNKNOWN,UNKNOWN,False,0.0,0.0,0.0,-0.015,"NYR:Dorofeyev(-0.15), NYR:Bjorkstrand(+0.04), NYR:Smits(+0.06)",6.43,6.43,6.42,6.5,105.0,-125.0,-0.08,0.4929,0.5071,0.603,0.397,0.4947,0.5053,0.603,0.397,0.4947,0.5053,0.6013,0.3987,0.4929,0.5071,PASS,⏳ Pending Goalies,0.0,NYR 3.23 - BUF 3.19,2026-11-24T20:54:46.787990+00:00
 
 --- START OF FILE data/schedule.csv ---
 # [TRUNCATED to first 4 of 428 lines]
