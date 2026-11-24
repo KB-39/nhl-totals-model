@@ -1,9 +1,10 @@
 # Official Action Scorecard
 
-*Updated: 2026-11-24T01:43:08.340105+00:00*
+*Updated: 2026-11-24T14:43:15.495827+00:00*
 
-- **Games Graded in Database:** 147
+- **Games Graded in Database:** 154
 
 ## 🏆 Official Actionable Record
-- **All Official Plays:** **13-7 (65.0%)** across 20 plays
-- **🔥🔥 Tier 1 Plays (60%+):** **7-3 (70.0%)**
+- **All Verified Plays:** **4-5 (44.4%)** across 9 plays
+- **Straight Priced Plays:** **4-4 (50.0%)** across 8 plays
+- **🔥🔥 Tier 1 Plays (60%+):** **1-1 (50.0%)**
