@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Nov 24, 10:46 AM CT | 🟢 Live MoneyPuck Synced (79 goalies, EB K=9189m) | 🟢 ESPN Market Lines (15 pregame lines, 15 w/ vig)*
+*Nov 24, 10:48 AM CT | 🟢 Live MoneyPuck Synced (79 goalies, EB K=9189m) | 🟢 ESPN Market Lines (15 pregame lines, 15 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
