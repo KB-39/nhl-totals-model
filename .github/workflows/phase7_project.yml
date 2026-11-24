@@ -46,11 +46,14 @@ jobs:
       - name: Log pregame predictions
         run: python -c "import forward_log; print(forward_log.log_predictions())"
 
+      - name: Build Condensed AI Handoff Bundle
+        run: python export_handoff.py
+
       - name: Commit and Push
         run: |
           git config user.name "github-actions"
           git config user.email "bot@github.com"
-          git add data/ reports/ README.md
+          git add data/ reports/ docs/ README.md
           git diff --quiet && git diff --staged --quiet || git commit -m "Auto-update Live Goalies, Projections & Dashboard"
           git pull --rebase origin main
           git push
