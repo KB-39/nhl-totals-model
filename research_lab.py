@@ -75,6 +75,19 @@ def _build_rich_dataset():
     raw = raw[raw["gameId"].astype(str).str[4:6] == "02"].copy()
     raw["team"] = raw["team"].apply(normalize_team)
 
+    cmap = {str(c).lower(): c for c in raw.columns}
+    col_toi = cmap.get("icetime")
+    col_sv_for = cmap.get("flurryscorevenueadjustedxgoalsfor") or cmap.get("flurryadjustedxgoalsfor")
+    col_sv_ag = cmap.get("flurryscorevenueadjustedxgoalsagainst") or cmap.get("flurryadjustedxgoalsagainst")
+    col_fl_for = cmap.get("flurryadjustedxgoalsfor") or cmap.get("xgoalsfor")
+    col_fl_ag = cmap.get("flurryadjustedxgoalsagainst") or cmap.get("xgoalsagainst")
+    col_xg_for = cmap.get("xgoalsfor")
+    col_xg_ag = cmap.get("xgoalsagainst")
+    col_pen_for = cmap.get("penaltiesfor")
+    col_pen_ag = cmap.get("penaltiesagainst")
+    col_hd_for = cmap.get("highdangerxgoalsfor") or col_sv_for
+    col_hd_ag = cmap.get("highdangerxgoalsagainst") or col_sv_ag
+
     def split_sit(sit):
         sub = raw[raw["situation"] == sit].copy()
         h = sub[sub["home_or_away"] == "HOME"].drop_duplicates("gameId").set_index("gameId")
@@ -87,10 +100,6 @@ def _build_rich_dataset():
     h_pk, a_pk = split_sit("4on5")
 
     idx = h_all.index.intersection(a_all.index).intersection(h_5.index).intersection(a_5.index)
-    idx = idx.intersection(h_pp.index).intersection(a_pp.index).intersection(h_pk.index).intersection(a_pk.index)
-
-    sv_for = "flurryScoreVenueAdjustedxGoalsFor" if "flurryScoreVenueAdjustedxGoalsFor" in a_5.columns else "flurryAdjustedxGoalsFor"
-    sv_ag = "flurryScoreVenueAdjustedxGoalsAgainst" if "flurryScoreVenueAdjustedxGoalsAgainst" in a_5.columns else "flurryAdjustedxGoalsAgainst"
 
     g = pd.DataFrame(index=idx)
     g["season"] = h_all.loc[idx, "season"].astype(int)
@@ -104,47 +113,42 @@ def _build_rich_dataset():
     g["sportsbook_total"] = np.where(ag == hg, ag + hg + 1.0, ag + hg)
 
     # Current champion raw stats
-    g["away_5v5_fxGF"] = a_5.loc[idx, sv_for].astype(float)
-    g["home_5v5_fxGF"] = h_5.loc[idx, sv_for].astype(float)
-    g["away_5v5_fxGA"] = a_5.loc[idx, sv_ag].astype(float)
-    g["home_5v5_fxGA"] = h_5.loc[idx, sv_ag].astype(float)
-    g["away_sp_fxGF"] = a_all.loc[idx, "flurryAdjustedxGoalsFor"].astype(float) - a_5.loc[idx, "flurryAdjustedxGoalsFor"].astype(float)
-    g["home_sp_fxGF"] = h_all.loc[idx, "flurryAdjustedxGoalsFor"].astype(float) - h_5.loc[idx, "flurryAdjustedxGoalsFor"].astype(float)
-    g["away_sp_fxGA"] = a_all.loc[idx, "flurryAdjustedxGoalsAgainst"].astype(float) - a_5.loc[idx, "flurryAdjustedxGoalsAgainst"].astype(float)
-    g["home_sp_fxGA"] = h_all.loc[idx, "flurryAdjustedxGoalsAgainst"].astype(float) - h_5.loc[idx, "flurryAdjustedxGoalsAgainst"].astype(float)
+    g["away_5v5_fxGF"] = a_5.loc[idx, col_sv_for].astype(float)
+    g["home_5v5_fxGF"] = h_5.loc[idx, col_sv_for].astype(float)
+    g["away_5v5_fxGA"] = a_5.loc[idx, col_sv_ag].astype(float)
+    g["home_5v5_fxGA"] = h_5.loc[idx, col_sv_ag].astype(float)
+    g["away_sp_fxGF"] = a_all.loc[idx, col_fl_for].astype(float) - a_5.loc[idx, col_fl_for].astype(float)
+    g["home_sp_fxGF"] = h_all.loc[idx, col_fl_for].astype(float) - h_5.loc[idx, col_fl_for].astype(float)
+    g["away_sp_fxGA"] = a_all.loc[idx, col_fl_ag].astype(float) - a_5.loc[idx, col_fl_ag].astype(float)
+    g["home_sp_fxGA"] = h_all.loc[idx, col_fl_ag].astype(float) - h_5.loc[idx, col_fl_ag].astype(float)
 
-    # Granular situations + icetime + penalties + danger/rebounds + finishing
-    g["away_5v5_toi"] = a_5.loc[idx, "icetime"].astype(float)
-    g["home_5v5_toi"] = h_5.loc[idx, "icetime"].astype(float)
-    g["away_pp_xgf"] = a_pp.loc[idx, "xGoalsFor"].astype(float)
-    g["home_pp_xgf"] = h_pp.loc[idx, "xGoalsFor"].astype(float)
-    g["away_pp_toi"] = a_pp.loc[idx, "icetime"].astype(float)
-    g["home_pp_toi"] = h_pp.loc[idx, "icetime"].astype(float)
-    g["away_pk_xga"] = a_pk.loc[idx, "xGoalsAgainst"].astype(float)
-    g["home_pk_xga"] = h_pk.loc[idx, "xGoalsAgainst"].astype(float)
-    g["away_pk_toi"] = a_pk.loc[idx, "icetime"].astype(float)
-    g["home_pk_toi"] = h_pk.loc[idx, "icetime"].astype(float)
+    # Granular situations + icetime + penalties + danger + finishing
+    g["away_5v5_toi"] = a_5.loc[idx, col_toi].astype(float) if col_toi else 2800.0
+    g["home_5v5_toi"] = h_5.loc[idx, col_toi].astype(float) if col_toi else 2800.0
+    g["away_pp_xgf"] = a_pp.reindex(idx)[col_xg_for].fillna(0.0).astype(float)
+    g["home_pp_xgf"] = h_pp.reindex(idx)[col_xg_for].fillna(0.0).astype(float)
+    g["away_pp_toi"] = a_pp.reindex(idx)[col_toi].fillna(0.0).astype(float) if col_toi else 300.0
+    g["home_pp_toi"] = h_pp.reindex(idx)[col_toi].fillna(0.0).astype(float) if col_toi else 300.0
+    g["away_pk_xga"] = a_pk.reindex(idx)[col_xg_ag].fillna(0.0).astype(float)
+    g["home_pk_xga"] = h_pk.reindex(idx)[col_xg_ag].fillna(0.0).astype(float)
+    g["away_pk_toi"] = a_pk.reindex(idx)[col_toi].fillna(0.0).astype(float) if col_toi else 300.0
+    g["home_pk_toi"] = h_pk.reindex(idx)[col_toi].fillna(0.0).astype(float) if col_toi else 300.0
 
-    pen_for_col = "penaltiesFor" if "penaltiesFor" in a_all.columns else None
-    pen_ag_col = "penaltiesAgainst" if "penaltiesAgainst" in a_all.columns else None
-    g["away_pen_drawn"] = a_all.loc[idx, pen_ag_col].astype(float) if pen_ag_col else 3.0
-    g["home_pen_drawn"] = h_all.loc[idx, pen_ag_col].astype(float) if pen_ag_col else 3.0
-    g["away_pen_taken"] = a_all.loc[idx, pen_for_col].astype(float) if pen_for_col else 3.0
-    g["home_pen_taken"] = h_all.loc[idx, pen_for_col].astype(float) if pen_for_col else 3.0
+    g["away_pen_drawn"] = a_all.loc[idx, col_pen_ag].astype(float) if col_pen_ag else 3.0
+    g["home_pen_drawn"] = h_all.loc[idx, col_pen_ag].astype(float) if col_pen_ag else 3.0
+    g["away_pen_taken"] = a_all.loc[idx, col_pen_for].astype(float) if col_pen_for else 3.0
+    g["home_pen_taken"] = h_all.loc[idx, col_pen_for].astype(float) if col_pen_for else 3.0
 
-    hd_for = "highDangerxGoalsFor" if "highDangerxGoalsFor" in a_5.columns else sv_for
-    hd_ag = "highDangerxGoalsAgainst" if "highDangerxGoalsAgainst" in a_5.columns else sv_ag
-    g["away_hd_for"] = a_5.loc[idx, hd_for].astype(float)
-    g["home_hd_for"] = h_5.loc[idx, hd_for].astype(float)
-    g["away_hd_ag"] = a_5.loc[idx, hd_ag].astype(float)
-    g["home_hd_ag"] = h_5.loc[idx, hd_ag].astype(float)
+    g["away_hd_for"] = a_5.loc[idx, col_hd_for].astype(float)
+    g["home_hd_for"] = h_5.loc[idx, col_hd_for].astype(float)
+    g["away_hd_ag"] = a_5.loc[idx, col_hd_ag].astype(float)
+    g["home_hd_ag"] = h_5.loc[idx, col_hd_ag].astype(float)
 
-    g["away_finish"] = a_all.loc[idx, "goalsFor"].astype(float) - a_all.loc[idx, "xGoalsFor"].astype(float)
-    g["home_finish"] = h_all.loc[idx, "goalsFor"].astype(float) - h_all.loc[idx, "xGoalsFor"].astype(float)
+    g["away_finish"] = a_all.loc[idx, "goalsFor"].astype(float) - a_all.loc[idx, col_xg_for].astype(float)
+    g["home_finish"] = h_all.loc[idx, "goalsFor"].astype(float) - h_all.loc[idx, col_xg_for].astype(float)
 
     g = g[g["away_team"] != g["home_team"]].dropna().sort_values("game_date").reset_index()
 
-    # Build strict shift(1) team-level rolling features
     stat_pairs = [
         ("5v5_fxGF", 2.0), ("5v5_fxGA", 2.0), ("sp_fxGF", 0.5), ("sp_fxGA", 0.5),
         ("5v5_toi", 2800.0), ("pp_xgf", 0.5), ("pp_toi", 300.0),
@@ -167,7 +171,6 @@ def _build_rich_dataset():
         tg[f"r_{c}"] = _rolling_blend(tg, c, dval, halflife=hl)
         feat_cols.append(f"r_{c}")
 
-    # Ratio-of-rolling-means per-60 rates (safe denominator)
     tg["r_5v5_xgf60"] = (tg["r_5v5_fxGF"] / tg["r_5v5_toi"].clip(lower=600.0)) * 3600.0
     tg["r_5v5_xga60"] = (tg["r_5v5_fxGA"] / tg["r_5v5_toi"].clip(lower=600.0)) * 3600.0
     tg["r_pp_xg60"] = (tg["r_pp_xgf"] / tg["r_pp_toi"].clip(lower=60.0)) * 3600.0
@@ -178,7 +181,6 @@ def _build_rich_dataset():
     g = g.merge(tf.rename(columns={"team": "away_team", **{c: f"a_{c}" for c in feat_cols}}), on=["gameId", "away_team"], how="left")
     g = g.merge(tf.rename(columns={"team": "home_team", **{c: f"h_{c}" for c in feat_cols}}), on=["gameId", "home_team"], how="left")
 
-    # Interaction & matchup physics features (all built strictly from shift(1) quantities)
     g["a_pp_exp"] = g["a_r_pp_xg60"] * ((g["a_r_pen_drawn"] + g["h_r_pen_taken"]) / 2.0) / 30.0
     g["h_pp_exp"] = g["h_r_pp_xg60"] * ((g["h_r_pen_drawn"] + g["a_r_pen_taken"]) / 2.0) / 30.0
     g["a_pk_exp"] = g["a_r_pk_xg60"] * ((g["a_r_pen_taken"] + g["h_r_pen_drawn"]) / 2.0) / 30.0
@@ -189,7 +191,12 @@ def _build_rich_dataset():
     g["parity_gap"] = np.abs(a_net - h_net)
     g["matchup_prod"] = (g["a_r_5v5_xgf60"] * g["h_r_5v5_xga60"]) + (g["h_r_5v5_xgf60"] * g["a_r_5v5_xga60"])
 
-    return g.dropna().reset_index(drop=True), pen_for_col is not None
+    meta = {
+        "has_toi": col_toi is not None,
+        "has_pens": col_pen_for is not None and col_pen_ag is not None,
+        "has_hd": "highdangerxgoalsfor" in cmap,
+    }
+    return g.dropna().reset_index(drop=True), meta
 
 
 def _eval_experiment(df, feat_list, alpha=1.0):
@@ -225,7 +232,7 @@ def _eval_experiment(df, feat_list, alpha=1.0):
 
 
 def run_lab():
-    df, has_pens = _build_rich_dataset()
+    df, meta = _build_rich_dataset()
 
     champ_feats = [
         "a_r_5v5_fxGF", "h_r_5v5_fxGF", "a_r_5v5_fxGA", "h_r_5v5_fxGA",
@@ -259,7 +266,7 @@ def run_lab():
     lines = [
         "# NHL Totals R&D Lab — Strict Walk-Forward 2024-2026",
         "",
-        f"- **Penalty Columns Found in MoneyPuck:** `{has_pens}`",
+        f"- **MoneyPuck Columns Detected:** `iceTime={meta['has_toi']}`, `penalties={meta['has_pens']}`, `highDanger={meta['has_hd']}`",
         f"- **Holdout Games Evaluated:** {len(df[df['season'].isin([2024, 2025, 2026])])}",
         "",
         "| Experiment | RMSE | Imp % | 95% Boot CI | Brier O5.5 | Brier U6.5 |",
