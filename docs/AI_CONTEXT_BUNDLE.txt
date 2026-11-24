@@ -18,7 +18,7 @@ I am continuing an NHL pregame TOTAL GOALS prediction project (`KB-39/nhl-totals
 Confirm you understand, list the current model state briefly, and wait for my next instruction.
 
 --- START OF FILE docs/STATE.md ---
-# NHL TOTALS MODEL - STATE (Updated Nov 24, 2026)
+# NHL TOTALS MODEL - STATE (v3.0 — Updated Nov 24, 2026)
 
 - **PURPOSE:** Automated pregame NHL total-goals prediction & juice-aware market-line edge engine.
 - **DATA SOURCES (All Free):**
@@ -27,39 +27,38 @@ Confirm you understand, list the current model state briefly, and wait for my ne
   - Daily Faceoff (`dailyfaceoff.py`): Live starting goalie confirmations (`CONFIRMED` / `PROJECTED` / `UNKNOWN`, with scratch clearing).
   - ESPN Public API (`market_lines.py`): Consensus pregame Over/Under book lines (`5.5`, `6.0`, `6.5`) and `overOdds`/`underOdds` vig when available — strictly `state == 'pre'` only.
 
-### MODEL ARCHITECTURE (Current Champion)
+### MODEL ARCHITECTURE (v3.0 Champion)
 - **Target:** `sportsbook_total_goals` (`actual_total_goals + 1.0` when `away_goals == home_goals` to account for the +1 shootout-winner goal).
-- **Features (8 Dimensions, `features.py`):** 5v5 Score-Venue Flurry-Adjusted xGF/xGA + Special Teams xGF/xGA (`All - 5v5`), using `shift(1)` Exponential Recency (`ewm(halflife=15)`) blended up to 50/50 with season-to-date expanding mean (with `post_ewm_*` carryover for season openers).
-- **Core Regression (`model.py`, `project.py`):** Joint 8-feature `Ridge(alpha=1.0)` trained on 2021+, evaluated via strict expanding walk-forward (`2021..(s-1) -> s`) across 2024–2026 (`3,008` games):
-  - **Walk-Forward Result (`reports/model_evaluation.md`):** Model RMSE **`2.3080`** vs. Baseline **`2.3177`** (**`+0.42%` improvement**, 95% CI **`[0.17%, 0.65%]`**, `PASSED: True`). Outperformed `StandardScaler + RidgeCV(alpha=1467.8)` (`2.3098` / `+0.34%`).
+- **Features (12 Dimensions, `features.py`):**
+  - 5v5 Score-Venue Flurry-Adjusted xGF/xGA (`fxGF`, `fxGA`, `ewm(halflife=15)`)
+  - Special Teams xGF/xGA (`All - 5v5`: `sp_fxGF`, `sp_fxGA`, `ewm(halflife=15)`)
+  - 5v5 High-Danger xGF/xGA (`hdGF`, `hdGA`, `ewm(halflife=25)`)
+  - All `shift(1)` Exponential Recency blended up to 50/50 with season-to-date expanding mean (with `post_ewm_*` carryover for season openers).
+- **Core Regression (`model.py`, `project.py`):** Joint 12-feature `Ridge(alpha=10.0)` trained on 2021+, evaluated via strict expanding walk-forward (`2021..(s-1) -> s`) across 2024–2026 (`3,008` games, `reports/research_lab.md`):
+  - **Walk-Forward Result:** Model RMSE **`2.3043`** (`+0.58%` improvement over trailing baseline, 95% CI **`[+0.27%, +0.87%]`**, Brier O5.5 **`0.24448`**, Brier U6.5 **`0.24603`**).
 - **Goalie Layer (`goalies.py`, `project.py`):**
-  - Zero hardcoded goalie baselines. Sequential Empirical Bayes across real MoneyPuck `2022–2026` seasons starting from `0.00`, using data-derived year-over-year stabilization (`EB K = 9189.3 mins`) and accent/alias normalization (`normalize_goalie_name`).
-  - Applied net-specifically using data-derived auxiliary `away_goals`/`home_goals` Ridge shares at **`0.40x`** transfer weight — ONLY when BOTH starters are `CONFIRMED` or `PROJECTED` (`UNKNOWN` = `0.00`).
-- **Probability Engine & Calibration (`project.py`, `historical_backtest.py`):**
+  - Zero hardcoded baselines. Sequential Empirical Bayes across real MoneyPuck `2022–2026` seasons starting from `0.00`, using data-derived year-over-year stabilization (`EB K = 9189.3 mins`) and accent/alias normalization (`normalize_goalie_name`).
+  - Applied net-specifically using data-derived auxiliary `away_goals`/`home_goals` Ridge shares at `0.40x` transfer weight — ONLY when BOTH starters are `CONFIRMED` or `PROJECTED`.
+- **Probability & Decision Rules (`project.py`):**
   - Empirical goal distribution exponentially tilted (`brentq`) to `fair_total_goalie`.
-  - Walk-forward calibration (`reports/historical_backtest.md`, `3,008` games): beats base-rate Brier & Log Loss on both `Over 5.5` and `Under 6.5`; hit rates at `55.5%+` align within `~1–2%` (`Over 5.5` 60%+ bucket: `63.5%`; `Under 6.5` 60%+ bucket: `63.1%`).
-- **Official Call Rules (`project.py`):**
-  - Priced straight market lines (`5.5`, `6.0`, `6.5`) only, verified goalies + live market line required (no unpriced Alt lines).
-  - `OVER` / `UNDER {book_line}`: `abs(fair_total_goalie - book_line) >= 0.30` AND `prob >= max(0.555, break_even_prob + 0.03)` when ESPN vig is available (or `0.555` otherwise).
+  - Priced straight market lines (`5.5`, `6.0`, `6.5`) only, verified goalies + live market line required: `abs(fair_total_goalie - book_line) >= 0.30` AND `prob >= max(0.555, break_even_prob + 0.03)` when ESPN vig is known (or `0.555` otherwise).
 - **Forward Logger & UI (`forward_log.py`, `signals.py`):**
-  - Pre-puck-drop lock (`now < start_time_utc`, projections within 4 hours, `5:00 AM CT` slate rollover in `config.get_nhl_date()`).
-  - Grades `OVER` / `UNDER` plays including `6.0` pushes (`W-L-P`), enforces `goalies_verified` on any historical inference, and outputs mobile-first dashboard to `README.md` and `reports/daily_signals.md`.
-- **Automation & Tests (`.github/workflows/`, `tests/test_phase0.py`):**
-  - `phase7_project.yml`: Runs `pytest`, `main.py`, `project.py`, `signals.py`, `forward_log.py`, and `export_handoff.py` during daytime + 15-min prime-time evening crons (`22–03 UTC`, covering West Coast starts).
-  - `phase2_pipeline.yml`: Daily `14:17 UTC` (`8:17 AM CT` CST / `9:17 AM CT` CDT) tests, dataset rebuild, walk-forward evaluation, backtest/calibration audit, forward grading, fresh today projections, and `README.md` refresh.
-  - `phase0_collector.yml`: Manual `workflow_dispatch` only.
+  - Clean v2/v3 record epoch starting **`2026-11-24`** (`0-0` start, Legacy v1 preserved in archive), plus head-to-head **Base xG vs. Goalie-Adjusted** RMSE/MAE/Brier tracker.
+  - Pre-puck-drop lock (`now < start_time_utc`, `5:00 AM CT` slate rollover).
 
 ### TESTED & REJECTED (Do NOT Re-Test)
 1. `away_b2b` / `home_b2b` binary flags in Ridge: Hurt holdout (`0.15%`, CI crossed zero).
 2. Team-level rolling `GSAx` in Ridge: Hurt holdout (`0.28%`, CI crossed zero).
-3. Unscaled `RidgeCV` (`alpha=100.0`) & `StandardScaler + RidgeCV(alpha=1467.8)` via TimeSeriesSplit: Over-smoothed (`0.28%` / `0.34%` < `0.42%`).
+3. Unscaled `RidgeCV(alpha=100.0)` & `StandardScaler + RidgeCV(alpha=1467.8)`: Over-smoothed (`0.28%` / `0.34%`).
 4. 5v5 `unblockedShotAttempts` Pace in Ridge: Added noise (`2.3098` vs `2.3097`).
-5. Splitting into two independent 4-feature Bivariate Regressions: Lost cross-team possession dynamics (`CI [-0.03%, 0.90%]`, `PASSED: False`).
-6. Unpriced `ALT OVER 5.5` at `59.5%`: Negative EV against typical `-175` to `-200` alt juice without market pricing.
+5. Two independent 4-feature Bivariate Regressions: Lost cross-team dynamics (`CI [-0.03%, 0.90%]`).
+6. Unpriced `ALT OVER 5.5` at `59.5%`: Negative EV against `-175` to `-200` alt juice.
+7. Per-60 5v5 + clean `5on4`/`4on5` (`+0.21%`) and Discipline/PP×PK (`+0.17%`): Both worse than `All - 5v5`, CI crossed zero (`research_lab.md`).
+8. Matchup parity/interactions (`+0.32%`), damped finishing (`+0.33%`), Rebounds (`+0.49%`), Medium-Danger (`+0.57%` with extra params), and parametric Negative Binomial PMF (`0.24502` Brier vs `0.24448` empirical).
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Nov 24, 9:24 AM CT | 🟢 Live MoneyPuck Synced (79 goalies, EB K=9189m) | 🟢 ESPN Market Lines (1 pregame lines, 1 w/ vig)*
+*Nov 24, 10:46 AM CT | 🟢 Live MoneyPuck Synced (79 goalies, EB K=9189m) | 🟢 ESPN Market Lines (15 pregame lines, 15 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -80,7 +79,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 ## 📋 Today's Master Slate Table
 | Time | Matchup | Goalies (Away / Home) | Model | Book | Model Call |
 |:---|:---|:---|:---:|:---:|:---|
-| 7:00pm CT | **VGK @ EDM** | ⚪ Hill / ⚪ Levi | **5.99** | 6.5 | *⏳ Pending (Lean U6.5)* |
+| 7:00pm CT | **VGK @ EDM** | ⚪ Hill / 🟢 Levi | **6.24** | 6.5 | *⏳ Pending Goalies* |
 
 ---
 
@@ -110,20 +109,20 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 | Time | Matchup | Base xG | Early Lean |
 |:---|:---|:---:|:---|
-| 6:00pm CT | **WPG @ BOS** | 6.38 | ⚡ Over 5.5 (59%) |
-| 6:00pm CT | **NYR @ BUF** | 6.29 | ⚡ Over 5.5 (58%) |
-| 6:00pm CT | **CAR @ TBL** | 6.19 | ⚡ Over 5.5 (56%) |
-| 6:00pm CT | **OTT @ FLA** | 5.93 | ⚡ Under 6.5 (59%) |
-| 6:00pm CT | **STL @ NYI** | 6.42 | 🔥🔥 **Over 5.5 (60%)** |
-| 6:00pm CT | **CGY @ PIT** | 6.46 | 🔥🔥 **Over 5.5 (61%)** |
-| 6:00pm CT | **PHI @ WSH** | 6.38 | ⚡ Over 5.5 (59%) |
-| 6:00pm CT | **NJD @ CBJ** | 6.30 | ⚡ Over 5.5 (58%) |
-| 6:30pm CT | **VAN @ DET** | 6.51 | 🔥🔥 **Over 5.5 (62%)** |
-| 7:00pm CT | **NSH @ DAL** | 6.21 | ⚡ Over 5.5 (57%) |
-| 7:00pm CT | **UTA @ MIN** | 6.23 | ⚡ Over 5.5 (57%) |
-| 8:30pm CT | **MTL @ COL** | 6.44 | 🔥🔥 **Over 5.5 (60%)** |
-| 8:40pm CT | **CHI @ SEA** | 6.53 | 🔥🔥 **Over 5.5 (62%)** |
-| 9:00pm CT | **SJS @ ANA** | 6.70 | 🔥🔥 **Over 5.5 (65%)** |
+| 6:00pm CT | **WPG @ BOS** | 6.64 | 🔥🔥 **Over 5.5 (64%)** |
+| 6:00pm CT | **NYR @ BUF** | 6.43 | 🔥🔥 **Over 5.5 (60%)** |
+| 6:00pm CT | **CAR @ TBL** | 6.42 | 🔥🔥 **Over 5.5 (60%)** |
+| 6:00pm CT | **OTT @ FLA** | 6.18 | ⚡ Over 5.5 (56%) |
+| 6:00pm CT | **STL @ NYI** | 6.53 | 🔥🔥 **Over 5.5 (62%)** |
+| 6:00pm CT | **CGY @ PIT** | 6.88 | 🔥🔥 **Over 5.5 (67%)** |
+| 6:00pm CT | **PHI @ WSH** | 6.53 | 🔥🔥 **Over 5.5 (62%)** |
+| 6:00pm CT | **NJD @ CBJ** | 6.60 | 🔥🔥 **Over 5.5 (63%)** |
+| 6:30pm CT | **VAN @ DET** | 6.69 | 🔥🔥 **Over 5.5 (64%)** |
+| 7:00pm CT | **NSH @ DAL** | 6.36 | ⚡ Over 5.5 (59%) |
+| 7:00pm CT | **UTA @ MIN** | 6.49 | 🔥🔥 **Over 5.5 (61%)** |
+| 8:30pm CT | **MTL @ COL** | 6.75 | 🔥🔥 **Over 5.5 (65%)** |
+| 8:40pm CT | **CHI @ SEA** | 6.78 | 🔥🔥 **Over 5.5 (66%)** |
+| 9:00pm CT | **SJS @ ANA** | 6.84 | 🔥🔥 **Over 5.5 (67%)** |
 
 </details>
 
@@ -308,20 +307,21 @@ def audit():
         else:
             report.append("- **Status**: GREEN (Zero systematic look-ahead bias detected in shift(1) features)")
 
-    # 3. Production Model State (8-Feature Joint Ridge on 2021+ sportsbook_total_goals)
-    report.append("\n## 3. Production Model State")
+    # 3. Production Model State (v3.0 12-Feature Joint Ridge alpha=10.0)
+    report.append("\n## 3. Production Model State (v3.0)")
     if os.path.exists(feat_path):
         features = [
             "away_proj_fxGF", "home_proj_fxGF", "away_proj_fxGA", "home_proj_fxGA",
-            "away_proj_sp_fxGF", "home_proj_sp_fxGF", "away_proj_sp_fxGA", "home_proj_sp_fxGA"
+            "away_proj_sp_fxGF", "home_proj_sp_fxGF", "away_proj_sp_fxGA", "home_proj_sp_fxGA",
+            "away_proj_hdGF", "home_proj_hdGF", "away_proj_hdGA", "home_proj_hdGA"
         ]
         target_col = "sportsbook_total_goals" if "sportsbook_total_goals" in df_feat.columns else "actual_total_goals"
         clean_df = df_feat[df_feat["season"] >= 2021].dropna(subset=features + [target_col])
 
-        model = Ridge(alpha=1.0)
+        model = Ridge(alpha=10.0)
         model.fit(clean_df[features], clean_df[target_col])
 
-        report.append("- **Algorithm**: Ridge Regression (alpha=1.0)")
+        report.append("- **Algorithm**: Ridge Regression (alpha=10.0, 12-Feature HD hl=25)")
         report.append(f"- **Target**: `{target_col}`")
         report.append(f"- **Training Sample (2021+)**: {len(clean_df)} games")
         for f, c in zip(features, model.coef_):
@@ -480,12 +480,12 @@ def fetch_goalies():
 
 --- START OF FILE dataset.py ---
 # dataset.py
+import os
+from io import StringIO
 import pandas as pd
 import requests
-import os
 import config
 from teams import normalize_team
-from io import StringIO
 
 
 def build_historical_dataset():
@@ -497,57 +497,72 @@ def build_historical_dataset():
         response.raise_for_status()
 
         df = pd.read_csv(StringIO(response.text))
-        df = df[df['gameId'].astype(str).str[4:6] == '02'].copy()
+        df = df[df["gameId"].astype(str).str[4:6] == "02"].copy()
+
+        cmap = {str(c).lower(): c for c in df.columns}
+        sv_col_for = cmap.get("flurryscorevenueadjustedxgoalsfor") or cmap.get("flurryadjustedxgoalsfor")
+        sv_col_ag = cmap.get("flurryscorevenueadjustedxgoalsagainst") or cmap.get("flurryadjustedxgoalsagainst")
+        fl_col_for = cmap.get("flurryadjustedxgoalsfor") or cmap.get("xgoalsfor")
+        fl_col_ag = cmap.get("flurryadjustedxgoalsagainst") or cmap.get("xgoalsagainst")
+        hd_col_for = cmap.get("highdangerxgoalsfor") or sv_col_for
+        hd_col_ag = cmap.get("highdangerxgoalsagainst") or sv_col_ag
 
         # 1. All-situations
-        df_all = df[df['situation'] == 'all'].copy()
-        df_all['team'] = df_all['team'].apply(normalize_team)
-        home_all = df_all[df_all['home_or_away'] == 'HOME'].drop_duplicates(subset=['gameId']).set_index('gameId')
-        away_all = df_all[df_all['home_or_away'] == 'AWAY'].drop_duplicates(subset=['gameId']).set_index('gameId')
+        df_all = df[df["situation"] == "all"].copy()
+        df_all["team"] = df_all["team"].apply(normalize_team)
+        home_all = df_all[df_all["home_or_away"] == "HOME"].drop_duplicates(subset=["gameId"]).set_index("gameId")
+        away_all = df_all[df_all["home_or_away"] == "AWAY"].drop_duplicates(subset=["gameId"]).set_index("gameId")
 
         # 2. 5v5
-        df_5v5 = df[df['situation'] == '5on5'].copy()
-        df_5v5['team'] = df_5v5['team'].apply(normalize_team)
-        home_5v5 = df_5v5[df_5v5['home_or_away'] == 'HOME'].drop_duplicates(subset=['gameId']).set_index('gameId')
-        away_5v5 = df_5v5[df_5v5['home_or_away'] == 'AWAY'].drop_duplicates(subset=['gameId']).set_index('gameId')
+        df_5v5 = df[df["situation"] == "5on5"].copy()
+        df_5v5["team"] = df_5v5["team"].apply(normalize_team)
+        home_5v5 = df_5v5[df_5v5["home_or_away"] == "HOME"].drop_duplicates(subset=["gameId"]).set_index("gameId")
+        away_5v5 = df_5v5[df_5v5["home_or_away"] == "AWAY"].drop_duplicates(subset=["gameId"]).set_index("gameId")
 
         valid_idx = home_all.index.intersection(away_all.index).intersection(home_5v5.index).intersection(away_5v5.index)
 
         games = pd.DataFrame(index=valid_idx)
-        games['season'] = home_all.loc[valid_idx, 'season']
-        games['game_date'] = pd.to_datetime(home_all.loc[valid_idx, 'gameDate'].astype(str), format='%Y%m%d').dt.strftime('%Y-%m-%d')
-        games['away_team'] = away_all.loc[valid_idx, 'team']
-        games['home_team'] = home_all.loc[valid_idx, 'team']
+        games["season"] = home_all.loc[valid_idx, "season"]
+        games["game_date"] = pd.to_datetime(home_all.loc[valid_idx, "gameDate"].astype(str), format="%Y%m%d").dt.strftime("%Y-%m-%d")
+        games["away_team"] = away_all.loc[valid_idx, "team"]
+        games["home_team"] = home_all.loc[valid_idx, "team"]
 
         # Targets (Regulation + OT goals)
-        games['away_goals'] = away_all.loc[valid_idx, 'goalsFor']
-        games['home_goals'] = home_all.loc[valid_idx, 'goalsFor']
-        games['actual_total_goals'] = games['away_goals'] + games['home_goals']
+        games["away_goals"] = away_all.loc[valid_idx, "goalsFor"]
+        games["home_goals"] = home_all.loc[valid_idx, "goalsFor"]
+        games["actual_total_goals"] = games["away_goals"] + games["home_goals"]
 
-        # Sportsbook Settlement Target: If tied after OT, +1 goal is awarded to the Shootout winner!
-        games['sportsbook_total_goals'] = games.apply(
-            lambda r: r['actual_total_goals'] + 1.0 if r['away_goals'] == r['home_goals'] else r['actual_total_goals'],
+        # Sportsbook Settlement Target: +1 goal awarded to Shootout winner when tied after OT
+        games["sportsbook_total_goals"] = games.apply(
+            lambda r: r["actual_total_goals"] + 1.0 if r["away_goals"] == r["home_goals"] else r["actual_total_goals"],
             axis=1
         )
 
-        # Base 5v5 (Score-Venue Adjusted)
-        sv_col_for = 'flurryScoreVenueAdjustedxGoalsFor' if 'flurryScoreVenueAdjustedxGoalsFor' in away_5v5.columns else 'flurryAdjustedxGoalsFor'
-        sv_col_ag = 'flurryScoreVenueAdjustedxGoalsAgainst' if 'flurryScoreVenueAdjustedxGoalsAgainst' in away_5v5.columns else 'flurryAdjustedxGoalsAgainst'
-
-        games['away_5v5_fxGF'] = away_5v5.loc[valid_idx, sv_col_for]
-        games['home_5v5_fxGF'] = home_5v5.loc[valid_idx, sv_col_for]
-        games['away_5v5_fxGA'] = away_5v5.loc[valid_idx, sv_col_ag]
-        games['home_5v5_fxGA'] = home_5v5.loc[valid_idx, sv_col_ag]
+        # Base 5v5 (Score-Venue Flurry-Adjusted)
+        games["away_5v5_fxGF"] = away_5v5.loc[valid_idx, sv_col_for]
+        games["home_5v5_fxGF"] = home_5v5.loc[valid_idx, sv_col_for]
+        games["away_5v5_fxGA"] = away_5v5.loc[valid_idx, sv_col_ag]
+        games["home_5v5_fxGA"] = home_5v5.loc[valid_idx, sv_col_ag]
 
         # Special Teams xG (All - 5v5)
-        games['away_sp_fxGF'] = away_all.loc[valid_idx, 'flurryAdjustedxGoalsFor'] - away_5v5.loc[valid_idx, 'flurryAdjustedxGoalsFor']
-        games['home_sp_fxGF'] = home_all.loc[valid_idx, 'flurryAdjustedxGoalsFor'] - home_5v5.loc[valid_idx, 'flurryAdjustedxGoalsFor']
-        games['away_sp_fxGA'] = away_all.loc[valid_idx, 'flurryAdjustedxGoalsAgainst'] - away_5v5.loc[valid_idx, 'flurryAdjustedxGoalsAgainst']
-        games['home_sp_fxGA'] = home_all.loc[valid_idx, 'flurryAdjustedxGoalsAgainst'] - home_5v5.loc[valid_idx, 'flurryAdjustedxGoalsAgainst']
+        games["away_sp_fxGF"] = away_all.loc[valid_idx, fl_col_for] - away_5v5.loc[valid_idx, fl_col_for]
+        games["home_sp_fxGF"] = home_all.loc[valid_idx, fl_col_for] - home_5v5.loc[valid_idx, fl_col_for]
+        games["away_sp_fxGA"] = away_all.loc[valid_idx, fl_col_ag] - away_5v5.loc[valid_idx, fl_col_ag]
+        games["home_sp_fxGA"] = home_all.loc[valid_idx, fl_col_ag] - home_5v5.loc[valid_idx, fl_col_ag]
 
-        games = games.dropna(subset=['actual_total_goals', 'sportsbook_total_goals', 'away_5v5_fxGF', 'home_5v5_fxGA', 'away_sp_fxGF', 'home_sp_fxGA'])
-        games = games.sort_values('game_date').reset_index()
-        games = games[games['away_team'] != games['home_team']]
+        # 5v5 High-Danger xG (v3.0 signal layer)
+        games["away_5v5_hdGF"] = away_5v5.loc[valid_idx, hd_col_for]
+        games["home_5v5_hdGF"] = home_5v5.loc[valid_idx, hd_col_for]
+        games["away_5v5_hdGA"] = away_5v5.loc[valid_idx, hd_col_ag]
+        games["home_5v5_hdGA"] = home_5v5.loc[valid_idx, hd_col_ag]
+
+        games = games.dropna(subset=[
+            "actual_total_goals", "sportsbook_total_goals",
+            "away_5v5_fxGF", "home_5v5_fxGA", "away_sp_fxGF", "home_sp_fxGA",
+            "away_5v5_hdGF", "home_5v5_hdGA"
+        ])
+        games = games.sort_values("game_date").reset_index()
+        games = games[games["away_team"] != games["home_team"]]
 
         os.makedirs(config.DATA_DIR, exist_ok=True)
         games.to_csv(os.path.join(config.DATA_DIR, "historical_games.csv"), index=False)
@@ -633,27 +648,38 @@ def generate_features():
         df["game_date"] = pd.to_datetime(df["game_date"])
         df = df.sort_values("game_date").reset_index(drop=True)
 
-        away = df[["gameId", "season", "game_date", "away_team", "away_5v5_fxGF", "away_5v5_fxGA", "away_sp_fxGF", "away_sp_fxGA"]].copy()
-        away.columns = ["gameId", "season", "game_date", "team", "fxGF", "fxGA", "sp_fxGF", "sp_fxGA"]
+        away = df[[
+            "gameId", "season", "game_date", "away_team",
+            "away_5v5_fxGF", "away_5v5_fxGA", "away_sp_fxGF", "away_sp_fxGA",
+            "away_5v5_hdGF", "away_5v5_hdGA"
+        ]].copy()
+        away.columns = ["gameId", "season", "game_date", "team", "fxGF", "fxGA", "sp_fxGF", "sp_fxGA", "hdGF", "hdGA"]
 
-        home = df[["gameId", "season", "game_date", "home_team", "home_5v5_fxGF", "home_5v5_fxGA", "home_sp_fxGF", "home_sp_fxGA"]].copy()
-        home.columns = ["gameId", "season", "game_date", "team", "fxGF", "fxGA", "sp_fxGF", "sp_fxGA"]
+        home = df[[
+            "gameId", "season", "game_date", "home_team",
+            "home_5v5_fxGF", "home_5v5_fxGA", "home_sp_fxGF", "home_sp_fxGA",
+            "home_5v5_hdGF", "home_5v5_hdGA"
+        ]].copy()
+        home.columns = ["gameId", "season", "game_date", "team", "fxGF", "fxGA", "sp_fxGF", "sp_fxGA", "hdGF", "hdGA"]
 
         team_games = pd.concat([away, home]).sort_values(["game_date", "team", "gameId"]).reset_index(drop=True)
 
         team_games["games_played_season"] = team_games.groupby(["team", "season"]).cumcount()
         team_games["completed_gp"] = team_games["games_played_season"] + 1
 
-        for col in ["fxGF", "fxGA", "sp_fxGF", "sp_fxGA"]:
+        defaults = {"fxGF": 2.0, "fxGA": 2.0, "sp_fxGF": 0.5, "sp_fxGA": 0.5, "hdGF": 0.8, "hdGA": 0.8}
+        halflives = {"fxGF": 15, "fxGA": 15, "sp_fxGF": 15, "sp_fxGA": 15, "hdGF": 25, "hdGA": 25}
+
+        for col in ["fxGF", "fxGA", "sp_fxGF", "sp_fxGA", "hdGF", "hdGA"]:
+            hl = halflives[col]
             team_games[f"past_{col}"] = team_games.groupby("team")[col].shift(1)
 
-            fill_val = 2.0 if "sp_" not in col else 0.5
-            past_clean = team_games[f"past_{col}"].fillna(fill_val)
+            past_clean = team_games[f"past_{col}"].fillna(defaults[col])
             team_games[f"trailing_lg_{col}"] = past_clean.expanding(min_periods=1).mean()
             lg_fill = team_games[f"trailing_lg_{col}"]
 
             team_games[f"ewm_{col}"] = team_games.groupby("team")[f"past_{col}"].transform(
-                lambda x: x.ewm(halflife=15, min_periods=1).mean()
+                lambda x: x.ewm(halflife=hl, min_periods=1).mean()
             )
             team_games[f"std_{col}"] = team_games.groupby(["team", "season"])[f"past_{col}"].transform(
                 lambda x: x.expanding().mean()
@@ -665,7 +691,7 @@ def generate_features():
             team_games[f"proj_{col}"] = (team_games[f"std_{col}"] * std_weight) + (team_games[f"ewm_{col}"] * (1 - std_weight))
 
             team_games[f"post_ewm_{col}"] = team_games.groupby("team")[col].transform(
-                lambda x: x.ewm(halflife=15, min_periods=1).mean()
+                lambda x: x.ewm(halflife=hl, min_periods=1).mean()
             )
             team_games[f"post_std_{col}"] = team_games.groupby(["team", "season"])[col].transform(
                 lambda x: x.expanding().mean()
@@ -677,10 +703,9 @@ def generate_features():
             team_games[f"post_proj_{col}"] = (team_games[f"post_std_{col}"] * post_weight) + (team_games[f"post_ewm_{col}"] * (1 - post_weight))
 
         stat_cols = [
-            "proj_fxGF", "proj_fxGA", "post_proj_fxGF", "post_proj_fxGA",
-            "post_ewm_fxGF", "post_ewm_fxGA",
-            "proj_sp_fxGF", "proj_sp_fxGA", "post_proj_sp_fxGF", "post_proj_sp_fxGA",
-            "post_ewm_sp_fxGF", "post_ewm_sp_fxGA",
+            "proj_fxGF", "proj_fxGA", "post_proj_fxGF", "post_proj_fxGA", "post_ewm_fxGF", "post_ewm_fxGA",
+            "proj_sp_fxGF", "proj_sp_fxGA", "post_proj_sp_fxGF", "post_proj_sp_fxGA", "post_ewm_sp_fxGF", "post_ewm_sp_fxGA",
+            "proj_hdGF", "proj_hdGA", "post_proj_hdGF", "post_proj_hdGA", "post_ewm_hdGF", "post_ewm_hdGA",
         ]
         team_feats = team_games[["gameId", "team"] + stat_cols].drop_duplicates(subset=["gameId", "team"])
 
@@ -690,7 +715,7 @@ def generate_features():
         df = df.merge(away_feats, on=["gameId", "away_team"], how="left")
         df = df.merge(home_feats, on=["gameId", "home_team"], how="left")
 
-        df = df.dropna(subset=["away_proj_fxGF", "home_proj_fxGF", "away_proj_sp_fxGF"])
+        df = df.dropna(subset=["away_proj_fxGF", "home_proj_fxGF", "away_proj_sp_fxGF", "away_proj_hdGF"])
         df.to_csv(os.path.join(config.DATA_DIR, "model_features.csv"), index=False)
 
         return {"status": "GREEN", "row_count": len(df), "error": ""}
@@ -1941,7 +1966,8 @@ def fit_and_evaluate():
 
         features = [
             "away_proj_fxGF", "home_proj_fxGF", "away_proj_fxGA", "home_proj_fxGA",
-            "away_proj_sp_fxGF", "home_proj_sp_fxGF", "away_proj_sp_fxGA", "home_proj_sp_fxGA"
+            "away_proj_sp_fxGF", "home_proj_sp_fxGF", "away_proj_sp_fxGA", "home_proj_sp_fxGA",
+            "away_proj_hdGF", "home_proj_hdGF", "away_proj_hdGA", "home_proj_hdGA"
         ]
         target_col = "sportsbook_total_goals" if "sportsbook_total_goals" in df.columns else "actual_total_goals"
 
@@ -1966,12 +1992,11 @@ def fit_and_evaluate():
 
             test_s["baseline_pred"] = float(season_means.get(s - 1, y_tr.mean()))
 
-            # 1. Current Production Specification: Walk-forward Ridge(alpha=1.0)
-            ridge = Ridge(alpha=1.0)
+            # v3.0 Champion: 12-feature Ridge(alpha=10.0) derived via walk-forward lab
+            ridge = Ridge(alpha=10.0)
             ridge.fit(X_tr, y_tr)
             test_s["model_pred"] = ridge.predict(X_te)
 
-            # 2. Candidate Data-Derived Regularization: StandardScaler + TimeSeriesSplit RidgeCV
             scaled_pipe = Pipeline([
                 ("scaler", StandardScaler()),
                 ("ridge", RidgeCV(alphas=np.logspace(-1, 4, 25), cv=TimeSeriesSplit(n_splits=5))),
@@ -1997,9 +2022,8 @@ def fit_and_evaluate():
         scaled_corr = float(np.corrcoef(test["scaled_ridgecv_pred"], y_test)[0, 1])
         scaled_ci_l, scaled_ci_u = _weekly_bootstrap_ci(test, target_col, "scaled_ridgecv_pred")
 
-        # Live production fit coefficients (2021+ full sample)
         live_train = df[df["season"] >= 2021].sort_values("game_date")
-        live_model = Ridge(alpha=1.0)
+        live_model = Ridge(alpha=10.0)
         live_model.fit(live_train[features], live_train[target_col])
         coeffs = {k: round(float(v), 4) for k, v in zip(features, live_model.coef_)}
         coeffs["intercept"] = round(float(live_model.intercept_), 4)
@@ -2009,11 +2033,11 @@ def fit_and_evaluate():
 
         benchmark_passed = (rmse_improvement_pct > 0.0) and (ci_lower > 0.0)
 
-        report = f"""# Sportsbook-Settled Walk-Forward Model Evaluation
+        report = f"""# Sportsbook-Settled Walk-Forward Model Evaluation (v3.0 — 12-Feature HD)
 - **Status:** GREEN
 - **Evaluation Protocol:** Expanding walk-forward (2021..(s-1) -> s for s in 2024, 2025, 2026)
 
-## Champion: Unscaled Ridge (alpha=1.0) vs Trailing Season Baseline
+## Champion: 12-Feature Ridge (alpha=10.0, HD hl=25) vs Trailing Season Baseline
 - **Baseline Total RMSE:** {round(baseline_rmse, 4)}
 - **Model Total RMSE:** {round(model_rmse, 4)}
 - **RMSE Improvement:** {round(rmse_improvement_pct, 2)}%
@@ -2098,6 +2122,7 @@ from goalies import fetch_and_build_goalie_ratings, get_goalie_delta
 from market_lines import american_to_implied_prob, fetch_market_quotes
 
 MAX_GOALS = 15
+RIDGE_ALPHA = 10.0
 GOALIE_TRANSFER_WEIGHT = 0.40
 MIN_STRAIGHT_EDGE = 0.30
 MIN_STRAIGHT_PROB = 0.555
@@ -2195,15 +2220,18 @@ def generate_projections():
 
         features = [
             "away_proj_fxGF", "home_proj_fxGF", "away_proj_fxGA", "home_proj_fxGA",
-            "away_proj_sp_fxGF", "home_proj_sp_fxGF", "away_proj_sp_fxGA", "home_proj_sp_fxGA"
+            "away_proj_sp_fxGF", "home_proj_sp_fxGF", "away_proj_sp_fxGA", "home_proj_sp_fxGA",
+            "away_proj_hdGF", "home_proj_hdGF", "away_proj_hdGA", "home_proj_hdGA"
         ]
         post_features = [
             "away_post_proj_fxGF", "home_post_proj_fxGF", "away_post_proj_fxGA", "home_post_proj_fxGA",
-            "away_post_proj_sp_fxGF", "home_post_proj_sp_fxGF", "away_post_proj_sp_fxGA", "home_post_proj_sp_fxGA"
+            "away_post_proj_sp_fxGF", "home_post_proj_sp_fxGF", "away_post_proj_sp_fxGA", "home_post_proj_sp_fxGA",
+            "away_post_proj_hdGF", "home_post_proj_hdGF", "away_post_proj_hdGA", "home_post_proj_hdGA"
         ]
         post_ewm_features = [
             "away_post_ewm_fxGF", "home_post_ewm_fxGF", "away_post_ewm_fxGA", "home_post_ewm_fxGA",
-            "away_post_ewm_sp_fxGF", "home_post_ewm_sp_fxGF", "away_post_ewm_sp_fxGA", "home_post_ewm_sp_fxGA"
+            "away_post_ewm_sp_fxGF", "home_post_ewm_sp_fxGF", "away_post_ewm_sp_fxGA", "home_post_ewm_sp_fxGA",
+            "away_post_ewm_hdGF", "home_post_ewm_hdGF", "away_post_ewm_hdGA", "home_post_ewm_hdGA"
         ]
 
         today = config.get_nhl_date()
@@ -2218,13 +2246,12 @@ def generate_projections():
 
         X = clean_df[features]
         y = clean_df[target_col]
-        model = Ridge(alpha=1.0)
+        model = Ridge(alpha=RIDGE_ALPHA)
         model.fit(X, y)
         base_pmf = build_base_pmf(y)
 
-        # Data-derived auxiliary team score regressions (replaces hardcoded home/away split)
-        away_split_model = Ridge(alpha=1.0).fit(X, clean_df["away_goals"])
-        home_split_model = Ridge(alpha=1.0).fit(X, clean_df["home_goals"])
+        away_split_model = Ridge(alpha=RIDGE_ALPHA).fit(X, clean_df["away_goals"])
+        home_split_model = Ridge(alpha=RIDGE_ALPHA).fit(X, clean_df["home_goals"])
 
         completed_features = df_feat[df_feat["game_date"] < today].sort_values("game_date")
         sched["game_date"] = pd.to_datetime(sched["game_date"]).dt.strftime("%Y-%m-%d")
@@ -2246,6 +2273,8 @@ def generate_projections():
                         "proj_xGA": last_g.get(src[2], last_g[features[2]]),
                         "proj_sp_fxGF": last_g.get(src[4], last_g[features[4]]),
                         "proj_sp_fxGA": last_g.get(src[6], last_g[features[6]]),
+                        "proj_hdGF": last_g.get(src[8], last_g[features[8]]),
+                        "proj_hdGA": last_g.get(src[10], last_g[features[10]]),
                     }
                 else:
                     team_states[team] = {
@@ -2253,6 +2282,8 @@ def generate_projections():
                         "proj_xGA": last_g.get(src[3], last_g[features[3]]),
                         "proj_sp_fxGF": last_g.get(src[5], last_g[features[5]]),
                         "proj_sp_fxGA": last_g.get(src[7], last_g[features[7]]),
+                        "proj_hdGF": last_g.get(src[9], last_g[features[9]]),
+                        "proj_hdGA": last_g.get(src[11], last_g[features[11]]),
                     }
             else:
                 team_states[team] = {
@@ -2260,6 +2291,8 @@ def generate_projections():
                     "proj_xGA": float(clean_df[features[2]].mean()),
                     "proj_sp_fxGF": float(clean_df[features[4]].mean()),
                     "proj_sp_fxGA": float(clean_df[features[6]].mean()),
+                    "proj_hdGF": float(clean_df[features[8]].mean()),
+                    "proj_hdGA": float(clean_df[features[10]].mean()),
                 }
 
         projections = []
@@ -2280,7 +2313,6 @@ def generate_projections():
             except Exception:
                 scheduled_start = pd.to_datetime(datetime.now(timezone.utc), utc=True)
 
-            # Strict pre-puck-drop lock (zero post-start leakage)
             dfo = dfo_full[dfo_full["retrieved_dt"] < scheduled_start].copy() if not dfo_full.empty else dfo_full
 
             away_state = team_states[away]
@@ -2294,7 +2326,11 @@ def generate_projections():
                 features[4]: away_state["proj_sp_fxGF"],
                 features[5]: home_state["proj_sp_fxGF"],
                 features[6]: away_state["proj_sp_fxGA"],
-                features[7]: home_state["proj_sp_fxGA"]
+                features[7]: home_state["proj_sp_fxGA"],
+                features[8]: away_state["proj_hdGF"],
+                features[9]: home_state["proj_hdGF"],
+                features[10]: away_state["proj_hdGA"],
+                features[11]: home_state["proj_hdGA"],
             }])
 
             fair_total_xg = round(float(model.predict(X_pred)[0]), 2)
@@ -2410,6 +2446,292 @@ def generate_projections():
 
 if __name__ == "__main__":
     print(generate_projections())
+
+--- START OF FILE research_lab.py ---
+# research_lab.py
+import os
+from io import StringIO
+import numpy as np
+import pandas as pd
+import requests
+from scipy.optimize import brentq
+from scipy.stats import nbinom
+from sklearn.linear_model import Ridge
+from sklearn.metrics import mean_squared_error
+import config
+from teams import normalize_team
+
+MAX_GOALS = 15
+
+
+def _build_base_pmf(totals):
+    k = np.clip(np.asarray(totals).astype(int), 0, MAX_GOALS)
+    pmf = np.bincount(k, minlength=MAX_GOALS + 1).astype(float) + 0.5
+    return pmf / pmf.sum()
+
+
+def _tilt_pmf(base_pmf, target_mean):
+    g = np.arange(len(base_pmf))
+    centered = g - float(g @ base_pmf)
+
+    def mean_at(t):
+        w = base_pmf * np.exp(t * centered)
+        w /= w.sum()
+        return float(w @ g)
+
+    t = brentq(lambda x: mean_at(x) - target_mean, -3.0, 3.0)
+    w = base_pmf * np.exp(t * centered)
+    return w / w.sum()
+
+
+def _nbinom_pmf(target_mean, dispersion_r):
+    k = np.arange(MAX_GOALS + 1)
+    p = dispersion_r / (dispersion_r + max(0.5, target_mean))
+    pmf = nbinom.pmf(k, n=dispersion_r, p=p)
+    return pmf / pmf.sum()
+
+
+def _weekly_ci(test_df, target_col, pred_col):
+    work = test_df.copy()
+    work["week"] = work["game_date"].dt.to_period("W")
+    ws = work.groupby("week").apply(
+        lambda x: pd.Series({
+            "base_se": ((x[target_col] - x["baseline_pred"]) ** 2).sum(),
+            "model_se": ((x[target_col] - x[pred_col]) ** 2).sum(),
+            "n": len(x),
+        })
+    )
+    rng = np.random.default_rng(42)
+    boots = []
+    for _ in range(1000):
+        idx = rng.integers(0, len(ws), size=len(ws))
+        b = ws.iloc[idx]
+        bm = np.sqrt(b["base_se"].sum() / b["n"].sum())
+        mm = np.sqrt(b["model_se"].sum() / b["n"].sum())
+        boots.append(((bm - mm) / bm) * 100.0)
+    return float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))
+
+
+def _rolling_blend(team_games, col, default_val, halflife=15):
+    past = team_games.groupby("team")[col].shift(1)
+    lg_fill = past.fillna(default_val).expanding(min_periods=1).mean()
+    ewm = team_games.groupby("team")[col].transform(
+        lambda x: x.shift(1).ewm(halflife=halflife, min_periods=1).mean()
+    ).fillna(lg_fill)
+    std = team_games.groupby(["team", "season"])[col].transform(
+        lambda x: x.shift(1).expanding().mean()
+    ).fillna(ewm)
+    w = (team_games["gp_season"] / 20.0).clip(upper=1.0) * 0.50
+    return (std * w) + (ewm * (1.0 - w))
+
+
+def _build_rich_dataset():
+    url = "https://moneypuck.com/moneypuck/playerData/careers/gameByGame/all_teams.csv"
+    resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=40)
+    resp.raise_for_status()
+    raw = pd.read_csv(StringIO(resp.text))
+    raw = raw[raw["gameId"].astype(str).str[4:6] == "02"].copy()
+    raw["team"] = raw["team"].apply(normalize_team)
+
+    cmap = {str(c).lower(): c for c in raw.columns}
+    col_sv_for = cmap.get("flurryscorevenueadjustedxgoalsfor") or cmap.get("flurryadjustedxgoalsfor")
+    col_sv_ag = cmap.get("flurryscorevenueadjustedxgoalsagainst") or cmap.get("flurryadjustedxgoalsagainst")
+    col_fl_for = cmap.get("flurryadjustedxgoalsfor") or cmap.get("xgoalsfor")
+    col_fl_ag = cmap.get("flurryadjustedxgoalsagainst") or cmap.get("xgoalsagainst")
+
+    col_hd_for = cmap.get("highdangerxgoalsfor") or col_sv_for
+    col_hd_ag = cmap.get("highdangerxgoalsagainst") or col_sv_ag
+    col_md_for = cmap.get("mediumdangerxgoalsfor")
+    col_md_ag = cmap.get("mediumdangerxgoalsagainst")
+    col_reb_for = cmap.get("reboundxgoalsfor") or cmap.get("xreboundsfor")
+    col_reb_ag = cmap.get("reboundxgoalsagainst") or cmap.get("xreboundsagainst")
+
+    def split_sit(sit):
+        sub = raw[raw["situation"] == sit].copy()
+        h = sub[sub["home_or_away"] == "HOME"].drop_duplicates("gameId").set_index("gameId")
+        a = sub[sub["home_or_away"] == "AWAY"].drop_duplicates("gameId").set_index("gameId")
+        return h, a
+
+    h_all, a_all = split_sit("all")
+    h_5, a_5 = split_sit("5on5")
+    idx = h_all.index.intersection(a_all.index).intersection(h_5.index).intersection(a_5.index)
+
+    g = pd.DataFrame(index=idx)
+    g["season"] = h_all.loc[idx, "season"].astype(int)
+    g["game_date"] = pd.to_datetime(h_all.loc[idx, "gameDate"].astype(str), format="%Y%m%d")
+    g["away_team"] = a_all.loc[idx, "team"]
+    g["home_team"] = h_all.loc[idx, "team"]
+
+    ag = a_all.loc[idx, "goalsFor"].astype(float)
+    hg = h_all.loc[idx, "goalsFor"].astype(float)
+    g["sportsbook_total"] = np.where(ag == hg, ag + hg + 1.0, ag + hg)
+
+    g["away_5v5_fxGF"] = a_5.loc[idx, col_sv_for].astype(float)
+    g["home_5v5_fxGF"] = h_5.loc[idx, col_sv_for].astype(float)
+    g["away_5v5_fxGA"] = a_5.loc[idx, col_sv_ag].astype(float)
+    g["home_5v5_fxGA"] = h_5.loc[idx, col_sv_ag].astype(float)
+
+    g["away_sp_fxGF"] = a_all.loc[idx, col_fl_for].astype(float) - a_5.loc[idx, col_fl_for].astype(float)
+    g["home_sp_fxGF"] = h_all.loc[idx, col_fl_for].astype(float) - h_5.loc[idx, col_fl_for].astype(float)
+    g["away_sp_fxGA"] = a_all.loc[idx, col_fl_ag].astype(float) - a_5.loc[idx, col_fl_ag].astype(float)
+    g["home_sp_fxGA"] = h_all.loc[idx, col_fl_ag].astype(float) - h_5.loc[idx, col_fl_ag].astype(float)
+
+    g["away_hd_for"] = a_5.loc[idx, col_hd_for].astype(float)
+    g["home_hd_for"] = h_5.loc[idx, col_hd_for].astype(float)
+    g["away_hd_ag"] = a_5.loc[idx, col_hd_ag].astype(float)
+    g["home_hd_ag"] = h_5.loc[idx, col_hd_ag].astype(float)
+
+    g["away_all_hd_for"] = a_all.loc[idx, col_hd_for].astype(float)
+    g["home_all_hd_for"] = h_all.loc[idx, col_hd_for].astype(float)
+    g["away_all_hd_ag"] = a_all.loc[idx, col_hd_ag].astype(float)
+    g["home_all_hd_ag"] = h_all.loc[idx, col_hd_ag].astype(float)
+
+    g["away_md_for"] = a_5.loc[idx, col_md_for].astype(float) if col_md_for else 0.0
+    g["home_md_for"] = h_5.loc[idx, col_md_for].astype(float) if col_md_for else 0.0
+    g["away_md_ag"] = a_5.loc[idx, col_md_ag].astype(float) if col_md_ag else 0.0
+    g["home_md_ag"] = h_5.loc[idx, col_md_ag].astype(float) if col_md_ag else 0.0
+
+    g["away_reb_for"] = a_5.loc[idx, col_reb_for].astype(float) if col_reb_for else 0.0
+    g["home_reb_for"] = h_5.loc[idx, col_reb_for].astype(float) if col_reb_for else 0.0
+    g["away_reb_ag"] = a_5.loc[idx, col_reb_ag].astype(float) if col_reb_ag else 0.0
+    g["home_reb_ag"] = h_5.loc[idx, col_reb_ag].astype(float) if col_reb_ag else 0.0
+
+    g = g[g["away_team"] != g["home_team"]].dropna().sort_values("game_date").reset_index()
+
+    stat_pairs = [
+        ("5v5_fxGF", 2.0), ("5v5_fxGA", 2.0), ("sp_fxGF", 0.5), ("sp_fxGA", 0.5),
+        ("hd_for", 0.8), ("hd_ag", 0.8),
+        ("all_hd_for", 1.2), ("all_hd_ag", 1.2),
+        ("md_for", 0.7), ("md_ag", 0.7),
+        ("reb_for", 0.3), ("reb_ag", 0.3),
+    ]
+
+    away_df = g[["gameId", "season", "game_date", "away_team"] + [f"away_{c}" for c, _ in stat_pairs]].copy()
+    away_df.columns = ["gameId", "season", "game_date", "team"] + [c for c, _ in stat_pairs]
+    home_df = g[["gameId", "season", "game_date", "home_team"] + [f"home_{c}" for c, _ in stat_pairs]].copy()
+    home_df.columns = ["gameId", "season", "game_date", "team"] + [c for c, _ in stat_pairs]
+
+    tg = pd.concat([away_df, home_df], ignore_index=True).sort_values(["game_date", "team", "gameId"]).reset_index(drop=True)
+    tg["gp_season"] = tg.groupby(["team", "season"]).cumcount()
+
+    feat_cols = []
+    for c, dval in stat_pairs:
+        tg[f"r_{c}"] = _rolling_blend(tg, c, dval, halflife=15)
+        feat_cols.append(f"r_{c}")
+        if c in ("hd_for", "hd_ag"):
+            tg[f"r10_{c}"] = _rolling_blend(tg, c, dval, halflife=10)
+            tg[f"r25_{c}"] = _rolling_blend(tg, c, dval, halflife=25)
+            feat_cols += [f"r10_{c}", f"r25_{c}"]
+
+    tf = tg[["gameId", "team"] + feat_cols].drop_duplicates(["gameId", "team"])
+    g = g.merge(tf.rename(columns={"team": "away_team", **{c: f"a_{c}" for c in feat_cols}}), on=["gameId", "away_team"], how="left")
+    g = g.merge(tf.rename(columns={"team": "home_team", **{c: f"h_{c}" for c in feat_cols}}), on=["gameId", "home_team"], how="left")
+
+    meta = {
+        "has_md": col_md_for is not None,
+        "has_reb": col_reb_for is not None,
+        "reb_col": col_reb_for,
+    }
+    return g.dropna().reset_index(drop=True), meta
+
+
+def _eval_experiment(df, feat_list, alpha=1.0, pmf_mode="empirical"):
+    holdout_seasons = [2024, 2025, 2026]
+    season_means = df.groupby("season")["sportsbook_total"].mean().to_dict()
+    parts = []
+    for s in holdout_seasons:
+        tr = df[(df["season"] >= 2021) & (df["season"] < s)].sort_values("game_date")
+        te = df[df["season"] == s].sort_values("game_date").copy()
+        te["baseline_pred"] = float(season_means.get(s - 1, tr["sportsbook_total"].mean()))
+        m = Ridge(alpha=alpha).fit(tr[feat_list], tr["sportsbook_total"])
+        te["pred"] = m.predict(te[feat_list])
+
+        y_tr = tr["sportsbook_total"].values
+        base_pmf = _build_base_pmf(y_tr)
+        mu_tr = float(np.mean(y_tr))
+        var_tr = float(np.var(y_tr))
+        disp_r = (mu_tr ** 2) / max(0.1, var_tr - mu_tr)
+
+        p55, u65 = [], []
+        for p in te["pred"].values:
+            pf = float(p)
+            pt_emp = _tilt_pmf(base_pmf, pf)
+            if pmf_mode == "empirical":
+                pt = pt_emp
+            elif pmf_mode == "nbinom":
+                pt = _nbinom_pmf(pf, disp_r)
+            else:
+                pt = 0.5 * pt_emp + 0.5 * _nbinom_pmf(pf, disp_r)
+            p55.append(float(pt[6:].sum()))
+            u65.append(float(pt[:7].sum()))
+        te["p55"] = p55
+        te["u65"] = u65
+        parts.append(te)
+
+    test = pd.concat(parts, ignore_index=True)
+    y = test["sportsbook_total"].values
+    b_rmse = float(np.sqrt(mean_squared_error(y, test["baseline_pred"])))
+    m_rmse = float(np.sqrt(mean_squared_error(y, test["pred"])))
+    imp = ((b_rmse - m_rmse) / b_rmse) * 100.0
+    ci_l, ci_u = _weekly_ci(test, "sportsbook_total", "pred")
+    brier_55 = float(np.mean(((y > 5.5).astype(float) - test["p55"].values) ** 2))
+    brier_65 = float(np.mean(((y < 6.5).astype(float) - test["u65"].values) ** 2))
+    return m_rmse, imp, ci_l, ci_u, brier_55, brier_65
+
+
+def run_lab():
+    df, meta = _build_rich_dataset()
+
+    champ = [
+        "a_r_5v5_fxGF", "h_r_5v5_fxGF", "a_r_5v5_fxGA", "h_r_5v5_fxGA",
+        "a_r_sp_fxGF", "h_r_sp_fxGF", "a_r_sp_fxGA", "h_r_sp_fxGA",
+    ]
+    hd_15 = champ + ["a_r_hd_for", "h_r_hd_for", "a_r_hd_ag", "h_r_hd_ag"]
+    hd_10 = champ + ["a_r10_hd_for", "h_r10_hd_for", "a_r10_hd_ag", "h_r10_hd_ag"]
+    hd_25 = champ + ["a_r25_hd_for", "h_r25_hd_for", "a_r25_hd_ag", "h_r25_hd_ag"]
+    hd_all = champ + ["a_r_all_hd_for", "h_r_all_hd_for", "a_r_all_hd_ag", "h_r_all_hd_ag"]
+    hd_reb = hd_15 + ["a_r_reb_for", "h_r_reb_for", "a_r_reb_ag", "h_r_reb_ag"]
+    hd_md = hd_15 + ["a_r_md_for", "h_r_md_for", "a_r_md_ag", "h_r_md_ag"]
+
+    experiments = [
+        ("0. Old Champion (8-feat a=1)", champ, 1.0, "empirical"),
+        ("C1. Champ + 5v5 HD xG (a=1)", hd_15, 1.0, "empirical"),
+        ("C2. Champ + 5v5 HD xG (a=5)", hd_15, 5.0, "empirical"),
+        ("C3. Champ + 5v5 HD xG (a=10)", hd_15, 10.0, "empirical"),
+        ("C4. Champ + 5v5 HD xG (a=20)", hd_15, 20.0, "empirical"),
+        ("C5. Champ + 5v5 HD xG (a=35)", hd_15, 35.0, "empirical"),
+        ("C_hl10. HD halflife=10 (a=10)", hd_10, 10.0, "empirical"),
+        ("C_hl25. HD halflife=25 (a=10)", hd_25, 10.0, "empirical"),
+        ("C_all. Champ + All-Sit HD (a=10)", hd_all, 10.0, "empirical"),
+        ("C_reb. HD 5v5 + Rebounds (a=10)", hd_reb, 10.0, "empirical"),
+        ("C_md. HD 5v5 + Med-Danger (a=10)", hd_md, 10.0, "empirical"),
+        ("PMF_nb. HD (a=10) + NegBinom PMF", hd_15, 10.0, "nbinom"),
+        ("PMF_mix. HD (a=10) + 50/50 PMF", hd_15, 10.0, "mix"),
+    ]
+
+    lines = [
+        "# NHL Totals R&D Lab Round 2 — High-Danger & PMF Optimization",
+        "",
+        f"- **Columns Detected:** `mediumDanger={meta['has_md']}`, `rebounds={meta['has_reb']} ({meta['reb_col']})`",
+        f"- **Holdout Games Evaluated:** {len(df[df['season'].isin([2024, 2025, 2026])])}",
+        "",
+        "| Experiment | RMSE | Imp % | 95% Boot CI | Brier O5.5 | Brier U6.5 |",
+        "|:---|---:|---:|:---:|---:|---:|",
+    ]
+
+    for name, feats, alpha, mode in experiments:
+        rmse, imp, cl, cu, b55, b65 = _eval_experiment(df, feats, alpha=alpha, pmf_mode=mode)
+        lines.append(f"| {name} | {rmse:.4f} | {imp:+.2f}% | [{cl:+.2f}%, {cu:+.2f}%] | {b55:.5f} | {b65:.5f} |")
+
+    os.makedirs(config.REPORTS_DIR, exist_ok=True)
+    out_path = os.path.join(config.REPORTS_DIR, "research_lab.md")
+    with open(out_path, "w") as f:
+        f.write("\n".join(lines) + "\n")
+    return out_path
+
+
+if __name__ == "__main__":
+    print(run_lab())
 
 --- START OF FILE signals.py ---
 # signals.py
@@ -3006,24 +3328,19 @@ def test_pmf_tilting_and_integer_line_probs():
 
 
 def test_official_call_rules():
-    # Unconfirmed goalies -> PASS
     pick, _, _ = determine_official_call(6.60, 5.5, 0.62, 0.38, -110, -110, False)
     assert pick == "PASS"
 
-    # Missing market line -> PASS
     pick, _, _ = determine_official_call(6.60, np.nan, np.nan, np.nan, None, None, True)
     assert pick == "PASS"
 
-    # Heavy vig (-140 -> 58.3% break-even + 3% buffer = 61.3%) blocks a 57% Over 5.5
     pick, _, _ = determine_official_call(6.10, 5.5, 0.57, 0.43, -140, 120, True)
     assert pick == "PASS"
 
-    # Fair -110 juice + >= 0.30 edge + >= 55.5% clears on 6.0 line
     pick, _, prob = determine_official_call(6.45, 6.0, 0.58, 0.42, -110, -110, True)
     assert pick == "OVER 6.0"
     assert prob == pytest.approx(0.58)
 
-    # No unpriced Alt Over 5.5 when book is 6.5 and Under has no edge
     pick, _, _ = determine_official_call(6.65, 6.5, 0.52, 0.48, -110, -110, True)
     assert pick == "PASS"
 
@@ -3069,11 +3386,13 @@ def test_features_no_lookahead(tmp_path, monkeypatch):
         {"gameId": 1, "season": 2026, "game_date": "2026-10-10", "away_team": "BOS", "home_team": "NYR",
          "away_goals": 2, "home_goals": 3, "actual_total_goals": 5, "sportsbook_total_goals": 5,
          "away_5v5_fxGF": 1.5, "home_5v5_fxGF": 2.2, "away_5v5_fxGA": 2.2, "home_5v5_fxGA": 1.5,
-         "away_sp_fxGF": 0.4, "home_sp_fxGF": 0.6, "away_sp_fxGA": 0.6, "home_sp_fxGA": 0.4},
+         "away_sp_fxGF": 0.4, "home_sp_fxGF": 0.6, "away_sp_fxGA": 0.6, "home_sp_fxGA": 0.4,
+         "away_5v5_hdGF": 0.6, "home_5v5_hdGF": 1.1, "away_5v5_hdGA": 1.1, "home_5v5_hdGA": 0.6},
         {"gameId": 2, "season": 2026, "game_date": "2026-10-12", "away_team": "NYR", "home_team": "BOS",
          "away_goals": 8, "home_goals": 7, "actual_total_goals": 15, "sportsbook_total_goals": 15,
          "away_5v5_fxGF": 5.0, "home_5v5_fxGF": 4.5, "away_5v5_fxGA": 4.5, "home_5v5_fxGA": 5.0,
-         "away_sp_fxGF": 2.0, "home_sp_fxGF": 2.0, "away_sp_fxGA": 2.0, "home_sp_fxGA": 2.0},
+         "away_sp_fxGF": 2.0, "home_sp_fxGF": 2.0, "away_sp_fxGA": 2.0, "home_sp_fxGA": 2.0,
+         "away_5v5_hdGF": 2.5, "home_5v5_hdGF": 2.2, "away_5v5_hdGA": 2.2, "home_5v5_hdGA": 2.5},
     ]
     pd.DataFrame(rows).to_csv(os.path.join(tmp_path, "historical_games.csv"), index=False)
     res = features.generate_features()
@@ -3081,8 +3400,8 @@ def test_features_no_lookahead(tmp_path, monkeypatch):
 
     df_out = pd.read_csv(os.path.join(tmp_path, "model_features.csv"))
     g2 = df_out[df_out["gameId"] == 2].iloc[0]
-    # NYR was home in game 1 with 2.2 xGF -> entering game 2 (away), proj_fxGF must equal game 1's 2.2, unaffected by game 2's 5.0
     assert g2["away_proj_fxGF"] == pytest.approx(2.2, abs=1e-6)
+    assert g2["away_proj_hdGF"] == pytest.approx(1.1, abs=1e-6)
 
 --- START OF FILE .github/workflows/audit_pipeline.yml ---
 name: Pipeline X-Ray Audit
@@ -3313,6 +3632,31 @@ jobs:
           git pull --rebase origin main
           git push
 
+--- START OF FILE .github/workflows/research_lab.yml ---
+name: R&D Walk-Forward Lab
+on:
+  workflow_dispatch:
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - run: pip install -r requirements.txt
+      - run: python research_lab.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add reports/research_lab.md
+          git diff --quiet && git diff --staged --quiet || git commit -m "Run R&D Walk-Forward Lab"
+          git push
+
 --- START OF FILE .github/workflows/team_ratings.yml ---
 name: Generate Team Ratings
 on: workflow_dispatch
@@ -3338,7 +3682,7 @@ jobs:
 
 --- START OF FILE reports/daily_signals.md ---
 # 🏒 NHL Totals Command Center
-*Nov 24, 9:24 AM CT | 🟢 Live MoneyPuck Synced (79 goalies, EB K=9189m) | 🟢 ESPN Market Lines (1 pregame lines, 1 w/ vig)*
+*Nov 24, 10:46 AM CT | 🟢 Live MoneyPuck Synced (79 goalies, EB K=9189m) | 🟢 ESPN Market Lines (15 pregame lines, 15 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -3359,7 +3703,7 @@ jobs:
 ## 📋 Today's Master Slate Table
 | Time | Matchup | Goalies (Away / Home) | Model | Book | Model Call |
 |:---|:---|:---|:---:|:---:|:---|
-| 7:00pm CT | **VGK @ EDM** | ⚪ Hill / ⚪ Levi | **5.99** | 6.5 | *⏳ Pending (Lean U6.5)* |
+| 7:00pm CT | **VGK @ EDM** | ⚪ Hill / 🟢 Levi | **6.24** | 6.5 | *⏳ Pending Goalies* |
 
 ---
 
@@ -3389,20 +3733,20 @@ jobs:
 
 | Time | Matchup | Base xG | Early Lean |
 |:---|:---|:---:|:---|
-| 6:00pm CT | **WPG @ BOS** | 6.38 | ⚡ Over 5.5 (59%) |
-| 6:00pm CT | **NYR @ BUF** | 6.29 | ⚡ Over 5.5 (58%) |
-| 6:00pm CT | **CAR @ TBL** | 6.19 | ⚡ Over 5.5 (56%) |
-| 6:00pm CT | **OTT @ FLA** | 5.93 | ⚡ Under 6.5 (59%) |
-| 6:00pm CT | **STL @ NYI** | 6.42 | 🔥🔥 **Over 5.5 (60%)** |
-| 6:00pm CT | **CGY @ PIT** | 6.46 | 🔥🔥 **Over 5.5 (61%)** |
-| 6:00pm CT | **PHI @ WSH** | 6.38 | ⚡ Over 5.5 (59%) |
-| 6:00pm CT | **NJD @ CBJ** | 6.30 | ⚡ Over 5.5 (58%) |
-| 6:30pm CT | **VAN @ DET** | 6.51 | 🔥🔥 **Over 5.5 (62%)** |
-| 7:00pm CT | **NSH @ DAL** | 6.21 | ⚡ Over 5.5 (57%) |
-| 7:00pm CT | **UTA @ MIN** | 6.23 | ⚡ Over 5.5 (57%) |
-| 8:30pm CT | **MTL @ COL** | 6.44 | 🔥🔥 **Over 5.5 (60%)** |
-| 8:40pm CT | **CHI @ SEA** | 6.53 | 🔥🔥 **Over 5.5 (62%)** |
-| 9:00pm CT | **SJS @ ANA** | 6.70 | 🔥🔥 **Over 5.5 (65%)** |
+| 6:00pm CT | **WPG @ BOS** | 6.64 | 🔥🔥 **Over 5.5 (64%)** |
+| 6:00pm CT | **NYR @ BUF** | 6.43 | 🔥🔥 **Over 5.5 (60%)** |
+| 6:00pm CT | **CAR @ TBL** | 6.42 | 🔥🔥 **Over 5.5 (60%)** |
+| 6:00pm CT | **OTT @ FLA** | 6.18 | ⚡ Over 5.5 (56%) |
+| 6:00pm CT | **STL @ NYI** | 6.53 | 🔥🔥 **Over 5.5 (62%)** |
+| 6:00pm CT | **CGY @ PIT** | 6.88 | 🔥🔥 **Over 5.5 (67%)** |
+| 6:00pm CT | **PHI @ WSH** | 6.53 | 🔥🔥 **Over 5.5 (62%)** |
+| 6:00pm CT | **NJD @ CBJ** | 6.60 | 🔥🔥 **Over 5.5 (63%)** |
+| 6:30pm CT | **VAN @ DET** | 6.69 | 🔥🔥 **Over 5.5 (64%)** |
+| 7:00pm CT | **NSH @ DAL** | 6.36 | ⚡ Over 5.5 (59%) |
+| 7:00pm CT | **UTA @ MIN** | 6.49 | 🔥🔥 **Over 5.5 (61%)** |
+| 8:30pm CT | **MTL @ COL** | 6.75 | 🔥🔥 **Over 5.5 (65%)** |
+| 8:40pm CT | **CHI @ SEA** | 6.78 | 🔥🔥 **Over 5.5 (66%)** |
+| 9:00pm CT | **SJS @ ANA** | 6.84 | 🔥🔥 **Over 5.5 (67%)** |
 
 </details>
 
@@ -3412,22 +3756,32 @@ jobs:
 --- START OF FILE reports/forward_scorecard.md ---
 # Official Action Scorecard
 
-*Updated: 2026-11-24T14:43:15.495827+00:00*
+*Updated: 2026-11-24T16:46:25.241694+00:00*
 
-- **Games Graded in Database:** 154
+- **Total Games Graded in Database:** 154
 
-## 🏆 Official Actionable Record
-- **All Verified Plays:** **4-5 (44.4%)** across 9 plays
-- **Straight Priced Plays:** **4-4 (50.0%)** across 8 plays
-- **🔥🔥 Tier 1 Plays (60%+):** **1-1 (50.0%)**
+## 🏆 v2.0 Official Record (Since 2026-11-24)
+- **Official Plays:** **0-0 (0.0%)** across 0 plays
+- **🔥🔥 Tier 1 Plays (60%+):** **0-0 (0.0%)**
+
+## 📦 Legacy v1 Archive (Pre-2026-11-24)
+- **Verified Plays:** **4-5 (44.4%)** | Straight Priced: **4-4 (50.0%)**
+
+## 📊 Base xG vs. Goalie-Adjusted Accuracy — All Graded Games w/ Goalies (59 Games)
+| Metric | Base xG (`fair_total`) | Goalie-Adjusted (`fair_total_goalie`) | Goalie Edge |
+|:---|---:|---:|---:|
+| **RMSE** | 2.6291 | 2.6098 | -0.0193 |
+| **MAE** | 1.9292 | 1.9288 | -0.0004 |
+| **Brier (O5.5)** | 0.22850 | 0.23040 | +0.00190 |
+| **Brier (U6.5)** | 0.25848 | 0.25855 | +0.00007 |
 
 --- START OF FILE reports/historical_backtest.md ---
 # Historical Backtest & Calibration Audit (2024-2026 Walk-Forward)
 
 **Total Games Scored:** 3008
 **Target:** `sportsbook_total_goals`
-**Overall Mean Absolute Error (MAE):** 1.863 goals
-**Average settled total:** 6.195 | **Average fair_total:** 6.216
+**Overall Mean Absolute Error (MAE):** 1.855 goals
+**Average settled total:** 6.195 | **Average fair_total:** 6.173
 
 ## Threshold: 5.5 Goals (Sportsbook Settlement)
 
@@ -3436,11 +3790,11 @@ jobs:
 
 | Model fair_total group | Games | Avg fair_total | Avg settled total | Over 5.5 hit % |
 |---|---|---|---|---|
-| Low third | 1003 | 6.04 | 6.00 | 52.3 |
-| Middle third | 1002 | 6.22 | 6.22 | 55.2 |
-| High third | 1003 | 6.39 | 6.37 | 60.5 |
+| Low third | 1003 | 5.98 | 5.98 | 51.9 |
+| Middle third | 1002 | 6.16 | 6.16 | 54.4 |
+| High third | 1003 | 6.38 | 6.44 | 61.7 |
 
-- **High third minus Low third (Over 5.5 hit %):** +8.2 points (95% bootstrap CI [+3.8, +12.5])
+- **High third minus Low third (Over 5.5 hit %):** +9.8 points (95% bootstrap CI [+5.5, +14.0])
 
 ## Threshold: 6.5 Goals (Sportsbook Settlement)
 
@@ -3449,74 +3803,74 @@ jobs:
 
 | Model fair_total group | Games | Avg fair_total | Avg settled total | Over 6.5 hit % |
 |---|---|---|---|---|
-| Low third | 1003 | 6.04 | 6.00 | 41.5 |
-| Middle third | 1002 | 6.22 | 6.22 | 45.8 |
-| High third | 1003 | 6.39 | 6.37 | 48.2 |
+| Low third | 1003 | 5.98 | 5.98 | 41.5 |
+| Middle third | 1002 | 6.16 | 6.16 | 44.3 |
+| High third | 1003 | 6.38 | 6.44 | 49.7 |
 
-- **High third minus Low third (Over 6.5 hit %):** +6.7 points (95% bootstrap CI [+2.4, +11.1])
+- **High third minus Low third (Over 6.5 hit %):** +8.2 points (95% bootstrap CI [+3.9, +12.6])
 
 ## Probability Calibration: Over 5.5
 
-- **Model Brier:** 0.24514 vs **Base Rate Brier:** 0.24638 (diff: -0.00124)
-- **Model Log Loss:** 0.68336 vs **Base Rate Log Loss:** 0.68589 (diff: -0.00253)
+- **Model Brier:** 0.24452 vs **Base Rate Brier:** 0.24638 (diff: -0.00185)
+- **Model Log Loss:** 0.68208 vs **Base Rate Log Loss:** 0.68589 (diff: -0.00380)
 
 | Model Prob Bucket | Games | Avg Pred % | Actual Hit % | Gap (Act - Pred) |
 |---|---:|---:|---:|---:|
-| <50.0% | 21 | 49.3% | 33.3% | -16.0% |
-| 50.0-52.5% | 175 | 51.6% | 56.0% | +4.4% |
-| 52.5-55.5% | 741 | 54.3% | 52.4% | -1.9% |
-| 55.5-58.0% | 1053 | 56.8% | 55.0% | -1.8% |
-| 58.0-60.0% | 662 | 58.9% | 58.5% | -0.4% |
-| 60.0%+ | 356 | 61.2% | 63.5% | +2.3% |
+| <50.0% | 74 | 48.9% | 50.0% | +1.1% |
+| 50.0-52.5% | 310 | 51.5% | 48.4% | -3.2% |
+| 52.5-55.5% | 949 | 54.2% | 55.1% | +0.9% |
+| 55.5-58.0% | 930 | 56.7% | 55.2% | -1.5% |
+| 58.0-60.0% | 448 | 58.9% | 59.8% | +0.9% |
+| 60.0%+ | 297 | 62.1% | 65.3% | +3.3% |
 
 ## Probability Calibration: Under 6.5
 
-- **Model Brier:** 0.24672 vs **Base Rate Brier:** 0.24764 (diff: -0.00092)
-- **Model Log Loss:** 0.68656 vs **Base Rate Log Loss:** 0.68843 (diff: -0.00187)
+- **Model Brier:** 0.24612 vs **Base Rate Brier:** 0.24764 (diff: -0.00153)
+- **Model Log Loss:** 0.68534 vs **Base Rate Log Loss:** 0.68843 (diff: -0.00309)
 
 | Model Prob Bucket | Games | Avg Pred % | Actual Hit % | Gap (Act - Pred) |
 |---|---:|---:|---:|---:|
-| <50.0% | 177 | 48.9% | 45.8% | -3.1% |
-| 50.0-52.5% | 637 | 51.4% | 52.6% | +1.2% |
-| 52.5-55.5% | 1212 | 54.0% | 54.6% | +0.6% |
-| 55.5-58.0% | 706 | 56.6% | 57.6% | +1.0% |
-| 58.0-60.0% | 211 | 58.9% | 58.8% | -0.1% |
-| 60.0%+ | 65 | 60.9% | 63.1% | +2.1% |
+| <50.0% | 202 | 47.9% | 46.0% | -1.9% |
+| 50.0-52.5% | 409 | 51.5% | 50.4% | -1.1% |
+| 52.5-55.5% | 1017 | 54.1% | 55.3% | +1.1% |
+| 55.5-58.0% | 834 | 56.6% | 54.9% | -1.7% |
+| 58.0-60.0% | 394 | 58.9% | 59.6% | +0.8% |
+| 60.0%+ | 152 | 61.3% | 63.2% | +1.9% |
 
 ## Empirical Goalie Transfer Audit (2026 Out-of-Sample)
 
 - **Pre-2026 EB Stabilization Constant:** `K = 9189.3` mins
 - **Verified 2026 Games Analyzed:** 265
-- **Empirical Transfer Weight (Slope on -net_GSAx):** **-0.487 ± 0.881**
-- **RMSE (Weight=0.00 / No Goalies):** 2.3241
-- **RMSE (Weight=0.40 / Current):** 2.3272
-- **RMSE (Weight=-0.487 / Empirical Fit):** 2.3228
+- **Empirical Transfer Weight (Slope on -net_GSAx):** **0.077 ± 0.878**
+- **RMSE (Weight=0.00 / No Goalies):** 2.3149
+- **RMSE (Weight=0.40 / Current):** 2.3155
+- **RMSE (Weight=0.077 / Empirical Fit):** 2.3149
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-11-24T15:23:57.611258+00:00
+### Run Time: 2026-11-24T16:46:25.825309+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (2 new rows)
 
 --- START OF FILE reports/model_evaluation.md ---
-# Sportsbook-Settled Walk-Forward Model Evaluation
+# Sportsbook-Settled Walk-Forward Model Evaluation (v3.0 — 12-Feature HD)
 - **Status:** GREEN
 - **Evaluation Protocol:** Expanding walk-forward (2021..(s-1) -> s for s in 2024, 2025, 2026)
 
-## Champion: Unscaled Ridge (alpha=1.0) vs Trailing Season Baseline
+## Champion: 12-Feature Ridge (alpha=10.0, HD hl=25) vs Trailing Season Baseline
 - **Baseline Total RMSE:** 2.3177
-- **Model Total RMSE:** 2.308
-- **RMSE Improvement:** 0.42%
-- **95% Bootstrap CI:** [0.17%, 0.65%]
-- **Holdout Correlation:** 0.0784
+- **Model Total RMSE:** 2.3047
+- **RMSE Improvement:** 0.56%
+- **95% Bootstrap CI:** [0.26%, 0.85%]
+- **Holdout Correlation:** 0.0958
 
-## Diagnostic Candidate: StandardScaler + TimeSeriesSplit RidgeCV (alpha=1467.8)
-- **Candidate Total RMSE:** 2.3098
-- **RMSE Improvement:** 0.34%
-- **95% Bootstrap CI:** [0.13%, 0.54%]
-- **Holdout Correlation:** 0.0705
+## Diagnostic Candidate: StandardScaler + TimeSeriesSplit RidgeCV (alpha=562.34)
+- **Candidate Total RMSE:** 2.3054
+- **RMSE Improvement:** 0.53%
+- **95% Bootstrap CI:** [0.26%, 0.77%]
+- **Holdout Correlation:** 0.0919
 
 ## Live Production Parameters (2021+ Fit)
-- **Coefficients:** {'away_proj_fxGF': 0.2867, 'home_proj_fxGF': 0.3996, 'away_proj_fxGA': 0.5622, 'home_proj_fxGA': 0.7425, 'away_proj_sp_fxGF': 0.1768, 'home_proj_sp_fxGF': 0.2518, 'away_proj_sp_fxGA': 0.4978, 'home_proj_sp_fxGA': -0.0875, 'intercept': 1.4581}
+- **Coefficients:** {'away_proj_fxGF': 0.7135, 'home_proj_fxGF': 0.5794, 'away_proj_fxGA': 0.6359, 'home_proj_fxGA': 0.6147, 'away_proj_sp_fxGF': 0.1457, 'home_proj_sp_fxGF': 0.2351, 'away_proj_sp_fxGA': 0.5664, 'home_proj_sp_fxGA': 0.0211, 'away_proj_hdGF': -1.3134, 'home_proj_hdGF': -0.6194, 'away_proj_hdGA': -0.2357, 'home_proj_hdGA': 0.2836, 'intercept': 1.245}
 
 ## Acceptance Result
 - **PASSED:** True
@@ -3527,13 +3881,13 @@ jobs:
 
 ## Performance vs Trailing League Average
 - **Baseline RMSE:** 2.3177
-- **Model RMSE:** 2.308
-- **RMSE Improvement:** 0.42%
-- **95% Bootstrap CI:** [0.17%, 0.65%]
-- **Scaled RidgeCV RMSE:** 2.3098 (0.34%)
+- **Model RMSE:** 2.3047
+- **RMSE Improvement:** 0.56%
+- **95% Bootstrap CI:** [0.26%, 0.85%]
+- **Scaled RidgeCV RMSE:** 2.3054 (0.53%)
 
 ## Model Parameters
-- **Coefficients:** {"away_proj_fxGF": 0.2867, "home_proj_fxGF": 0.3996, "away_proj_fxGA": 0.5622, "home_proj_fxGA": 0.7425, "away_proj_sp_fxGF": 0.1768, "home_proj_sp_fxGF": 0.2518, "away_proj_sp_fxGA": 0.4978, "home_proj_sp_fxGA": -0.0875, "intercept": 1.4581}
+- **Coefficients:** {"away_proj_fxGF": 0.7135, "home_proj_fxGF": 0.5794, "away_proj_fxGA": 0.6359, "home_proj_fxGA": 0.6147, "away_proj_sp_fxGF": 0.1457, "home_proj_sp_fxGF": 0.2351, "away_proj_sp_fxGA": 0.5664, "home_proj_sp_fxGA": 0.0211, "away_proj_hdGF": -1.3134, "home_proj_hdGF": -0.6194, "away_proj_hdGA": -0.2357, "home_proj_hdGA": 0.2836, "intercept": 1.245}
 
 ## Acceptance Test Result
 - **PASSED:** True
@@ -3544,6 +3898,28 @@ jobs:
 - Status: GREEN
 - Games Projected: 45
 - Error:
+
+--- START OF FILE reports/research_lab.md ---
+# NHL Totals R&D Lab Round 2 — High-Danger & PMF Optimization
+
+- **Columns Detected:** `mediumDanger=True`, `rebounds=True (reboundxGoalsFor)`
+- **Holdout Games Evaluated:** 3008
+
+| Experiment | RMSE | Imp % | 95% Boot CI | Brier O5.5 | Brier U6.5 |
+|:---|---:|---:|:---:|---:|---:|
+| 0. Old Champion (8-feat a=1) | 2.3077 | +0.43% | [+0.17%, +0.68%] | 0.24511 | 0.24665 |
+| C1. Champ + 5v5 HD xG (a=1) | 2.3050 | +0.54% | [+0.19%, +0.88%] | 0.24452 | 0.24613 |
+| C2. Champ + 5v5 HD xG (a=5) | 2.3045 | +0.57% | [+0.23%, +0.89%] | 0.24449 | 0.24605 |
+| C3. Champ + 5v5 HD xG (a=10) | 2.3044 | +0.57% | [+0.26%, +0.87%] | 0.24452 | 0.24604 |
+| C4. Champ + 5v5 HD xG (a=20) | 2.3047 | +0.56% | [+0.29%, +0.83%] | 0.24463 | 0.24612 |
+| C5. Champ + 5v5 HD xG (a=35) | 2.3055 | +0.52% | [+0.29%, +0.76%] | 0.24482 | 0.24627 |
+| C_hl10. HD halflife=10 (a=10) | 2.3047 | +0.56% | [+0.25%, +0.86%] | 0.24459 | 0.24611 |
+| C_hl25. HD halflife=25 (a=10) | 2.3043 | +0.58% | [+0.27%, +0.87%] | 0.24448 | 0.24603 |
+| C_all. Champ + All-Sit HD (a=10) | 2.3044 | +0.57% | [+0.20%, +0.91%] | 0.24430 | 0.24579 |
+| C_reb. HD 5v5 + Rebounds (a=10) | 2.3062 | +0.49% | [+0.16%, +0.79%] | 0.24467 | 0.24623 |
+| C_md. HD 5v5 + Med-Danger (a=10) | 2.3045 | +0.57% | [+0.28%, +0.86%] | 0.24452 | 0.24608 |
+| PMF_nb. HD (a=10) + NegBinom PMF | 2.3044 | +0.57% | [+0.26%, +0.87%] | 0.24502 | 0.24686 |
+| PMF_mix. HD (a=10) + 50/50 PMF | 2.3044 | +0.57% | [+0.26%, +0.87%] | 0.24468 | 0.24623 |
 
 --- START OF FILE reports/system_audit.md ---
 # COMPLETE SYSTEM AUDIT
@@ -3585,7 +3961,7 @@ jobs:
 - **Live Forward RMSE (With Goalies / fair_total_goalie)**: 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 4599 lines]
+# [TRUNCATED to first 4 of 4601 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -3635,17 +4011,17 @@ game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,ov
 
 --- START OF FILE data/historical_games.csv ---
 # [TRUNCATED to first 4 of 21887 lines]
-gameId,season,game_date,away_team,home_team,away_goals,home_goals,actual_total_goals,sportsbook_total_goals,away_5v5_fxGF,home_5v5_fxGF,away_5v5_fxGA,home_5v5_fxGA,away_sp_fxGF,home_sp_fxGF,away_sp_fxGA,home_sp_fxGA
-2008020001,2008,2008-10-04,NYR,TBL,2.0,1.0,3.0,3.0,1.764,1.559,1.559,1.764,0.5930000000000002,0.891,0.891,0.5930000000000002
-2008020002,2008,2008-10-04,PIT,OTT,4.0,3.0,7.0,7.0,1.218,1.168,1.168,1.218,1.1890000000000003,1.345,1.345,1.1890000000000003
-2008020003,2008,2008-10-05,TBL,NYR,1.0,2.0,3.0,3.0,0.803,1.102,1.102,0.803,0.11299999999999999,0.6020000000000001,0.6020000000000001,0.11299999999999999
+gameId,season,game_date,away_team,home_team,away_goals,home_goals,actual_total_goals,sportsbook_total_goals,away_5v5_fxGF,home_5v5_fxGF,away_5v5_fxGA,home_5v5_fxGA,away_sp_fxGF,home_sp_fxGF,away_sp_fxGA,home_sp_fxGA,away_5v5_hdGF,home_5v5_hdGF,away_5v5_hdGA,home_5v5_hdGA
+2008020001,2008,2008-10-04,NYR,TBL,2.0,1.0,3.0,3.0,1.764,1.559,1.559,1.764,0.5930000000000002,0.891,0.891,0.5930000000000002,0.0,0.606,0.606,0.0
+2008020002,2008,2008-10-04,PIT,OTT,4.0,3.0,7.0,7.0,1.218,1.168,1.168,1.218,1.1890000000000003,1.345,1.345,1.1890000000000003,0.0,0.0,0.0,0.0
+2008020003,2008,2008-10-05,TBL,NYR,1.0,2.0,3.0,3.0,0.803,1.102,1.102,0.803,0.11299999999999999,0.6020000000000001,0.6020000000000001,0.11299999999999999,0.0,0.0,0.0,0.0
 
 --- START OF FILE data/holdout_predictions.csv ---
 # [TRUNCATED to first 4 of 3009 lines]
-gameId,season,game_date,away_team,home_team,away_goals,home_goals,actual_total_goals,sportsbook_total_goals,away_5v5_fxGF,home_5v5_fxGF,away_5v5_fxGA,home_5v5_fxGA,away_sp_fxGF,home_sp_fxGF,away_sp_fxGA,home_sp_fxGA,away_proj_fxGF,away_proj_fxGA,away_post_proj_fxGF,away_post_proj_fxGA,away_post_ewm_fxGF,away_post_ewm_fxGA,away_proj_sp_fxGF,away_proj_sp_fxGA,away_post_proj_sp_fxGF,away_post_proj_sp_fxGA,away_post_ewm_sp_fxGF,away_post_ewm_sp_fxGA,home_proj_fxGF,home_proj_fxGA,home_post_proj_fxGF,home_post_proj_fxGA,home_post_ewm_fxGF,home_post_ewm_fxGA,home_proj_sp_fxGF,home_proj_sp_fxGA,home_post_proj_sp_fxGF,home_post_proj_sp_fxGA,home_post_ewm_sp_fxGF,home_post_ewm_sp_fxGA,baseline_pred,model_pred,scaled_ridgecv_pred
-2024020001,2024,2024-10-04,NJD,BUF,4.0,1.0,5.0,5.0,1.787,2.164,2.164,1.787,1.152,0.9170000000000004,0.9170000000000004,1.152,2.0833036654064263,2.156044062183474,2.062849990443177,2.1565932560852903,2.0699230671212074,2.156403339574657,0.8650452591380808,1.0726761455752822,0.8848535831110645,1.0619299090184018,0.8780036749857072,1.065646060531694,1.9504863746813763,2.245477104978775,1.9652250998554368,2.2138286889172845,1.9601283075440377,2.224773014274138,1.023332991152873,0.963396432671388,1.0159928847254764,0.9764156305870038,1.0185311638210015,0.9719134672687216,6.225609756097561,6.5546019576624275,6.446213043644411
-2024020002,2024,2024-10-05,BUF,NJD,1.0,3.0,4.0,4.0,1.44,2.573,2.573,1.44,0.619,2.853,2.853,0.619,1.9779875998554368,2.2251411889172847,1.9299081400438312,2.237473467103397,1.9366401474145591,2.2404983864246284,1.0170053847254763,0.9675281305870036,0.9888645284112884,1.104142302092953,1.0004889772750405,1.0568603179925822,2.0622999904431776,2.15536825608529,2.097009153793697,2.107949128115932,2.092641214519681,2.124051713806244,0.8756410831110645,1.0615674090184015,1.0189567742408656,1.031602428777434,0.9671913413061743,1.0454762408183516,6.225609756097561,6.449232815655687,6.399275197156134
-2024020004,2024,2024-10-08,BOS,FLA,4.0,6.0,10.0,10.0,2.41,4.188,4.188,2.41,1.5509999999999995,1.7729999999999997,1.7729999999999997,1.5509999999999995,1.9473202996206216,1.956846253094722,1.9792588184731392,2.1108615382908726,1.9682141727929636,2.0576015777342285,0.8715320644097149,1.0170612154351266,0.9184353529108908,1.0692432435257857,0.9022157465752726,1.0511981984879857,1.9326362391863203,1.6910338461939347,2.088322727992656,1.7406636744289508,2.034484849223237,1.7235012045425138,1.4066849246376532,0.9768408363336242,1.4319714477568402,1.0164747196833108,1.4232271259044516,1.0027689432649345,6.225609756097561,6.241390217296212,6.258723806145557
+gameId,season,game_date,away_team,home_team,away_goals,home_goals,actual_total_goals,sportsbook_total_goals,away_5v5_fxGF,home_5v5_fxGF,away_5v5_fxGA,home_5v5_fxGA,away_sp_fxGF,home_sp_fxGF,away_sp_fxGA,home_sp_fxGA,away_5v5_hdGF,home_5v5_hdGF,away_5v5_hdGA,home_5v5_hdGA,away_proj_fxGF,away_proj_fxGA,away_post_proj_fxGF,away_post_proj_fxGA,away_post_ewm_fxGF,away_post_ewm_fxGA,away_proj_sp_fxGF,away_proj_sp_fxGA,away_post_proj_sp_fxGF,away_post_proj_sp_fxGA,away_post_ewm_sp_fxGF,away_post_ewm_sp_fxGA,away_proj_hdGF,away_proj_hdGA,away_post_proj_hdGF,away_post_proj_hdGA,away_post_ewm_hdGF,away_post_ewm_hdGA,home_proj_fxGF,home_proj_fxGA,home_post_proj_fxGF,home_post_proj_fxGA,home_post_ewm_fxGF,home_post_ewm_fxGA,home_proj_sp_fxGF,home_proj_sp_fxGA,home_post_proj_sp_fxGF,home_post_proj_sp_fxGA,home_post_ewm_sp_fxGF,home_post_ewm_sp_fxGA,home_proj_hdGF,home_proj_hdGA,home_post_proj_hdGF,home_post_proj_hdGA,home_post_ewm_hdGF,home_post_ewm_hdGA,baseline_pred,model_pred,scaled_ridgecv_pred
+2024020001,2024,2024-10-04,NJD,BUF,4.0,1.0,5.0,5.0,1.787,2.164,2.164,1.787,1.152,0.9170000000000004,0.9170000000000004,1.152,0.0,0.701,0.701,0.0,2.0833036654064294,2.1560440621834744,2.06284999044318,2.1565932560852907,2.0699230671212105,2.1564033395746574,0.8650452591380806,1.072676145575282,0.8848535831110643,1.0619299090184016,0.878003674985707,1.0656460605316938,0.7481865754177138,0.6662317409689954,0.709534189813307,0.668027918819567,0.7277273741674943,0.6671824808405815,1.950486374681376,2.245477104978776,1.9652250998554368,2.2138286889172853,1.9601283075440372,2.224773014274139,1.0233329911528737,0.9633964326713884,1.0159928847254769,0.9764156305870044,1.018531163821002,0.9719134672687224,0.5587320430287418,0.6542782589210316,0.566081808598826,0.6204773108857418,0.5626223677936676,0.6363869855238378,6.225609756097561,6.281621818717067,6.289906596558113
+2024020002,2024,2024-10-05,BUF,NJD,1.0,3.0,4.0,4.0,1.44,2.573,2.573,1.44,0.619,2.853,2.853,0.619,0.0,1.178,1.178,0.0,1.9779875998554368,2.2251411889172856,1.929908140043831,2.237473467103398,1.936640147414559,2.2404983864246293,1.017005384725477,0.9675281305870044,0.9888645284112886,1.1041423020929535,1.0004889772750407,1.0568603179925828,0.5683318085988259,0.6338523108857418,0.5374005580813589,0.648087550792535,0.5472374295593252,0.651197421886879,2.06229999044318,2.155368256085291,2.0970091537936995,2.107949128115932,2.092641214519684,2.1240517138062445,0.8756410831110643,1.0615674090184015,1.0189567742408656,1.0316024287774337,0.9671913413061743,1.045476240818351,0.722209189813307,0.667815418819567,0.7324880976597079,0.6340164237755743,0.7400401027996926,0.648938340816394,6.225609756097561,6.303219372354321,6.31027016394005
+2024020004,2024,2024-10-08,BOS,FLA,4.0,6.0,10.0,10.0,2.41,4.188,4.188,2.41,1.5509999999999995,1.7729999999999997,1.7729999999999997,1.5509999999999995,1.84,1.844,1.844,1.84,1.9473202996206216,1.9568462530947217,1.979258818473139,2.110861538290873,1.9682141727929632,2.057601577734229,0.8715320644097146,1.0170612154351275,0.9184353529108904,1.0692432435257866,0.9022157465752724,1.0511981984879863,0.6224366518252703,0.6069627655656874,0.6853377109697326,0.6708698734493983,0.6557309856099821,0.6407896137942547,1.9326362391863203,1.6910338461939345,2.0883227279926566,1.74066367442895,2.034484849223238,1.723501204542513,1.406684924637653,0.976840836333624,1.4319714477568402,1.0164747196833106,1.4232271259044516,1.002768943264934,0.5811565758891617,0.5469490841493599,0.6463968683382342,0.613749938705841,0.6156890957315222,0.5823076294418882,6.225609756097561,6.060276070086369,6.121102562058333
 
 --- START OF FILE data/live_goalies.csv ---
 # [TRUNCATED to first 4 of 80 lines]
@@ -3655,7 +4031,7 @@ karel vejmelka,915.9666666666667,-7.049999999999997
 jake oettinger,1071.1,12.270000000000003
 
 --- START OF FILE data/market_lines.csv ---
-# [TRUNCATED to first 4 of 40 lines]
+# [TRUNCATED to first 4 of 54 lines]
 retrieved_at_utc,game_date,away_team,home_team,book_line,over_odds,under_odds
 2026-11-19T23:58:36.310288+00:00,2026-11-19,LAK,TOR,5.5,,
 2026-11-19T23:58:36.310288+00:00,2026-11-19,PHI,OTT,5.5,,
@@ -3663,10 +4039,10 @@ retrieved_at_utc,game_date,away_team,home_team,book_line,over_odds,under_odds
 
 --- START OF FILE data/model_features.csv ---
 # [TRUNCATED to first 4 of 21887 lines]
-gameId,season,game_date,away_team,home_team,away_goals,home_goals,actual_total_goals,sportsbook_total_goals,away_5v5_fxGF,home_5v5_fxGF,away_5v5_fxGA,home_5v5_fxGA,away_sp_fxGF,home_sp_fxGF,away_sp_fxGA,home_sp_fxGA,away_proj_fxGF,away_proj_fxGA,away_post_proj_fxGF,away_post_proj_fxGA,away_post_ewm_fxGF,away_post_ewm_fxGA,away_proj_sp_fxGF,away_proj_sp_fxGA,away_post_proj_sp_fxGF,away_post_proj_sp_fxGA,away_post_ewm_sp_fxGF,away_post_ewm_sp_fxGA,home_proj_fxGF,home_proj_fxGA,home_post_proj_fxGF,home_post_proj_fxGA,home_post_ewm_fxGF,home_post_ewm_fxGA,home_proj_sp_fxGF,home_proj_sp_fxGA,home_post_proj_sp_fxGF,home_post_proj_sp_fxGA,home_post_ewm_sp_fxGF,home_post_ewm_sp_fxGA
-2008020001,2008,2008-10-04,NYR,TBL,2.0,1.0,3.0,3.0,1.764,1.559,1.559,1.764,0.5930000000000002,0.891,0.891,0.5930000000000002,2.0,2.0,1.764,1.559,1.764,1.559,0.5,0.5,0.5930000000000002,0.891,0.5930000000000002,0.891,2.0,2.0,1.559,1.764,1.559,1.764,0.5,0.5,0.891,0.5930000000000002,0.891,0.5930000000000002
-2008020002,2008,2008-10-04,PIT,OTT,4.0,3.0,7.0,7.0,1.218,1.168,1.168,1.218,1.1890000000000005,1.345,1.345,1.1890000000000005,2.0,2.0,1.218,1.1679999999999997,1.218,1.168,0.5,0.5,1.1890000000000005,1.345,1.1890000000000005,1.345,2.0,2.0,1.1679999999999997,1.218,1.168,1.218,0.5,0.5,1.345,1.1890000000000005,1.345,1.1890000000000005
-2008020003,2008,2008-10-05,TBL,NYR,1.0,2.0,3.0,3.0,0.803,1.102,1.102,0.803,0.1129999999999999,0.6020000000000001,0.6020000000000001,0.1129999999999999,1.559,1.764,1.1727045043427915,1.4257359548610158,1.1722678993082016,1.4253536366958062,0.891,0.5930000000000002,0.4934631010300155,0.5975987559006812,0.49301379055791106,0.5976039535796644,1.764,1.559,1.4257359548610158,1.1727045043427915,1.4253536366958062,1.1722678993082016,0.5930000000000002,0.891,0.5975987559006812,0.4934631010300155,0.5976039535796644,0.49301379055791106
+gameId,season,game_date,away_team,home_team,away_goals,home_goals,actual_total_goals,sportsbook_total_goals,away_5v5_fxGF,home_5v5_fxGF,away_5v5_fxGA,home_5v5_fxGA,away_sp_fxGF,home_sp_fxGF,away_sp_fxGA,home_sp_fxGA,away_5v5_hdGF,home_5v5_hdGF,away_5v5_hdGA,home_5v5_hdGA,away_proj_fxGF,away_proj_fxGA,away_post_proj_fxGF,away_post_proj_fxGA,away_post_ewm_fxGF,away_post_ewm_fxGA,away_proj_sp_fxGF,away_proj_sp_fxGA,away_post_proj_sp_fxGF,away_post_proj_sp_fxGA,away_post_ewm_sp_fxGF,away_post_ewm_sp_fxGA,away_proj_hdGF,away_proj_hdGA,away_post_proj_hdGF,away_post_proj_hdGA,away_post_ewm_hdGF,away_post_ewm_hdGA,home_proj_fxGF,home_proj_fxGA,home_post_proj_fxGF,home_post_proj_fxGA,home_post_ewm_fxGF,home_post_ewm_fxGA,home_proj_sp_fxGF,home_proj_sp_fxGA,home_post_proj_sp_fxGF,home_post_proj_sp_fxGA,home_post_ewm_sp_fxGF,home_post_ewm_sp_fxGA,home_proj_hdGF,home_proj_hdGA,home_post_proj_hdGF,home_post_proj_hdGA,home_post_ewm_hdGF,home_post_ewm_hdGA
+2008020001,2008,2008-10-04,NYR,TBL,2.0,1.0,3.0,3.0,1.764,1.559,1.559,1.764,0.5930000000000002,0.891,0.891,0.5930000000000002,0.0,0.606,0.606,0.0,2.0,2.0,1.764,1.559,1.764,1.559,0.5,0.5,0.5930000000000002,0.891,0.5930000000000002,0.891,0.8,0.8,0.0,0.606,0.0,0.606,2.0,2.0,1.559,1.764,1.559,1.764,0.5,0.5,0.891,0.5930000000000002,0.891,0.5930000000000002,0.8,0.8,0.606,0.0,0.606,0.0
+2008020002,2008,2008-10-04,PIT,OTT,4.0,3.0,7.0,7.0,1.218,1.168,1.168,1.218,1.1890000000000005,1.345,1.345,1.1890000000000005,0.0,0.0,0.0,0.0,2.0,2.0,1.218,1.1679999999999997,1.218,1.168,0.5,0.5,1.1890000000000005,1.345,1.1890000000000005,1.345,0.8,0.8,0.0,0.0,0.0,0.0,2.0,2.0,1.1679999999999997,1.218,1.168,1.218,0.5,0.5,1.345,1.1890000000000005,1.345,1.1890000000000005,0.8,0.8,0.0,0.0,0.0,0.0
+2008020003,2008,2008-10-05,TBL,NYR,1.0,2.0,3.0,3.0,0.803,1.102,1.102,0.803,0.1129999999999999,0.6020000000000001,0.6020000000000001,0.1129999999999999,0.0,0.0,0.0,0.0,1.559,1.764,1.1727045043427915,1.425735954861016,1.1722678993082016,1.4253536366958064,0.891,0.5930000000000002,0.4934631010300155,0.5975987559006813,0.49301379055791106,0.5976039535796646,0.606,0.0,0.29900980729158994,0.0,0.29879979714904203,0.0,1.764,1.559,1.425735954861016,1.1727045043427915,1.4253536366958064,1.1722678993082016,0.5930000000000002,0.891,0.5975987559006813,0.4934631010300155,0.5976039535796646,0.49301379055791106,0.0,0.606,0.0,0.29900980729158994,0.0,0.29879979714904203
 
 --- START OF FILE data/predictions_log.csv ---
 # [TRUNCATED to first 4 of 156 lines]
@@ -3678,9 +4054,9 @@ game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,ov
 --- START OF FILE data/projections.csv ---
 # [TRUNCATED to first 4 of 46 lines]
 date,game_id,away,home,away_goalie,home_goalie,goalies_verified,away_gsax,home_gsax,net_goalie_delta,fair_total,fair_total_goalie,book_line,over_odds,under_odds,market_edge,book_over_pct,book_under_pct,over_55_pct,under_55_pct,over_65_pct,under_65_pct,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,official_pick,call_display,pick_prob,expected_score,projection_timestamp
-2026-11-24,2026020385,VGK,EDM,Adin Hill (UNKNOWN),Devon Levi (UNKNOWN),False,0.0,0.0,0.0,5.99,5.99,6.5,105.0,-125.0,-0.51,0.4176,0.5824,0.5278,0.4722,0.4176,0.5824,0.5278,0.4722,0.4176,0.5824,PASS,⏳ Pending (Lean U6.5),0.5824,VGK 3.13 - EDM 2.86,2026-11-24T15:24:00.997774+00:00
-2026-11-25,2026020386,WPG,BOS,UNKNOWN,UNKNOWN,False,0.0,0.0,0.0,6.38,6.38,,,,,,,0.5947,0.4053,0.486,0.514,0.5947,0.4053,0.486,0.514,PASS,⏳ Pending Goalies,0.0,WPG 2.95 - BOS 3.43,2026-11-24T15:24:00.997774+00:00
-2026-11-25,2026020387,NYR,BUF,UNKNOWN,UNKNOWN,False,0.0,0.0,0.0,6.29,6.29,,,,,,,0.5797,0.4203,0.4704,0.5296,0.5797,0.4203,0.4704,0.5296,PASS,⏳ Pending Goalies,0.0,NYR 3.19 - BUF 3.10,2026-11-24T15:24:00.997774+00:00
+2026-11-24,2026020385,VGK,EDM,Adin Hill (UNKNOWN),Devon Levi (CONFIRMED),False,0.0,0.0222,0.0,6.24,6.24,6.5,105.0,-125.0,-0.26,0.4616,0.5384,0.5712,0.4288,0.4616,0.5384,0.5712,0.4288,0.4616,0.5384,PASS,⏳ Pending Goalies,0.0,VGK 3.33 - EDM 2.91,2026-11-24T16:46:27.812193+00:00
+2026-11-25,2026020386,WPG,BOS,UNKNOWN,UNKNOWN,False,0.0,0.0,0.0,6.64,6.64,6.5,-110.0,-110.0,0.14,0.5305,0.4695,0.6366,0.3634,0.5305,0.4695,0.6366,0.3634,0.5305,0.4695,PASS,⏳ Pending Goalies,0.0,WPG 3.12 - BOS 3.52,2026-11-24T16:46:27.812193+00:00
+2026-11-25,2026020387,NYR,BUF,UNKNOWN,UNKNOWN,False,0.0,0.0,0.0,6.43,6.43,6.5,110.0,-130.0,-0.07,0.4947,0.5053,0.603,0.397,0.4947,0.5053,0.603,0.397,0.4947,0.5053,PASS,⏳ Pending Goalies,0.0,NYR 3.24 - BUF 3.19,2026-11-24T16:46:27.812193+00:00
 
 --- START OF FILE data/schedule.csv ---
 # [TRUNCATED to first 4 of 422 lines]

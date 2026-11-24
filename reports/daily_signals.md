@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Nov 24, 9:24 AM CT | 🟢 Live MoneyPuck Synced (79 goalies, EB K=9189m) | 🟢 ESPN Market Lines (1 pregame lines, 1 w/ vig)*
+*Nov 24, 10:46 AM CT | 🟢 Live MoneyPuck Synced (79 goalies, EB K=9189m) | 🟢 ESPN Market Lines (15 pregame lines, 15 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -20,7 +20,7 @@
 ## 📋 Today's Master Slate Table
 | Time | Matchup | Goalies (Away / Home) | Model | Book | Model Call |
 |:---|:---|:---|:---:|:---:|:---|
-| 7:00pm CT | **VGK @ EDM** | ⚪ Hill / ⚪ Levi | **5.99** | 6.5 | *⏳ Pending (Lean U6.5)* |
+| 7:00pm CT | **VGK @ EDM** | ⚪ Hill / 🟢 Levi | **6.24** | 6.5 | *⏳ Pending Goalies* |
 
 ---
 
@@ -50,20 +50,20 @@
 
 | Time | Matchup | Base xG | Early Lean |
 |:---|:---|:---:|:---|
-| 6:00pm CT | **WPG @ BOS** | 6.38 | ⚡ Over 5.5 (59%) |
-| 6:00pm CT | **NYR @ BUF** | 6.29 | ⚡ Over 5.5 (58%) |
-| 6:00pm CT | **CAR @ TBL** | 6.19 | ⚡ Over 5.5 (56%) |
-| 6:00pm CT | **OTT @ FLA** | 5.93 | ⚡ Under 6.5 (59%) |
-| 6:00pm CT | **STL @ NYI** | 6.42 | 🔥🔥 **Over 5.5 (60%)** |
-| 6:00pm CT | **CGY @ PIT** | 6.46 | 🔥🔥 **Over 5.5 (61%)** |
-| 6:00pm CT | **PHI @ WSH** | 6.38 | ⚡ Over 5.5 (59%) |
-| 6:00pm CT | **NJD @ CBJ** | 6.30 | ⚡ Over 5.5 (58%) |
-| 6:30pm CT | **VAN @ DET** | 6.51 | 🔥🔥 **Over 5.5 (62%)** |
-| 7:00pm CT | **NSH @ DAL** | 6.21 | ⚡ Over 5.5 (57%) |
-| 7:00pm CT | **UTA @ MIN** | 6.23 | ⚡ Over 5.5 (57%) |
-| 8:30pm CT | **MTL @ COL** | 6.44 | 🔥🔥 **Over 5.5 (60%)** |
-| 8:40pm CT | **CHI @ SEA** | 6.53 | 🔥🔥 **Over 5.5 (62%)** |
-| 9:00pm CT | **SJS @ ANA** | 6.70 | 🔥🔥 **Over 5.5 (65%)** |
+| 6:00pm CT | **WPG @ BOS** | 6.64 | 🔥🔥 **Over 5.5 (64%)** |
+| 6:00pm CT | **NYR @ BUF** | 6.43 | 🔥🔥 **Over 5.5 (60%)** |
+| 6:00pm CT | **CAR @ TBL** | 6.42 | 🔥🔥 **Over 5.5 (60%)** |
+| 6:00pm CT | **OTT @ FLA** | 6.18 | ⚡ Over 5.5 (56%) |
+| 6:00pm CT | **STL @ NYI** | 6.53 | 🔥🔥 **Over 5.5 (62%)** |
+| 6:00pm CT | **CGY @ PIT** | 6.88 | 🔥🔥 **Over 5.5 (67%)** |
+| 6:00pm CT | **PHI @ WSH** | 6.53 | 🔥🔥 **Over 5.5 (62%)** |
+| 6:00pm CT | **NJD @ CBJ** | 6.60 | 🔥🔥 **Over 5.5 (63%)** |
+| 6:30pm CT | **VAN @ DET** | 6.69 | 🔥🔥 **Over 5.5 (64%)** |
+| 7:00pm CT | **NSH @ DAL** | 6.36 | ⚡ Over 5.5 (59%) |
+| 7:00pm CT | **UTA @ MIN** | 6.49 | 🔥🔥 **Over 5.5 (61%)** |
+| 8:30pm CT | **MTL @ COL** | 6.75 | 🔥🔥 **Over 5.5 (65%)** |
+| 8:40pm CT | **CHI @ SEA** | 6.78 | 🔥🔥 **Over 5.5 (66%)** |
+| 9:00pm CT | **SJS @ ANA** | 6.84 | 🔥🔥 **Over 5.5 (67%)** |
 
 </details>
 
