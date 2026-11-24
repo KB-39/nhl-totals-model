@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Nov 24, 2:54 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (120 listed, K=245m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
+*Nov 24, 3:22 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (119 listed, K=245m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -8,8 +8,6 @@
 | Record | Win % | 🔥🔥 Tier 1 (60%+) | Tier 1 % |
 |:---:|:---:|:---:|:---:|
 | **0-0** | **—** | **0-0** | **—** |
-
-*Legacy v1 (Pre-2026-11-24): **4-5 (44.4%)** · Straight: **4-4 (50.0%)***
 
 ---
 
@@ -46,7 +44,7 @@
 </details>
 
 <details>
-<summary>🔮 Tomorrow's Market Lookahead (Wed, Nov 25 — 14 Games) — Tap to expand</summary>
+<summary>🔮 Tomorrow's Market Lookahead (Wed, Nov 25 — 14 Games · 4 Leans) — Tap to expand</summary>
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
@@ -55,11 +53,11 @@
 | **CAR @ TBL**<br>11/25 · 6:00pm CT | **6.13** vs 6.5<br>*(🏥-0.29)* | ➖ Pass · U6.5 56% `-118` *(EV +3.0%)* |
 | **OTT @ FLA**<br>11/25 · 6:00pm CT | **6.23** vs 5.5 | ➖ Pass · O5.5 57% `-120` *(EV +4.4%)* |
 | **STL @ NYI**<br>11/25 · 6:00pm CT | **6.36** vs 5.5<br>*(🏥-0.17)* | ⚡ 🔥 **O5.5 (59%)** `-122` *(EV +7.6%)* |
-| **CGY @ PIT**<br>11/25 · 6:00pm CT | **6.97** vs 5.5<br>*(🏥+0.09)* | 🔥🔥 🔥 **O5.5 (69%)** `-135` *(EV +19.4%)* |
+| **CGY @ PIT**<br>11/25 · 6:00pm CT | **6.97** vs 5.5<br>*(🏥+0.09)* | 🔥🔥 **O5.5 (69%)** `-135` *(EV +19.4%)* |
 | **PHI @ WSH**<br>11/25 · 6:00pm CT | **6.44** vs 6.5<br>*(🏥-0.09)* | ➖ Pass · U6.5 50% `-118` *(EV -7.0%)* |
 | **NJD @ CBJ**<br>11/25 · 6:00pm CT | **6.68** vs 6.5<br>*(🏥+0.08)* | ➖ Pass · O6.5 54% `+110` *(EV +12.8%)* |
 | **VAN @ DET**<br>11/25 · 6:30pm CT | **6.74** vs 6.5 | ➖ Pass · O6.5 55% `+100` *(EV +9.4%)* |
-| **NSH @ DAL**<br>11/25 · 7:00pm CT | **6.47** vs 5.5<br>*(🏥+0.11)* | 🔥🔥 🔥 **O5.5 (61%)** `-118` *(EV +12.6%)* |
+| **NSH @ DAL**<br>11/25 · 7:00pm CT | **6.47** vs 5.5<br>*(🏥+0.11)* | 🔥🔥 **O5.5 (61%)** `-118` *(EV +12.6%)* |
 | **UTA @ MIN**<br>11/25 · 7:00pm CT | **6.49** vs 6.5 | ➖ Pass · O6.5 50% `+100` *(EV +1.0%)* |
 | **MTL @ COL**<br>11/25 · 8:30pm CT | **6.20** vs 6.5<br>*(🏥-0.55)* | ➖ Pass · U6.5 55% `-118` *(EV +0.8%)* |
 | **CHI @ SEA**<br>11/25 · 8:40pm CT | **6.79** vs 6.5 | ➖ Pass · O6.5 56% `-105` *(EV +8.5%)* |
@@ -75,7 +73,7 @@
 </details>
 
 <details>
-<summary>📊 Model Layer Accuracy: Base xG vs. Goalies vs. Skaters (59 Games) — Tap to expand</summary>
+<summary>📊 Model Layer Accuracy (59 Games) — Tap to expand</summary>
 
 **All Graded Pregame Logs w/ Goalies (59 Games)**
 | Metric | Base xG | + Goalies | Goalie Edge |
