@@ -1,5 +1,5 @@
 # forward_log.py
-# 1) log_predictions(): saves each game's pregame prediction and official actionable call.
+# 1) log_predictions(): saves pregame predictions, trigger odds, and closing odds (CLV).
 # 2) score(): grades official actionable plays and compares Base xG vs Goalie-Adjusted accuracy.
 import csv
 import os
@@ -8,6 +8,7 @@ from datetime import datetime, timezone, timedelta
 import numpy as np
 import pandas as pd
 import config
+from market_lines import american_to_implied_prob
 
 LOG_PATH = os.path.join(config.DATA_DIR, "predictions_log.csv")
 LOG_FIELDS = [
@@ -17,7 +18,9 @@ LOG_FIELDS = [
     "over_55_goalie_pct", "under_55_goalie_pct", "over_65_goalie_pct",
     "under_65_goalie_pct", "goalies_verified", "book_line",
     "book_over_pct", "book_under_pct", "official_pick", "call_display",
-    "pick_prob", "over_odds", "under_odds"
+    "pick_prob", "over_odds", "under_odds",
+    "trigger_book_line", "trigger_over_odds", "trigger_under_odds",
+    "closing_book_line", "closing_over_odds", "closing_under_odds"
 ]
 MAX_PROJECTION_AGE_HOURS = 4
 V2_START_DATE = "2026-11-24"
@@ -46,6 +49,11 @@ def _ensure_log_schema():
         writer = csv.DictWriter(f, fieldnames=LOG_FIELDS)
         writer.writeheader()
         writer.writerows(clean_rows)
+
+
+def _is_action_pick(pick_str):
+    p = str(pick_str or "").strip().upper()
+    return p.startswith(("OVER ", "UNDER ", "ALT "))
 
 
 def log_predictions(now=None):
@@ -80,6 +88,13 @@ def log_predictions(now=None):
             row_dict["home_team"] = str(r["home"])
             row_dict["start_time_utc"] = str(r["start_time_utc"])
             row_dict["logged_at_utc"] = now.isoformat()
+            row_dict["closing_book_line"] = row_dict["book_line"]
+            row_dict["closing_over_odds"] = row_dict["over_odds"]
+            row_dict["closing_under_odds"] = row_dict["under_odds"]
+            if _is_action_pick(row_dict["official_pick"]):
+                row_dict["trigger_book_line"] = row_dict["book_line"]
+                row_dict["trigger_over_odds"] = row_dict["over_odds"]
+                row_dict["trigger_under_odds"] = row_dict["under_odds"]
             candidates[gid] = row_dict
 
         os.makedirs(config.DATA_DIR, exist_ok=True)
@@ -101,6 +116,11 @@ def log_predictions(now=None):
                 old_row = existing_df.loc[idx].to_dict()
                 old_start = pd.to_datetime(old_row.get("start_time_utc"), utc=True, errors="coerce")
                 if pd.notna(old_start) and now < old_start:
+                    # Preserve original trigger price once an official play has fired
+                    if _is_action_pick(old_row.get("official_pick")) and str(old_row.get("trigger_book_line", "")).strip():
+                        new_row["trigger_book_line"] = old_row["trigger_book_line"]
+                        new_row["trigger_over_odds"] = old_row.get("trigger_over_odds", "")
+                        new_row["trigger_under_odds"] = old_row.get("trigger_under_odds", "")
                     for k, v in new_row.items():
                         existing_df.at[idx, k] = v
                     updated += 1
@@ -120,10 +140,6 @@ def _is_verified_flag(val):
 
 
 def _resolve_row_pick(r):
-    """
-    Returns logged official_pick, or infers straight priced picks for older
-    rows ONLY when goalies_verified is True (never fabricates unverified or alt picks).
-    """
     pick = str(r.get("official_pick", "")).strip().upper()
     if pick and pick not in ("", "NAN", "NONE"):
         return pick
@@ -264,11 +280,44 @@ def compute_official_action_stats(df, min_date=None, max_date=None):
     }
 
 
+def compute_clv_stats(df, min_date=V2_START_DATE):
+    if df.empty or "trigger_book_line" not in df.columns or "closing_book_line" not in df.columns:
+        return None
+    sub = df.copy()
+    if min_date and "game_date" in sub.columns:
+        sub = sub[sub["game_date"].astype(str) >= min_date].copy()
+    sub["resolved_pick"] = sub.apply(_resolve_row_pick, axis=1)
+    plays = sub[sub["resolved_pick"] != "PASS"].copy()
+    if plays.empty:
+        return None
+
+    prob_clvs, line_clvs = [], []
+    for _, r in plays.iterrows():
+        pick = str(r["resolved_pick"]).upper()
+        t_line = pd.to_numeric(r.get("trigger_book_line"), errors="coerce")
+        c_line = pd.to_numeric(r.get("closing_book_line"), errors="coerce")
+        if pd.notna(t_line) and pd.notna(c_line):
+            line_clvs.append(float(c_line - t_line) if "OVER" in pick else float(t_line - c_line))
+            if float(c_line) == float(t_line):
+                o_col = "over_odds" if "OVER" in pick else "under_odds"
+                t_o = pd.to_numeric(r.get(f"trigger_{o_col}"), errors="coerce")
+                c_o = pd.to_numeric(r.get(f"closing_{o_col}"), errors="coerce")
+                tp = american_to_implied_prob(t_o)
+                cp = american_to_implied_prob(c_o)
+                if tp is not None and cp is not None:
+                    prob_clvs.append((cp - tp) * 100.0)
+
+    if not line_clvs:
+        return None
+    return {
+        "n": len(line_clvs),
+        "avg_line_clv": round(float(np.mean(line_clvs)), 3),
+        "n_prob": len(prob_clvs),
+        "avg_prob_clv_pct": round(float(np.mean(prob_clvs)), 2) if prob_clvs else None,
+    }
+
+
 def compute_model_comparison_stats(df, min_date=None):
-    """
-    Head-to-head accuracy metrics (RMSE, MAE, Brier O5.5, Brier U6.5)
-    comparing Base xG (fair_total) vs Goalie-Adjusted (fair_total_goalie).
-    """
     if df.empty:
         return None
     sub = df.copy()
@@ -358,11 +407,17 @@ def score():
             rec = f"{v2_stats['w']}-{v2_stats['l']}" + (f"-{v2_stats['p']}" if v2_stats["p"] else "")
             t1_rec = f"{v2_stats['t1_w']}-{v2_stats['t1_l']}" + (f"-{v2_stats['t1_p']}" if v2_stats["t1_p"] else "")
             lines += [
-                f"## 🏆 v2.0 Official Record (Since {V2_START_DATE})",
+                f"## 🏆 v2/v3 Official Record (Since {V2_START_DATE})",
                 f"- **Official Plays:** **{rec} ({v2_stats['pct']}%)** across {v2_stats['total']} plays",
                 f"- **🔥🔥 Tier 1 Plays (60%+):** **{t1_rec} ({v2_stats['t1_pct']}%)**",
                 ""
             ]
+
+        clv = compute_clv_stats(m, min_date=V2_START_DATE)
+        if clv:
+            lines.append(f"- **Closing Line Value ({clv['n']} plays):** Avg Line CLV `{clv['avg_line_clv']:+.3f}` goals" +
+                         (f" | Avg Implied Prob CLV `{clv['avg_prob_clv_pct']:+.2f}%` ({clv['n_prob']} plays)" if clv["avg_prob_clv_pct"] is not None else ""))
+            lines.append("")
 
         leg_stats = compute_official_action_stats(m, max_date=V2_START_DATE)
         if leg_stats and leg_stats["total"] > 0:
@@ -374,7 +429,7 @@ def score():
                 ""
             ]
 
-        for label, dt in ((f"v2.0 (Since {V2_START_DATE})", V2_START_DATE), ("All Graded Games w/ Goalies", None)):
+        for label, dt in ((f"v2/v3 (Since {V2_START_DATE})", V2_START_DATE), ("All Graded Games w/ Goalies", None)):
             comp = compute_model_comparison_stats(m, min_date=dt)
             if comp:
                 lines += [
