@@ -1,27 +1,13 @@
-# Per-Season Drift & Bias Audit (2024 vs 2025 vs 2026)
+# Next-Level R&D Lab: Shootout Decomposition, Schedule Density & Skater Feeds
 
-## 1. Feature Mean Shift (2021-2025 vs 2026)
-| Feature | 2021-2025 Mean | 2026 Mean | Diff |
-|:---|---:|---:|---:|
-| away_proj_fxGF | 1.9953 | 2.0041 | +0.0088 |
-| away_proj_sp_fxGF | 0.9720 | 1.0361 | +0.0641 |
-| away_proj_hdGF | 0.5419 | 0.4879 | -0.0541 |
-| home_proj_fxGF | 1.9956 | 1.9907 | -0.0048 |
-| home_proj_hdGF | 0.5419 | 0.4825 | -0.0595 |
-| sportsbook_total_goals | 6.2418 | 6.3828 | +0.1410 |
+## 1. Walk-Forward Experiments (2024-2026, 3,008 Games)
+| Model | RMSE | Imp % | 95% Boot CI | 2026 RMSE |
+|:---|---:|---:|:---:|---:|
+| 0. Current v3.0 Champion | 2.3047 | +0.56% | [+0.26%, +0.85%] | 2.3157 |
+| 1. Two-Stage Reg+OT + P(SO) | 2.3046 | +0.56% | [+0.26%, +0.84%] | 2.3161 |
+| 2. v3.0 + Schedule Density/Rest | 2.3057 | +0.51% | [+0.19%, +0.83%] | 2.3165 |
+| 3. Two-Stage + Schedule Density | 2.3055 | +0.52% | [+0.21%, +0.84%] | 2.3169 |
 
-## 2. Walk-Forward Per-Season Bias & RMSE
-| Model | Season | Games | Avg Actual | Avg Pred | Bias (Pred-Act) | RMSE |
-|:---|---:|---:|---:|---:|---:|---:|
-| v2 (8-feat Ridge a=1) | 2024 | 1312 | 6.081 | 6.242 | +0.162 | 2.3181 |
-| v2 (8-feat Ridge a=1) | 2025 | 1312 | 6.254 | 6.165 | -0.089 | 2.2932 |
-| v2 (8-feat Ridge a=1) | 2026 | 384 | 6.383 | 6.296 | -0.087 | 2.3240 |
-| **v2 (8-feat Ridge a=1)** | **ALL** | **3008** | **6.195** | **6.216** | **+0.021** | **2.3080** |
-| v3 (12-feat Ridge a=10) | 2024 | 1312 | 6.081 | 6.130 | +0.049 | 2.3128 |
-| v3 (12-feat Ridge a=10) | 2025 | 1312 | 6.254 | 6.145 | -0.109 | 2.2932 |
-| v3 (12-feat Ridge a=10) | 2026 | 384 | 6.383 | 6.413 | +0.030 | 2.3157 |
-| **v3 (12-feat Ridge a=10)** | **ALL** | **3008** | **6.195** | **6.173** | **-0.022** | **2.3047** |
-| v3_scaled (12-feat StandardScaler+RidgeCV) | 2024 | 1312 | 6.081 | 6.169 | +0.088 | 2.3142 |
-| v3_scaled (12-feat StandardScaler+RidgeCV) | 2025 | 1312 | 6.254 | 6.147 | -0.107 | 2.2935 |
-| v3_scaled (12-feat StandardScaler+RidgeCV) | 2026 | 384 | 6.383 | 6.411 | +0.028 | 2.3160 |
-| **v3_scaled (12-feat StandardScaler+RidgeCV)** | **ALL** | **3008** | **6.195** | **6.190** | **-0.005** | **2.3054** |
+## 2. Free Skater & Injury Feed Probe
+- **MoneyPuck 2026 Skaters:** GREEN (200 OK, key cols sample: `['name', 'team', 'situation', 'icetime', 'onIce_xGoalsPercentage', 'offIce_xGoalsPercentage', 'iceTimeRank', 'I_F_xGoals', 'I_F_flurryAdjustedxGoals', 'I_F_scoreVenueAdjustedxGoals']`)
+- **ESPN NHL Injuries API:** GREEN (200 OK, 30 teams, 119 listed injuries)
