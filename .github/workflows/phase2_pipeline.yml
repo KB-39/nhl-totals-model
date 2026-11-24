@@ -27,6 +27,9 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Run Unit Tests
+        run: python -m pytest tests/
+
       - name: Run Full Pipeline with Evaluation
         run: |
           python -c "
@@ -35,19 +38,20 @@ jobs:
           dataset.build_historical_dataset()
           features.generate_features()
           res = model.fit_and_evaluate()
-          
+
           report = f'''# Phase 4 Model Evaluation
           - **Status:** {res.get('status')}
-          
+
           ## Performance vs Trailing League Average
           - **Baseline RMSE:** {res.get('baseline_rmse')}
           - **Model RMSE:** {res.get('model_rmse')}
           - **RMSE Improvement:** {res.get('improvement_pct')}%
           - **95% Bootstrap CI:** [{res.get('ci_lower')}%, {res.get('ci_upper')}%]
-          
+          - **Scaled RidgeCV RMSE:** {res.get('scaled_rmse')} ({res.get('scaled_imp_pct')}%)
+
           ## Model Parameters
           - **Coefficients:** {json.dumps(res.get('coeffs'))}
-          
+
           ## Acceptance Test Result
           - **PASSED:** {res.get('accepted')}
           - **Error:** {res.get('error', '')}
@@ -60,6 +64,11 @@ jobs:
 
       - name: Score forward predictions
         run: python -c "import forward_log; print(forward_log.score())"
+
+      - name: Fetch Schedule & Generate Fresh Today Projections
+        run: |
+          python main.py
+          python -c "import project; print(project.generate_projections())"
 
       - name: Refresh Front-Page Dashboard
         run: python -c "import signals; print(signals.generate_signals_report())"
