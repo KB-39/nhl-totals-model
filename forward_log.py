@@ -1,455 +1,57 @@
-# forward_log.py
-# 1) log_predictions(): saves pregame predictions, trigger odds, and closing odds (CLV).
-# 2) score(): grades official actionable plays and compares Base xG vs Goalie-Adjusted accuracy.
-import csv
+# research_lab.py
 import os
-import re
-from datetime import datetime, timezone, timedelta
-import numpy as np
+from io import StringIO
 import pandas as pd
+import requests
 import config
-from market_lines import american_to_implied_prob
 
-LOG_PATH = os.path.join(config.DATA_DIR, "predictions_log.csv")
-LOG_FIELDS = [
-    "game_id", "game_date", "away_team", "home_team", "start_time_utc",
-    "logged_at_utc", "fair_total", "over_55_pct", "under_55_pct",
-    "over_65_pct", "under_65_pct", "fair_total_goalie",
-    "over_55_goalie_pct", "under_55_goalie_pct", "over_65_goalie_pct",
-    "under_65_goalie_pct", "goalies_verified", "book_line",
-    "book_over_pct", "book_under_pct", "official_pick", "call_display",
-    "pick_prob", "over_odds", "under_odds",
-    "trigger_book_line", "trigger_over_odds", "trigger_under_odds",
-    "closing_book_line", "closing_over_odds", "closing_under_odds"
-]
-MAX_PROJECTION_AGE_HOURS = 4
-V2_START_DATE = "2026-11-24"
 
-
-def _ensure_log_schema():
-    if not os.path.exists(LOG_PATH):
-        return
-    with open(LOG_PATH, "r", encoding="utf-8") as f:
-        rows = list(csv.reader(f))
-    if not rows:
-        return
-    header = rows[0]
-    if header == LOG_FIELDS and all(len(r) == len(LOG_FIELDS) for r in rows[1:]):
-        return
-
-    clean_rows = []
-    for r in rows[1:]:
-        d = {k: "" for k in LOG_FIELDS}
-        for idx, col in enumerate(header):
-            if idx < len(r) and col in d:
-                d[col] = r[idx]
-        clean_rows.append(d)
-
-    with open(LOG_PATH, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=LOG_FIELDS)
-        writer.writeheader()
-        writer.writerows(clean_rows)
-
-
-def _is_action_pick(pick_str):
-    p = str(pick_str or "").strip().upper()
-    return p.startswith(("OVER ", "UNDER ", "ALT "))
-
-
-def log_predictions(now=None):
-    try:
-        _ensure_log_schema()
-        now = now or datetime.now(timezone.utc)
-        today = config.get_nhl_date(now=now)
-
-        proj = pd.read_csv(os.path.join(config.DATA_DIR, "projections.csv"), dtype={"game_id": str})
-        sched = pd.read_csv(os.path.join(config.DATA_DIR, "schedule.csv"), dtype={"game_id": str})
-        merged = proj.merge(sched[["game_id", "start_time_utc"]].drop_duplicates("game_id"), on="game_id", how="left")
-
-        candidates = {}
-        for _, r in merged.iterrows():
-            if str(r["date"]) != today:
-                continue
-            start = pd.to_datetime(r["start_time_utc"], utc=True, errors="coerce")
-            if pd.isna(start) or now >= start:
-                continue
-            made_at = pd.to_datetime(r["projection_timestamp"], utc=True, errors="coerce")
-            if pd.isna(made_at) or (now - made_at) > timedelta(hours=MAX_PROJECTION_AGE_HOURS):
-                continue
-
-            gid = str(r["game_id"])
-            row_dict = {}
-            for k in LOG_FIELDS:
-                val = r.get(k, "")
-                row_dict[k] = "" if pd.isna(val) else str(val)
-            row_dict["game_id"] = gid
-            row_dict["game_date"] = str(r["date"])
-            row_dict["away_team"] = str(r["away"])
-            row_dict["home_team"] = str(r["home"])
-            row_dict["start_time_utc"] = str(r["start_time_utc"])
-            row_dict["logged_at_utc"] = now.isoformat()
-            row_dict["closing_book_line"] = row_dict["book_line"]
-            row_dict["closing_over_odds"] = row_dict["over_odds"]
-            row_dict["closing_under_odds"] = row_dict["under_odds"]
-            if _is_action_pick(row_dict["official_pick"]):
-                row_dict["trigger_book_line"] = row_dict["book_line"]
-                row_dict["trigger_over_odds"] = row_dict["over_odds"]
-                row_dict["trigger_under_odds"] = row_dict["under_odds"]
-            candidates[gid] = row_dict
-
-        os.makedirs(config.DATA_DIR, exist_ok=True)
-        if os.path.exists(LOG_PATH):
-            existing_df = pd.read_csv(LOG_PATH, dtype=str, keep_default_na=False)
-        else:
-            existing_df = pd.DataFrame(columns=LOG_FIELDS)
-
-        existing_map = {str(gid): idx for idx, gid in enumerate(existing_df["game_id"])}
-        added, updated = 0, 0
-        new_rows = []
-
-        for gid, new_row in candidates.items():
-            if gid not in existing_map:
-                new_rows.append(new_row)
-                added += 1
-            else:
-                idx = existing_map[gid]
-                old_row = existing_df.loc[idx].to_dict()
-                old_start = pd.to_datetime(old_row.get("start_time_utc"), utc=True, errors="coerce")
-                if pd.notna(old_start) and now < old_start:
-                    # Preserve original trigger price once an official play has fired
-                    if _is_action_pick(old_row.get("official_pick")) and str(old_row.get("trigger_book_line", "")).strip():
-                        new_row["trigger_book_line"] = old_row["trigger_book_line"]
-                        new_row["trigger_over_odds"] = old_row.get("trigger_over_odds", "")
-                        new_row["trigger_under_odds"] = old_row.get("trigger_under_odds", "")
-                    for k, v in new_row.items():
-                        existing_df.at[idx, k] = v
-                    updated += 1
-
-        if added > 0 or updated > 0:
-            if new_rows:
-                existing_df = pd.concat([existing_df, pd.DataFrame(new_rows, columns=LOG_FIELDS)], ignore_index=True)
-            existing_df[LOG_FIELDS].to_csv(LOG_PATH, index=False)
-
-        return {"status": "GREEN", "logged": added, "updated": updated, "error": ""}
-    except Exception as e:
-        return {"status": "RED", "logged": 0, "updated": 0, "error": str(e)}
-
-
-def _is_verified_flag(val):
-    return str(val).strip().lower() == "true"
-
-
-def _resolve_row_pick(r):
-    pick = str(r.get("official_pick", "")).strip().upper()
-    if pick and pick not in ("", "NAN", "NONE"):
-        return pick
-
-    if not _is_verified_flag(r.get("goalies_verified", "")):
-        return "PASS"
-
-    bk = pd.to_numeric(r.get("book_line"), errors="coerce")
-    fair = pd.to_numeric(r.get("fair_total_goalie"), errors="coerce")
-    if pd.isna(fair):
-        fair = pd.to_numeric(r.get("fair_total"), errors="coerce")
-
-    b_over = pd.to_numeric(r.get("book_over_pct"), errors="coerce")
-    if pd.isna(b_over) and pd.notna(bk) and float(bk) <= 5.5:
-        b_over = pd.to_numeric(r.get("over_55_goalie_pct"), errors="coerce")
-
-    b_under = pd.to_numeric(r.get("book_under_pct"), errors="coerce")
-    if pd.isna(b_under) and pd.notna(bk) and float(bk) >= 6.5:
-        b_under = pd.to_numeric(r.get("under_65_goalie_pct"), errors="coerce")
-
-    if pd.notna(bk) and pd.notna(fair):
-        bk_f = float(bk)
-        fair_f = float(fair)
-        if pd.notna(b_over) and float(b_over) >= 0.555 and (fair_f - bk_f) >= 0.30:
-            return f"OVER {bk_f:.1f}"
-        if pd.notna(b_under) and float(b_under) >= 0.555 and (bk_f - fair_f) >= 0.30:
-            return f"UNDER {bk_f:.1f}"
-
-    return "PASS"
-
-
-def grade_pick_outcome(pick, y):
-    p = str(pick).upper()
-    m = re.search(r"(\d+(?:\.\d+)?)", p)
-    if not m:
-        return None
-    thresh = float(m.group(1))
-    if "OVER" in p:
-        if y > thresh:
-            return "W"
-        if y < thresh:
-            return "L"
-        return "P"
-    if "UNDER" in p:
-        if y < thresh:
-            return "W"
-        if y > thresh:
-            return "L"
-        return "P"
-    return None
-
-
-def _pick_probability(r, pick):
-    p = str(pick).upper()
-    prob = pd.to_numeric(r.get("pick_prob"), errors="coerce")
-    if pd.notna(prob) and prob > 0:
-        return float(prob)
-    if "UNDER" in p:
-        for col in ("book_under_pct", "under_65_goalie_pct", "under_65_pct"):
-            v = pd.to_numeric(r.get(col), errors="coerce")
-            if pd.notna(v) and v > 0:
-                return float(v)
-    elif "OVER" in p:
-        for col in ("book_over_pct", "over_55_goalie_pct", "over_55_pct"):
-            v = pd.to_numeric(r.get(col), errors="coerce")
-            if pd.notna(v) and v > 0:
-                return float(v)
-    return 0.55
-
-
-def compute_official_action_stats(df, min_date=None, max_date=None):
-    empty_stats = {
-        "w": 0, "l": 0, "p": 0, "pct": 0.0, "total": 0,
-        "sw": 0, "sl": 0, "sp": 0, "s_pct": 0.0, "s_total": 0,
-        "t1_w": 0, "t1_l": 0, "t1_p": 0, "t1_pct": 0.0
-    }
-    if df.empty or "actual_total_goals" not in df.columns:
-        return empty_stats if min_date else None
-
-    sub = df.copy()
-    if "game_date" in sub.columns:
-        gd = sub["game_date"].astype(str)
-        if min_date:
-            sub = sub[gd >= min_date].copy()
-        if max_date:
-            sub = sub[gd < max_date].copy()
-
-    y_col = "settlement_total_goals" if "settlement_total_goals" in sub.columns else "actual_total_goals"
-    sub["y"] = pd.to_numeric(sub[y_col], errors="coerce")
-    sub = sub.dropna(subset=["y"])
-    if sub.empty:
-        return empty_stats if min_date else None
-
-    sub["resolved_pick"] = sub.apply(_resolve_row_pick, axis=1)
-    plays = sub[sub["resolved_pick"] != "PASS"].copy()
-    if plays.empty:
-        return empty_stats if min_date else None
-
-    w, l, p = 0, 0, 0
-    sw, sl, sp = 0, 0, 0
-    t1_w, t1_l, t1_p = 0, 0, 0
-
-    for _, r in plays.iterrows():
-        pick = str(r["resolved_pick"]).upper()
-        res = grade_pick_outcome(pick, float(r["y"]))
-        if res is None:
-            continue
-        prob = _pick_probability(r, pick)
-        is_straight = not pick.startswith("ALT ")
-
-        if res == "W":
-            w += 1
-            if is_straight:
-                sw += 1
-            if prob >= 0.60:
-                t1_w += 1
-        elif res == "L":
-            l += 1
-            if is_straight:
-                sl += 1
-            if prob >= 0.60:
-                t1_l += 1
-        else:
-            p += 1
-            if is_straight:
-                sp += 1
-            if prob >= 0.60:
-                t1_p += 1
-
-    pct = round(w / (w + l) * 100, 1) if (w + l) > 0 else 0.0
-    s_pct = round(sw / (sw + sl) * 100, 1) if (sw + sl) > 0 else 0.0
-    t1_pct = round(t1_w / (t1_w + t1_l) * 100, 1) if (t1_w + t1_l) > 0 else 0.0
-
-    return {
-        "w": w, "l": l, "p": p, "pct": pct, "total": (w + l + p),
-        "sw": sw, "sl": sl, "sp": sp, "s_pct": s_pct, "s_total": (sw + sl + sp),
-        "t1_w": t1_w, "t1_l": t1_l, "t1_p": t1_p, "t1_pct": t1_pct
-    }
-
-
-def compute_clv_stats(df, min_date=V2_START_DATE):
-    if df.empty or "trigger_book_line" not in df.columns or "closing_book_line" not in df.columns:
-        return None
-    sub = df.copy()
-    if min_date and "game_date" in sub.columns:
-        sub = sub[sub["game_date"].astype(str) >= min_date].copy()
-    sub["resolved_pick"] = sub.apply(_resolve_row_pick, axis=1)
-    plays = sub[sub["resolved_pick"] != "PASS"].copy()
-    if plays.empty:
-        return None
-
-    prob_clvs, line_clvs = [], []
-    for _, r in plays.iterrows():
-        pick = str(r["resolved_pick"]).upper()
-        t_line = pd.to_numeric(r.get("trigger_book_line"), errors="coerce")
-        c_line = pd.to_numeric(r.get("closing_book_line"), errors="coerce")
-        if pd.notna(t_line) and pd.notna(c_line):
-            line_clvs.append(float(c_line - t_line) if "OVER" in pick else float(t_line - c_line))
-            if float(c_line) == float(t_line):
-                o_col = "over_odds" if "OVER" in pick else "under_odds"
-                t_o = pd.to_numeric(r.get(f"trigger_{o_col}"), errors="coerce")
-                c_o = pd.to_numeric(r.get(f"closing_{o_col}"), errors="coerce")
-                tp = american_to_implied_prob(t_o)
-                cp = american_to_implied_prob(c_o)
-                if tp is not None and cp is not None:
-                    prob_clvs.append((cp - tp) * 100.0)
-
-    if not line_clvs:
-        return None
-    return {
-        "n": len(line_clvs),
-        "avg_line_clv": round(float(np.mean(line_clvs)), 3),
-        "n_prob": len(prob_clvs),
-        "avg_prob_clv_pct": round(float(np.mean(prob_clvs)), 2) if prob_clvs else None,
-    }
-
-
-def compute_model_comparison_stats(df, min_date=None):
-    if df.empty:
-        return None
-    sub = df.copy()
-    if min_date and "game_date" in sub.columns:
-        sub = sub[sub["game_date"].astype(str) >= min_date].copy()
-
-    y_col = "settlement_total_goals" if "settlement_total_goals" in sub.columns else "actual_total_goals"
-    req_cols = [
-        y_col, "fair_total", "fair_total_goalie",
-        "over_55_pct", "over_55_goalie_pct", "under_65_pct", "under_65_goalie_pct"
-    ]
-    for c in req_cols:
-        if c not in sub.columns:
-            return None
-        sub[c] = pd.to_numeric(sub[c], errors="coerce")
-
-    sub = sub.dropna(subset=req_cols).copy()
-    if sub.empty:
-        return None
-
-    y = sub[y_col].values
-    y_o55 = (y > 5.5).astype(float)
-    y_u65 = (y < 6.5).astype(float)
-
-    b_pred = sub["fair_total"].values
-    g_pred = sub["fair_total_goalie"].values
-
-    return {
-        "n": len(sub),
-        "base_rmse": round(float(np.sqrt(np.mean((y - b_pred) ** 2))), 4),
-        "goalie_rmse": round(float(np.sqrt(np.mean((y - g_pred) ** 2))), 4),
-        "base_mae": round(float(np.mean(np.abs(y - b_pred))), 4),
-        "goalie_mae": round(float(np.mean(np.abs(y - g_pred))), 4),
-        "base_brier_o55": round(float(np.mean((y_o55 - sub["over_55_pct"].values) ** 2)), 5),
-        "goalie_brier_o55": round(float(np.mean((y_o55 - sub["over_55_goalie_pct"].values) ** 2)), 5),
-        "base_brier_u65": round(float(np.mean((y_u65 - sub["under_65_pct"].values) ** 2)), 5),
-        "goalie_brier_u65": round(float(np.mean((y_u65 - sub["under_65_goalie_pct"].values) ** 2)), 5),
-    }
-
-
-def score():
-    try:
-        _ensure_log_schema()
-        os.makedirs(config.REPORTS_DIR, exist_ok=True)
-        out_path = os.path.join(config.REPORTS_DIR, "forward_scorecard.md")
-
-        if not os.path.exists(LOG_PATH):
-            with open(out_path, "w") as f:
-                f.write("# Forward Scorecard\n\nNo predictions logged yet.\n")
-            return {"status": "YELLOW", "scored": 0, "error": "no log yet"}
-
-        log = pd.read_csv(LOG_PATH)
-        hist = pd.read_csv(os.path.join(config.DATA_DIR, "historical_games.csv"))
-
-        log["game_id"] = pd.to_numeric(log["game_id"], errors="coerce")
-        hist["gameId"] = pd.to_numeric(hist["gameId"], errors="coerce")
-        log = log.dropna(subset=["game_id"]).copy()
-        hist = hist.dropna(subset=["gameId"]).copy()
-        log["game_id"] = log["game_id"].astype(int)
-        hist["gameId"] = hist["gameId"].astype(int)
-
-        hist_cols = ["gameId", "season", "away_goals", "home_goals", "actual_total_goals"]
-        if "sportsbook_total_goals" in hist.columns:
-            hist_cols.append("sportsbook_total_goals")
-
-        m = log.merge(hist[hist_cols], left_on="game_id", right_on="gameId", how="inner").sort_values(["game_date", "start_time_utc"])
-
-        if "sportsbook_total_goals" in m.columns:
-            m["settlement_total_goals"] = m["sportsbook_total_goals"]
-        else:
-            m["settlement_total_goals"] = m.apply(
-                lambda r: float(r["actual_total_goals"]) + 1.0 if float(r.get("away_goals", 0)) == float(r.get("home_goals", 0)) else float(r["actual_total_goals"]),
-                axis=1
-            )
-
-        if not m.empty:
-            m.to_csv(os.path.join(config.DATA_DIR, "graded_predictions.csv"), index=False)
-
-        lines = [
-            "# Official Action Scorecard", "",
-            f"*Updated: {config.get_utc_timestamp()}*", "",
-            f"- **Total Games Graded in Database:** {len(m)}", ""
-        ]
-
-        v2_stats = compute_official_action_stats(m, min_date=V2_START_DATE)
-        if v2_stats:
-            rec = f"{v2_stats['w']}-{v2_stats['l']}" + (f"-{v2_stats['p']}" if v2_stats["p"] else "")
-            t1_rec = f"{v2_stats['t1_w']}-{v2_stats['t1_l']}" + (f"-{v2_stats['t1_p']}" if v2_stats["t1_p"] else "")
-            lines += [
-                f"## 🏆 v2/v3 Official Record (Since {V2_START_DATE})",
-                f"- **Official Plays:** **{rec} ({v2_stats['pct']}%)** across {v2_stats['total']} plays",
-                f"- **🔥🔥 Tier 1 Plays (60%+):** **{t1_rec} ({v2_stats['t1_pct']}%)**",
-                ""
-            ]
-
-        clv = compute_clv_stats(m, min_date=V2_START_DATE)
-        if clv:
-            lines.append(f"- **Closing Line Value ({clv['n']} plays):** Avg Line CLV `{clv['avg_line_clv']:+.3f}` goals" +
-                         (f" | Avg Implied Prob CLV `{clv['avg_prob_clv_pct']:+.2f}%` ({clv['n_prob']} plays)" if clv["avg_prob_clv_pct"] is not None else ""))
-            lines.append("")
-
-        leg_stats = compute_official_action_stats(m, max_date=V2_START_DATE)
-        if leg_stats and leg_stats["total"] > 0:
-            l_rec = f"{leg_stats['w']}-{leg_stats['l']}" + (f"-{leg_stats['p']}" if leg_stats["p"] else "")
-            ls_rec = f"{leg_stats['sw']}-{leg_stats['sl']}" + (f"-{leg_stats['sp']}" if leg_stats["sp"] else "")
-            lines += [
-                f"## 📦 Legacy v1 Archive (Pre-{V2_START_DATE})",
-                f"- **Verified Plays:** **{l_rec} ({leg_stats['pct']}%)** | Straight Priced: **{ls_rec} ({leg_stats['s_pct']}%)**",
-                ""
-            ]
-
-        for label, dt in ((f"v2/v3 (Since {V2_START_DATE})", V2_START_DATE), ("All Graded Games w/ Goalies", None)):
-            comp = compute_model_comparison_stats(m, min_date=dt)
-            if comp:
-                lines += [
-                    f"## 📊 Base xG vs. Goalie-Adjusted Accuracy — {label} ({comp['n']} Games)",
-                    "| Metric | Base xG (`fair_total`) | Goalie-Adjusted (`fair_total_goalie`) | Goalie Edge |",
-                    "|:---|---:|---:|---:|",
-                    f"| **RMSE** | {comp['base_rmse']:.4f} | {comp['goalie_rmse']:.4f} | {comp['goalie_rmse'] - comp['base_rmse']:+.4f} |",
-                    f"| **MAE** | {comp['base_mae']:.4f} | {comp['goalie_mae']:.4f} | {comp['goalie_mae'] - comp['base_mae']:+.4f} |",
-                    f"| **Brier (O5.5)** | {comp['base_brier_o55']:.5f} | {comp['goalie_brier_o55']:.5f} | {comp['goalie_brier_o55'] - comp['base_brier_o55']:+.5f} |",
-                    f"| **Brier (U6.5)** | {comp['base_brier_u65']:.5f} | {comp['goalie_brier_u65']:.5f} | {comp['goalie_brier_u65'] - comp['base_brier_u65']:+.5f} |",
-                    ""
-                ]
-
-        with open(out_path, "w") as f:
-            f.write("\n".join(lines))
-        return {"status": "GREEN", "scored": len(m), "error": ""}
-    except Exception as e:
-        return {"status": "RED", "scored": 0, "error": str(e)}
+def probe_skater_schema():
+    lines = ["# Free Skater & Injury Feed Schema Inspection", ""]
+    headers = {"User-Agent": "Mozilla/5.0"}
+
+    # 1. MoneyPuck skaters.csv columns & sample
+    r = requests.get("https://moneypuck.com/moneypuck/playerData/seasonSummary/2026/regular/skaters.csv", headers=headers, timeout=20)
+    r.raise_for_status()
+    sk = pd.read_csv(StringIO(r.text))
+    lines.append("## 1. MoneyPuck 2026 Skaters")
+    lines.append(f"- **Rows:** {len(sk)} | **Situations:** `{sk['situation'].unique().tolist()}`")
+    relevant = [c for c in sk.columns if any(k in c.lower() for k in ("name", "team", "pos", "games", "icetime", "onice", "office", "xgoals"))]
+    lines.append(f"- **Key Columns:** `{relevant}`")
+
+    sub = sk[sk["situation"] == "all"].sort_values("icetime", ascending=False).head(5)
+    show_cols = [c for c in ["name", "team", "position", "games_played", "icetime", "onIce_F_xGoals", "onIce_A_xGoals", "offIce_F_xGoals", "offIce_A_xGoals"] if c in sub.columns]
+    lines.append("\nTop 5 TOI Skaters (`situation == all`):")
+    lines.append(sub[show_cols].to_markdown(index=False))
+
+    # 2. ESPN NHL Injuries sample
+    r2 = requests.get("https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries", headers=headers, timeout=15)
+    r2.raise_for_status()
+    inj = r2.json().get("injuries", [])
+    lines.append("\n## 2. ESPN NHL Injuries Sample")
+    rows = []
+    for t in inj:
+        tname = t.get("displayName", "")
+        for item in t.get("injuries", [])[:3]:
+            ath = item.get("athlete", {})
+            rows.append({
+                "team": tname,
+                "player": ath.get("displayName", ""),
+                "pos": ath.get("position", {}).get("abbreviation", ""),
+                "status": item.get("status", ""),
+                "type": item.get("type", {}).get("description", ""),
+            })
+        if len(rows) >= 15:
+            break
+    if rows:
+        lines.append(pd.DataFrame(rows).to_markdown(index=False))
+
+    os.makedirs(config.REPORTS_DIR, exist_ok=True)
+    out_path = os.path.join(config.REPORTS_DIR, "research_lab.md")
+    with open(out_path, "w") as f:
+        f.write("\n".join(lines) + "\n")
+    return out_path
 
 
 if __name__ == "__main__":
-    print(log_predictions())
-    print(score())
+    print(probe_skater_schema())
