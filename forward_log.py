@@ -1,6 +1,6 @@
 # forward_log.py
 # 1) log_predictions(): saves each game's pregame prediction and official actionable call.
-# 2) score(): grades official actionable plays against sportsbook settlement totals.
+# 2) score(): grades official actionable plays and compares Base xG vs Goalie-Adjusted accuracy.
 import csv
 import os
 import re
@@ -20,6 +20,7 @@ LOG_FIELDS = [
     "pick_prob", "over_odds", "under_odds"
 ]
 MAX_PROJECTION_AGE_HOURS = 4
+V2_START_DATE = "2026-11-24"
 
 
 def _ensure_log_schema():
@@ -193,18 +194,33 @@ def _pick_probability(r, pick):
     return 0.55
 
 
-def compute_official_action_stats(df):
+def compute_official_action_stats(df, min_date=None, max_date=None):
+    empty_stats = {
+        "w": 0, "l": 0, "p": 0, "pct": 0.0, "total": 0,
+        "sw": 0, "sl": 0, "sp": 0, "s_pct": 0.0, "s_total": 0,
+        "t1_w": 0, "t1_l": 0, "t1_p": 0, "t1_pct": 0.0
+    }
     if df.empty or "actual_total_goals" not in df.columns:
-        return None
+        return empty_stats if min_date else None
+
     sub = df.copy()
+    if "game_date" in sub.columns:
+        gd = sub["game_date"].astype(str)
+        if min_date:
+            sub = sub[gd >= min_date].copy()
+        if max_date:
+            sub = sub[gd < max_date].copy()
+
     y_col = "settlement_total_goals" if "settlement_total_goals" in sub.columns else "actual_total_goals"
     sub["y"] = pd.to_numeric(sub[y_col], errors="coerce")
     sub = sub.dropna(subset=["y"])
+    if sub.empty:
+        return empty_stats if min_date else None
 
     sub["resolved_pick"] = sub.apply(_resolve_row_pick, axis=1)
     plays = sub[sub["resolved_pick"] != "PASS"].copy()
     if plays.empty:
-        return None
+        return empty_stats if min_date else None
 
     w, l, p = 0, 0, 0
     sw, sl, sp = 0, 0, 0
@@ -245,6 +261,51 @@ def compute_official_action_stats(df):
         "w": w, "l": l, "p": p, "pct": pct, "total": (w + l + p),
         "sw": sw, "sl": sl, "sp": sp, "s_pct": s_pct, "s_total": (sw + sl + sp),
         "t1_w": t1_w, "t1_l": t1_l, "t1_p": t1_p, "t1_pct": t1_pct
+    }
+
+
+def compute_model_comparison_stats(df, min_date=None):
+    """
+    Head-to-head accuracy metrics (RMSE, MAE, Brier O5.5, Brier U6.5)
+    comparing Base xG (fair_total) vs Goalie-Adjusted (fair_total_goalie).
+    """
+    if df.empty:
+        return None
+    sub = df.copy()
+    if min_date and "game_date" in sub.columns:
+        sub = sub[sub["game_date"].astype(str) >= min_date].copy()
+
+    y_col = "settlement_total_goals" if "settlement_total_goals" in sub.columns else "actual_total_goals"
+    req_cols = [
+        y_col, "fair_total", "fair_total_goalie",
+        "over_55_pct", "over_55_goalie_pct", "under_65_pct", "under_65_goalie_pct"
+    ]
+    for c in req_cols:
+        if c not in sub.columns:
+            return None
+        sub[c] = pd.to_numeric(sub[c], errors="coerce")
+
+    sub = sub.dropna(subset=req_cols).copy()
+    if sub.empty:
+        return None
+
+    y = sub[y_col].values
+    y_o55 = (y > 5.5).astype(float)
+    y_u65 = (y < 6.5).astype(float)
+
+    b_pred = sub["fair_total"].values
+    g_pred = sub["fair_total_goalie"].values
+
+    return {
+        "n": len(sub),
+        "base_rmse": round(float(np.sqrt(np.mean((y - b_pred) ** 2))), 4),
+        "goalie_rmse": round(float(np.sqrt(np.mean((y - g_pred) ** 2))), 4),
+        "base_mae": round(float(np.mean(np.abs(y - b_pred))), 4),
+        "goalie_mae": round(float(np.mean(np.abs(y - g_pred))), 4),
+        "base_brier_o55": round(float(np.mean((y_o55 - sub["over_55_pct"].values) ** 2)), 5),
+        "goalie_brier_o55": round(float(np.mean((y_o55 - sub["over_55_goalie_pct"].values) ** 2)), 5),
+        "base_brier_u65": round(float(np.mean((y_u65 - sub["under_65_pct"].values) ** 2)), 5),
+        "goalie_brier_u65": round(float(np.mean((y_u65 - sub["under_65_goalie_pct"].values) ** 2)), 5),
     }
 
 
@@ -289,21 +350,43 @@ def score():
         lines = [
             "# Official Action Scorecard", "",
             f"*Updated: {config.get_utc_timestamp()}*", "",
-            f"- **Games Graded in Database:** {len(m)}", ""
+            f"- **Total Games Graded in Database:** {len(m)}", ""
         ]
 
-        act_stats = compute_official_action_stats(m)
-        if act_stats:
-            rec = f"{act_stats['w']}-{act_stats['l']}" + (f"-{act_stats['p']}" if act_stats["p"] else "")
-            s_rec = f"{act_stats['sw']}-{act_stats['sl']}" + (f"-{act_stats['sp']}" if act_stats["sp"] else "")
-            t1_rec = f"{act_stats['t1_w']}-{act_stats['t1_l']}" + (f"-{act_stats['t1_p']}" if act_stats["t1_p"] else "")
+        v2_stats = compute_official_action_stats(m, min_date=V2_START_DATE)
+        if v2_stats:
+            rec = f"{v2_stats['w']}-{v2_stats['l']}" + (f"-{v2_stats['p']}" if v2_stats["p"] else "")
+            t1_rec = f"{v2_stats['t1_w']}-{v2_stats['t1_l']}" + (f"-{v2_stats['t1_p']}" if v2_stats["t1_p"] else "")
             lines += [
-                "## 🏆 Official Actionable Record",
-                f"- **All Verified Plays:** **{rec} ({act_stats['pct']}%)** across {act_stats['total']} plays",
-                f"- **Straight Priced Plays:** **{s_rec} ({act_stats['s_pct']}%)** across {act_stats['s_total']} plays",
-                f"- **🔥🔥 Tier 1 Plays (60%+):** **{t1_rec} ({act_stats['t1_pct']}%)**",
+                f"## 🏆 v2.0 Official Record (Since {V2_START_DATE})",
+                f"- **Official Plays:** **{rec} ({v2_stats['pct']}%)** across {v2_stats['total']} plays",
+                f"- **🔥🔥 Tier 1 Plays (60%+):** **{t1_rec} ({v2_stats['t1_pct']}%)**",
                 ""
             ]
+
+        leg_stats = compute_official_action_stats(m, max_date=V2_START_DATE)
+        if leg_stats and leg_stats["total"] > 0:
+            l_rec = f"{leg_stats['w']}-{leg_stats['l']}" + (f"-{leg_stats['p']}" if leg_stats["p"] else "")
+            ls_rec = f"{leg_stats['sw']}-{leg_stats['sl']}" + (f"-{leg_stats['sp']}" if leg_stats["sp"] else "")
+            lines += [
+                f"## 📦 Legacy v1 Archive (Pre-{V2_START_DATE})",
+                f"- **Verified Plays:** **{l_rec} ({leg_stats['pct']}%)** | Straight Priced: **{ls_rec} ({leg_stats['s_pct']}%)**",
+                ""
+            ]
+
+        for label, dt in ((f"v2.0 (Since {V2_START_DATE})", V2_START_DATE), ("All Graded Games w/ Goalies", None)):
+            comp = compute_model_comparison_stats(m, min_date=dt)
+            if comp:
+                lines += [
+                    f"## 📊 Base xG vs. Goalie-Adjusted Accuracy — {label} ({comp['n']} Games)",
+                    "| Metric | Base xG (`fair_total`) | Goalie-Adjusted (`fair_total_goalie`) | Goalie Edge |",
+                    "|:---|---:|---:|---:|",
+                    f"| **RMSE** | {comp['base_rmse']:.4f} | {comp['goalie_rmse']:.4f} | {comp['goalie_rmse'] - comp['base_rmse']:+.4f} |",
+                    f"| **MAE** | {comp['base_mae']:.4f} | {comp['goalie_mae']:.4f} | {comp['goalie_mae'] - comp['base_mae']:+.4f} |",
+                    f"| **Brier (O5.5)** | {comp['base_brier_o55']:.5f} | {comp['goalie_brier_o55']:.5f} | {comp['goalie_brier_o55'] - comp['base_brier_o55']:+.5f} |",
+                    f"| **Brier (U6.5)** | {comp['base_brier_u65']:.5f} | {comp['goalie_brier_u65']:.5f} | {comp['goalie_brier_u65'] - comp['base_brier_u65']:+.5f} |",
+                    ""
+                ]
 
         with open(out_path, "w") as f:
             f.write("\n".join(lines))
