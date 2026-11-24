@@ -39,7 +39,8 @@ def fit_and_evaluate():
 
         features = [
             "away_proj_fxGF", "home_proj_fxGF", "away_proj_fxGA", "home_proj_fxGA",
-            "away_proj_sp_fxGF", "home_proj_sp_fxGF", "away_proj_sp_fxGA", "home_proj_sp_fxGA"
+            "away_proj_sp_fxGF", "home_proj_sp_fxGF", "away_proj_sp_fxGA", "home_proj_sp_fxGA",
+            "away_proj_hdGF", "home_proj_hdGF", "away_proj_hdGA", "home_proj_hdGA"
         ]
         target_col = "sportsbook_total_goals" if "sportsbook_total_goals" in df.columns else "actual_total_goals"
 
@@ -64,12 +65,11 @@ def fit_and_evaluate():
 
             test_s["baseline_pred"] = float(season_means.get(s - 1, y_tr.mean()))
 
-            # 1. Current Production Specification: Walk-forward Ridge(alpha=1.0)
-            ridge = Ridge(alpha=1.0)
+            # v3.0 Champion: 12-feature Ridge(alpha=10.0) derived via walk-forward lab
+            ridge = Ridge(alpha=10.0)
             ridge.fit(X_tr, y_tr)
             test_s["model_pred"] = ridge.predict(X_te)
 
-            # 2. Candidate Data-Derived Regularization: StandardScaler + TimeSeriesSplit RidgeCV
             scaled_pipe = Pipeline([
                 ("scaler", StandardScaler()),
                 ("ridge", RidgeCV(alphas=np.logspace(-1, 4, 25), cv=TimeSeriesSplit(n_splits=5))),
@@ -95,9 +95,8 @@ def fit_and_evaluate():
         scaled_corr = float(np.corrcoef(test["scaled_ridgecv_pred"], y_test)[0, 1])
         scaled_ci_l, scaled_ci_u = _weekly_bootstrap_ci(test, target_col, "scaled_ridgecv_pred")
 
-        # Live production fit coefficients (2021+ full sample)
         live_train = df[df["season"] >= 2021].sort_values("game_date")
-        live_model = Ridge(alpha=1.0)
+        live_model = Ridge(alpha=10.0)
         live_model.fit(live_train[features], live_train[target_col])
         coeffs = {k: round(float(v), 4) for k, v in zip(features, live_model.coef_)}
         coeffs["intercept"] = round(float(live_model.intercept_), 4)
@@ -107,11 +106,11 @@ def fit_and_evaluate():
 
         benchmark_passed = (rmse_improvement_pct > 0.0) and (ci_lower > 0.0)
 
-        report = f"""# Sportsbook-Settled Walk-Forward Model Evaluation
+        report = f"""# Sportsbook-Settled Walk-Forward Model Evaluation (v3.0 — 12-Feature HD)
 - **Status:** GREEN
 - **Evaluation Protocol:** Expanding walk-forward (2021..(s-1) -> s for s in 2024, 2025, 2026)
 
-## Champion: Unscaled Ridge (alpha=1.0) vs Trailing Season Baseline
+## Champion: 12-Feature Ridge (alpha=10.0, HD hl=25) vs Trailing Season Baseline
 - **Baseline Total RMSE:** {round(baseline_rmse, 4)}
 - **Model Total RMSE:** {round(model_rmse, 4)}
 - **RMSE Improvement:** {round(rmse_improvement_pct, 2)}%
