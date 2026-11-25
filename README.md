@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Nov 25, 4:13 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (116 listed, K=245m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
+*Nov 25, 4:39 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (116 listed, K=245m) [47 unmapped] · 🟡 Cached ESPN Lines (53 cached, no live consensus feed)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -12,9 +12,9 @@
 ---
 
 ## 🎯 Today's Official Plays (Wed, Nov 25)
-### ⚡ 🔥 CGY @ PIT — **OVER 6.5 (`59%`)** `+114`
-**6:00pm CT** | Model: **`6.98`** vs Book: **`6.5`** | EV: **`+25.5%`** · BE: `46.7%` · Fair Odds: `-142`
-🟢 Wolf / 🟢 Silovs | Proj: `CGY 3.18 - PIT 3.80` | 🏥 `CGY:Frost(-0.11), CGY:Pospisil(+0.07), PIT:Chinakhov(+0.06), PIT:Robertson(+0.07)`
+### ⚡ 🔥 CGY @ PIT — **OVER 6.5 (`58%`)** `+114`
+**6:00pm CT** | Model: **`6.97`** vs Book: **`6.5`** | EV: **`+25.1%`** · BE: `46.7%` · Fair Odds: `-141`
+🟢 Wolf / 🟢 Silovs | Proj: `CGY 3.17 - PIT 3.80` | 🏥 `CGY:Frost(-0.11), CGY:Pospisil(+0.07), PIT:Chinakhov(+0.06), PIT:Robertson(+0.07)`
 
 ---
 
@@ -22,18 +22,18 @@
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
 | **WPG @ BOS**<br>6:00pm CT | 🟢 Daws / 🟢 Swayman<br>🏥 *+0.19* | **6.73** vs 6.5<br>*(+0.23)* | *Pass · O6.5 55%* `-105` *(EV +6.5%)* |
-| **NYR @ BUF**<br>6:00pm CT | 🟢 Korpisalo / 🟡 Luukkonen | **6.41** vs 6.5<br>*(-0.09)* | *Pass · U6.5 51%* `-118` *(EV -6.0%)* |
+| **NYR @ BUF**<br>6:00pm CT | 🟢 Korpisalo / 🟡 Luukkonen | **6.42** vs 6.5<br>*(-0.08)* | *Pass · U6.5 51%* `-118` *(EV -6.3%)* |
 | **CAR @ TBL**<br>6:00pm CT | 🟡 Bussi / ⚪ Vasilevskiy | **6.43** vs 6.5<br>*(-0.07)* | *⏳ Pending · U6.5 51%* `-125` *(EV -9.0%)* |
 | **OTT @ FLA**<br>6:00pm CT | 🟢 Ullmark / 🟢 Markstrom | **6.15** vs 5.5<br>*(+0.65)* | *Pass · O5.5 56%* `-120` *(EV +1.9%)* |
 | **STL @ NYI**<br>6:00pm CT | ⚪ Hofer / 🟢 Sorokin<br>🏥 *-0.25* | **6.28** vs 5.5<br>*(+0.78)* | *⏳ Pending · O5.5 58%* `-135` *(EV +0.6%)* |
-| **CGY @ PIT**<br>6:00pm CT | 🟢 Wolf / 🟢 Silovs | **6.98** vs 6.5<br>*(+0.48)* | ⚡ 🔥 **OVER 6.5 (59%)** `+114`<br>*EV +25.5%* |
+| **CGY @ PIT**<br>6:00pm CT | 🟢 Wolf / 🟢 Silovs | **6.97** vs 6.5<br>*(+0.47)* | ⚡ 🔥 **OVER 6.5 (58%)** `+114`<br>*EV +25.1%* |
 | **PHI @ WSH**<br>6:00pm CT | 🟢 Woll / 🟢 Thompson<br>🏥 *-0.09* | **6.32** vs 6.5<br>*(-0.18)* | *Pass · U6.5 52%* `-118` *(EV -3.1%)* |
 | **NJD @ CBJ**<br>6:00pm CT | 🟡 Hellebuyck / 🟢 Talbot<br>🏥 *+0.12* | **6.59** vs 6.5<br>*(+0.09)* | *Pass · O6.5 52%* `+110` *(EV +9.6%)* |
 | **VAN @ DET**<br>6:30pm CT | 🟡 Merilainen / 🟢 Tarasov<br>🏥 *-0.16* | **6.53** vs 6.5<br>*(+0.03)* | *Pass · O6.5 51%* `+105` *(EV +4.9%)* |
 | **NSH @ DAL**<br>7:00pm CT | ⚪ Saros / 🟢 Oettinger<br>🏥 *+0.11* | **6.47** vs 5.5<br>*(+0.97)* | *⏳ Pending · O5.5 61%* `-122` *(EV +10.9%)* |
 | **UTA @ MIN**<br>7:00pm CT | ⚪ Vejmelka / 🟢 Wallstedt | **6.49** vs 6.5<br>*(-0.01)* | *⏳ Pending · O6.5 50%* `+105` *(EV +3.5%)* |
 | **MTL @ COL**<br>8:30pm CT | 🟢 Fowler / 🟢 Blackwood<br>🏥 *-0.32* | **6.34** vs 6.5<br>*(-0.16)* | *Pass · U6.5 52%* `-118` *(EV -3.8%)* |
-| **CHI @ SEA**<br>8:40pm CT | ⚪ Knight / 🟡 Daccord | **6.79** vs 6.5<br>*(+0.29)* | *⏳ Pending · O6.5 56%* `-102` *(EV +10.0%)* |
+| **CHI @ SEA**<br>8:40pm CT | ⚪ Knight / 🟡 Daccord | **6.78** vs 6.5<br>*(+0.28)* | *⏳ Pending · O6.5 55%* `-102` *(EV +9.7%)* |
 | **SJS @ ANA**<br>9:00pm CT | 🟢 Nedeljkovic / 🟢 Brossoit<br>🏥 *-0.14* | **6.67** vs 6.5<br>*(+0.17)* | *Pass · O6.5 54%* `-122` *(EV -2.6%)* |
 
 ---
@@ -57,22 +57,30 @@
 </details>
 
 <details>
-<summary>📅 Latest Slate (2026-11-23): <strong>0-1 (0.0%)</strong> — Tap to expand</summary>
+<summary>📅 Latest Slate (2026-11-24): <em>0 Official Plays (Disciplined Passes Only)</em></summary>
 
-- **CBJ @ NJD** | Model: 6.43 (Book: 6.5) | Final: **5** | 🎯 Alt O5.5 (60%) ❌
+*All games on this slate were disciplined market passes.*
 
 </details>
 
 <details>
-<summary>📊 Model Layer Accuracy (59 Games) — Tap to expand</summary>
+<summary>📊 Model Layer Accuracy (1 Games) — Tap to expand</summary>
 
-**All Graded Pregame Logs w/ Goalies (59 Games)**
-| Metric | Base xG | + Goalies | Goalie Edge |
+**Since 2026-11-24 (1 Games)**
+| Metric | Base xG | + Goalies | + Skaters (Final) |
 |:---|---:|---:|---:|
-| RMSE | 2.6291 | 2.6098 | -0.0193 |
-| MAE | 1.9292 | 1.9288 | -0.0004 |
-| Brier (O5.5) | 0.22850 | 0.23040 | +0.00190 |
-| Brier (U6.5) | 0.25848 | 0.25855 | +0.00007 |
+| RMSE | 1.7600 | 1.7700 | 1.8400 |
+| MAE | 1.7600 | 1.7700 | 1.8400 |
+| Brier (O5.5) | 0.18387 | 0.18533 | 0.19581 |
+| Brier (U6.5) | 0.28987 | 0.29171 | 0.30515 |
+
+**All Graded Pregame Logs w/ Goalies (60 Games)**
+| Metric | Base xG | + Goalies | + Skaters (Final) |
+|:---|---:|---:|---:|
+| RMSE | 2.6170 | 2.5980 | 1.8400 |
+| MAE | 1.9263 | 1.9262 | 1.8400 |
+| Brier (O5.5) | 0.22776 | 0.22965 | 0.19581 |
+| Brier (U6.5) | 0.25900 | 0.25910 | 0.30515 |
 
 </details>
 
