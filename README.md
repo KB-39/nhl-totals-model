@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Nov 25, 4:40 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (116 listed, K=245m) [47 unmapped] · 🟡 Cached ESPN Lines (53 cached, no live consensus feed)*
+*Nov 25, 5:01 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (116 listed, K=245m) [47 unmapped] · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -75,12 +75,12 @@
 | Brier (U6.5) | 0.28987 | 0.29171 | 0.30515 |
 
 **All Graded Pregame Logs w/ Goalies (60 Games)**
-| Metric | Base xG | + Goalies | + Skaters (Final) |
+| Metric | Base xG | + Goalies | Goalie Edge |
 |:---|---:|---:|---:|
-| RMSE | 2.6170 | 2.5980 | 1.8400 |
-| MAE | 1.9263 | 1.9262 | 1.8400 |
-| Brier (O5.5) | 0.22776 | 0.22965 | 0.19581 |
-| Brier (U6.5) | 0.25900 | 0.25910 | 0.30515 |
+| RMSE | 2.6170 | 2.5980 | -0.0190 |
+| MAE | 1.9263 | 1.9262 | -0.0001 |
+| Brier (O5.5) | 0.22776 | 0.22965 | +0.00189 |
+| Brier (U6.5) | 0.25900 | 0.25910 | +0.00010 |
 
 </details>
 
