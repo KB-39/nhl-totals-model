@@ -32,13 +32,13 @@ jobs:
 
       - name: Generate Projections
         run: |
-          python -c "import project; r = project.generate_projections(); print(r); open('reports/projections.md', 'w').write('# Pure Projection Engine\n- Status: %s\n- Games Projected: %s\n- Error: %s\n' % (r.get('status'), r.get('games_projected'), r.get('error')))"
+          python -c "import sys, project; r = project.generate_projections(); print(r); open('reports/projections.md', 'w').write('# Pure Projection Engine\n- Status: %s\n- Games Projected: %s\n- Error: %s\n' % (r.get('status'), r.get('games_projected'), r.get('error'))); sys.exit(0 if r.get('status') in ('GREEN', 'YELLOW') else 1)"
 
       - name: Generate Clean Signals Report
-        run: python -c "import signals; print(signals.generate_signals_report())"
+        run: python -c "import sys, signals; r = signals.generate_signals_report(); print(r); sys.exit(0 if r.get('status') in ('GREEN', 'YELLOW') else 1)"
 
       - name: Log pregame predictions
-        run: python -c "import forward_log; print(forward_log.log_predictions())"
+        run: python -c "import sys, forward_log; r = forward_log.log_predictions(); print(r); sys.exit(0 if r.get('status') in ('GREEN', 'YELLOW') else 1)"
 
       - name: Build Condensed AI Handoff Bundle
         run: python export_handoff.py
