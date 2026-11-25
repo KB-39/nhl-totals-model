@@ -1,4 +1,5 @@
 # goalies.py
+import json
 import os
 import re
 import unicodedata
@@ -11,9 +12,11 @@ import config
 
 GOALIES_CACHE = os.path.join(config.DATA_DIR, "live_goalies.csv")
 SOURCE_STATUS_PATH = os.path.join(config.DATA_DIR, "goalie_source.txt")
+GOALIE_K_PATH = os.path.join(config.DATA_DIR, "goalie_k.json")
+GOALIE_MISSES_PATH = os.path.join(config.DATA_DIR, "goalie_misses.csv")
 SEASON_YEARS = ["2022", "2023", "2024", "2025", "2026"]
 
-# Common first-name variants between Daily Faceoff and MoneyPuck
+# Common first-name variants between Daily Faceoff / ESPN and MoneyPuck
 FIRST_NAME_ALIASES = {
     "alex": "alexander",
     "alexander": "alex",
@@ -51,7 +54,7 @@ def normalize_goalie_name(name):
     return s
 
 
-def _candidate_names(name):
+def candidate_names(name):
     norm = normalize_goalie_name(name)
     if not norm:
         return []
@@ -64,6 +67,9 @@ def _candidate_names(name):
         if "-" in first:
             candidates.append(f"{first.replace('-', ' ')} {rest}")
     return candidates
+
+
+_candidate_names = candidate_names
 
 
 def _parse_mp_goalies_csv(csv_text):
@@ -130,11 +136,6 @@ def _fetch_mp_season(year):
 
 
 def _derive_empirical_bayes_k(season_dfs):
-    """
-    Derives optimal Bayesian stabilization minutes K directly from historical
-    year-over-year MoneyPuck goalie transitions (2022->2023->2024->2025) by
-    minimizing minute-weighted prediction error on next-season GSAx/60.
-    """
     pairs = []
     hist_years = ["2022", "2023", "2024", "2025"]
     for idx in range(len(hist_years) - 1):
@@ -169,6 +170,25 @@ def _derive_empirical_bayes_k(season_dfs):
     return round(float(res.x), 1) if res.success else None
 
 
+def _load_or_save_pinned_k(derived_k):
+    if derived_k is not None:
+        try:
+            with open(GOALIE_K_PATH, "w", encoding="utf-8") as f:
+                json.dump({"k_mins": derived_k, "updated_at_utc": config.get_utc_timestamp()}, f)
+        except Exception:
+            pass
+        return derived_k, f"EB K={round(derived_k)}m"
+
+    if os.path.exists(GOALIE_K_PATH):
+        try:
+            with open(GOALIE_K_PATH, "r", encoding="utf-8") as f:
+                pinned = float(json.load(f)["k_mins"])
+            return pinned, f"pinned K={round(pinned)}m"
+        except Exception:
+            pass
+    return None, None
+
+
 def fetch_and_build_goalie_ratings():
     os.makedirs(config.DATA_DIR, exist_ok=True)
     season_dfs = {}
@@ -189,17 +209,15 @@ def fetch_and_build_goalie_ratings():
         return {}
 
     derived_k = _derive_empirical_bayes_k(season_dfs)
-    # If historical transition pairs are unavailable (e.g. offline first run), fallback to 0-shrinkage-free neutral estimate
-    if derived_k is None:
-        # Estimate total-sample variance fallback from available season minutes
-        all_mins = pd.concat([d["icetime_mins"] for d in season_dfs.values()], ignore_index=True)
-        k_mins = float(all_mins.median()) if not all_mins.empty else 1500.0
-        k_label = f"median={round(k_mins)}m"
-    else:
-        k_mins = derived_k
-        k_label = f"EB K={round(k_mins)}m"
+    k_mins, k_label = _load_or_save_pinned_k(derived_k)
+    if k_mins is None:
+        try:
+            with open(SOURCE_STATUS_PATH, "w", encoding="utf-8") as f:
+                f.write("🔴 Goalies K-Derivation Failed & No Pinned K (Using 0.00)")
+        except Exception:
+            pass
+        return {}
 
-    # Sequential Bayesian update across real MoneyPuck seasons starting from 0.00
     ratings = {}
     for yr in sorted(season_dfs.keys()):
         df_yr = season_dfs[yr]
@@ -229,19 +247,40 @@ def fetch_and_build_goalie_ratings():
     return ratings
 
 
+def is_goalie_matched(goalie_name, ratings):
+    if not ratings or not goalie_name:
+        return False
+    return any(cand in ratings for cand in candidate_names(goalie_name))
+
+
 def lookup_goalie_gsax(goalie_name, ratings):
     if not ratings or not goalie_name:
         return 0.0
-    for cand in _candidate_names(goalie_name):
+    for cand in candidate_names(goalie_name):
         if cand in ratings:
             return float(ratings[cand])
     return 0.0
 
 
+def write_goalie_misses(misses):
+    os.makedirs(config.DATA_DIR, exist_ok=True)
+    cols = ["game_date", "team", "dfo_name", "status", "reason"]
+    df = pd.DataFrame(misses, columns=cols).drop_duplicates() if misses else pd.DataFrame(columns=cols)
+    df.to_csv(GOALIE_MISSES_PATH, index=False)
+    if not df.empty and os.path.exists(SOURCE_STATUS_PATH):
+        try:
+            with open(SOURCE_STATUS_PATH, "r", encoding="utf-8") as f:
+                cur = f.read().strip()
+            if "unmatched" not in cur:
+                with open(SOURCE_STATUS_PATH, "w", encoding="utf-8") as f:
+                    f.write(f"{cur} [{len(df)} unmatched]")
+        except Exception:
+            pass
+
+
 def get_goalie_delta(away_str, home_str, ratings):
     """
-    Only applies GSAx rating if netminder is CONFIRMED or PROJECTED.
-    UNKNOWN netminders strictly receive 0.00 (League Average).
+    Only applies GSAx rating if netminder is CONFIRMED or PROJECTED and non-UNKNOWN.
     """
     def parse_name_and_status(s):
         if not s or "(" not in s:
@@ -254,8 +293,11 @@ def get_goalie_delta(away_str, home_str, ratings):
     a_name, a_status = parse_name_and_status(away_str)
     h_name, h_status = parse_name_and_status(home_str)
 
-    a_gsax = lookup_goalie_gsax(a_name, ratings) if a_status in ("CONFIRMED", "PROJECTED") else 0.0
-    h_gsax = lookup_goalie_gsax(h_name, ratings) if h_status in ("CONFIRMED", "PROJECTED") else 0.0
+    a_valid = a_status in ("CONFIRMED", "PROJECTED") and a_name.upper() != "UNKNOWN"
+    h_valid = h_status in ("CONFIRMED", "PROJECTED") and h_name.upper() != "UNKNOWN"
+
+    a_gsax = lookup_goalie_gsax(a_name, ratings) if a_valid else 0.0
+    h_gsax = lookup_goalie_gsax(h_name, ratings) if h_valid else 0.0
 
     net_delta = round(a_gsax + h_gsax, 3)
     return a_gsax, h_gsax, net_delta
