@@ -6,7 +6,12 @@ import pandas as pd
 from scipy.optimize import brentq
 from sklearn.linear_model import Ridge
 import config
-from goalies import fetch_and_build_goalie_ratings, get_goalie_delta
+from goalies import (
+    fetch_and_build_goalie_ratings,
+    get_goalie_delta,
+    is_goalie_matched,
+    write_goalie_misses,
+)
 from market_lines import american_to_implied_prob, fetch_market_quotes
 from skaters import fetch_and_build_skater_data, get_game_skater_delta
 
@@ -16,6 +21,16 @@ GOALIE_TRANSFER_WEIGHT = 0.40
 MIN_STRAIGHT_EDGE = 0.30
 MIN_STRAIGHT_PROB = 0.555
 MIN_EV_PROB_BUFFER = 0.03
+
+
+def _is_verified_starter(goalie_str):
+    if not goalie_str or "(" not in goalie_str:
+        return False, "", "UNKNOWN"
+    name, rest = goalie_str.split("(", 1)
+    name = name.strip()
+    status = rest.replace(")", "").strip().upper()
+    ok = status in ("CONFIRMED", "PROJECTED") and bool(name) and name.upper() != "UNKNOWN"
+    return ok, name, status
 
 
 def build_base_pmf(totals):
@@ -192,6 +207,7 @@ def generate_projections():
                 }
 
         projections = []
+        goalie_misses = []
         pred_timestamp = config.get_utc_timestamp()
 
         if not dfo_full.empty:
@@ -244,9 +260,15 @@ def generate_projections():
                 if not dfo_home.empty:
                     g_home = f"{dfo_home['goalie_name'].values[0]} ({dfo_home['status'].values[0]})"
 
-            a_ok = "CONFIRMED" in g_away.upper() or "PROJECTED" in g_away.upper()
-            h_ok = "CONFIRMED" in g_home.upper() or "PROJECTED" in g_home.upper()
+            a_ok, a_name, a_status = _is_verified_starter(g_away)
+            h_ok, h_name, h_status = _is_verified_starter(g_home)
             goalies_verified = a_ok and h_ok
+
+            if goalie_ratings:
+                if a_ok and not is_goalie_matched(a_name, goalie_ratings):
+                    goalie_misses.append({"game_date": date, "team": away, "dfo_name": a_name, "status": a_status, "reason": "not_in_mp_ratings"})
+                if h_ok and not is_goalie_matched(h_name, goalie_ratings):
+                    goalie_misses.append({"game_date": date, "team": home, "dfo_name": h_name, "status": h_status, "reason": "not_in_mp_ratings"})
 
             a_gsax, h_gsax, _ = get_goalie_delta(g_away, g_home, goalie_ratings)
 
@@ -272,7 +294,6 @@ def generate_projections():
             p_o55_g, p_u55_g, _ = get_nhl_empirical_probs(pmf_goalie, 5.5)
             p_o65_g, p_u65_g, _ = get_nhl_empirical_probs(pmf_goalie, 6.5)
 
-            # v4.0 Skater Injury Adjustment Layer (ESPN Out/IR/Susp + MoneyPuck On-Off)
             skater_delta, skater_notes = get_game_skater_delta(
                 away, home, skater_map, team_gp_map, injuries_by_team
             )
@@ -353,6 +374,8 @@ def generate_projections():
                 "projection_timestamp": pred_timestamp
             }
             projections.append(row)
+
+        write_goalie_misses(goalie_misses)
 
         if projections:
             df_proj = pd.DataFrame(projections)
