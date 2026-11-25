@@ -65,7 +65,6 @@ def fit_and_evaluate():
 
             test_s["baseline_pred"] = float(season_means.get(s - 1, y_tr.mean()))
 
-            # v3.0 Champion: 12-feature Ridge(alpha=10.0) derived via walk-forward lab
             ridge = Ridge(alpha=10.0)
             ridge.fit(X_tr, y_tr)
             test_s["model_pred"] = ridge.predict(X_te)
@@ -106,7 +105,7 @@ def fit_and_evaluate():
 
         benchmark_passed = (rmse_improvement_pct > 0.0) and (ci_lower > 0.0)
 
-        report = f"""# Sportsbook-Settled Walk-Forward Model Evaluation (v3.0 — 12-Feature HD)
+        report = f"""# Sportsbook-Settled Walk-Forward Model Evaluation (v4.0 — 12-Feature HD Core)
 - **Status:** GREEN
 - **Evaluation Protocol:** Expanding walk-forward (2021..(s-1) -> s for s in 2024, 2025, 2026)
 
