@@ -155,12 +155,6 @@ def log_predictions(now=None):
 
 
 def _resolve_row_pick(r):
-    """
-    Strictly resolves explicit triggered/official picks with zero phantom fabrication:
-    1. If was_triggered is True, preserve trigger_pick even if a later snapshot reverted to PASS.
-    2. Otherwise return explicit official_pick if OVER*/UNDER*/ALT*.
-    3. Otherwise return PASS.
-    """
     if str(r.get("was_triggered", "")).strip().lower() == "true":
         tp = str(r.get("trigger_pick", "")).strip().upper()
         if _is_action_pick(tp):
@@ -359,9 +353,10 @@ def compute_model_comparison_stats(df, min_date=None):
         "goalie_brier_u65": round(float(np.mean((y_u65 - sub["under_65_goalie_pct"].values) ** 2)), 5),
     }
 
+    # Only include + Skaters (Final) when ALL rows in this slice have it (no apples-to-oranges mix)
     if "fair_total_final" in sub.columns:
         f_sub = sub.dropna(subset=["fair_total_final", "over_55_final_pct", "under_65_final_pct"]).copy()
-        if not f_sub.empty:
+        if len(f_sub) == len(sub) and not f_sub.empty:
             fy = f_sub[y_col].values
             fy_o55 = (fy > 5.5).astype(float)
             fy_u65 = (fy < 6.5).astype(float)
