@@ -1,7 +1,7 @@
 import os
 from datetime import datetime, timezone
-import pandas as pd
 import numpy as np
+import pandas as pd
 import pytest
 
 import config
@@ -11,8 +11,10 @@ from archive import append_csv
 from dailyfaceoff import _parse_status
 from forward_log import _resolve_row_pick, compute_clv_stats, compute_official_action_stats, grade_pick_outcome
 from goalies import lookup_goalie_gsax, normalize_goalie_name
+from historical_backtest import _tercile_table
 from market_lines import american_to_implied_prob
-from project import build_base_pmf, determine_official_call, get_nhl_empirical_probs, tilt_pmf_to_mean
+from project import _is_verified_starter, build_base_pmf, determine_official_call, get_nhl_empirical_probs, tilt_pmf_to_mean
+from signals import _calc_ev_and_fair_odds, _call_prefix, _safe_float
 from skaters import get_game_skater_delta
 from teams import normalize_team
 
@@ -23,8 +25,11 @@ def test_team_normalization():
     assert normalize_team("Unknown Team") == "Unknown Team"
 
 
-def test_append_csv_idempotency(tmp_path):
+def test_append_csv_idempotency_and_zero_byte_file(tmp_path):
     filepath = os.path.join(tmp_path, "test_archive.csv")
+    # Create empty 0-byte file first (M7 regression test)
+    open(filepath, "w").close()
+
     fieldnames = ["id", "val"]
     rows = [{"id": "1", "val": "A"}, {"id": "2", "val": "B"}]
 
@@ -34,6 +39,10 @@ def test_append_csv_idempotency(tmp_path):
     rows_new = [{"id": "2", "val": "B"}, {"id": "3", "val": "C"}]
     assert append_csv(filepath, fieldnames, rows_new, ["id"]) == 1
 
+    df = pd.read_csv(filepath)
+    assert list(df.columns) == fieldnames
+    assert len(df) == 3
+
 
 def test_dailyfaceoff_status_parsing():
     assert _parse_status("Confirmed") == "CONFIRMED"
@@ -41,6 +50,16 @@ def test_dailyfaceoff_status_parsing():
     assert _parse_status("") == "UNKNOWN"
     assert _parse_status(None) == "UNKNOWN"
     assert _parse_status("None") == "UNKNOWN"
+
+
+def test_verified_starter_rejects_unknown_confirmed():
+    ok, name, status = _is_verified_starter("UNKNOWN (CONFIRMED)")
+    assert ok is False
+    assert status == "CONFIRMED"
+
+    ok2, name2, status2 = _is_verified_starter("Connor Hellebuyck (CONFIRMED)")
+    assert ok2 is True
+    assert name2 == "Connor Hellebuyck"
 
 
 def test_goalie_name_normalization_and_alias():
@@ -90,25 +109,46 @@ def test_official_call_rules():
     assert pick == "PASS"
 
 
-def test_skater_injury_delta_and_decay():
+def test_skater_injury_delta_and_alias_matching():
     skater_map = {
         ("COL", "nathan mackinnon"): {"name": "Nathan MacKinnon", "gp": 20.0, "imp": 0.60},
+        ("ANA", "alexander killorn"): {"name": "Alexander Killorn", "gp": 20.0, "imp": 0.20},
         ("COL", "old ir"): {"name": "Old IR", "gp": 2.0, "imp": 0.50},
     }
-    team_gp_map = {"COL": 20, "MTL": 20}
+    team_gp_map = {"COL": 20, "ANA": 20}
     injuries = {
         "COL": [
             ("Nathan MacKinnon", "nathan mackinnon", "Out"),
             ("Old IR", "old ir", "Injured Reserve"),
-        ]
+        ],
+        "ANA": [
+            ("Alex Killorn", "alex killorn", "Out"),
+        ],
     }
-    delta, notes = get_game_skater_delta("MTL", "COL", skater_map, team_gp_map, injuries, transfer_weight=0.50)
-    # Only MacKinnon (gp >= 3) applies: -0.60 * 1.0 * 0.50 = -0.30
-    assert delta == pytest.approx(-0.30, abs=1e-4)
+    delta, notes = get_game_skater_delta("ANA", "COL", skater_map, team_gp_map, injuries, transfer_weight=0.50)
+    # MacKinnon (-0.30) + Alex Killorn matched via alias (-0.10) = -0.40; Old IR skipped (gp < 3)
+    assert delta == pytest.approx(-0.40, abs=1e-4)
     assert "COL:MacKinnon(-0.30)" in notes
+    assert "ANA:Killorn(-0.10)" in notes
 
 
-def test_clv_trigger_preservation(tmp_path, monkeypatch):
+def test_signals_nan_safety_and_call_prefix():
+    assert _safe_float(np.nan, 0.0) == 0.0
+    assert _calc_ev_and_fair_odds(np.nan, -110) == (None, None, None)
+    assert _call_prefix(0.62, True) == "🔥🔥 🔥"
+    assert _call_prefix(0.62, False) == "🔥🔥 🧊"
+
+
+def test_tercile_table_handles_ties():
+    df_ties = pd.DataFrame({
+        "fair": [6.2, 6.2, 6.2, 6.2, 6.2, 6.2],
+        "actual": [5.0, 6.0, 7.0, 5.0, 6.0, 8.0],
+    })
+    lines = _tercile_table(df_ties, 5.5, "5.5")
+    assert any("Insufficient unique" in l for l in lines)
+
+
+def test_clv_trigger_and_revert_preservation(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "DATA_DIR", str(tmp_path))
     monkeypatch.setattr(forward_log, "LOG_PATH", str(tmp_path / "predictions_log.csv"))
 
@@ -132,35 +172,42 @@ def test_clv_trigger_preservation(tmp_path, monkeypatch):
         "projection_timestamp": t1.isoformat(),
     }])
     proj1.to_csv(tmp_path / "projections.csv", index=False)
-    res1 = forward_log.log_predictions(now=t1)
-    assert res1["logged"] == 1
+    assert forward_log.log_predictions(now=t1)["logged"] == 1
 
-    # Market moves from 5.5 -> 6.0 before puck drop; trigger_book_line must stay 5.5 while closing updates to 6.0
+    # Market moves 5.5 -> 6.0 AND official_pick reverts to PASS before puck drop; must preserve trigger_pick & trigger_book_line
     t2 = datetime(2026, 11, 25, 0, 45, tzinfo=timezone.utc)
     proj2 = proj1.copy()
     proj2["book_line"] = 6.0
+    proj2["official_pick"] = "PASS"
+    proj2["call_display"] = "⏳ Pending Goalies"
+    proj2["pick_prob"] = 0.0
     proj2["projection_timestamp"] = t2.isoformat()
     proj2.to_csv(tmp_path / "projections.csv", index=False)
-    res2 = forward_log.log_predictions(now=t2)
-    assert res2["updated"] == 1
+    assert forward_log.log_predictions(now=t2)["updated"] == 1
 
     logged = pd.read_csv(tmp_path / "predictions_log.csv")
-    assert float(logged.iloc[0]["trigger_book_line"]) == pytest.approx(5.5)
-    assert float(logged.iloc[0]["closing_book_line"]) == pytest.approx(6.0)
+    row = logged.iloc[0]
+    assert str(row["was_triggered"]).lower() == "true"
+    assert row["trigger_pick"] == "OVER 5.5"
+    assert float(row["trigger_book_line"]) == pytest.approx(5.5)
+    assert float(row["closing_book_line"]) == pytest.approx(6.0)
+    assert _resolve_row_pick(row) == "OVER 5.5"
+
     logged["game_date"] = "2026-11-24"
     clv = compute_clv_stats(logged, min_date="2026-11-24")
     assert clv["avg_line_clv"] == pytest.approx(0.5)
 
 
-def test_forward_log_gate_and_push_grading():
-    unverified_row = {
+def test_forward_log_no_fabrication_and_push_grading():
+    legacy_blank = {
         "official_pick": "",
-        "goalies_verified": "False",
+        "was_triggered": "",
+        "goalies_verified": "True",
         "book_line": 5.5,
         "fair_total_goalie": 6.40,
         "over_55_goalie_pct": 0.61,
     }
-    assert _resolve_row_pick(unverified_row) == "PASS"
+    assert _resolve_row_pick(legacy_blank) == "PASS"
 
     assert grade_pick_outcome("OVER 6.0", 6.0) == "P"
     assert grade_pick_outcome("OVER 6.0", 7.0) == "W"
@@ -169,16 +216,15 @@ def test_forward_log_gate_and_push_grading():
     df = pd.DataFrame([
         {
             "actual_total_goals": 7.0, "settlement_total_goals": 7.0,
-            "official_pick": "OVER 6.0", "pick_prob": 0.61,
+            "official_pick": "OVER 6.0", "was_triggered": "True", "trigger_pick": "OVER 6.0", "pick_prob": 0.61,
         },
         {
             "actual_total_goals": 6.0, "settlement_total_goals": 6.0,
-            "official_pick": "OVER 6.0", "pick_prob": 0.58,
+            "official_pick": "OVER 6.0", "was_triggered": "True", "trigger_pick": "OVER 6.0", "pick_prob": 0.58,
         },
         {
             "actual_total_goals": 5.0, "settlement_total_goals": 5.0,
-            "official_pick": "", "goalies_verified": "True",
-            "book_line": 6.5, "fair_total_goalie": 5.8,
+            "official_pick": "PASS", "was_triggered": "True", "trigger_pick": "UNDER 6.5",
             "book_under_pct": 0.62, "over_55_goalie_pct": 0.40,
         },
     ])
