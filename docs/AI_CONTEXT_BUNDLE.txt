@@ -60,7 +60,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Nov 25, 5:01 PM CT*
+*Nov 25, 5:08 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (116 listed, K=245m) [47 unmapped] · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -4521,7 +4521,7 @@ jobs:
 
 --- START OF FILE reports/daily_signals.md ---
 # 🏒 NHL Totals Command Center
-*Nov 25, 5:01 PM CT*
+*Nov 25, 5:08 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (116 listed, K=245m) [47 unmapped] · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -4612,7 +4612,7 @@ jobs:
 --- START OF FILE reports/forward_scorecard.md ---
 # Official Action Scorecard
 
-*Updated: 2026-11-25T22:39:08.560085+00:00*
+*Updated: 2026-11-25T23:08:31.269675+00:00*
 
 - **Total Games Graded in Database:** 155
 
@@ -4632,12 +4632,12 @@ jobs:
 | **Brier (U6.5)** | 0.28987 | 0.29171 | 0.30515 |
 
 ## 📊 Model Layer Accuracy — All Graded Games w/ Goalies (60 Games)
-| Metric | Base xG | + Goalies | + Skaters (Final) |
+| Metric | Base xG | + Goalies | Goalie Edge |
 |:---|---:|---:|---:|
-| **RMSE** | 2.6170 | 2.5980 | 1.8400 |
-| **MAE** | 1.9263 | 1.9262 | 1.8400 |
-| **Brier (O5.5)** | 0.22776 | 0.22965 | 0.19581 |
-| **Brier (U6.5)** | 0.25900 | 0.25910 | 0.30515 |
+| **RMSE** | 2.6170 | 2.5980 | -0.0190 |
+| **MAE** | 1.9263 | 1.9262 | -0.0001 |
+| **Brier (O5.5)** | 0.22776 | 0.22965 | +0.00189 |
+| **Brier (U6.5)** | 0.25900 | 0.25910 | +0.00010 |
 
 --- START OF FILE reports/historical_backtest.md ---
 # Historical Backtest & Calibration Audit (2024-2026 Walk-Forward)
@@ -4711,7 +4711,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3114
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-11-25T23:01:45.591024+00:00
+### Run Time: 2026-11-25T23:08:32.151036+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (28 new rows)
 
@@ -4881,7 +4881,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 4733 lines]
+# [TRUNCATED to first 4 of 4761 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -4977,9 +4977,9 @@ game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,ov
 --- START OF FILE data/projections.csv ---
 # [TRUNCATED to first 4 of 60 lines]
 date,game_id,away,home,away_goalie,home_goalie,goalies_verified,away_gsax,home_gsax,net_goalie_delta,skater_delta,skater_notes,fair_total,fair_total_goalie,fair_total_final,book_line,over_odds,under_odds,market_edge,book_over_pct,book_under_pct,over_55_pct,under_55_pct,over_65_pct,under_65_pct,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,official_pick,call_display,pick_prob,expected_score,projection_timestamp
-2026-11-25,2026020386,WPG,BOS,Nico Daws (CONFIRMED),Jeremy Swayman (CONFIRMED),True,0.0111,0.2276,0.1,0.188,"WPG:DeMelo(+0.06), WPG:Rosen(+0.09)",6.64,6.54,6.73,6.5,-105.0,-115.0,0.23,0.5456,0.4544,0.6366,0.3634,0.5305,0.4695,0.6208,0.3792,0.5135,0.4865,0.6506,0.3494,0.5456,0.4544,PASS,➖ Pass (6.73 vs 6.5),0.0,WPG 3.12 - BOS 3.61,2026-11-25T23:01:52.715068+00:00
-2026-11-25,2026020387,NYR,BUF,Joonas Korpisalo (CONFIRMED),Ukko-Pekka Luukkonen (PROJECTED),True,-0.0132,0.0298,0.01,-0.015,"NYR:Dorofeyev(-0.15), NYR:Bjorkstrand(+0.04), NYR:Smits(+0.06)",6.44,6.43,6.42,6.5,-102.0,-118.0,-0.08,0.493,0.507,0.6046,0.3954,0.4964,0.5036,0.603,0.397,0.4947,0.5053,0.6013,0.3987,0.493,0.507,PASS,➖ Pass (6.42 vs 6.5),0.0,NYR 3.22 - BUF 3.20,2026-11-25T23:01:52.715068+00:00
-2026-11-25,2026020388,CAR,TBL,Brandon Bussi (PROJECTED),Andrei Vasilevskiy (UNKNOWN),False,0.002,0.0,0.0,0.009,"CAR:Ehlers(-0.09), TBL:Geekie(+0.09)",6.42,6.42,6.43,6.5,105.0,-125.0,-0.07,0.4947,0.5053,0.6013,0.3987,0.493,0.507,0.6013,0.3987,0.493,0.507,0.603,0.397,0.4947,0.5053,PASS,⏳ Pending Goalies,0.0,CAR 3.53 - TBL 2.90,2026-11-25T23:01:52.715068+00:00
+2026-11-25,2026020386,WPG,BOS,Nico Daws (CONFIRMED),Jeremy Swayman (CONFIRMED),True,0.0111,0.2276,0.1,0.188,"WPG:DeMelo(+0.06), WPG:Rosen(+0.09)",6.64,6.54,6.73,6.5,-105.0,-115.0,0.23,0.5456,0.4544,0.6366,0.3634,0.5305,0.4695,0.6208,0.3792,0.5135,0.4865,0.6506,0.3494,0.5456,0.4544,PASS,➖ Pass (6.73 vs 6.5),0.0,WPG 3.12 - BOS 3.61,2026-11-25T23:08:38.414287+00:00
+2026-11-25,2026020387,NYR,BUF,Joonas Korpisalo (CONFIRMED),Ukko-Pekka Luukkonen (PROJECTED),True,-0.0132,0.0298,0.01,-0.015,"NYR:Dorofeyev(-0.15), NYR:Bjorkstrand(+0.04), NYR:Smits(+0.06)",6.44,6.43,6.42,6.5,-102.0,-118.0,-0.08,0.493,0.507,0.6046,0.3954,0.4964,0.5036,0.603,0.397,0.4947,0.5053,0.6013,0.3987,0.493,0.507,PASS,➖ Pass (6.42 vs 6.5),0.0,NYR 3.22 - BUF 3.20,2026-11-25T23:08:38.414287+00:00
+2026-11-25,2026020388,CAR,TBL,Brandon Bussi (PROJECTED),Andrei Vasilevskiy (UNKNOWN),False,0.002,0.0,0.0,0.009,"CAR:Ehlers(-0.09), TBL:Geekie(+0.09)",6.42,6.42,6.43,6.5,105.0,-125.0,-0.07,0.4947,0.5053,0.6013,0.3987,0.493,0.507,0.6013,0.3987,0.493,0.507,0.603,0.397,0.4947,0.5053,PASS,⏳ Pending Goalies,0.0,CAR 3.53 - TBL 2.90,2026-11-25T23:08:38.414287+00:00
 
 --- START OF FILE data/schedule.csv ---
 # [TRUNCATED to first 4 of 437 lines]

@@ -1,6 +1,6 @@
 # Official Action Scorecard
 
-*Updated: 2026-11-25T22:39:08.560085+00:00*
+*Updated: 2026-11-25T23:08:31.269675+00:00*
 
 - **Total Games Graded in Database:** 155
 
@@ -20,9 +20,9 @@
 | **Brier (U6.5)** | 0.28987 | 0.29171 | 0.30515 |
 
 ## 📊 Model Layer Accuracy — All Graded Games w/ Goalies (60 Games)
-| Metric | Base xG | + Goalies | + Skaters (Final) |
+| Metric | Base xG | + Goalies | Goalie Edge |
 |:---|---:|---:|---:|
-| **RMSE** | 2.6170 | 2.5980 | 1.8400 |
-| **MAE** | 1.9263 | 1.9262 | 1.8400 |
-| **Brier (O5.5)** | 0.22776 | 0.22965 | 0.19581 |
-| **Brier (U6.5)** | 0.25900 | 0.25910 | 0.30515 |
+| **RMSE** | 2.6170 | 2.5980 | -0.0190 |
+| **MAE** | 1.9263 | 1.9262 | -0.0001 |
+| **Brier (O5.5)** | 0.22776 | 0.22965 | +0.00189 |
+| **Brier (U6.5)** | 0.25900 | 0.25910 | +0.00010 |
