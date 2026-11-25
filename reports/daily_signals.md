@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Nov 24, 5:30 PM CT*
+*Nov 24, 6:42 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (120 listed, K=245m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -19,7 +19,7 @@
 ## 📋 Today's Slate (Tue, Nov 24)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **VGK @ EDM**<br>7:00pm CT | 🟡 Hart / 🟢 Levi<br>🏥 *-0.07* | **6.16** vs 6.5<br>*(-0.34)* | *Pass · U6.5 55%* `+102` *(EV +11.6%)* |
+| **VGK @ EDM**<br>7:00pm CT | 🟢 Hart / 🟢 Levi<br>🏥 *-0.07* | **6.16** vs 6.5<br>*(-0.34)* | *Pass · U6.5 55%* `+102` *(EV +11.6%)* |
 
 ---
 

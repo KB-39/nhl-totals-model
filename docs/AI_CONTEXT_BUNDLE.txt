@@ -59,7 +59,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Nov 24, 5:30 PM CT*
+*Nov 24, 6:42 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (120 listed, K=245m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -79,7 +79,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 ## 📋 Today's Slate (Tue, Nov 24)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **VGK @ EDM**<br>7:00pm CT | 🟡 Hart / 🟢 Levi<br>🏥 *-0.07* | **6.16** vs 6.5<br>*(-0.34)* | *Pass · U6.5 55%* `+102` *(EV +11.6%)* |
+| **VGK @ EDM**<br>7:00pm CT | 🟢 Hart / 🟢 Levi<br>🏥 *-0.07* | **6.16** vs 6.5<br>*(-0.34)* | *Pass · U6.5 55%* `+102` *(EV +11.6%)* |
 
 ---
 
@@ -4292,7 +4292,7 @@ jobs:
 
 --- START OF FILE reports/daily_signals.md ---
 # 🏒 NHL Totals Command Center
-*Nov 24, 5:30 PM CT*
+*Nov 24, 6:42 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (120 listed, K=245m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -4312,7 +4312,7 @@ jobs:
 ## 📋 Today's Slate (Tue, Nov 24)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **VGK @ EDM**<br>7:00pm CT | 🟡 Hart / 🟢 Levi<br>🏥 *-0.07* | **6.16** vs 6.5<br>*(-0.34)* | *Pass · U6.5 55%* `+102` *(EV +11.6%)* |
+| **VGK @ EDM**<br>7:00pm CT | 🟢 Hart / 🟢 Levi<br>🏥 *-0.07* | **6.16** vs 6.5<br>*(-0.34)* | *Pass · U6.5 55%* `+102` *(EV +11.6%)* |
 
 ---
 
@@ -4475,7 +4475,7 @@ jobs:
 - **RMSE (Weight=0.077 / Empirical Fit):** 2.3149
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-11-24T23:30:19.905761+00:00
+### Run Time: 2026-11-25T00:42:18.997071+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (2 new rows)
 
@@ -4645,7 +4645,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 4615 lines]
+# [TRUNCATED to first 4 of 4617 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -4738,9 +4738,9 @@ game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,ov
 --- START OF FILE data/projections.csv ---
 # [TRUNCATED to first 4 of 52 lines]
 date,game_id,away,home,away_goalie,home_goalie,goalies_verified,away_gsax,home_gsax,net_goalie_delta,skater_delta,skater_notes,fair_total,fair_total_goalie,fair_total_final,book_line,over_odds,under_odds,market_edge,book_over_pct,book_under_pct,over_55_pct,under_55_pct,over_65_pct,under_65_pct,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,official_pick,call_display,pick_prob,expected_score,projection_timestamp
-2026-11-24,2026020385,VGK,EDM,Carter Hart (PROJECTED),Devon Levi (CONFIRMED),True,0.0007,0.0222,0.01,-0.073,EDM:Hyman(-0.07),6.24,6.23,6.16,6.5,-122.0,102.0,-0.34,0.4476,0.5524,0.5712,0.4288,0.4616,0.5384,0.5695,0.4305,0.4599,0.5401,0.5575,0.4425,0.4476,0.5524,PASS,➖ Pass (6.16 vs 6.5),0.0,VGK 3.28 - EDM 2.88,2026-11-24T23:30:24.158103+00:00
-2026-11-25,2026020386,WPG,BOS,UNKNOWN,UNKNOWN,False,0.0,0.0,0.0,0.188,"WPG:DeMelo(+0.06), WPG:Rosen(+0.09)",6.64,6.64,6.83,6.5,-110.0,-110.0,0.33,0.562,0.438,0.6366,0.3634,0.5305,0.4695,0.6366,0.3634,0.5305,0.4695,0.6656,0.3344,0.562,0.438,PASS,⏳ Pending Goalies,0.0,WPG 3.21 - BOS 3.62,2026-11-24T23:30:24.158103+00:00
-2026-11-25,2026020387,NYR,BUF,UNKNOWN,UNKNOWN,False,0.0,0.0,0.0,-0.015,"NYR:Dorofeyev(-0.15), NYR:Bjorkstrand(+0.04), NYR:Smits(+0.06)",6.43,6.43,6.42,6.5,105.0,-125.0,-0.08,0.4929,0.5071,0.603,0.397,0.4947,0.5053,0.603,0.397,0.4947,0.5053,0.6013,0.3987,0.4929,0.5071,PASS,⏳ Pending Goalies,0.0,NYR 3.23 - BUF 3.19,2026-11-24T23:30:24.158103+00:00
+2026-11-24,2026020385,VGK,EDM,Carter Hart (CONFIRMED),Devon Levi (CONFIRMED),True,0.0007,0.0222,0.01,-0.073,EDM:Hyman(-0.07),6.24,6.23,6.16,6.5,-122.0,102.0,-0.34,0.4476,0.5524,0.5712,0.4288,0.4616,0.5384,0.5695,0.4305,0.4599,0.5401,0.5575,0.4425,0.4476,0.5524,PASS,➖ Pass (6.16 vs 6.5),0.0,VGK 3.28 - EDM 2.88,2026-11-25T00:42:22.949310+00:00
+2026-11-25,2026020386,WPG,BOS,UNKNOWN,UNKNOWN,False,0.0,0.0,0.0,0.188,"WPG:DeMelo(+0.06), WPG:Rosen(+0.09)",6.64,6.64,6.83,6.5,-110.0,-110.0,0.33,0.562,0.438,0.6366,0.3634,0.5305,0.4695,0.6366,0.3634,0.5305,0.4695,0.6656,0.3344,0.562,0.438,PASS,⏳ Pending Goalies,0.0,WPG 3.21 - BOS 3.62,2026-11-25T00:42:22.949310+00:00
+2026-11-25,2026020387,NYR,BUF,UNKNOWN,UNKNOWN,False,0.0,0.0,0.0,-0.015,"NYR:Dorofeyev(-0.15), NYR:Bjorkstrand(+0.04), NYR:Smits(+0.06)",6.43,6.43,6.42,6.5,105.0,-125.0,-0.08,0.4929,0.5071,0.603,0.397,0.4947,0.5053,0.603,0.397,0.4947,0.5053,0.6013,0.3987,0.4929,0.5071,PASS,⏳ Pending Goalies,0.0,NYR 3.23 - BUF 3.19,2026-11-25T00:42:22.949310+00:00
 
 --- START OF FILE data/schedule.csv ---
 # [TRUNCATED to first 4 of 428 lines]
