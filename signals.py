@@ -20,6 +20,13 @@ MIN_STRAIGHT_PROB = 0.555
 MIN_EV_PROB_BUFFER = 0.03
 
 
+def _safe_float(val, fallback=0.0):
+    v = pd.to_numeric(val, errors="coerce")
+    if pd.isna(v):
+        return float(fallback) if fallback is not None else None
+    return float(v)
+
+
 def _format_ct_time(utc_str):
     try:
         dt = pd.to_datetime(utc_str, utc=True)
@@ -56,9 +63,7 @@ def _tier_badge(prob):
 
 def _call_prefix(prob, is_over):
     badge = _tier_badge(prob)
-    if is_over:
-        return "🔥🔥" if prob >= 0.60 else f"{badge} 🔥"
-    return f"{badge} 🧊"
+    return f"{badge} 🔥" if is_over else f"{badge} 🧊"
 
 
 def _compact_goalie(goalie_str):
@@ -82,7 +87,10 @@ def _format_odds_tag(odds_val):
 
 
 def _calc_ev_and_fair_odds(prob, odds_val):
-    p = float(prob)
+    p = _safe_float(prob, fallback=None)
+    if p is None or p <= 0.0 or p >= 1.0:
+        return None, None, None
+
     fair_odds = None
     if 0.01 < p < 0.99:
         fair_odds = -int(round(100.0 * p / (1.0 - p))) if p >= 0.5 else int(round(100.0 * (1.0 - p) / p))
@@ -108,7 +116,7 @@ def _get_fair_total(r):
 
 def _format_master_call(r):
     pick = str(r.get("official_pick", "PASS")).strip().upper()
-    prob = float(pd.to_numeric(r.get("pick_prob"), errors="coerce") or 0.0)
+    prob = _safe_float(r.get("pick_prob"), fallback=0.0)
     disp = str(r.get("call_display", "Pass"))
     if disp.lower() in ("", "nan", "none"):
         disp = "Pass"
@@ -286,8 +294,8 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
                 ev_s = f" *(EV {ev_pct:+.1f}%)*" if ev_pct is not None else ""
                 lean = f"➖ Pass · {side}{bk_f:.1f} {round(sp * 100)}%{_format_odds_tag(s_o)}{ev_s}"
         else:
-            o55 = float(pd.to_numeric(r.get("over_55_final_pct"), errors="coerce") or r["over_55_pct"])
-            u65 = float(pd.to_numeric(r.get("under_65_final_pct"), errors="coerce") or r["under_65_pct"])
+            o55 = _safe_float(r.get("over_55_final_pct"), _safe_float(r.get("over_55_pct"), 0.5))
+            u65 = _safe_float(r.get("under_65_final_pct"), _safe_float(r.get("under_65_pct"), 0.5))
             fb_str = f"**{fair:.2f}** vs -{inj_note}"
             if o55 >= 0.555:
                 lean_count += 1
@@ -492,7 +500,7 @@ def generate_signals_report():
             if not official_plays.empty:
                 for _, best in official_plays.sort_values("start_time_utc").iterrows():
                     pick = str(best.get("official_pick", "")).upper()
-                    prob = float(pd.to_numeric(best.get("pick_prob"), errors="coerce") or 0.0)
+                    prob = _safe_float(best.get("pick_prob"), fallback=0.0)
                     tm = _format_ct_time(best.get("start_time_utc", ""))
                     fair = _get_fair_total(best)
                     bk = best["book_line"]
