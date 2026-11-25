@@ -1,5 +1,5 @@
 # forward_log.py
-# 1) log_predictions(): saves pregame predictions, trigger odds, and closing odds (CLV).
+# 1) log_predictions(): saves pregame predictions, trigger state/odds, and closing odds (CLV).
 # 2) score(): grades official actionable plays and compares Base xG vs Goalie vs Skater+Goalie.
 import csv
 import os
@@ -21,6 +21,7 @@ LOG_FIELDS = [
     "under_65_final_pct", "goalies_verified", "book_line",
     "book_over_pct", "book_under_pct", "official_pick", "call_display",
     "pick_prob", "over_odds", "under_odds",
+    "was_triggered", "trigger_pick",
     "trigger_book_line", "trigger_over_odds", "trigger_under_odds",
     "closing_book_line", "closing_over_odds", "closing_under_odds"
 ]
@@ -45,6 +46,9 @@ def _ensure_log_schema():
         for idx, col in enumerate(header):
             if idx < len(r) and col in d:
                 d[col] = r[idx]
+        if not d["was_triggered"] and _is_action_pick(d.get("official_pick")):
+            d["was_triggered"] = "True"
+            d["trigger_pick"] = str(d.get("official_pick", "")).strip().upper()
         clean_rows.append(d)
 
     with open(LOG_PATH, "w", newline="", encoding="utf-8") as f:
@@ -94,9 +98,14 @@ def log_predictions(now=None):
             row_dict["closing_over_odds"] = row_dict["over_odds"]
             row_dict["closing_under_odds"] = row_dict["under_odds"]
             if _is_action_pick(row_dict["official_pick"]):
+                row_dict["was_triggered"] = "True"
+                row_dict["trigger_pick"] = str(row_dict["official_pick"]).strip().upper()
                 row_dict["trigger_book_line"] = row_dict["book_line"]
                 row_dict["trigger_over_odds"] = row_dict["over_odds"]
                 row_dict["trigger_under_odds"] = row_dict["under_odds"]
+            else:
+                row_dict["was_triggered"] = "False"
+                row_dict["trigger_pick"] = ""
             candidates[gid] = row_dict
 
         os.makedirs(config.DATA_DIR, exist_ok=True)
@@ -118,10 +127,19 @@ def log_predictions(now=None):
                 old_row = existing_df.loc[idx].to_dict()
                 old_start = pd.to_datetime(old_row.get("start_time_utc"), utc=True, errors="coerce")
                 if pd.notna(old_start) and now < old_start:
-                    if _is_action_pick(old_row.get("official_pick")) and str(old_row.get("trigger_book_line", "")).strip():
-                        new_row["trigger_book_line"] = old_row["trigger_book_line"]
-                        new_row["trigger_over_odds"] = old_row.get("trigger_over_odds", "")
-                        new_row["trigger_under_odds"] = old_row.get("trigger_under_odds", "")
+                    prev_triggered = (
+                        str(old_row.get("was_triggered", "")).strip().lower() == "true"
+                        or _is_action_pick(old_row.get("official_pick"))
+                    )
+                    if prev_triggered:
+                        new_row["was_triggered"] = "True"
+                        tpick = str(old_row.get("trigger_pick", "")).strip().upper()
+                        if not _is_action_pick(tpick):
+                            tpick = str(old_row.get("official_pick", "")).strip().upper()
+                        new_row["trigger_pick"] = tpick
+                        new_row["trigger_book_line"] = str(old_row.get("trigger_book_line", "")).strip() or str(old_row.get("book_line", ""))
+                        new_row["trigger_over_odds"] = str(old_row.get("trigger_over_odds", "")).strip() or str(old_row.get("over_odds", ""))
+                        new_row["trigger_under_odds"] = str(old_row.get("trigger_under_odds", "")).strip() or str(old_row.get("under_odds", ""))
                     for k, v in new_row.items():
                         existing_df.at[idx, k] = v
                     updated += 1
@@ -136,40 +154,21 @@ def log_predictions(now=None):
         return {"status": "RED", "logged": 0, "updated": 0, "error": str(e)}
 
 
-def _is_verified_flag(val):
-    return str(val).strip().lower() == "true"
-
-
 def _resolve_row_pick(r):
+    """
+    Strictly resolves explicit triggered/official picks with zero phantom fabrication:
+    1. If was_triggered is True, preserve trigger_pick even if a later snapshot reverted to PASS.
+    2. Otherwise return explicit official_pick if OVER*/UNDER*/ALT*.
+    3. Otherwise return PASS.
+    """
+    if str(r.get("was_triggered", "")).strip().lower() == "true":
+        tp = str(r.get("trigger_pick", "")).strip().upper()
+        if _is_action_pick(tp):
+            return tp
+
     pick = str(r.get("official_pick", "")).strip().upper()
-    if pick and pick not in ("", "NAN", "NONE"):
+    if _is_action_pick(pick):
         return pick
-
-    if not _is_verified_flag(r.get("goalies_verified", "")):
-        return "PASS"
-
-    bk = pd.to_numeric(r.get("book_line"), errors="coerce")
-    fair = pd.to_numeric(r.get("fair_total_final"), errors="coerce")
-    if pd.isna(fair):
-        fair = pd.to_numeric(r.get("fair_total_goalie"), errors="coerce")
-    if pd.isna(fair):
-        fair = pd.to_numeric(r.get("fair_total"), errors="coerce")
-
-    b_over = pd.to_numeric(r.get("book_over_pct"), errors="coerce")
-    if pd.isna(b_over) and pd.notna(bk) and float(bk) <= 5.5:
-        b_over = pd.to_numeric(r.get("over_55_goalie_pct"), errors="coerce")
-
-    b_under = pd.to_numeric(r.get("book_under_pct"), errors="coerce")
-    if pd.isna(b_under) and pd.notna(bk) and float(bk) >= 6.5:
-        b_under = pd.to_numeric(r.get("under_65_goalie_pct"), errors="coerce")
-
-    if pd.notna(bk) and pd.notna(fair):
-        bk_f = float(bk)
-        fair_f = float(fair)
-        if pd.notna(b_over) and float(b_over) >= 0.555 and (fair_f - bk_f) >= 0.30:
-            return f"OVER {bk_f:.1f}"
-        if pd.notna(b_under) and float(b_under) >= 0.555 and (bk_f - fair_f) >= 0.30:
-            return f"UNDER {bk_f:.1f}"
 
     return "PASS"
 
