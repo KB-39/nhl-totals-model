@@ -30,48 +30,29 @@ jobs:
       - name: Run Unit Tests
         run: python -m pytest tests/
 
-      - name: Run Full Pipeline with Evaluation
+      - name: Build Historical Dataset
+        run: python -c "import sys, dataset; r = dataset.build_historical_dataset(); print(r); sys.exit(0 if r.get('status') == 'GREEN' else 1)"
+
+      - name: Generate Features
+        run: python -c "import sys, features; r = features.generate_features(); print(r); sys.exit(0 if r.get('status') == 'GREEN' else 1)"
+
+      - name: Fit and Evaluate Walk-Forward Model
         run: |
-          python -c "
-          import dataset, features, model
-          import json
-          dataset.build_historical_dataset()
-          features.generate_features()
-          res = model.fit_and_evaluate()
-
-          report = f'''# Phase 4 Model Evaluation
-          - **Status:** {res.get('status')}
-
-          ## Performance vs Trailing League Average
-          - **Baseline RMSE:** {res.get('baseline_rmse')}
-          - **Model RMSE:** {res.get('model_rmse')}
-          - **RMSE Improvement:** {res.get('improvement_pct')}%
-          - **95% Bootstrap CI:** [{res.get('ci_lower')}%, {res.get('ci_upper')}%]
-          - **Scaled RidgeCV RMSE:** {res.get('scaled_rmse')} ({res.get('scaled_imp_pct')}%)
-
-          ## Model Parameters
-          - **Coefficients:** {json.dumps(res.get('coeffs'))}
-
-          ## Acceptance Test Result
-          - **PASSED:** {res.get('accepted')}
-          - **Error:** {res.get('error', '')}
-          '''
-          open('reports/phase4_evaluation.md', 'w').write(report)
-          "
+          python -c "import json, sys, model; r = model.fit_and_evaluate(); print(r); open('reports/phase4_evaluation.md', 'w').write('# Phase 4 Model Evaluation\n- **Status:** %s\n\n## Performance vs Trailing League Average\n- **Baseline RMSE:** %s\n- **Model RMSE:** %s\n- **RMSE Improvement:** %s%%\n- **95%% Bootstrap CI:** [%s%%, %s%%]\n- **Scaled RidgeCV RMSE:** %s (%s%%)\n\n## Model Parameters\n- **Coefficients:** %s\n\n## Acceptance Test Result\n- **PASSED:** %s\n- **Error:** %s\n' % (r.get('status'), r.get('baseline_rmse'), r.get('model_rmse'), r.get('improvement_pct'), r.get('ci_lower'), r.get('ci_upper'), r.get('scaled_rmse'), r.get('scaled_imp_pct'), json.dumps(r.get('coeffs')), r.get('accepted'), r.get('error', ''))); sys.exit(0 if r.get('status') == 'GREEN' else 1)"
 
       - name: Run Historical Backtest Deep Dive
-        run: python -c "import historical_backtest; historical_backtest.run_backtest_analysis()"
+        run: python -c "import sys, historical_backtest; st = historical_backtest.run_backtest_analysis(); print(st); sys.exit(0 if st == 'GREEN' else 1)"
 
       - name: Score forward predictions
-        run: python -c "import forward_log; print(forward_log.score())"
+        run: python -c "import sys, forward_log; r = forward_log.score(); print(r); sys.exit(0 if r.get('status') in ('GREEN', 'YELLOW') else 1)"
 
       - name: Fetch Schedule & Generate Fresh Today Projections
         run: |
           python main.py
-          python -c "import project; print(project.generate_projections())"
+          python -c "import sys, project; r = project.generate_projections(); print(r); sys.exit(0 if r.get('status') in ('GREEN', 'YELLOW') else 1)"
 
       - name: Refresh Front-Page Dashboard
-        run: python -c "import signals; print(signals.generate_signals_report())"
+        run: python -c "import sys, signals; r = signals.generate_signals_report(); print(r); sys.exit(0 if r.get('status') in ('GREEN', 'YELLOW') else 1)"
 
       - name: Build Condensed AI Handoff Bundle
         run: python export_handoff.py
