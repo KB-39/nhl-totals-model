@@ -1,16 +1,15 @@
 # market_lines.py
 import os
-import requests
 import numpy as np
 import pandas as pd
+import requests
 import config
 from teams import normalize_team
 
 CACHE_PATH = os.path.join(config.DATA_DIR, "market_lines.csv")
 STATUS_PATH = os.path.join(config.DATA_DIR, "market_source.txt")
 CACHE_COLS = ["retrieved_at_utc", "game_date", "away_team", "home_team", "book_line", "over_odds", "under_odds"]
-
-MIN_CONSENSUS_BOOKS = 3
+MIN_CONSENSUS_BOOKS = 1
 
 ESPN_ABBREV_MAP = {
     "LA": "LAK",
@@ -66,6 +65,14 @@ def american_to_implied_prob(odds):
     return None
 
 
+def _implied_prob_to_american(prob):
+    if prob is None or prob <= 0.01 or prob >= 0.99:
+        return None
+    if prob >= 0.5:
+        return float(-round(100.0 * prob / (1.0 - prob)))
+    return float(round(100.0 * (1.0 - prob) / prob))
+
+
 def _extract_odds_from_espn(odd_dict):
     over_val = odd_dict.get("overOdds")
     under_val = odd_dict.get("underOdds")
@@ -79,33 +86,27 @@ def _extract_odds_from_espn(odd_dict):
 
 
 def _extract_consensus_from_espn(odds_list):
-    """
-    Median overUnder + median over/under American odds across all ESPN books.
-    Requires >= MIN_CONSENSUS_BOOKS books reporting the total; otherwise rejects.
-    Replaces the previous 'first book' behavior which silently picked whichever
-    book ESPN listed first, not a true consensus.
-    """
-    if not odds_list:
-        return None, None, None
-    totals = []
-    over_odds_list = []
-    under_odds_list = []
+    ou_vals, over_probs, under_probs = [], [], []
     for odd in odds_list:
         val = pd.to_numeric(odd.get("overUnder"), errors="coerce")
-        if pd.isna(val) or not (3.0 <= float(val) <= 10.0):
-            continue
-        totals.append(float(val))
-        o, u = _extract_odds_from_espn(odd)
-        if o is not None:
-            over_odds_list.append(o)
-        if u is not None:
-            under_odds_list.append(u)
-    if len(totals) < MIN_CONSENSUS_BOOKS:
-        return None, None, None
-    consensus_total = float(np.median(totals))
-    consensus_over = int(round(float(np.median(over_odds_list)))) if len(over_odds_list) >= MIN_CONSENSUS_BOOKS else None
-    consensus_under = int(round(float(np.median(under_odds_list)))) if len(under_odds_list) >= MIN_CONSENSUS_BOOKS else None
-    return consensus_total, consensus_over, consensus_under
+        if pd.notna(val) and 3.0 <= float(val) <= 10.0:
+            ou_vals.append(float(val))
+            oo, uo = _extract_odds_from_espn(odd)
+            po = american_to_implied_prob(oo)
+            pu = american_to_implied_prob(uo)
+            if po is not None:
+                over_probs.append(po)
+            if pu is not None:
+                under_probs.append(pu)
+
+    if len(ou_vals) < MIN_CONSENSUS_BOOKS:
+        return None, None, None, len(ou_vals)
+
+    # Round median to valid 0.5 sportsbook increment
+    med_line = round(float(np.median(ou_vals)) * 2.0) / 2.0
+    med_over_odds = _implied_prob_to_american(float(np.median(over_probs))) if over_probs else None
+    med_under_odds = _implied_prob_to_american(float(np.median(under_probs))) if under_probs else None
+    return med_line, med_over_odds, med_under_odds, len(ou_vals)
 
 
 def _load_cached_quotes():
@@ -130,15 +131,14 @@ def _load_cached_quotes():
 
 def fetch_market_quotes(target_dates):
     """
-    Fetches pregame CONSENSUS Over/Under lines (median across >= 3 ESPN books)
-    and median American odds. Strictly ignores live/in-game lines ('state != pre').
+    Fetches pregame Over/Under median consensus lines and vig from ESPN's
+    public scoreboard API. Strictly ignores live/in-game lines ('state != pre').
     """
     os.makedirs(config.DATA_DIR, exist_ok=True)
     quotes = _load_cached_quotes()
     fresh_rows = []
     live_count = 0
     odds_count = 0
-    rejected_count = 0
     now_utc = config.get_utc_timestamp()
     headers = {"User-Agent": "Mozilla/5.0"}
 
@@ -174,29 +174,26 @@ def fetch_market_quotes(target_dates):
                 if not away_team or not home_team:
                     continue
 
-                book_total, over_odds, under_odds = _extract_consensus_from_espn(comp.get("odds", []))
-                if book_total is None:
-                    rejected_count += 1
-                    continue
-
-                key = (date_str, away_team, home_team)
-                quotes[key] = {
-                    "book_line": book_total,
-                    "over_odds": over_odds,
-                    "under_odds": under_odds,
-                }
-                live_count += 1
-                if over_odds is not None and under_odds is not None:
-                    odds_count += 1
-                fresh_rows.append({
-                    "retrieved_at_utc": now_utc,
-                    "game_date": date_str,
-                    "away_team": away_team,
-                    "home_team": home_team,
-                    "book_line": book_total,
-                    "over_odds": over_odds,
-                    "under_odds": under_odds,
-                })
+                book_total, over_odds, under_odds, _ = _extract_consensus_from_espn(comp.get("odds", []))
+                if book_total is not None:
+                    key = (date_str, away_team, home_team)
+                    quotes[key] = {
+                        "book_line": book_total,
+                        "over_odds": over_odds,
+                        "under_odds": under_odds,
+                    }
+                    live_count += 1
+                    if over_odds is not None and under_odds is not None:
+                        odds_count += 1
+                    fresh_rows.append({
+                        "retrieved_at_utc": now_utc,
+                        "game_date": date_str,
+                        "away_team": away_team,
+                        "home_team": home_team,
+                        "book_line": book_total,
+                        "over_odds": over_odds,
+                        "under_odds": under_odds,
+                    })
         except Exception:
             continue
 
@@ -218,10 +215,9 @@ def fetch_market_quotes(target_dates):
 
     if live_count > 0:
         odds_note = f", {odds_count} w/ vig" if odds_count > 0 else ""
-        reject_note = f", {rejected_count} rejected (<{MIN_CONSENSUS_BOOKS} books)" if rejected_count > 0 else ""
-        status_msg = f"🟢 ESPN Consensus Lines ({live_count} pregame{odds_note}{reject_note})"
+        status_msg = f"🟢 ESPN Market Lines ({live_count} pregame lines{odds_note})"
     else:
-        status_msg = f"🟡 Cached ESPN Lines ({len(quotes)} cached, no live consensus feed)"
+        status_msg = f"🟡 Cached ESPN Lines ({len(quotes)} cached, no live pregame feed)"
 
     try:
         with open(STATUS_PATH, "w", encoding="utf-8") as f:
@@ -241,4 +237,4 @@ def fetch_market_lines(target_dates):
 if __name__ == "__main__":
     today = config.get_nhl_date()
     res = fetch_market_quotes([today])
-    print(f"Found {len(res)} consensus quotes for {today}. Sample:", list(res.items())[:5])
+    print(f"Found {len(res)} quotes for {today}. Sample:", list(res.items())[:5])
