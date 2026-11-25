@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Nov 24, 7:05 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (120 listed, K=245m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
+*Nov 24, 10:53 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (120 listed, K=245m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -19,7 +19,7 @@
 ## 📋 Today's Slate (Tue, Nov 24)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **VGK @ EDM**<br>7:00pm CT | 🟢 Hart / 🟢 Levi<br>🏥 *-0.07* | **6.16** vs 6.5<br>*(-0.34)* | *Pass · U6.5 55%* `+100` *(EV +10.5%)* |
+| **VGK @ EDM**<br>7:00pm CT | 🟢 Hart / 🟢 Levi<br>🏥 *-0.07* | **6.17** vs 6.5<br>*(-0.33)* | *Pass · U6.5 55%* `+100` *(EV +10.1%)* |
 
 ---
 
@@ -49,11 +49,11 @@
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
 | **WPG @ BOS**<br>11/25 · 6:00pm CT | **6.83** vs 6.5<br>*(🏥+0.19)* | ✅ 🔥 **O6.5 (56%)** `-110` *(EV +7.3%)* |
-| **NYR @ BUF**<br>11/25 · 6:00pm CT | **6.42** vs 6.5 | ➖ Pass · U6.5 51% `-125` *(EV -8.7%)* |
+| **NYR @ BUF**<br>11/25 · 6:00pm CT | **6.42** vs 6.5 | ➖ Pass · U6.5 51% `-122` *(EV -7.7%)* |
 | **CAR @ TBL**<br>11/25 · 6:00pm CT | **6.13** vs 6.5<br>*(🏥-0.29)* | ➖ Pass · U6.5 56% `-122` *(EV +1.5%)* |
 | **OTT @ FLA**<br>11/25 · 6:00pm CT | **6.23** vs 5.5 | ➖ Pass · O5.5 57% `-120` *(EV +4.4%)* |
 | **STL @ NYI**<br>11/25 · 6:00pm CT | **6.43** vs 5.5<br>*(🏥-0.10)* | 🔥🔥 **O5.5 (60%)** `-130` *(EV +6.7%)* |
-| **CGY @ PIT**<br>11/25 · 6:00pm CT | **6.97** vs 5.5<br>*(🏥+0.09)* | 🔥🔥 **O5.5 (69%)** `-135` *(EV +19.4%)* |
+| **CGY @ PIT**<br>11/25 · 6:00pm CT | **6.97** vs 6.5<br>*(🏥+0.09)* | ⚡ 🔥 **O6.5 (58%)** `+114` *(EV +25.1%)* |
 | **PHI @ WSH**<br>11/25 · 6:00pm CT | **6.44** vs 6.5<br>*(🏥-0.09)* | ➖ Pass · U6.5 50% `-118` *(EV -7.0%)* |
 | **NJD @ CBJ**<br>11/25 · 6:00pm CT | **6.72** vs 6.5<br>*(🏥+0.12)* | ➖ Pass · O6.5 54% `+114` *(EV +16.4%)* |
 | **VAN @ DET**<br>11/25 · 6:30pm CT | **6.74** vs 6.5 | ➖ Pass · O6.5 55% `+110` *(EV +14.9%)* |
