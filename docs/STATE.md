@@ -1,31 +1,32 @@
-# NHL TOTALS MODEL - STATE (v4.0 — Updated Nov 24, 2026)
+# NHL TOTALS MODEL - STATE (v4.0 — Updated Nov 25, 2026)
 
 - **PURPOSE:** Automated pregame NHL total-goals prediction & juice-aware market-line edge engine.
 - **DATA SOURCES (All Free):**
   - NHL API (`nhl_api.py`): Schedule & UTC start times.
   - MoneyPuck (`dataset.py`, `goalies.py`, `skaters.py`): Game-by-game team stats (`all_teams.csv`), multi-season goalies (`2022–2026 goalies.csv`), and multi-season skaters (`2023–2026 skaters.csv`).
   - Daily Faceoff (`dailyfaceoff.py`): Live starting goalie confirmations (`CONFIRMED` / `PROJECTED` / `UNKNOWN`, with scratch clearing).
-  - ESPN Public API (`market_lines.py`, `skaters.py`): Consensus pregame Over/Under book lines (`5.5`, `6.0`, `6.5`), `overOdds`/`underOdds` vig, and active NHL injuries (`Out` / `Injured Reserve` / `Suspension`).
+  - ESPN Public API (`market_lines.py`, `skaters.py`): Consensus pregame Over/Under book lines (median across `>= 3` books, `5.5` / `6.0` / `6.5`), `overOdds`/`underOdds` vig, and active NHL injuries (`Out` / `Injured Reserve` / `Suspension`).
 
 ### MODEL ARCHITECTURE (v4.0 Champion)
 - **Target:** `sportsbook_total_goals` (`actual_total_goals + 1.0` when `away_goals == home_goals` to account for the +1 shootout-winner goal).
-- **Features (12 Dimensions, `features.py`):**
-  - 5v5 Score-Venue Flurry-Adjusted xGF/xGA (`fxGF`, `fxGA`, `ewm(halflife=15)`)
-  - Special Teams xGF/xGA (`All - 5v5`: `sp_fxGF`, `sp_fxGA`, `ewm(halflife=15)`)
-  - 5v5 High-Danger xGF/xGA (`hdGF`, `hdGA`, `ewm(halflife=25)`)
+- **Features (12 Dimensions, `features.py` & `dataset.py`):**
+  - 5v5 Score-Venue Flurry-Adjusted xGF/xGA (`flurryScoreVenueAdjustedxGoalsFor/Against`: `fxGF`, `fxGA`, `ewm(halflife=15)`).
+  - Special Teams xGF/xGA (`All - 5v5` using Flurry-Adjusted `flurryAdjustedxGoalsFor/Against`: `sp_fxGF`, `sp_fxGA`, `ewm(halflife=15)` — intentionally flurry-only because `All` includes empty-net/extra-attacker situations).
+  - 5v5 High-Danger xGF/xGA (`highDangerxGoalsFor/Against`: `hdGF`, `hdGA`, `ewm(halflife=25)`).
+  - Hard schema guards in `dataset.py` fail loudly rather than substituting duplicate columns.
   - All `shift(1)` Exponential Recency blended up to 50/50 with season-to-date expanding mean (with `post_ewm_*` carryover for season openers).
 - **Core Regression (`model.py`, `project.py`):** Joint 12-feature `Ridge(alpha=10.0)` trained on 2021+, evaluated via strict expanding walk-forward (`2021..(s-1) -> s`) across 2024–2026 (`3,008` games):
   - **Walk-Forward Result:** Model RMSE **`2.3047`** (`+0.56%` improvement over trailing baseline, 95% CI **`[+0.26%, +0.85%]`**, corr `0.0958`, `PASSED: True`).
 - **Goalie Layer (`goalies.py`, `project.py`):**
-  - Zero hardcoded baselines. Sequential Empirical Bayes across `2022–2026` MoneyPuck seasons starting from `0.00` (`EB K = 9189.3 mins`), applied at `0.40x` transfer weight ONLY when BOTH starters are `CONFIRMED` or `PROJECTED`.
+  - Zero hardcoded baselines. Sequential Empirical Bayes across `2022–2026` MoneyPuck seasons starting from `0.00` (`EB K = 9189.3 mins`, pinned in `data/goalie_k.json`), applied at `0.40x` transfer weight ONLY when BOTH starters are non-`UNKNOWN` `CONFIRMED` or `PROJECTED`. Unmatched starters logged to `data/goalie_misses.csv`.
 - **Skater Injury Layer (`skaters.py`, `project.py`):**
-  - Sequential Empirical Bayes on `2025–2026` skater `(OnIce - OffIce)` total xG/60 × TOI/game (`K_skater = 245.0 mins` derived from `2023–2025` transitions).
-  - Applies ESPN definite absences (`Out`, `Injured Reserve`, `Suspension`; excludes `Day-To-Day`) weighted by `(gp / team_gp) * 0.5^(missed / 15)` to avoid double-counting injuries already absorbed by team `ewm(halflife=15)` at `0.50x` transfer weight.
-  - Validated strictly out-of-sample on unseen 2nd-half 2026 NHL boxscores (`141` games): RMSE **`2.4441`** (vs `2.4520`), Brier O5.5 **`0.23166`** (vs `0.23646`), Brier U6.5 **`0.24313`** (vs `0.24713`).
+  - Sequential Empirical Bayes on `2025–2026` skater `(OnIce - OffIce)` total xG/60 × TOI/game (`K_skater = 245.0 mins`, pinned in `data/skater_k.json`), explicit `KeyError` schema guard, and `candidate_names` first-name alias matching.
+  - Applies ESPN definite absences (`Out`, `Injured Reserve`, `Suspension`; excludes `Day-To-Day`) weighted by `(gp / team_gp) * 0.5^(missed / 15)` at `0.50x` transfer weight; unmapped players logged to `data/skater_misses.csv`.
 - **Probability, Decision & CLV Rules (`project.py`, `forward_log.py`):**
   - Empirical goal PMF exponentially tilted (`brentq`) to `fair_total_final`.
-  - Priced straight market lines (`5.5`, `6.0`, `6.5`) only, verified goalies + live market line required: `abs(fair_total_final - book_line) >= 0.30` AND `prob >= max(0.555, break_even_prob + 0.03)`.
-  - Clean record epoch starting **`2026-11-24`** (`0-0`), with pre-puck-drop trigger vs. closing line CLV tracking and 3-layer RMSE/MAE/Brier scorecard.
+  - Priced straight market lines (`5.5`, `6.0`, `6.5`) only, verified goalies + live consensus market line required: `abs(fair_total_final - book_line) >= 0.30` AND `prob >= max(0.555, break_even_prob + 0.03)`.
+  - Clean record epoch starting **`2026-11-24`**, preserving `was_triggered` / `trigger_pick` / `trigger_book_line` even if a later pregame snapshot reverts to `PASS`, with zero legacy phantom pick fabrication (`_resolve_row_pick`).
+- **Workflow Hardening:** Both `phase7_project.yml` and `phase2_pipeline.yml` run `pytest` first and exit non-zero on any `RED` step failure.
 
 ### TESTED & REJECTED (Do NOT Re-Test)
 1. `away_b2b` / `home_b2b` binary flags, `3-in-4` schedule density, & rest mismatch (`+0.51%` < `+0.56%`).
