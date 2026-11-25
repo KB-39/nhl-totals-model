@@ -49,9 +49,15 @@ def _tercile_table(df, thresh, label):
     lines.append(f"- **Base rate (all games) Over {label}:** {round(base_over, 1)}%")
     lines.append(f"- **Base rate Under {label}:** {round(100 - base_over, 1)}%")
     lines.append("")
+
+    q_bins = pd.qcut(df["fair"], 3, labels=False, duplicates="drop")
+    if q_bins.nunique() < 3:
+        lines.append("- *Insufficient unique `fair_total` values for 3 distinct terciles.*")
+        return lines
+
+    groups = q_bins.map({0: "Low third", 1: "Middle third", 2: "High third"})
     lines.append(f"| Model fair_total group | Games | Avg fair_total | Avg settled total | Over {label} hit % |")
     lines.append("|---|---|---|---|---|")
-    groups = pd.qcut(df["fair"], 3, labels=["Low third", "Middle third", "High third"])
     rates = {}
     for g in ["Low third", "Middle third", "High third"]:
         sub = df[groups == g]
@@ -107,7 +113,7 @@ def _calibration_table(df, pred_col, y_bin_col, title):
 def _goalie_residual_audit(holdout):
     """
     Out-of-sample 2026 audit using pre-puck-drop DFO snapshots and strictly
-    pre-2026 MoneyPuck goalie priors (2022-2025) to measure true empirical goalie weight.
+    pre-2026 MoneyPuck goalie priors (2022-2025) with full OLS intercept.
     """
     lines = ["\n## Empirical Goalie Transfer Audit (2026 Out-of-Sample)", ""]
     dfo_path = os.path.join(config.DATA_DIR, "dfo_snapshots.csv")
@@ -129,7 +135,7 @@ def _goalie_residual_audit(holdout):
             lines.append("- *Skipped: pre-2026 MoneyPuck goalie priors unavailable.*")
             return lines
 
-        k_mins = _derive_empirical_bayes_k(pre_seasons) or 1500.0
+        k_mins = _derive_empirical_bayes_k(pre_seasons) or 9189.3
         pre_ratings = {}
         for yr in sorted(pre_seasons.keys()):
             for _, r in pre_seasons[yr].iterrows():
@@ -167,7 +173,11 @@ def _goalie_residual_audit(holdout):
                 continue
             sa = str(da["status"].values[0]).upper()
             sh = str(dh["status"].values[0]).upper()
+            na = str(da["goalie_name"].values[0]).strip().upper()
+            nh = str(dh["goalie_name"].values[0]).strip().upper()
             if sa not in ("CONFIRMED", "PROJECTED") or sh not in ("CONFIRMED", "PROJECTED"):
+                continue
+            if na == "UNKNOWN" or nh == "UNKNOWN":
                 continue
 
             ag = lookup_goalie_gsax(da["goalie_name"].values[0], pre_ratings)
@@ -183,22 +193,27 @@ def _goalie_residual_audit(holdout):
             return lines
 
         gdf = pd.DataFrame(rows)
-        resid = gdf["y"] - gdf["base"]
-        x = -gdf["net_gsax"]
-        denom = float(np.sum(x ** 2))
-        emp_w = float(np.sum(x * resid) / denom) if denom > 0 else 0.0
-        se_w = float(np.std(resid - emp_w * x, ddof=1) / np.sqrt(denom)) if denom > 0 and len(gdf) > 2 else 0.0
+        resid = (gdf["y"] - gdf["base"]).values
+        x = (-gdf["net_gsax"]).values
+
+        X_mat = np.column_stack([np.ones(len(x)), x])
+        coef, _, _, _ = np.linalg.lstsq(X_mat, resid, rcond=None)
+        intercept_w, emp_w = float(coef[0]), float(coef[1])
+        y_hat = X_mat @ coef
+        s2 = float(np.sum((resid - y_hat) ** 2)) / max(1, len(gdf) - 2)
+        cov = s2 * np.linalg.pinv(X_mat.T @ X_mat)
+        se_w = float(np.sqrt(max(0.0, cov[1, 1])))
 
         rmse_0 = float(np.sqrt(np.mean((gdf["y"] - gdf["base"]) ** 2)))
         rmse_040 = float(np.sqrt(np.mean((gdf["y"] - (gdf["base"] - 0.40 * gdf["net_gsax"])) ** 2)))
-        rmse_emp = float(np.sqrt(np.mean((gdf["y"] - (gdf["base"] + emp_w * x)) ** 2)))
+        rmse_emp = float(np.sqrt(np.mean((gdf["y"] - (gdf["base"] + intercept_w + emp_w * x)) ** 2)))
 
         lines.append(f"- **Pre-2026 EB Stabilization Constant:** `K = {round(k_mins, 1)}` mins")
         lines.append(f"- **Verified 2026 Games Analyzed:** {len(gdf)}")
-        lines.append(f"- **Empirical Transfer Weight (Slope on -net_GSAx):** **{emp_w:.3f} ± {se_w:.3f}**")
+        lines.append(f"- **Empirical Transfer Weight (OLS w/ intercept):** **{emp_w:.3f} ± {se_w:.3f}** (intercept: `{intercept_w:+.3f}`)")
         lines.append(f"- **RMSE (Weight=0.00 / No Goalies):** {rmse_0:.4f}")
         lines.append(f"- **RMSE (Weight=0.40 / Current):** {rmse_040:.4f}")
-        lines.append(f"- **RMSE (Weight={emp_w:.3f} / Empirical Fit):** {rmse_emp:.4f}")
+        lines.append(f"- **RMSE (OLS Fit w/ Intercept):** {rmse_emp:.4f}")
     except Exception as e:
         lines.append(f"- *Audit error: {e}*")
     return lines
