@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Nov 25, 7:40 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (116 listed, K=245m) [46 unmapped] · 🟢 ESPN (3 pregame lines, 3 w/ vig)*
+*Nov 25, 8:53 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (117 listed, K=245m) [46 unmapped] · 🟢 ESPN (1 pregame lines, 1 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -34,7 +34,7 @@
 | **UTA @ MIN**<br>7:00pm CT | ⚪ Vejmelka / 🟢 Wallstedt | **6.49** vs 6.5<br>*(-0.01)* | *⏳ Pending · O6.5 50%* `+105` *(EV +3.5%)* |
 | **MTL @ COL**<br>8:30pm CT | 🟢 Fowler / 🟢 Blackwood<br>🏥 *-0.32* | **6.34** vs 6.5<br>*(-0.16)* | *Pass · U6.5 52%* `-118` *(EV -3.8%)* |
 | **CHI @ SEA**<br>8:40pm CT | ⚪ Knight / 🟡 Daccord<br>🏥 *-0.12* | **6.65** vs 6.5<br>*(+0.15)* | *⏳ Pending · O6.5 53%* `-102` *(EV +5.4%)* |
-| **SJS @ ANA**<br>9:00pm CT | 🟢 Nedeljkovic / 🟢 Brossoit<br>🏥 *-0.14* | **6.67** vs 6.5<br>*(+0.17)* | *Pass · O6.5 54%* `-122` *(EV -2.6%)* |
+| **SJS @ ANA**<br>9:00pm CT | 🟢 Nedeljkovic / 🟢 Brossoit<br>🏥 *-0.14* | **6.67** vs 6.5<br>*(+0.17)* | *Pass · O6.5 54%* `-142` *(EV -8.7%)* |
 
 ---
 
