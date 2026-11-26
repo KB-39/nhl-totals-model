@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Nov 26, 9:29 AM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (119 listed, K=245m) [46 unmapped] · 🟢 ESPN (5 pregame lines, 5 w/ vig)*
+*Nov 26, 9:30 AM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (119 listed, K=245m) [46 unmapped] · 🟢 ESPN (8 pregame lines, 8 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -35,12 +35,12 @@
 </details>
 
 <details>
-<summary>🔮 Tomorrow's Market Lookahead (Fri, Nov 27 — 15 Games · 12 Leans) — Tap to expand</summary>
+<summary>🔮 Tomorrow's Market Lookahead (Fri, Nov 27 — 15 Games · 10 Leans) — Tap to expand</summary>
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
 | **TOR @ BOS**<br>11/27 · 12:00pm CT | **6.81** vs -<br>*(🏥+0.06)* | 🔥🔥 🔥 O5.5 (66%) |
-| **CGY @ NJD**<br>11/27 · 12:00pm CT | **6.95** vs -<br>*(🏥+0.11)* | 🔥🔥 🔥 O5.5 (68%) |
+| **CGY @ NJD**<br>11/27 · 12:00pm CT | **6.95** vs 6.5<br>*(🏥+0.11)* | ⚡ 🔥 **O6.5 (58%)** `+110` *(EV +22.1%)* |
 | **UTA @ NSH**<br>11/27 · 12:00pm CT | **6.57** vs - | 🔥🔥 🔥 O5.5 (63%) |
 | **DAL @ STL**<br>11/27 · 1:00pm CT | **6.51** vs -<br>*(🏥+0.14)* | 🔥🔥 🔥 O5.5 (62%) |
 | **OTT @ TBL**<br>11/27 · 2:00pm CT | **6.65** vs -<br>*(🏥+0.35)* | 🔥🔥 🔥 O5.5 (64%) |
@@ -49,9 +49,9 @@
 | **DET @ CBJ**<br>11/27 · 2:00pm CT | **6.52** vs 5.5 | 🔥🔥 🔥 **O5.5 (62%)** `-122` *(EV +12.4%)* |
 | **COL @ MIN**<br>11/27 · 3:00pm CT | **6.19** vs -<br>*(🏥-0.24)* | ✅ 🔥 O5.5 (56%) |
 | **LAK @ ANA**<br>11/27 · 3:00pm CT | **6.38** vs -<br>*(🏥-0.13)* | ⚡ 🔥 O5.5 (59%) |
-| **VGK @ SJS**<br>11/27 · 3:00pm CT | **6.55** vs -<br>*(🏥+0.08)* | 🔥🔥 🔥 O5.5 (62%) |
+| **VGK @ SJS**<br>11/27 · 3:00pm CT | **6.55** vs 6.5<br>*(🏥+0.08)* | ➖ Pass · O6.5 52% `-115` *(EV -3.7%)* |
 | **NYR @ CHI**<br>11/27 · 4:30pm CT | **6.57** vs 6.5 | ➖ Pass · O6.5 52% `+105` *(EV +6.3%)* |
-| **WPG @ NYI**<br>11/27 · 6:30pm CT | **6.72** vs - | 🔥🔥 🔥 O5.5 (65%) |
+| **WPG @ NYI**<br>11/27 · 6:30pm CT | **6.72** vs 6.5 | ➖ Pass · O6.5 54% `-105` *(EV +6.2%)* |
 | **PIT @ BUF**<br>11/27 · 7:00pm CT | **6.83** vs 6.5<br>*(🏥+0.12)* | ✅ 🔥 **O6.5 (56%)** `-110` *(EV +7.3%)* |
 | **SEA @ EDM**<br>11/27 · 7:00pm CT | **6.30** vs 6.5 | ➖ Pass · U6.5 53% `-112` *(EV -0.1%)* |
 
