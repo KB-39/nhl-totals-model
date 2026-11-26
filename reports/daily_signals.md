@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Nov 25, 5:41 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (116 listed, K=245m) [47 unmapped] · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
+*Nov 25, 6:19 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (116 listed, K=245m) [46 unmapped] · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -22,14 +22,14 @@
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
 | **WPG @ BOS**<br>6:00pm CT | 🟢 Daws / 🟢 Swayman<br>🏥 *+0.19* | **6.73** vs 6.5<br>*(+0.23)* | *Pass · O6.5 55%* `-105` *(EV +6.5%)* |
-| **NYR @ BUF**<br>6:00pm CT | 🟢 Korpisalo / 🟢 Luukkonen | **6.42** vs 6.5<br>*(-0.08)* | *Pass · U6.5 51%* `-118` *(EV -6.3%)* |
-| **CAR @ TBL**<br>6:00pm CT | 🟢 Bussi / 🟢 Vasilevskiy | **6.33** vs 6.5<br>*(-0.17)* | *Pass · U6.5 52%* `-125` *(EV -5.9%)* |
+| **NYR @ BUF**<br>6:00pm CT | 🟢 Korpisalo / 🟢 Luukkonen | **6.47** vs 6.5<br>*(-0.03)* | *Pass · O6.5 50%* `-102` *(EV -0.7%)* |
+| **CAR @ TBL**<br>6:00pm CT | 🟢 Bussi / 🟢 Vasilevskiy<br>🏥 *+0.27* | **6.59** vs 6.5<br>*(+0.09)* | *Pass · O6.5 52%* `+105` *(EV +7.0%)* |
 | **OTT @ FLA**<br>6:00pm CT | 🟢 Ullmark / 🟢 Markstrom | **6.15** vs 5.5<br>*(+0.65)* | *Pass · O5.5 56%* `-120` *(EV +1.9%)* |
 | **STL @ NYI**<br>6:00pm CT | 🟢 Hofer / 🟢 Sorokin<br>🏥 *-0.25* | **6.11** vs 5.5<br>*(+0.61)* | *Pass · O5.5 55%* `-135` *(EV -4.5%)* |
 | **CGY @ PIT**<br>6:00pm CT | 🟢 Wolf / 🟢 Silovs | **6.97** vs 6.5<br>*(+0.47)* | ⚡ 🔥 **OVER 6.5 (58%)** `+114`<br>*EV +25.1%* |
 | **PHI @ WSH**<br>6:00pm CT | 🟢 Woll / 🟢 Thompson<br>🏥 *-0.09* | **6.32** vs 6.5<br>*(-0.18)* | *Pass · U6.5 52%* `-118` *(EV -3.1%)* |
 | **NJD @ CBJ**<br>6:00pm CT | 🟢 Hellebuyck / 🟢 Talbot<br>🏥 *+0.12* | **6.59** vs 6.5<br>*(+0.09)* | *Pass · O6.5 52%* `+110` *(EV +9.6%)* |
-| **VAN @ DET**<br>6:30pm CT | 🟡 Merilainen / 🟢 Tarasov<br>🏥 *-0.16* | **6.53** vs 6.5<br>*(+0.03)* | *Pass · O6.5 51%* `+105` *(EV +4.9%)* |
+| **VAN @ DET**<br>6:30pm CT | 🟢 Merilainen / 🟢 Tarasov<br>🏥 *-0.16* | **6.53** vs 6.5<br>*(+0.03)* | *Pass · O6.5 51%* `+105` *(EV +4.9%)* |
 | **NSH @ DAL**<br>7:00pm CT | ⚪ Saros / 🟢 Oettinger<br>🏥 *+0.11* | **6.47** vs 5.5<br>*(+0.97)* | *⏳ Pending · O5.5 61%* `-122` *(EV +10.9%)* |
 | **UTA @ MIN**<br>7:00pm CT | ⚪ Vejmelka / 🟢 Wallstedt | **6.49** vs 6.5<br>*(-0.01)* | *⏳ Pending · O6.5 50%* `+105` *(EV +3.5%)* |
 | **MTL @ COL**<br>8:30pm CT | 🟢 Fowler / 🟢 Blackwood<br>🏥 *-0.32* | **6.34** vs 6.5<br>*(-0.16)* | *Pass · U6.5 52%* `-118` *(EV -3.8%)* |
@@ -40,11 +40,12 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>🏥 Active Injury Impacts (9 Games Today/Tomorrow) — Tap to expand</summary>
+<summary>🏥 Active Injury Impacts (10 Games Today/Tomorrow) — Tap to expand</summary>
 
 | Date | Matchup | Adj | Missing Impact Players |
 |:---|:---|---:|:---|
 | 11/25 | **MTL @ COL** | `-0.32` | MTL:Kreider(-0.04), COL:MacKinnon(-0.27) |
+| 11/25 | **CAR @ TBL** | `+0.27` | CAR:Miller(+0.13), CAR:Ehlers(-0.09), TBL:Cernak(+0.08), TBL:Hedman(+0.06), TBL:Geekie(+0.09) |
 | 11/25 | **STL @ NYI** | `-0.25` | STL:Buchnevich(-0.11), STL:Carlo(+0.07), NYI:Palmieri(-0.13) |
 | 11/25 | **WPG @ BOS** | `+0.19` | WPG:DeMelo(+0.06), WPG:Rosen(+0.09) |
 | 11/25 | **VAN @ DET** | `-0.16` | VAN:Pettersson(-0.21), VAN:Gallagher(+0.05) |
