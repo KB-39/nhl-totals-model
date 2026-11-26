@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Nov 25, 8:53 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (117 listed, K=245m) [46 unmapped] · 🟢 ESPN (1 pregame lines, 1 w/ vig)*
+*Nov 25, 10:07 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (118 listed, K=245m) [46 unmapped] · 🟡 Cached ESPN Lines (53 cached, no live pregame feed)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -12,6 +12,10 @@
 ---
 
 ## 🎯 Today's Official Plays (Wed, Nov 25)
+### ✅ 🔥 CAR @ TBL — **OVER 6.5 (`56%`)** `+105`
+**6:00pm CT** | Model: **`6.82`** vs Book: **`6.5`** | EV: **`+14.9%`** · BE: `48.8%` · Fair Odds: `-127`
+🟢 Bussi / 🟢 Vasilevskiy | Proj: `CAR 3.70 - TBL 3.12` | 🏥 `CAR:Miller(+0.13), CAR:Ehlers(-0.09), TBL:Holmberg(+0.23), TBL:Cernak(+0.08), TBL:Hedman(+0.06), TBL:Geekie(+0.09)`
+
 ### ⚡ 🔥 CGY @ PIT — **OVER 6.5 (`58%`)** `+114`
 **6:00pm CT** | Model: **`6.97`** vs Book: **`6.5`** | EV: **`+25.1%`** · BE: `46.7%` · Fair Odds: `-141`
 🟢 Wolf / 🟢 Silovs | Proj: `CGY 3.17 - PIT 3.80` | 🏥 `CGY:Frost(-0.11), CGY:Pospisil(+0.07), PIT:Chinakhov(+0.06), PIT:Robertson(+0.07)`
@@ -23,7 +27,7 @@
 |:---|:---|:---:|:---|
 | **WPG @ BOS**<br>6:00pm CT | 🟢 Daws / 🟢 Swayman<br>🏥 *+0.19* | **6.73** vs 6.5<br>*(+0.23)* | *Pass · O6.5 55%* `-105` *(EV +6.5%)* |
 | **NYR @ BUF**<br>6:00pm CT | 🟢 Korpisalo / 🟢 Luukkonen | **6.47** vs 6.5<br>*(-0.03)* | *Pass · O6.5 50%* `-102` *(EV -0.7%)* |
-| **CAR @ TBL**<br>6:00pm CT | 🟢 Bussi / 🟢 Vasilevskiy<br>🏥 *+0.27* | **6.59** vs 6.5<br>*(+0.09)* | *Pass · O6.5 52%* `+105` *(EV +7.0%)* |
+| **CAR @ TBL**<br>6:00pm CT | 🟢 Bussi / 🟢 Vasilevskiy<br>🏥 *+0.50* | **6.82** vs 6.5<br>*(+0.32)* | ✅ 🔥 **OVER 6.5 (56%)** `+105`<br>*EV +14.9%* |
 | **OTT @ FLA**<br>6:00pm CT | 🟢 Ullmark / 🟢 Markstrom | **6.15** vs 5.5<br>*(+0.65)* | *Pass · O5.5 56%* `-120` *(EV +1.9%)* |
 | **STL @ NYI**<br>6:00pm CT | 🟢 Hofer / 🟢 Sorokin<br>🏥 *-0.25* | **6.11** vs 5.5<br>*(+0.61)* | *Pass · O5.5 55%* `-135` *(EV -4.5%)* |
 | **CGY @ PIT**<br>6:00pm CT | 🟢 Wolf / 🟢 Silovs | **6.97** vs 6.5<br>*(+0.47)* | ⚡ 🔥 **OVER 6.5 (58%)** `+114`<br>*EV +25.1%* |
@@ -44,8 +48,8 @@
 
 | Date | Matchup | Adj | Missing Impact Players |
 |:---|:---|---:|:---|
+| 11/25 | **CAR @ TBL** | `+0.50` | CAR:Miller(+0.13), CAR:Ehlers(-0.09), TBL:Holmberg(+0.23), TBL:Cernak(+0.08), TBL:Hedman(+0.06), TBL:Geekie(+0.09) |
 | 11/25 | **MTL @ COL** | `-0.32` | MTL:Kreider(-0.04), COL:MacKinnon(-0.27) |
-| 11/25 | **CAR @ TBL** | `+0.27` | CAR:Miller(+0.13), CAR:Ehlers(-0.09), TBL:Cernak(+0.08), TBL:Hedman(+0.06), TBL:Geekie(+0.09) |
 | 11/25 | **STL @ NYI** | `-0.25` | STL:Buchnevich(-0.11), STL:Carlo(+0.07), NYI:Palmieri(-0.13) |
 | 11/25 | **WPG @ BOS** | `+0.19` | WPG:DeMelo(+0.06), WPG:Rosen(+0.09) |
 | 11/25 | **SJS @ ANA** | `-0.14` | ANA:Sennecke(-0.12), ANA:Carlsson(-0.13) |
