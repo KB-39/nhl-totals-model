@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Nov 27, 3:08 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (114 listed, K=245m) [43 unmapped] · 🟢 ESPN (18 pregame lines, 18 w/ vig)*
+*Nov 27, 4:33 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (117 listed, K=245m) [43 unmapped] · 🟢 ESPN (17 pregame lines, 17 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -29,10 +29,10 @@
 | **VAN @ PHI**<br>2:00pm CT | ⚪ Merilainen / ⚪ Vladar<br>🏥 *-0.22* | **6.38** vs 6.5<br>*(-0.12)* | *⏳ Pending · U6.5 51%* `-122` *(EV -6.5%)* |
 | **FLA @ WSH**<br>2:00pm CT | ⚪ Markstrom / ⚪ Thompson<br>🏥 *-0.09* | **6.54** vs 6.5<br>*(+0.04)* | *⏳ Pending · O6.5 51%* `-115` *(EV -4.0%)* |
 | **DET @ CBJ**<br>2:00pm CT | ⚪ Gibson / ⚪ Talbot<br>🏥 *+0.16* | **6.64** vs 5.5<br>*(+1.14)* | *⏳ Pending · O5.5 64%* `-122` *(EV +15.9%)* |
-| **COL @ MIN**<br>3:00pm CT | ⚪ Blackwood / ⚪ Wallstedt<br>🏥 *-0.24* | **6.19** vs 6.5<br>*(-0.31)* | *⏳ Pending · U6.5 55%* `-130` *(EV -3.2%)* |
+| **COL @ MIN**<br>3:00pm CT | ⚪ Blackwood / ⚪ Wallstedt<br>🏥 *-0.41* | **6.02** vs 6.5<br>*(-0.48)* | *⏳ Pending · U6.5 58%* `-130` *(EV +2.1%)* |
 | **LAK @ ANA**<br>3:00pm CT | ⚪ Kuemper / 🟢 Brossoit<br>🏥 *-0.14* | **6.37** vs 6.5<br>*(-0.13)* | *⏳ Pending · U6.5 52%* `-105` *(EV +0.7%)* |
 | **VGK @ SJS**<br>3:00pm CT | ⚪ Hill / ⚪ Askarov<br>🏥 *+0.08* | **6.55** vs 6.5<br>*(+0.05)* | *⏳ Pending · O6.5 52%* `-115` *(EV -3.7%)* |
-| **NYR @ CHI**<br>4:30pm CT | 🟢 Garand / ⚪ Knight | **6.51** vs 6.5<br>*(+0.01)* | *⏳ Pending · O6.5 51%* `+114` *(EV +8.8%)* |
+| **NYR @ CHI**<br>4:30pm CT | 🟢 Garand / ⚪ Knight<br>🏥 *-0.17* | **6.39** vs 6.5<br>*(-0.11)* | *⏳ Pending · U6.5 51%* `-135` *(EV -10.8%)* |
 | **WPG @ NYI**<br>6:30pm CT | 🟡 Skinner / 🟢 Varlamov | **6.66** vs 6.5<br>*(+0.16)* | *Pass · O6.5 53%* `-110` *(EV +1.9%)* |
 | **PIT @ BUF**<br>7:00pm CT | 🟢 Murashov / 🟡 Luukkonen | **6.72** vs 6.5<br>*(+0.22)* | *Pass · O6.5 54%* `-115` *(EV +1.6%)* |
 | **SEA @ EDM**<br>7:00pm CT | 🟡 Grubauer / 🟢 Jarry<br>🏥 *-0.06* | **6.32** vs 6.5<br>*(-0.18)* | *Pass · U6.5 52%* `-112` *(EV -0.7%)* |
@@ -47,31 +47,31 @@
 |:---|:---|---:|:---|
 | 11/27 | **OTT @ TBL** | `+0.42` | OTT:Foegele(+0.04), TBL:Cernak(+0.07), TBL:Holmberg(+0.22), TBL:Geekie(+0.09) |
 | 11/28 | **WPG @ NJD** | `+0.41` | WPG:DeMelo(+0.05), WPG:Rosen(+0.09), NJD:Chisholm(+0.16), NJD:Dillon(+0.04), NJD:Kovacevic(+0.04) |
+| 11/27 | **COL @ MIN** | `-0.41` | COL:Necas(-0.17), COL:MacKinnon(-0.24), MIN:Hughes(-0.04) |
 | 11/28 | **TBL @ FLA** | `+0.38` | TBL:Cernak(+0.07), TBL:Holmberg(+0.22), TBL:Geekie(+0.09) |
+| 11/28 | **SJS @ COL** | `-0.32` | COL:Necas(-0.17), COL:MacKinnon(-0.24) |
 | 11/27 | **CGY @ NJD** | `+0.30` | CGY:Pospisil(+0.06), NJD:Chisholm(+0.16), NJD:Dillon(+0.04), NJD:Kovacevic(+0.04) |
-| 11/27 | **COL @ MIN** | `-0.24` | COL:MacKinnon(-0.24), MIN:Hughes(-0.04) |
 | 11/27 | **VAN @ PHI** | `-0.22` | VAN:Pettersson(-0.19), VAN:Gallagher(+0.04), PHI:Michkov(-0.07) |
 | 11/28 | **NYI @ PHI** | `-0.20` | NYI:Palmieri(-0.12), PHI:Michkov(-0.07) |
+| 11/27 | **NYR @ CHI** | `-0.17` | NYR:Perreault(+0.04), NYR:Dorofeyev(-0.13), NYR:Smits(+0.06), CHI:Bertuzzi(-0.12), CHI:Kane(-0.10), CHI:Bedard(-0.06), CHI:Kaiser(+0.11) |
 | 11/27 | **DET @ CBJ** | `+0.16` | DET:Wallinder(+0.05), CBJ:Mateychuk(+0.11) |
-| 11/28 | **SJS @ COL** | `-0.15` | COL:MacKinnon(-0.24) |
 | 11/28 | **TOR @ PIT** | `+0.15` | PIT:Chinakhov(+0.05), PIT:Robertson(+0.06) |
 | 11/27 | **LAK @ ANA** | `-0.14` | LAK:Gustafsson(-0.05), ANA:Carlsson(-0.12) |
 | 11/28 | **ANA @ LAK** | `-0.14` | ANA:Carlsson(-0.12), LAK:Gustafsson(-0.05) |
 | 11/27 | **DAL @ STL** | `+0.13` | DAL:Bichsel(+0.10), STL:Carlo(+0.06) |
 | 11/28 | **UTA @ DAL** | `+0.11` | UTA:Schmaltz(-0.10), UTA:Schmidt(+0.07), DAL:Bichsel(+0.10) |
 | 11/27 | **FLA @ WSH** | `-0.09` | WSH:Kyrou(-0.09) |
-| 11/28 | **EDM @ SEA** | `-0.06` | EDM:Hyman(-0.07) |
 | 11/27 | **SEA @ EDM** | `-0.06` | EDM:Hyman(-0.07) |
+| 11/28 | **EDM @ SEA** | `-0.06` | EDM:Hyman(-0.07) |
 | 11/28 | **WSH @ STL** | `-0.06` | WSH:Kyrou(-0.09), STL:Carlo(+0.06) |
 | 11/28 | **NSH @ DET** | `+0.05` | DET:Wallinder(+0.05) |
-| 11/27 | **NYR @ CHI** | `-0.04` | NYR:Perreault(+0.04), NYR:Dorofeyev(-0.13), NYR:Smits(+0.06), CHI:Kane(-0.10), CHI:Bedard(-0.06), CHI:Kaiser(+0.11) |
 | 11/28 | **CGY @ NYR** | `+0.04` | CGY:Pospisil(+0.06), NYR:Perreault(+0.04), NYR:Dorofeyev(-0.13), NYR:Smits(+0.06) |
 | 11/28 | **OTT @ CAR** | `+0.04` | OTT:Foegele(+0.04) |
 
 </details>
 
 <details>
-<summary>🔮 Tomorrow's Market Lookahead (Sat, Nov 28 — 13 Games · 4 Leans) — Tap to expand</summary>
+<summary>🔮 Tomorrow's Market Lookahead (Sat, Nov 28 — 13 Games · 5 Leans) — Tap to expand</summary>
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
@@ -84,8 +84,8 @@
 | **OTT @ CAR**<br>11/28 · 6:00pm CT | **6.49** vs 6.5 | ➖ Pass · O6.5 50% `+102` *(EV +2.0%)* |
 | **WSH @ STL**<br>11/28 · 6:00pm CT | **6.81** vs 6.5<br>*(🏥-0.06)* | ➖ Pass · O6.5 56% `-135` *(EV -2.8%)* |
 | **NYI @ PHI**<br>11/28 · 6:30pm CT | **6.27** vs 5.5<br>*(🏥-0.20)* | ➖ Pass · O5.5 58% `-135` *(EV +0.4%)* |
-| **UTA @ DAL**<br>11/28 · 7:00pm CT | **6.40** vs 5.5<br>*(🏥+0.11)* | ➖ Pass · O5.5 60% `-135` *(EV +4.1%)* |
-| **SJS @ COL**<br>11/28 · 8:00pm CT | **6.57** vs 6.5<br>*(🏥-0.15)* | ➖ Pass · O6.5 52% `-115` *(EV -3.1%)* |
+| **UTA @ DAL**<br>11/28 · 7:00pm CT | **6.40** vs 5.5<br>*(🏥+0.11)* | ⚡ 🔥 **O5.5 (60%)** `-130` *(EV +5.8%)* |
+| **SJS @ COL**<br>11/28 · 8:00pm CT | **6.40** vs 6.5<br>*(🏥-0.32)* | ➖ Pass · U6.5 51% `-105` *(EV -0.3%)* |
 | **ANA @ LAK**<br>11/28 · 8:00pm CT | **6.23** vs 6.5<br>*(🏥-0.14)* | ➖ Pass · U6.5 54% `-115` *(EV +1.0%)* |
 | **EDM @ SEA**<br>11/28 · 9:00pm CT | **6.21** vs 6.5<br>*(🏥-0.06)* | ➖ Pass · U6.5 54% `-108` *(EV +4.7%)* |
 
