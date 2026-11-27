@@ -1,6 +1,3 @@
-### Run Time: 2026-11-27T04:12:33.509759+00:00
+### Run Time: 2026-11-27T13:53:33.025592+00:00
 - NHL Schedule: GREEN (0 new games)
-- DFO Goalies: YELLOW (0 new rows)
-**DFO Discovery:** 
-**Errors:**
-- DFO: Schema changed or no games today
+- DFO Goalies: GREEN (30 new rows)
