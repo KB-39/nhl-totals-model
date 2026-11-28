@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Nov 28, 11:23 AM CT*
+*Nov 28, 11:38 AM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (113 listed, K=245m) [40 unmapped] · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -27,7 +27,7 @@
 | **TBL @ FLA** 🔋<br>5:00pm CT | ⚪ Vasilevskiy / 🟡 Schmid<br>🏥 *+0.47* | **6.88** vs 6.5<br>*(+0.38)* | *⏳ Pending · O6.5 57%* `+110` *(EV +19.7%)* |
 | **NSH @ DET** 🔋<br>6:00pm CT | ⚪ Annunen / ⚪ Tarasov | **6.52** vs 5.5<br>*(+1.02)* | *⏳ Pending · O5.5 62%* `-130` *(EV +9.3%)* |
 | **WPG @ NJD** 🔋<br>6:00pm CT | 🟢 Daws / 🟢 Hellebuyck<br>🏥 *+0.26* | **6.83** vs 6.5<br>*(+0.33)* | ✅ 🔥 **OVER 6.5 (56%)** `-100`<br>*EV +12.4%* |
-| **CGY @ NYR** 🔋<br>6:00pm CT | ⚪ Wolf / ⚪ Korpisalo | **6.72** vs 5.5<br>*(+1.22)* | *⏳ Pending · O5.5 65%* `-125` *(EV +16.9%)* |
+| **CGY @ NYR** 🔋<br>6:00pm CT | ⚪ Wolf / 🟡 Korpisalo | **6.67** vs 5.5<br>*(+1.17)* | *⏳ Pending · O5.5 64%* `-125` *(EV +15.5%)* |
 | **TOR @ PIT** 🔋<br>6:00pm CT | 🟢 Bobrovsky / ⚪ Silovs<br>🏥 *+0.13* | **6.97** vs 6.5<br>*(+0.47)* | *⏳ Pending · O6.5 58%* `-135` *(EV +1.8%)* |
 | **OTT @ CAR** 🔋<br>6:00pm CT | ⚪ Ersson / 🟢 Kochetkov | **6.49** vs 6.5<br>*(-0.01)* | *⏳ Pending · O6.5 50%* `+105` *(EV +3.5%)* |
 | **WSH @ STL** 🔋<br>6:00pm CT | ⚪ Lindgren / ⚪ Binnington<br>🏥 *-0.06* | **6.81** vs 6.5<br>*(+0.31)* | *⏳ Pending · O6.5 56%* `-148` *(EV -6.4%)* |
@@ -41,7 +41,7 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>🏥 Active Injury Impacts (12 Games Today/Tomorrow) — Tap to expand</summary>
+<summary>🏥 Active Injury Impacts (11 Games Today/Tomorrow) — Tap to expand</summary>
 
 | Date | Matchup | Adj | Missing Impact Players |
 |:---|:---|---:|:---|
@@ -55,7 +55,6 @@
 | 11/28 | **UTA @ DAL** | `+0.11` | UTA:Schmaltz(-0.10), UTA:Schmidt(+0.07), DAL:Bichsel(+0.10) |
 | 11/28 | **EDM @ SEA** | `-0.06` | EDM:Hyman(-0.07) |
 | 11/28 | **WSH @ STL** | `-0.06` | WSH:Kyrou(-0.09), STL:Carlo(+0.06) |
-| 11/28 | **CGY @ NYR** | `+0.04` | CGY:Pospisil(+0.06), NYR:Perreault(+0.04), NYR:Dorofeyev(-0.13), NYR:Smits(+0.06) |
 | 11/28 | **OTT @ CAR** | `+0.04` | OTT:Foegele(+0.04) |
 
 </details>
@@ -65,7 +64,7 @@
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
-| **MIN @ CHI**<br>11/29 · 1:00pm CT | **6.36** vs 6.5<br>*(🏥-0.17)* | ➖ Pass · U6.5 52% `-135` *(EV -9.9%)* |
+| **MIN @ CHI**<br>11/29 · 1:00pm CT | **6.36** vs 5.5<br>*(🏥-0.17)* | ➖ Pass · O5.5 59% `-135` *(EV +3.0%)* |
 | **VAN @ BOS**<br>11/29 · 4:00pm CT | **6.79** vs 6.5 | ➖ Pass · O6.5 56% `+105` *(EV +13.8%)* |
 
 </details>
