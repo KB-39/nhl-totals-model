@@ -18,14 +18,14 @@ I am continuing an NHL pregame TOTAL GOALS prediction project (`KB-39/nhl-totals
 Confirm you understand, list the current model state briefly, and wait for my next instruction.
 
 --- START OF FILE docs/STATE.md ---
-# NHL TOTALS MODEL - STATE (v4.0 — Updated Nov 25, 2026)
+# NHL TOTALS MODEL - STATE (v4.0 — Updated Nov 28, 2026)
 
 - **PURPOSE:** Automated pregame NHL total-goals prediction & juice-aware market-line edge engine.
 - **DATA SOURCES (All Free):**
   - NHL API (`nhl_api.py`): Schedule & UTC start times.
   - MoneyPuck (`dataset.py`, `goalies.py`, `skaters.py`): Game-by-game team stats (`all_teams.csv`), multi-season goalies (`2022–2026 goalies.csv`), and multi-season skaters (`2023–2026 skaters.csv`).
   - Daily Faceoff (`dailyfaceoff.py`): Live starting goalie confirmations (`CONFIRMED` / `PROJECTED` / `UNKNOWN`, with scratch clearing).
-  - ESPN Public API (`market_lines.py`, `skaters.py`): Consensus pregame Over/Under book lines (median across `>= 3` books, `5.5` / `6.0` / `6.5`), `overOdds`/`underOdds` vig, and active NHL injuries (`Out` / `Injured Reserve` / `Suspension`).
+  - ESPN Public API (`market_lines.py`, `skaters.py`): Pregame Over/Under median across all available ESPN books (`MIN_CONSENSUS_BOOKS=1`, `5.5` / `6.0` / `6.5`, line-matched `overOdds`/`underOdds` vig), and active NHL injuries (`Out` / `Injured Reserve` / `Suspension`).
 
 ### MODEL ARCHITECTURE (v4.0 Champion)
 - **Target:** `sportsbook_total_goals` (`actual_total_goals + 1.0` when `away_goals == home_goals` to account for the +1 shootout-winner goal).
@@ -44,8 +44,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
   - Applies ESPN definite absences (`Out`, `Injured Reserve`, `Suspension`; excludes `Day-To-Day`) weighted by `(gp / team_gp) * 0.5^(missed / 15)` at `0.50x` transfer weight; unmapped players logged to `data/skater_misses.csv`.
 - **Probability, Decision & CLV Rules (`project.py`, `forward_log.py`):**
   - Empirical goal PMF exponentially tilted (`brentq`) to `fair_total_final`.
-  - Priced straight market lines (`5.5`, `6.0`, `6.5`) only, verified goalies + live consensus market line required: `abs(fair_total_final - book_line) >= 0.30` AND `prob >= max(0.555, break_even_prob + 0.03)`.
-  - Clean record epoch starting **`2026-11-24`**, preserving `was_triggered` / `trigger_pick` / `trigger_book_line` even if a later pregame snapshot reverts to `PASS`, with zero legacy phantom pick fabrication (`_resolve_row_pick`).
+  - Priced straight market lines (`5.5`, `6.0`, `6.5`) only, verified goalies + live market line required: `abs(fair_total_final - book_line) >= 0.30` AND `prob >= max(0.555, break_even_prob + 0.03)`.
+  - Clean record epoch starting **`2026-11-24`**, preserving `was_triggered` / `trigger_pick` / `trigger_prob` / `trigger_book_line` even if a later pregame snapshot reverts to `PASS`, with flat-1u ROI and zero legacy phantom pick fabrication.
 - **Workflow Hardening:** Both `phase7_project.yml` and `phase2_pipeline.yml` run `pytest` first and exit non-zero on any `RED` step failure.
 
 ### TESTED & REJECTED (Do NOT Re-Test)
@@ -60,8 +60,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Nov 28, 3:08 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (117 listed, K=245m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
+*Nov 28, 3:25 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (113 listed, K=245m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -665,50 +665,76 @@ import glob
 import config
 
 
+def _read_chunk(path, max_lines=None):
+    if not os.path.exists(path):
+        return None
+    with open(path, "r", encoding="utf-8", errors="ignore") as f:
+        lines = f.readlines()
+    total = len(lines)
+    if max_lines and total > max_lines:
+        kept = lines[:max_lines]
+        note = f"# [TRUNCATED to first {max_lines} of {total} lines]\n"
+        content = note + "".join(kept)
+    else:
+        content = "".join(lines)
+    return f"--- START OF FILE {path} ---\n{content.rstrip()}\n"
+
+
 def build_context_bundle():
     os.makedirs(config.DOCS_DIR, exist_ok=True)
-    out_path = os.path.join(config.DOCS_DIR, "AI_CONTEXT_BUNDLE.txt")
     chunks = []
 
-    def add_text_file(path, max_lines=None):
-        if not os.path.exists(path):
-            return
-        with open(path, "r", encoding="utf-8", errors="ignore") as f:
-            lines = f.readlines()
-        total = len(lines)
-        if max_lines and total > max_lines:
-            kept = lines[:max_lines]
-            note = f"# [TRUNCATED to first {max_lines} of {total} lines]\n"
-            content = note + "".join(kept)
-        else:
-            content = "".join(lines)
-        chunks.append(f"--- START OF FILE {path} ---\n{content.rstrip()}\n")
+    core_docs = ["HANDOFF.md", os.path.join(config.DOCS_DIR, "STATE.md"), "README.md", "requirements.txt", "pytest.ini"]
+    for p in core_docs:
+        c = _read_chunk(p)
+        if c:
+            chunks.append(c)
 
-    # 1. Core docs & config
-    for p in ["HANDOFF.md", os.path.join(config.DOCS_DIR, "STATE.md"), "README.md", "requirements.txt", "pytest.ini"]:
-        add_text_file(p)
-
-    # 2. All Python files
     py_files = sorted(glob.glob("*.py") + glob.glob("tests/*.py"))
     for p in py_files:
-        add_text_file(p)
+        c = _read_chunk(p)
+        if c:
+            chunks.append(c)
 
-    # 3. GitHub Workflows
     wf_files = sorted(glob.glob(".github/workflows/*.yml") + glob.glob(".github/workflows/*.yaml"))
     for p in wf_files:
-        add_text_file(p)
+        c = _read_chunk(p)
+        if c:
+            chunks.append(c)
 
-    # 4. Reports (capped at 120 lines)
     for p in sorted(glob.glob(os.path.join(config.REPORTS_DIR, "*.md"))):
-        add_text_file(p, max_lines=120)
+        c = _read_chunk(p, max_lines=120)
+        if c:
+            chunks.append(c)
 
-    # 5. Data CSVs (header + 3 rows only)
     for p in sorted(glob.glob(os.path.join(config.DATA_DIR, "*.csv"))):
-        add_text_file(p, max_lines=4)
+        c = _read_chunk(p, max_lines=4)
+        if c:
+            chunks.append(c)
 
+    out_path = os.path.join(config.DOCS_DIR, "AI_CONTEXT_BUNDLE.txt")
     bundle_text = "\n".join(chunks)
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(bundle_text)
+
+    # Also build two compact code-only splits (~35 KB each) so AI chats never truncate at project.py
+    part1_files = core_docs + [
+        "archive.py", "audit_pipeline.py", "audit_system.py", "config.py",
+        "dailyfaceoff.py", "dataset.py", "features.py", "forward_log.py",
+        "goalies.py", "historical_backtest.py", "main.py", "market_lines.py",
+    ]
+    part2_files = [
+        "model.py", "nhl_api.py", "project.py", "signals.py", "skaters.py",
+        "team_ratings.py", "teams.py", "tests/test_phase0.py",
+    ] + wf_files
+
+    p1_text = "\n".join(c for c in (_read_chunk(p) for p in part1_files) if c)
+    p2_text = "\n".join(c for c in (_read_chunk(p) for p in part2_files) if c)
+
+    with open(os.path.join(config.DOCS_DIR, "AI_CODE_PART1.txt"), "w", encoding="utf-8") as f:
+        f.write(p1_text)
+    with open(os.path.join(config.DOCS_DIR, "AI_CODE_PART2.txt"), "w", encoding="utf-8") as f:
+        f.write(p2_text)
 
     kb = round(len(bundle_text.encode("utf-8")) / 1024.0, 1)
     return {"status": "GREEN", "path": out_path, "size_kb": kb}
@@ -811,7 +837,7 @@ if __name__ == "__main__":
 
 --- START OF FILE forward_log.py ---
 # forward_log.py
-# 1) log_predictions(): saves pregame predictions, trigger state/odds, and closing odds (CLV).
+# 1) log_predictions(): saves pregame predictions, trigger state/prob/odds, and closing odds (CLV).
 # 2) score(): grades official actionable plays, flat-1u units, and Base xG vs Goalie vs Skater+Goalie accuracy.
 import csv
 import os
@@ -833,7 +859,7 @@ LOG_FIELDS = [
     "under_65_final_pct", "goalies_verified", "book_line",
     "book_over_pct", "book_under_pct", "official_pick", "call_display",
     "pick_prob", "over_odds", "under_odds",
-    "was_triggered", "trigger_pick",
+    "was_triggered", "trigger_pick", "trigger_prob",
     "trigger_book_line", "trigger_over_odds", "trigger_under_odds",
     "closing_book_line", "closing_over_odds", "closing_under_odds"
 ]
@@ -861,6 +887,15 @@ def _ensure_log_schema():
         if not d["was_triggered"] and _is_action_pick(d.get("official_pick")):
             d["was_triggered"] = "True"
             d["trigger_pick"] = str(d.get("official_pick", "")).strip().upper()
+        if d["was_triggered"] == "True":
+            if not str(d.get("trigger_prob", "")).strip():
+                d["trigger_prob"] = d.get("pick_prob", "")
+            if not str(d.get("trigger_book_line", "")).strip():
+                d["trigger_book_line"] = d.get("book_line", "")
+            if not str(d.get("trigger_over_odds", "")).strip():
+                d["trigger_over_odds"] = d.get("over_odds", "")
+            if not str(d.get("trigger_under_odds", "")).strip():
+                d["trigger_under_odds"] = d.get("under_odds", "")
         clean_rows.append(d)
 
     with open(LOG_PATH, "w", newline="", encoding="utf-8") as f:
@@ -912,12 +947,14 @@ def log_predictions(now=None):
             if _is_action_pick(row_dict["official_pick"]):
                 row_dict["was_triggered"] = "True"
                 row_dict["trigger_pick"] = str(row_dict["official_pick"]).strip().upper()
+                row_dict["trigger_prob"] = row_dict["pick_prob"]
                 row_dict["trigger_book_line"] = row_dict["book_line"]
                 row_dict["trigger_over_odds"] = row_dict["over_odds"]
                 row_dict["trigger_under_odds"] = row_dict["under_odds"]
             else:
                 row_dict["was_triggered"] = "False"
                 row_dict["trigger_pick"] = ""
+                row_dict["trigger_prob"] = ""
             candidates[gid] = row_dict
 
         os.makedirs(config.DATA_DIR, exist_ok=True)
@@ -949,6 +986,7 @@ def log_predictions(now=None):
                         if not _is_action_pick(tpick):
                             tpick = str(old_row.get("official_pick", "")).strip().upper()
                         new_row["trigger_pick"] = tpick
+                        new_row["trigger_prob"] = str(old_row.get("trigger_prob", "")).strip() or str(old_row.get("pick_prob", ""))
                         new_row["trigger_book_line"] = str(old_row.get("trigger_book_line", "")).strip() or str(old_row.get("book_line", ""))
                         new_row["trigger_over_odds"] = str(old_row.get("trigger_over_odds", "")).strip() or str(old_row.get("over_odds", ""))
                         new_row["trigger_under_odds"] = str(old_row.get("trigger_under_odds", "")).strip() or str(old_row.get("under_odds", ""))
@@ -1025,9 +1063,10 @@ def calc_pick_units(res, odds_val):
 
 def _pick_probability(r, pick):
     p = str(pick).upper()
-    prob = pd.to_numeric(r.get("pick_prob"), errors="coerce")
-    if pd.notna(prob) and prob > 0:
-        return float(prob)
+    for col in ("trigger_prob", "pick_prob"):
+        prob = pd.to_numeric(r.get(col), errors="coerce")
+        if pd.notna(prob) and prob > 0:
+            return float(prob)
     if "UNDER" in p:
         for col in ("book_under_pct", "under_65_final_pct", "under_65_goalie_pct", "under_65_pct"):
             v = pd.to_numeric(r.get(col), errors="coerce")
@@ -1585,21 +1624,18 @@ def write_goalie_misses(misses):
     cols = ["game_date", "team", "dfo_name", "status", "reason"]
     df = pd.DataFrame(misses, columns=cols).drop_duplicates() if misses else pd.DataFrame(columns=cols)
     df.to_csv(GOALIE_MISSES_PATH, index=False)
-    if not df.empty and os.path.exists(SOURCE_STATUS_PATH):
+    if os.path.exists(SOURCE_STATUS_PATH):
         try:
             with open(SOURCE_STATUS_PATH, "r", encoding="utf-8") as f:
-                cur = f.read().strip()
-            if "unmatched" not in cur:
-                with open(SOURCE_STATUS_PATH, "w", encoding="utf-8") as f:
-                    f.write(f"{cur} [{len(df)} unmatched]")
+                cur = re.sub(r"\s*\[\d+\s+unmatched\]", "", f.read().strip())
+            updated = f"{cur} [{len(df)} unmatched]" if not df.empty else cur
+            with open(SOURCE_STATUS_PATH, "w", encoding="utf-8") as f:
+                f.write(updated)
         except Exception:
             pass
 
 
 def get_goalie_delta(away_str, home_str, ratings):
-    """
-    Only applies GSAx rating if netminder is CONFIRMED or PROJECTED and non-UNKNOWN.
-    """
     def parse_name_and_status(s):
         if not s or "(" not in s:
             return "", "UNKNOWN"
@@ -2042,27 +2078,32 @@ def _extract_odds_from_espn(odd_dict):
 
 
 def _extract_consensus_from_espn(odds_list):
-    ou_vals, over_probs, under_probs = [], [], []
+    entries = []
     for odd in odds_list:
         val = pd.to_numeric(odd.get("overUnder"), errors="coerce")
         if pd.notna(val) and 3.0 <= float(val) <= 10.0:
-            ou_vals.append(float(val))
             oo, uo = _extract_odds_from_espn(odd)
-            po = american_to_implied_prob(oo)
-            pu = american_to_implied_prob(uo)
-            if po is not None:
-                over_probs.append(po)
-            if pu is not None:
-                under_probs.append(pu)
+            entries.append((float(val), oo, uo))
 
-    if len(ou_vals) < MIN_CONSENSUS_BOOKS:
-        return None, None, None, len(ou_vals)
+    if len(entries) < MIN_CONSENSUS_BOOKS:
+        return None, None, None, len(entries)
 
-    # Round median to valid 0.5 sportsbook increment
-    med_line = round(float(np.median(ou_vals)) * 2.0) / 2.0
+    med_line = round(float(np.median([e[0] for e in entries])) * 2.0) / 2.0
+
+    # Only pool odds from books actually quoting med_line (prevents cross-line vig distortion)
+    matched = [e for e in entries if abs(e[0] - med_line) <= 0.05]
+    over_probs, under_probs = [], []
+    for _, oo, uo in matched:
+        po = american_to_implied_prob(oo)
+        pu = american_to_implied_prob(uo)
+        if po is not None:
+            over_probs.append(po)
+        if pu is not None:
+            under_probs.append(pu)
+
     med_over_odds = _implied_prob_to_american(float(np.median(over_probs))) if over_probs else None
     med_under_odds = _implied_prob_to_american(float(np.median(under_probs))) if under_probs else None
-    return med_line, med_over_odds, med_under_odds, len(ou_vals)
+    return med_line, med_over_odds, med_under_odds, len(entries)
 
 
 def _load_cached_quotes():
@@ -2087,8 +2128,8 @@ def _load_cached_quotes():
 
 def fetch_market_quotes(target_dates):
     """
-    Fetches pregame Over/Under median consensus lines and vig from ESPN's
-    public scoreboard API. Strictly ignores live/in-game lines ('state != pre').
+    Fetches pregame Over/Under median consensus lines and line-matched vig from
+    ESPN's public scoreboard API. Strictly ignores live/in-game lines ('state != pre').
     """
     os.makedirs(config.DATA_DIR, exist_ok=True)
     quotes = _load_cached_quotes()
@@ -4650,8 +4691,8 @@ jobs:
 
 --- START OF FILE reports/daily_signals.md ---
 # 🏒 NHL Totals Command Center
-*Nov 28, 3:08 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (117 listed, K=245m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
+*Nov 28, 3:25 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (113 listed, K=245m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -4857,7 +4898,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.2906
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-11-28T21:08:30.761091+00:00
+### Run Time: 2026-11-28T21:25:05.590960+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (26 new rows)
 
@@ -5027,7 +5068,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 5823 lines]
+# [TRUNCATED to first 4 of 5849 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -5068,8 +5109,8 @@ connor ingram,1778.2333333333333,1.6599999999999966
 # [TRUNCATED to first 4 of 80 lines]
 name_clean,icetime_mins,raw_gsax
 igor shesterkin,267.68333333333334,4.949999999999999
-karel vejmelka,1040.4333333333334,-10.350000000000001
-jake oettinger,1129.7833333333333,13.729999999999997
+nikita tolopilo,72.73333333333333,0.9199999999999999
+juuse saros,1134.45,9.689999999999998
 
 --- START OF FILE data/graded_predictions.csv ---
 # [TRUNCATED to first 4 of 170 lines]
@@ -5096,8 +5137,8 @@ gameId,season,game_date,away_team,home_team,away_goals,home_goals,actual_total_g
 # [TRUNCATED to first 4 of 80 lines]
 name_clean,icetime_mins,raw_gsax
 igor shesterkin,267.68333333333334,4.949999999999999
-karel vejmelka,1040.4333333333334,-10.350000000000001
-jake oettinger,1129.7833333333333,13.729999999999997
+nikita tolopilo,72.73333333333333,0.9199999999999999
+juuse saros,1134.45,9.689999999999998
 
 --- START OF FILE data/market_lines.csv ---
 # [TRUNCATED to first 4 of 84 lines]
@@ -5115,17 +5156,17 @@ gameId,season,game_date,away_team,home_team,away_goals,home_goals,actual_total_g
 
 --- START OF FILE data/predictions_log.csv ---
 # [TRUNCATED to first 4 of 198 lines]
-game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,over_55_pct,under_55_pct,over_65_pct,under_65_pct,fair_total_goalie,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,skater_delta,skater_notes,fair_total_final,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,goalies_verified,book_line,book_over_pct,book_under_pct,official_pick,call_display,pick_prob,over_odds,under_odds,was_triggered,trigger_pick,trigger_book_line,trigger_over_odds,trigger_under_odds,closing_book_line,closing_over_odds,closing_under_odds
-2026020228,2026-11-01,MIN,WSH,2026-11-01T20:30:00Z,2026-11-01T19:53:47.126570+00:00,6.24,0.5832,0.4168,0.4489,0.5511,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-2026020229,2026-11-01,UTA,PHI,2026-11-01T21:00:00Z,2026-11-01T19:53:47.126570+00:00,6.11,0.5613,0.4387,0.4265,0.5735,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-2026020230,2026-11-01,EDM,NYR,2026-11-01T23:00:00Z,2026-11-01T19:53:47.126570+00:00,6.01,0.5441,0.4559,0.4091,0.5909,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,over_55_pct,under_55_pct,over_65_pct,under_65_pct,fair_total_goalie,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,skater_delta,skater_notes,fair_total_final,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,goalies_verified,book_line,book_over_pct,book_under_pct,official_pick,call_display,pick_prob,over_odds,under_odds,was_triggered,trigger_pick,trigger_prob,trigger_book_line,trigger_over_odds,trigger_under_odds,closing_book_line,closing_over_odds,closing_under_odds
+2026020228,2026-11-01,MIN,WSH,2026-11-01T20:30:00Z,2026-11-01T19:53:47.126570+00:00,6.24,0.5832,0.4168,0.4489,0.5511,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2026020229,2026-11-01,UTA,PHI,2026-11-01T21:00:00Z,2026-11-01T19:53:47.126570+00:00,6.11,0.5613,0.4387,0.4265,0.5735,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2026020230,2026-11-01,EDM,NYR,2026-11-01T23:00:00Z,2026-11-01T19:53:47.126570+00:00,6.01,0.5441,0.4559,0.4091,0.5909,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 
 --- START OF FILE data/projections.csv ---
 # [TRUNCATED to first 4 of 50 lines]
 date,game_id,away,home,away_goalie,home_goalie,goalies_verified,away_gsax,home_gsax,net_goalie_delta,skater_delta,skater_notes,fair_total,fair_total_goalie,fair_total_final,book_line,over_odds,under_odds,market_edge,book_over_pct,book_under_pct,over_55_pct,under_55_pct,over_65_pct,under_65_pct,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,official_pick,call_display,pick_prob,expected_score,projection_timestamp
-2026-11-28,2026020415,MTL,VGK,Jakub Dobes (CONFIRMED),Adin Hill (CONFIRMED),True,0.0953,0.0181,0.05,-0.186,"MTL:Guhle(+0.09), MTL:Kreider(-0.04), VGK:Stone(-0.21)",6.8,6.75,6.56,6.5,-110.0,-110.0,0.06,0.5168,0.4832,0.6613,0.3387,0.557,0.443,0.6538,0.3462,0.5487,0.4513,0.6242,0.3758,0.5168,0.4832,PASS,➖ Pass (6.56 vs 6.5),0.0,MTL 2.96 - VGK 3.60,2026-11-28T21:08:34.140369+00:00
-2026-11-28,2026020416,TBL,FLA,Andrei Vasilevskiy (UNKNOWN),Akira Schmid (CONFIRMED),False,0.0,0.0214,0.0,0.467,"TBL:Holmberg(+0.22), TBL:Geekie(+0.09), FLA:Hathaway(+0.16)",6.41,6.41,6.88,6.5,110.0,-130.0,0.38,0.5701,0.4299,0.5999,0.4001,0.491,0.509,0.5999,0.4001,0.491,0.509,0.6732,0.3268,0.5701,0.4299,PASS,⏳ Pending Goalies,0.0,TBL 3.45 - FLA 3.43,2026-11-28T21:08:34.140369+00:00
-2026-11-28,2026020417,NSH,DET,Justus Annunen (UNKNOWN),Daniil Tarasov (UNKNOWN),False,0.0,0.0,0.0,0.0,,6.52,6.52,6.52,5.5,-130.0,110.0,1.02,0.6178,0.3822,0.6178,0.3822,0.5099,0.4901,0.6178,0.3822,0.5099,0.4901,0.6178,0.3822,0.5099,0.4901,PASS,⏳ Pending (Lean O5.5),0.6178,NSH 3.17 - DET 3.35,2026-11-28T21:08:34.140369+00:00
+2026-11-28,2026020415,MTL,VGK,Jakub Dobes (CONFIRMED),Adin Hill (CONFIRMED),True,0.0953,0.0181,0.05,-0.186,"MTL:Guhle(+0.09), MTL:Kreider(-0.04), VGK:Stone(-0.21)",6.8,6.75,6.56,6.5,-110.0,-110.0,0.06,0.5168,0.4832,0.6613,0.3387,0.557,0.443,0.6538,0.3462,0.5487,0.4513,0.6242,0.3758,0.5168,0.4832,PASS,➖ Pass (6.56 vs 6.5),0.0,MTL 2.96 - VGK 3.60,2026-11-28T21:25:09.646956+00:00
+2026-11-28,2026020416,TBL,FLA,Andrei Vasilevskiy (UNKNOWN),Akira Schmid (CONFIRMED),False,0.0,0.0214,0.0,0.467,"TBL:Holmberg(+0.22), TBL:Geekie(+0.09), FLA:Hathaway(+0.16)",6.41,6.41,6.88,6.5,110.0,-130.0,0.38,0.5701,0.4299,0.5999,0.4001,0.491,0.509,0.5999,0.4001,0.491,0.509,0.6732,0.3268,0.5701,0.4299,PASS,⏳ Pending Goalies,0.0,TBL 3.45 - FLA 3.43,2026-11-28T21:25:09.646956+00:00
+2026-11-28,2026020417,NSH,DET,Justus Annunen (UNKNOWN),Daniil Tarasov (UNKNOWN),False,0.0,0.0,0.0,0.0,,6.52,6.52,6.52,5.5,-130.0,110.0,1.02,0.6178,0.3822,0.6178,0.3822,0.5099,0.4901,0.6178,0.3822,0.5099,0.4901,0.6178,0.3822,0.5099,0.4901,PASS,⏳ Pending (Lean O5.5),0.6178,NSH 3.17 - DET 3.35,2026-11-28T21:25:09.646956+00:00
 
 --- START OF FILE data/schedule.csv ---
 # [TRUNCATED to first 4 of 456 lines]
@@ -5135,11 +5176,11 @@ game_id,game_date,start_time_utc,away_team,home_team,status
 2026020011,2026-10-01,2026-10-01T23:00:00Z,BUF,CBJ,OFF
 
 --- START OF FILE data/skater_misses.csv ---
-# [TRUNCATED to first 4 of 45 lines]
+# [TRUNCATED to first 4 of 41 lines]
 team,espn_name,status,reason
 BUF,Matt Grzelcyk,Injured Reserve,not_in_2026_skaters
-CGY,Jonathan Huberdeau,Injured Reserve,not_in_2026_skaters
 COL,Gavin Brindley,Injured Reserve,not_in_2026_skaters
+COL,Zachary L'Heureux,Injured Reserve,not_in_2026_skaters
 
 --- START OF FILE data/skaters_season_2023.csv ---
 # [TRUNCATED to first 4 of 809 lines]
@@ -5165,6 +5206,6 @@ pid,name,name_norm,team_norm,gp,icetime_mins,on_off_xg60,toi_per_game_hrs
 --- START OF FILE data/skaters_season_2026.csv ---
 # [TRUNCATED to first 4 of 697 lines]
 pid,name,name_norm,team_norm,gp,icetime_mins,on_off_xg60,toi_per_game_hrs
-8477942,Kevin Fiala,kevin fiala,LAK,7,113.48333333333333,0.019802766905045566,0.2701984126984127
-8483445,Cutter Gauthier,cutter gauthier,ANA,26,490.1166666666667,2.0611920542808315,0.3141773504273504
-8474716,Jared Spurgeon,jared spurgeon,MIN,19,385.1166666666667,0.706992177267729,0.3378216374269006
+8484262,Travis Mitchell,travis mitchell,ANA,14,194.11666666666667,-1.7681482694008288,0.23109126984126985
+8475791,Taylor Hall,taylor hall,CAR,16,210.63333333333333,-0.20659040601175427,0.21940972222222221
+8478975,Mason Marchment,mason marchment,SJS,28,459.75,-0.331747599390785,0.2736607142857143
