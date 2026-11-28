@@ -123,7 +123,6 @@ def _get_fair_total(r):
 
 
 def _check_on_deck(r):
-    """Returns pending high-edge call label if an unverified upcoming game currently clears straight EV gates."""
     if str(r.get("goalies_verified", "")).strip().lower() == "true":
         return None
     bk = pd.to_numeric(r.get("book_line"), errors="coerce")
@@ -215,7 +214,7 @@ def _read_feed_status():
                 with open(fpath, "r", encoding="utf-8") as f:
                     txt = f.read().strip()
                 if txt:
-                    txt = re.sub(r"\s*\[\d+\s+unmapped\]", "", txt)
+                    txt = re.sub(r"\s*\[\d+\s+(?:unmatched|unmapped)\]", "", txt)
                     txt = txt.replace("Live MoneyPuck Synced", "Goalies").replace("Skaters & ESPN Injuries", "Skaters/Inj").replace("ESPN Market Lines", "ESPN")
                     parts.append(txt)
             except Exception:
@@ -610,7 +609,7 @@ def generate_signals_report():
                 report.append("*No official plays active right now. Check the slate below for leans and pending goalie locks.*\n")
 
             if on_deck_items:
-                report.append(f"**👀 On Deck (Pending Goalies):** " + " · ".join(on_deck_items) + "\n")
+                report.append("**👀 On Deck (Pending Goalies):** " + " · ".join(on_deck_items) + "\n")
 
             report.append("---\n")
 
