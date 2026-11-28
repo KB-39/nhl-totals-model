@@ -1,5 +1,5 @@
 # forward_log.py
-# 1) log_predictions(): saves pregame predictions, trigger state/odds, and closing odds (CLV).
+# 1) log_predictions(): saves pregame predictions, trigger state/prob/odds, and closing odds (CLV).
 # 2) score(): grades official actionable plays, flat-1u units, and Base xG vs Goalie vs Skater+Goalie accuracy.
 import csv
 import os
@@ -21,7 +21,7 @@ LOG_FIELDS = [
     "under_65_final_pct", "goalies_verified", "book_line",
     "book_over_pct", "book_under_pct", "official_pick", "call_display",
     "pick_prob", "over_odds", "under_odds",
-    "was_triggered", "trigger_pick",
+    "was_triggered", "trigger_pick", "trigger_prob",
     "trigger_book_line", "trigger_over_odds", "trigger_under_odds",
     "closing_book_line", "closing_over_odds", "closing_under_odds"
 ]
@@ -49,6 +49,15 @@ def _ensure_log_schema():
         if not d["was_triggered"] and _is_action_pick(d.get("official_pick")):
             d["was_triggered"] = "True"
             d["trigger_pick"] = str(d.get("official_pick", "")).strip().upper()
+        if d["was_triggered"] == "True":
+            if not str(d.get("trigger_prob", "")).strip():
+                d["trigger_prob"] = d.get("pick_prob", "")
+            if not str(d.get("trigger_book_line", "")).strip():
+                d["trigger_book_line"] = d.get("book_line", "")
+            if not str(d.get("trigger_over_odds", "")).strip():
+                d["trigger_over_odds"] = d.get("over_odds", "")
+            if not str(d.get("trigger_under_odds", "")).strip():
+                d["trigger_under_odds"] = d.get("under_odds", "")
         clean_rows.append(d)
 
     with open(LOG_PATH, "w", newline="", encoding="utf-8") as f:
@@ -100,12 +109,14 @@ def log_predictions(now=None):
             if _is_action_pick(row_dict["official_pick"]):
                 row_dict["was_triggered"] = "True"
                 row_dict["trigger_pick"] = str(row_dict["official_pick"]).strip().upper()
+                row_dict["trigger_prob"] = row_dict["pick_prob"]
                 row_dict["trigger_book_line"] = row_dict["book_line"]
                 row_dict["trigger_over_odds"] = row_dict["over_odds"]
                 row_dict["trigger_under_odds"] = row_dict["under_odds"]
             else:
                 row_dict["was_triggered"] = "False"
                 row_dict["trigger_pick"] = ""
+                row_dict["trigger_prob"] = ""
             candidates[gid] = row_dict
 
         os.makedirs(config.DATA_DIR, exist_ok=True)
@@ -137,6 +148,7 @@ def log_predictions(now=None):
                         if not _is_action_pick(tpick):
                             tpick = str(old_row.get("official_pick", "")).strip().upper()
                         new_row["trigger_pick"] = tpick
+                        new_row["trigger_prob"] = str(old_row.get("trigger_prob", "")).strip() or str(old_row.get("pick_prob", ""))
                         new_row["trigger_book_line"] = str(old_row.get("trigger_book_line", "")).strip() or str(old_row.get("book_line", ""))
                         new_row["trigger_over_odds"] = str(old_row.get("trigger_over_odds", "")).strip() or str(old_row.get("over_odds", ""))
                         new_row["trigger_under_odds"] = str(old_row.get("trigger_under_odds", "")).strip() or str(old_row.get("under_odds", ""))
@@ -213,9 +225,10 @@ def calc_pick_units(res, odds_val):
 
 def _pick_probability(r, pick):
     p = str(pick).upper()
-    prob = pd.to_numeric(r.get("pick_prob"), errors="coerce")
-    if pd.notna(prob) and prob > 0:
-        return float(prob)
+    for col in ("trigger_prob", "pick_prob"):
+        prob = pd.to_numeric(r.get(col), errors="coerce")
+        if pd.notna(prob) and prob > 0:
+            return float(prob)
     if "UNDER" in p:
         for col in ("book_under_pct", "under_65_final_pct", "under_65_goalie_pct", "under_65_pct"):
             v = pd.to_numeric(r.get(col), errors="coerce")
