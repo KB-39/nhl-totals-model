@@ -86,27 +86,32 @@ def _extract_odds_from_espn(odd_dict):
 
 
 def _extract_consensus_from_espn(odds_list):
-    ou_vals, over_probs, under_probs = [], [], []
+    entries = []
     for odd in odds_list:
         val = pd.to_numeric(odd.get("overUnder"), errors="coerce")
         if pd.notna(val) and 3.0 <= float(val) <= 10.0:
-            ou_vals.append(float(val))
             oo, uo = _extract_odds_from_espn(odd)
-            po = american_to_implied_prob(oo)
-            pu = american_to_implied_prob(uo)
-            if po is not None:
-                over_probs.append(po)
-            if pu is not None:
-                under_probs.append(pu)
+            entries.append((float(val), oo, uo))
 
-    if len(ou_vals) < MIN_CONSENSUS_BOOKS:
-        return None, None, None, len(ou_vals)
+    if len(entries) < MIN_CONSENSUS_BOOKS:
+        return None, None, None, len(entries)
 
-    # Round median to valid 0.5 sportsbook increment
-    med_line = round(float(np.median(ou_vals)) * 2.0) / 2.0
+    med_line = round(float(np.median([e[0] for e in entries])) * 2.0) / 2.0
+
+    # Only pool odds from books actually quoting med_line (prevents cross-line vig distortion)
+    matched = [e for e in entries if abs(e[0] - med_line) <= 0.05]
+    over_probs, under_probs = [], []
+    for _, oo, uo in matched:
+        po = american_to_implied_prob(oo)
+        pu = american_to_implied_prob(uo)
+        if po is not None:
+            over_probs.append(po)
+        if pu is not None:
+            under_probs.append(pu)
+
     med_over_odds = _implied_prob_to_american(float(np.median(over_probs))) if over_probs else None
     med_under_odds = _implied_prob_to_american(float(np.median(under_probs))) if under_probs else None
-    return med_line, med_over_odds, med_under_odds, len(ou_vals)
+    return med_line, med_over_odds, med_under_odds, len(entries)
 
 
 def _load_cached_quotes():
@@ -131,8 +136,8 @@ def _load_cached_quotes():
 
 def fetch_market_quotes(target_dates):
     """
-    Fetches pregame Over/Under median consensus lines and vig from ESPN's
-    public scoreboard API. Strictly ignores live/in-game lines ('state != pre').
+    Fetches pregame Over/Under median consensus lines and line-matched vig from
+    ESPN's public scoreboard API. Strictly ignores live/in-game lines ('state != pre').
     """
     os.makedirs(config.DATA_DIR, exist_ok=True)
     quotes = _load_cached_quotes()
