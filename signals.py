@@ -21,6 +21,7 @@ from market_lines import american_to_implied_prob
 MIN_STRAIGHT_EDGE = 0.30
 MIN_STRAIGHT_PROB = 0.555
 MIN_EV_PROB_BUFFER = 0.03
+LEAN_MIN_EV_PCT = 3.0
 
 
 def _safe_float(val, fallback=0.0):
@@ -150,7 +151,7 @@ def _check_on_deck(r):
     return None
 
 
-def _format_master_call(r):
+def _format_master_call(r, started=False):
     pick = str(r.get("official_pick", "PASS")).strip().upper()
     prob = _safe_float(r.get("pick_prob"), fallback=0.0)
     disp = str(r.get("call_display", "Pass"))
@@ -181,7 +182,12 @@ def _format_master_call(r):
         odds_tag = _format_odds_tag(s_odds)
         ev_pct, _, _ = _calc_ev_and_fair_odds(sp, s_odds)
         ev_tag = f" *(EV {ev_pct:+.1f}%)*" if ev_pct is not None else ""
-        prefix = "⏳ Pending" if "Pending" in disp else "Pass"
+        if "Pending" in disp:
+            prefix = "⏳ Pending"
+        elif (not started) and (ev_pct is not None) and (ev_pct >= LEAN_MIN_EV_PCT):
+            prefix = "💡 Lean"
+        else:
+            prefix = "Pass"
         return f"*{prefix} · {side}{float(bk):.1f} {round(sp * 100)}%*{odds_tag}{ev_tag}"
 
     if "Pending" in disp:
@@ -332,7 +338,8 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
                 side, sp, s_o = ("O", bo_f, o_odds) if bo_f >= bu_f else ("U", bu_f, u_odds)
                 ev_pct, _, _ = _calc_ev_and_fair_odds(sp, s_o)
                 ev_s = f" *(EV {ev_pct:+.1f}%)*" if ev_pct is not None else ""
-                lean = f"➖ Pass · {side}{bk_f:.1f} {round(sp * 100)}%{_format_odds_tag(s_o)}{ev_s}"
+                tag = "💡 Lean" if (ev_pct is not None and ev_pct >= LEAN_MIN_EV_PCT) else "➖ Pass"
+                lean = f"{tag} · {side}{bk_f:.1f} {round(sp * 100)}%{_format_odds_tag(s_o)}{ev_s}"
         else:
             o55 = _safe_float(r.get("over_55_final_pct"), _safe_float(r.get("over_55_pct"), 0.5))
             u65 = _safe_float(r.get("under_65_final_pct"), _safe_float(r.get("under_65_pct"), 0.5))
@@ -369,6 +376,37 @@ def _format_recap_call(r, pick):
     return f"{icon} {pick} ({round(prob * 100)}%)"
 
 
+def _format_recap_bullets(rows, y_col):
+    rw, rl, rp = 0, 0, 0
+    bullets = []
+    for _, r in rows.iterrows():
+        act = float(r[y_col])
+        pick = str(r["resolved_pick"]).upper()
+        g_fair = _get_fair_total(r)
+        res = grade_pick_outcome(pick, act)
+        if res == "W":
+            rw += 1
+            badge = "✅"
+        elif res == "L":
+            rl += 1
+            badge = "❌"
+        else:
+            rp += 1
+            badge = "🅿️"
+
+        odds_v = pick_odds_for_row(r, pick)
+        u_val = calc_pick_units(res, odds_v)
+        u_tag = f" `{u_val:+.2f}u`" if u_val is not None else ""
+        odds_tag = _format_odds_tag(odds_v)
+        sig_disp = _format_recap_call(r, pick)
+        bk_raw = pd.to_numeric(r.get("book_line"), errors="coerce")
+        bk_val = f"{float(bk_raw):.1f}" if pd.notna(bk_raw) else "-"
+        bullets.append(
+            f"- **{r['away_team']} @ {r['home_team']}** | Model: {g_fair:.2f} (Book: {bk_val}) | Final: **{int(act)}** | {sig_disp}{odds_tag} {badge}{u_tag}"
+        )
+    return rw, rl, rp, bullets
+
+
 def _build_latest_slate_drawer():
     graded_path = os.path.join(config.DATA_DIR, "graded_predictions.csv")
     if not os.path.exists(graded_path):
@@ -377,54 +415,33 @@ def _build_latest_slate_drawer():
         m = pd.read_csv(graded_path)
         if m.empty:
             return []
-        m_v4 = m[m["game_date"].astype(str) >= V2_START_DATE]
-        pool = m_v4 if not m_v4.empty else m
+        m_v4 = m[m["game_date"].astype(str) >= V2_START_DATE].copy()
+        pool = m_v4 if not m_v4.empty else m.copy()
+        y_col = "settlement_total_goals" if "settlement_total_goals" in pool.columns else "actual_total_goals"
+        pool["resolved_pick"] = pool.apply(_resolve_row_pick, axis=1)
+
         latest_date = str(pool["game_date"].max())
         recap = pool[pool["game_date"].astype(str) == latest_date].copy()
         if recap.empty:
             return []
 
-        y_col = "settlement_total_goals" if "settlement_total_goals" in recap.columns else "actual_total_goals"
-        recap["resolved_pick"] = recap.apply(_resolve_row_pick, axis=1)
         action_recap = recap[recap["resolved_pick"] != "PASS"].copy()
-
         if action_recap.empty:
-            return [
+            lines = [
                 "<details>",
                 f"<summary>📅 Latest Slate ({latest_date}): <em>0 Official Plays (Disciplined Passes Only)</em></summary>",
-                "", "*All games on this slate were disciplined market passes.*", "", "</details>", ""
+                "", "*All games on this slate were disciplined market passes.*",
             ]
+            past_actions = pool[(pool["resolved_pick"] != "PASS") & (pool["game_date"].astype(str) < latest_date)]
+            if not past_actions.empty:
+                prev_dt = str(past_actions["game_date"].max())
+                prev_rows = past_actions[past_actions["game_date"].astype(str) == prev_dt]
+                _, _, _, prev_bullets = _format_recap_bullets(prev_rows, y_col)
+                lines += ["", f"**Most Recent Graded Action ({prev_dt}):**"] + prev_bullets
+            lines += ["", "</details>", ""]
+            return lines
 
-        rw, rl, rp = 0, 0, 0
-        recap_bullets = []
-        for _, r in action_recap.iterrows():
-            act = float(r[y_col])
-            pick = str(r["resolved_pick"]).upper()
-            g_fair = _get_fair_total(r)
-
-            res = grade_pick_outcome(pick, act)
-            if res == "W":
-                rw += 1
-                badge = "✅"
-            elif res == "L":
-                rl += 1
-                badge = "❌"
-            else:
-                rp += 1
-                badge = "🅿️"
-
-            odds_v = pick_odds_for_row(r, pick)
-            u_val = calc_pick_units(res, odds_v)
-            u_tag = f" `{u_val:+.2f}u`" if u_val is not None else ""
-            odds_tag = _format_odds_tag(odds_v)
-
-            sig_disp = _format_recap_call(r, pick)
-            bk_raw = pd.to_numeric(r.get("book_line"), errors="coerce")
-            bk_val = f"{float(bk_raw):.1f}" if pd.notna(bk_raw) else "-"
-            recap_bullets.append(
-                f"- **{r['away_team']} @ {r['home_team']}** | Model: {g_fair:.2f} (Book: {bk_val}) | Final: **{int(act)}** | {sig_disp}{odds_tag} {badge}{u_tag}"
-            )
-
+        rw, rl, rp, recap_bullets = _format_recap_bullets(action_recap, y_col)
         rpct = round(rw / (rw + rl) * 100, 1) if (rw + rl) > 0 else 0.0
         rec_str = _fmt_record(rw, rl, rp)
         return [
@@ -636,7 +653,7 @@ def generate_signals_report():
                 else:
                     fb_str = f"**{fair_val:.2f}** vs -"
 
-                call_str = _format_master_call(r)
+                call_str = _format_master_call(r, started=bool(r["_started"]))
                 report.append(f"| {match_str} | {g_str} | {fb_str} | {call_str} |")
 
             report.append("\n---\n")
@@ -647,7 +664,7 @@ def generate_signals_report():
         report.extend(_build_latest_slate_drawer())
         report.extend(_build_accuracy_drawer())
 
-        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Skater Inj Adj | 🔋 Back-to-Back*\n")
+        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Skater Inj Adj | 🔋 Back-to-Back*\n")
 
         full_output = "\n".join(report)
 
