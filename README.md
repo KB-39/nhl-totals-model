@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Nov 28, 11:38 AM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (113 listed, K=245m) [40 unmapped] · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
+*Nov 28, 11:53 AM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (113 listed, K=245m) [40 unmapped] · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -65,7 +65,7 @@
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
 | **MIN @ CHI**<br>11/29 · 1:00pm CT | **6.36** vs 5.5<br>*(🏥-0.17)* | ➖ Pass · O5.5 59% `-135` *(EV +3.0%)* |
-| **VAN @ BOS**<br>11/29 · 4:00pm CT | **6.79** vs 6.5 | ➖ Pass · O6.5 56% `+105` *(EV +13.8%)* |
+| **VAN @ BOS**<br>11/29 · 4:00pm CT | **6.79** vs 6.5 | ➖ Pass · O6.5 56% `-112` *(EV +5.1%)* |
 
 </details>
 
