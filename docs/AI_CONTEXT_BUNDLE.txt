@@ -60,8 +60,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Nov 27, 9:13 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (119 listed, K=245m) [43 unmapped] · 🟢 ESPN (13 pregame lines, 13 w/ vig)*
+*Nov 27, 9:52 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (120 listed, K=245m) [43 unmapped] · 🟢 ESPN (13 pregame lines, 13 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -4557,8 +4557,8 @@ jobs:
 --- START OF FILE reports/daily_signals.md ---
 # [TRUNCATED to first 120 of 123 lines]
 # 🏒 NHL Totals Command Center
-*Nov 27, 9:13 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (119 listed, K=245m) [43 unmapped] · 🟢 ESPN (13 pregame lines, 13 w/ vig)*
+*Nov 27, 9:52 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (120 listed, K=245m) [43 unmapped] · 🟢 ESPN (13 pregame lines, 13 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -4781,7 +4781,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.2906
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-11-28T03:13:17.699095+00:00
+### Run Time: 2026-11-28T03:52:19.776016+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (30 new rows)
 
@@ -4951,7 +4951,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 5139 lines]
+# [TRUNCATED to first 4 of 5169 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -5047,9 +5047,9 @@ game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,ov
 --- START OF FILE data/projections.csv ---
 # [TRUNCATED to first 4 of 61 lines]
 date,game_id,away,home,away_goalie,home_goalie,goalies_verified,away_gsax,home_gsax,net_goalie_delta,skater_delta,skater_notes,fair_total,fair_total_goalie,fair_total_final,book_line,over_odds,under_odds,market_edge,book_over_pct,book_under_pct,over_55_pct,under_55_pct,over_65_pct,under_65_pct,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,official_pick,call_display,pick_prob,expected_score,projection_timestamp
-2026-11-27,2026020400,TOR,BOS,Anthony Stolarz (CONFIRMED),Jeremy Swayman (UNKNOWN),False,0.1502,0.0,0.0,0.118,,6.75,6.75,6.87,6.5,-115.0,-105.0,0.37,0.5685,0.4315,0.6538,0.3462,0.5487,0.4513,0.6538,0.3462,0.5487,0.4513,0.6718,0.3282,0.5685,0.4315,PASS,⏳ Pending Goalies,0.0,TOR 3.19 - BOS 3.68,2026-11-28T03:13:22.373634+00:00
-2026-11-27,2026020401,CGY,NJD,Dustin Wolf (UNKNOWN),Connor Hellebuyck (UNKNOWN),False,0.0,0.0,0.0,0.305,"CGY:Pospisil(+0.06), NJD:Chisholm(+0.16), NJD:Dillon(+0.04), NJD:Kovacevic(+0.04)",6.84,6.84,7.14,6.5,110.0,-130.0,0.64,0.6114,0.3886,0.6673,0.3327,0.5636,0.4364,0.6673,0.3327,0.5636,0.4364,0.7101,0.2899,0.6114,0.3886,PASS,⏳ Pending (Lean O6.5),0.6114,CGY 2.90 - NJD 4.24,2026-11-28T03:13:22.373634+00:00
-2026-11-27,2026020402,UTA,NSH,Karel Vejmelka (UNKNOWN),Juuse Saros (UNKNOWN),False,0.0,0.0,0.0,0.009,"UTA:Schmaltz(-0.10), UTA:Schmidt(+0.07)",6.56,6.56,6.57,6.5,-108.0,-112.0,0.07,0.5185,0.4815,0.6242,0.3758,0.5168,0.4832,0.6242,0.3758,0.5168,0.4832,0.6258,0.3742,0.5185,0.4815,PASS,⏳ Pending Goalies,0.0,UTA 3.57 - NSH 3.00,2026-11-28T03:13:22.373634+00:00
+2026-11-27,2026020400,TOR,BOS,Anthony Stolarz (CONFIRMED),Jeremy Swayman (UNKNOWN),False,0.1502,0.0,0.0,0.118,,6.75,6.75,6.87,6.5,-115.0,-105.0,0.37,0.5685,0.4315,0.6538,0.3462,0.5487,0.4513,0.6538,0.3462,0.5487,0.4513,0.6718,0.3282,0.5685,0.4315,PASS,⏳ Pending Goalies,0.0,TOR 3.19 - BOS 3.68,2026-11-28T03:52:24.931536+00:00
+2026-11-27,2026020401,CGY,NJD,Dustin Wolf (UNKNOWN),Connor Hellebuyck (UNKNOWN),False,0.0,0.0,0.0,0.305,"CGY:Pospisil(+0.06), NJD:Chisholm(+0.16), NJD:Dillon(+0.04), NJD:Kovacevic(+0.04)",6.84,6.84,7.14,6.5,110.0,-130.0,0.64,0.6114,0.3886,0.6673,0.3327,0.5636,0.4364,0.6673,0.3327,0.5636,0.4364,0.7101,0.2899,0.6114,0.3886,PASS,⏳ Pending (Lean O6.5),0.6114,CGY 2.90 - NJD 4.24,2026-11-28T03:52:24.931536+00:00
+2026-11-27,2026020402,UTA,NSH,Karel Vejmelka (UNKNOWN),Juuse Saros (UNKNOWN),False,0.0,0.0,0.0,0.009,"UTA:Schmaltz(-0.10), UTA:Schmidt(+0.07)",6.56,6.56,6.57,6.5,-108.0,-112.0,0.07,0.5185,0.4815,0.6242,0.3758,0.5168,0.4832,0.6242,0.3758,0.5168,0.4832,0.6258,0.3742,0.5185,0.4815,PASS,⏳ Pending Goalies,0.0,UTA 3.57 - NSH 3.00,2026-11-28T03:52:24.931536+00:00
 
 --- START OF FILE data/schedule.csv ---
 # [TRUNCATED to first 4 of 452 lines]
