@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: daily-projection
+  group: data-writers
   cancel-in-progress: false
 
 jobs:
