@@ -60,8 +60,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Nov 28, 10:53 AM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (117 listed, K=245m) [43 unmapped] · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
+*Nov 28, 11:08 AM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (113 listed, K=245m) [39 unmapped] · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -102,14 +102,13 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>🏥 Active Injury Impacts (13 Games Today/Tomorrow) — Tap to expand</summary>
+<summary>🏥 Active Injury Impacts (12 Games Today/Tomorrow) — Tap to expand</summary>
 
 | Date | Matchup | Adj | Missing Impact Players |
 |:---|:---|---:|:---|
 | 11/28 | **TBL @ FLA** | `+0.47` | TBL:Holmberg(+0.22), TBL:Geekie(+0.09), FLA:Hathaway(+0.16) |
 | 11/28 | **WPG @ NJD** | `+0.26` | WPG:DeMelo(+0.05), WPG:Rosen(+0.09), NJD:Dillon(+0.04), NJD:Kovacevic(+0.04) |
 | 11/29 | **MIN @ CHI** | `-0.17` | MIN:Hughes(-0.04), CHI:Kane(-0.10), CHI:Bedard(-0.06) |
-| 11/29 | **VAN @ BOS** | `+0.17` | VAN:Pettersson(+0.10), VAN:Gallagher(+0.04) |
 | 11/28 | **SJS @ COL** | `-0.15` | COL:MacKinnon(-0.24) |
 | 11/28 | **ANA @ LAK** | `-0.14` | ANA:Carlsson(-0.12), LAK:Gustafsson(-0.05) |
 | 11/28 | **TOR @ PIT** | `+0.13` | PIT:Chinakhov(+0.05), PIT:Robertson(+0.06) |
@@ -123,12 +122,12 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 </details>
 
 <details>
-<summary>🔮 Tomorrow's Market Lookahead (Sun, Nov 29 — 2 Games · 1 Leans) — Tap to expand</summary>
+<summary>🔮 Tomorrow's Market Lookahead (Sun, Nov 29 — 2 Games · 0 Leans) — Tap to expand</summary>
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
 | **MIN @ CHI**<br>11/29 · 1:00pm CT | **6.36** vs 6.5<br>*(🏥-0.17)* | ➖ Pass · U6.5 52% `-135` *(EV -9.9%)* |
-| **VAN @ BOS**<br>11/29 · 4:00pm CT | **6.92** vs 6.5<br>*(🏥+0.17)* | ⚡ 🔥 **O6.5 (58%)** `+105` *(EV +18.2%)* |
+| **VAN @ BOS**<br>11/29 · 4:00pm CT | **6.79** vs 6.5 | ➖ Pass · O6.5 56% `+105` *(EV +13.8%)* |
 
 </details>
 
@@ -4536,8 +4535,8 @@ jobs:
 
 --- START OF FILE reports/daily_signals.md ---
 # 🏒 NHL Totals Command Center
-*Nov 28, 10:53 AM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (117 listed, K=245m) [43 unmapped] · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
+*Nov 28, 11:08 AM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (113 listed, K=245m) [39 unmapped] · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -4578,14 +4577,13 @@ jobs:
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>🏥 Active Injury Impacts (13 Games Today/Tomorrow) — Tap to expand</summary>
+<summary>🏥 Active Injury Impacts (12 Games Today/Tomorrow) — Tap to expand</summary>
 
 | Date | Matchup | Adj | Missing Impact Players |
 |:---|:---|---:|:---|
 | 11/28 | **TBL @ FLA** | `+0.47` | TBL:Holmberg(+0.22), TBL:Geekie(+0.09), FLA:Hathaway(+0.16) |
 | 11/28 | **WPG @ NJD** | `+0.26` | WPG:DeMelo(+0.05), WPG:Rosen(+0.09), NJD:Dillon(+0.04), NJD:Kovacevic(+0.04) |
 | 11/29 | **MIN @ CHI** | `-0.17` | MIN:Hughes(-0.04), CHI:Kane(-0.10), CHI:Bedard(-0.06) |
-| 11/29 | **VAN @ BOS** | `+0.17` | VAN:Pettersson(+0.10), VAN:Gallagher(+0.04) |
 | 11/28 | **SJS @ COL** | `-0.15` | COL:MacKinnon(-0.24) |
 | 11/28 | **ANA @ LAK** | `-0.14` | ANA:Carlsson(-0.12), LAK:Gustafsson(-0.05) |
 | 11/28 | **TOR @ PIT** | `+0.13` | PIT:Chinakhov(+0.05), PIT:Robertson(+0.06) |
@@ -4599,12 +4597,12 @@ jobs:
 </details>
 
 <details>
-<summary>🔮 Tomorrow's Market Lookahead (Sun, Nov 29 — 2 Games · 1 Leans) — Tap to expand</summary>
+<summary>🔮 Tomorrow's Market Lookahead (Sun, Nov 29 — 2 Games · 0 Leans) — Tap to expand</summary>
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
 | **MIN @ CHI**<br>11/29 · 1:00pm CT | **6.36** vs 6.5<br>*(🏥-0.17)* | ➖ Pass · U6.5 52% `-135` *(EV -9.9%)* |
-| **VAN @ BOS**<br>11/29 · 4:00pm CT | **6.92** vs 6.5<br>*(🏥+0.17)* | ⚡ 🔥 **O6.5 (58%)** `+105` *(EV +18.2%)* |
+| **VAN @ BOS**<br>11/29 · 4:00pm CT | **6.79** vs 6.5 | ➖ Pass · O6.5 56% `+105` *(EV +13.8%)* |
 
 </details>
 
@@ -4743,8 +4741,8 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.2906
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-11-28T16:53:30.656485+00:00
-- NHL Schedule: GREEN (0 new games)
+### Run Time: 2026-11-28T17:08:30.806893+00:00
+- NHL Schedule: GREEN (4 new games)
 - DFO Goalies: GREEN (26 new rows)
 
 --- START OF FILE reports/model_evaluation.md ---
@@ -4792,7 +4790,7 @@ jobs:
 --- START OF FILE reports/projections.md ---
 # Pure Projection Engine
 - Status: GREEN
-- Games Projected: 45
+- Games Projected: 49
 - Error:
 
 --- START OF FILE reports/research_lab.md ---
@@ -4913,7 +4911,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 5355 lines]
+# [TRUNCATED to first 4 of 5381 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -5007,25 +5005,25 @@ game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,ov
 2026020230,2026-11-01,EDM,NYR,2026-11-01T23:00:00Z,2026-11-01T19:53:47.126570+00:00,6.01,0.5441,0.4559,0.4091,0.5909,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 
 --- START OF FILE data/projections.csv ---
-# [TRUNCATED to first 4 of 46 lines]
+# [TRUNCATED to first 4 of 50 lines]
 date,game_id,away,home,away_goalie,home_goalie,goalies_verified,away_gsax,home_gsax,net_goalie_delta,skater_delta,skater_notes,fair_total,fair_total_goalie,fair_total_final,book_line,over_odds,under_odds,market_edge,book_over_pct,book_under_pct,over_55_pct,under_55_pct,over_65_pct,under_65_pct,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,official_pick,call_display,pick_prob,expected_score,projection_timestamp
-2026-11-28,2026020415,MTL,VGK,Jakub Dobes (CONFIRMED),Adin Hill (UNKNOWN),False,0.0953,0.0,0.0,0.023,"MTL:Guhle(+0.09), MTL:Kreider(-0.04)",6.8,6.8,6.82,6.5,-105.0,-115.0,0.32,0.5603,0.4397,0.6613,0.3387,0.557,0.443,0.6613,0.3387,0.557,0.443,0.6643,0.3357,0.5603,0.4397,PASS,⏳ Pending Goalies,0.0,MTL 3.06 - VGK 3.76,2026-11-28T16:53:36.658627+00:00
-2026-11-28,2026020416,TBL,FLA,Andrei Vasilevskiy (UNKNOWN),Akira Schmid (PROJECTED),False,0.0,0.0214,0.0,0.467,"TBL:Holmberg(+0.22), TBL:Geekie(+0.09), FLA:Hathaway(+0.16)",6.41,6.41,6.88,6.5,105.0,-125.0,0.38,0.5701,0.4299,0.5999,0.4001,0.491,0.509,0.5999,0.4001,0.491,0.509,0.6732,0.3268,0.5701,0.4299,PASS,⏳ Pending Goalies,0.0,TBL 3.45 - FLA 3.43,2026-11-28T16:53:36.658627+00:00
-2026-11-28,2026020417,NSH,DET,Justus Annunen (UNKNOWN),Daniil Tarasov (UNKNOWN),False,0.0,0.0,0.0,0.0,,6.52,6.52,6.52,5.5,-130.0,110.0,1.02,0.6178,0.3822,0.6178,0.3822,0.5099,0.4901,0.6178,0.3822,0.5099,0.4901,0.6178,0.3822,0.5099,0.4901,PASS,⏳ Pending (Lean O5.5),0.6178,NSH 3.17 - DET 3.35,2026-11-28T16:53:36.658627+00:00
+2026-11-28,2026020415,MTL,VGK,Jakub Dobes (CONFIRMED),Adin Hill (UNKNOWN),False,0.0953,0.0,0.0,0.023,"MTL:Guhle(+0.09), MTL:Kreider(-0.04)",6.8,6.8,6.82,6.5,-105.0,-115.0,0.32,0.5603,0.4397,0.6613,0.3387,0.557,0.443,0.6613,0.3387,0.557,0.443,0.6643,0.3357,0.5603,0.4397,PASS,⏳ Pending Goalies,0.0,MTL 3.06 - VGK 3.76,2026-11-28T17:08:34.633559+00:00
+2026-11-28,2026020416,TBL,FLA,Andrei Vasilevskiy (UNKNOWN),Akira Schmid (PROJECTED),False,0.0,0.0214,0.0,0.467,"TBL:Holmberg(+0.22), TBL:Geekie(+0.09), FLA:Hathaway(+0.16)",6.41,6.41,6.88,6.5,105.0,-125.0,0.38,0.5701,0.4299,0.5999,0.4001,0.491,0.509,0.5999,0.4001,0.491,0.509,0.6732,0.3268,0.5701,0.4299,PASS,⏳ Pending Goalies,0.0,TBL 3.45 - FLA 3.43,2026-11-28T17:08:34.633559+00:00
+2026-11-28,2026020417,NSH,DET,Justus Annunen (UNKNOWN),Daniil Tarasov (UNKNOWN),False,0.0,0.0,0.0,0.0,,6.52,6.52,6.52,5.5,-130.0,110.0,1.02,0.6178,0.3822,0.6178,0.3822,0.5099,0.4901,0.6178,0.3822,0.5099,0.4901,0.6178,0.3822,0.5099,0.4901,PASS,⏳ Pending (Lean O5.5),0.6178,NSH 3.17 - DET 3.35,2026-11-28T17:08:34.633559+00:00
 
 --- START OF FILE data/schedule.csv ---
-# [TRUNCATED to first 4 of 452 lines]
+# [TRUNCATED to first 4 of 456 lines]
 game_id,game_date,start_time_utc,away_team,home_team,status
 2026020009,2026-10-01,2026-10-01T23:00:00Z,PHI,NJD,OFF
 2026020010,2026-10-01,2026-10-01T23:00:00Z,TBL,NYR,OFF
 2026020011,2026-10-01,2026-10-01T23:00:00Z,BUF,CBJ,OFF
 
 --- START OF FILE data/skater_misses.csv ---
-# [TRUNCATED to first 4 of 44 lines]
+# [TRUNCATED to first 4 of 40 lines]
 team,espn_name,status,reason
 BUF,Matt Grzelcyk,Injured Reserve,not_in_2026_skaters
-CGY,Jonathan Huberdeau,Injured Reserve,not_in_2026_skaters
 COL,Gavin Brindley,Injured Reserve,not_in_2026_skaters
+COL,Zachary L'Heureux,Injured Reserve,not_in_2026_skaters
 
 --- START OF FILE data/skaters_season_2023.csv ---
 # [TRUNCATED to first 4 of 809 lines]

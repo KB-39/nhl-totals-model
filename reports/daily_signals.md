@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Nov 28, 10:53 AM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (117 listed, K=245m) [43 unmapped] · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
+*Nov 28, 11:08 AM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (113 listed, K=245m) [39 unmapped] · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -41,14 +41,13 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>🏥 Active Injury Impacts (13 Games Today/Tomorrow) — Tap to expand</summary>
+<summary>🏥 Active Injury Impacts (12 Games Today/Tomorrow) — Tap to expand</summary>
 
 | Date | Matchup | Adj | Missing Impact Players |
 |:---|:---|---:|:---|
 | 11/28 | **TBL @ FLA** | `+0.47` | TBL:Holmberg(+0.22), TBL:Geekie(+0.09), FLA:Hathaway(+0.16) |
 | 11/28 | **WPG @ NJD** | `+0.26` | WPG:DeMelo(+0.05), WPG:Rosen(+0.09), NJD:Dillon(+0.04), NJD:Kovacevic(+0.04) |
 | 11/29 | **MIN @ CHI** | `-0.17` | MIN:Hughes(-0.04), CHI:Kane(-0.10), CHI:Bedard(-0.06) |
-| 11/29 | **VAN @ BOS** | `+0.17` | VAN:Pettersson(+0.10), VAN:Gallagher(+0.04) |
 | 11/28 | **SJS @ COL** | `-0.15` | COL:MacKinnon(-0.24) |
 | 11/28 | **ANA @ LAK** | `-0.14` | ANA:Carlsson(-0.12), LAK:Gustafsson(-0.05) |
 | 11/28 | **TOR @ PIT** | `+0.13` | PIT:Chinakhov(+0.05), PIT:Robertson(+0.06) |
@@ -62,12 +61,12 @@
 </details>
 
 <details>
-<summary>🔮 Tomorrow's Market Lookahead (Sun, Nov 29 — 2 Games · 1 Leans) — Tap to expand</summary>
+<summary>🔮 Tomorrow's Market Lookahead (Sun, Nov 29 — 2 Games · 0 Leans) — Tap to expand</summary>
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
 | **MIN @ CHI**<br>11/29 · 1:00pm CT | **6.36** vs 6.5<br>*(🏥-0.17)* | ➖ Pass · U6.5 52% `-135` *(EV -9.9%)* |
-| **VAN @ BOS**<br>11/29 · 4:00pm CT | **6.92** vs 6.5<br>*(🏥+0.17)* | ⚡ 🔥 **O6.5 (58%)** `+105` *(EV +18.2%)* |
+| **VAN @ BOS**<br>11/29 · 4:00pm CT | **6.79** vs 6.5 | ➖ Pass · O6.5 56% `+105` *(EV +13.8%)* |
 
 </details>
 
