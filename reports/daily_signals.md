@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Nov 28, 2:23 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (112 listed, K=245m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
+*Nov 28, 2:38 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (116 listed, K=245m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -18,15 +18,15 @@
 **6:00pm CT** | Model: **`6.83`** vs Book: **`6.5`** | EV: **`+15.2%`** · BE: `48.8%` · Fair Odds: `-128`
 🟢 Daws / 🟢 Hellebuyck | Proj: `WPG 2.90 - NJD 3.93` | 🏥 `WPG:DeMelo(+0.05), WPG:Rosen(+0.09), NJD:Dillon(+0.04), NJD:Kovacevic(+0.04)`
 
-**👀 On Deck (Pending Goalies):** **MTL @ VGK** O6.5 `56%` `-110` (EV +7.0%) · **TBL @ FLA** O6.5 `57%` `+110` (EV +19.7%) · **NSH @ DET** O5.5 `62%` `-130` (EV +9.3%) · **CGY @ NYR** O5.5 `64%` `-125` (EV +15.5%)
+**👀 On Deck (Pending Goalies):** **TBL @ FLA** O6.5 `57%` `+110` (EV +19.7%) · **NSH @ DET** O5.5 `62%` `-130` (EV +9.3%) · **CGY @ NYR** O5.5 `64%` `-125` (EV +15.5%)
 
 ---
 
 ## 📋 Today's Slate (Sat, Nov 28)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **MTL @ VGK** 🔋<br>3:00pm CT | 🟢 Dobes / ⚪ Hill | **6.82** vs 6.5<br>*(+0.32)* | *⏳ Pending · O6.5 56%* `-110` *(EV +7.0%)* |
-| **TBL @ FLA** 🔋<br>5:00pm CT | ⚪ Vasilevskiy / 🟡 Schmid<br>🏥 *+0.47* | **6.88** vs 6.5<br>*(+0.38)* | *⏳ Pending · O6.5 57%* `+110` *(EV +19.7%)* |
+| **MTL @ VGK** 🔋<br>3:00pm CT | 🟢 Dobes / 🟢 Hill | **6.77** vs 6.5<br>*(+0.27)* | *Pass · O6.5 55%* `-110` *(EV +5.4%)* |
+| **TBL @ FLA** 🔋<br>5:00pm CT | ⚪ Vasilevskiy / 🟢 Schmid<br>🏥 *+0.47* | **6.88** vs 6.5<br>*(+0.38)* | *⏳ Pending · O6.5 57%* `+110` *(EV +19.7%)* |
 | **NSH @ DET** 🔋<br>6:00pm CT | ⚪ Annunen / ⚪ Tarasov | **6.52** vs 5.5<br>*(+1.02)* | *⏳ Pending · O5.5 62%* `-130` *(EV +9.3%)* |
 | **WPG @ NJD** 🔋<br>6:00pm CT | 🟢 Daws / 🟢 Hellebuyck<br>🏥 *+0.26* | **6.83** vs 6.5<br>*(+0.33)* | ✅ 🔥 **OVER 6.5 (56%)** `+105`<br>*EV +15.2%* |
 | **CGY @ NYR** 🔋<br>6:00pm CT | ⚪ Wolf / 🟡 Korpisalo | **6.67** vs 5.5<br>*(+1.17)* | *⏳ Pending · O5.5 64%* `-125` *(EV +15.5%)* |
