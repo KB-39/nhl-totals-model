@@ -267,21 +267,18 @@ def write_goalie_misses(misses):
     cols = ["game_date", "team", "dfo_name", "status", "reason"]
     df = pd.DataFrame(misses, columns=cols).drop_duplicates() if misses else pd.DataFrame(columns=cols)
     df.to_csv(GOALIE_MISSES_PATH, index=False)
-    if not df.empty and os.path.exists(SOURCE_STATUS_PATH):
+    if os.path.exists(SOURCE_STATUS_PATH):
         try:
             with open(SOURCE_STATUS_PATH, "r", encoding="utf-8") as f:
-                cur = f.read().strip()
-            if "unmatched" not in cur:
-                with open(SOURCE_STATUS_PATH, "w", encoding="utf-8") as f:
-                    f.write(f"{cur} [{len(df)} unmatched]")
+                cur = re.sub(r"\s*\[\d+\s+unmatched\]", "", f.read().strip())
+            updated = f"{cur} [{len(df)} unmatched]" if not df.empty else cur
+            with open(SOURCE_STATUS_PATH, "w", encoding="utf-8") as f:
+                f.write(updated)
         except Exception:
             pass
 
 
 def get_goalie_delta(away_str, home_str, ratings):
-    """
-    Only applies GSAx rating if netminder is CONFIRMED or PROJECTED and non-UNKNOWN.
-    """
     def parse_name_and_status(s):
         if not s or "(" not in s:
             return "", "UNKNOWN"
