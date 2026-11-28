@@ -1,6 +1,6 @@
 # forward_log.py
 # 1) log_predictions(): saves pregame predictions, trigger state/odds, and closing odds (CLV).
-# 2) score(): grades official actionable plays and compares Base xG vs Goalie vs Skater+Goalie.
+# 2) score(): grades official actionable plays, flat-1u units, and Base xG vs Goalie vs Skater+Goalie accuracy.
 import csv
 import os
 import re
@@ -188,6 +188,29 @@ def grade_pick_outcome(pick, y):
     return None
 
 
+def pick_odds_for_row(r, pick):
+    p = str(pick).upper()
+    cols = ("trigger_over_odds", "over_odds") if "OVER" in p else ("trigger_under_odds", "under_odds")
+    for c in cols:
+        v = pd.to_numeric(r.get(c), errors="coerce")
+        if pd.notna(v) and abs(float(v)) >= 100.0:
+            return float(v)
+    return None
+
+
+def calc_pick_units(res, odds_val):
+    if odds_val is None or pd.isna(odds_val):
+        return None
+    if res == "P":
+        return 0.0
+    if res == "L":
+        return -1.0
+    if res == "W":
+        o = float(odds_val)
+        return (100.0 / abs(o)) if o < 0 else (o / 100.0)
+    return None
+
+
 def _pick_probability(r, pick):
     p = str(pick).upper()
     prob = pd.to_numeric(r.get("pick_prob"), errors="coerce")
@@ -210,7 +233,8 @@ def compute_official_action_stats(df, min_date=None, max_date=None):
     empty_stats = {
         "w": 0, "l": 0, "p": 0, "pct": 0.0, "total": 0,
         "sw": 0, "sl": 0, "sp": 0, "s_pct": 0.0, "s_total": 0,
-        "t1_w": 0, "t1_l": 0, "t1_p": 0, "t1_pct": 0.0
+        "t1_w": 0, "t1_l": 0, "t1_p": 0, "t1_pct": 0.0,
+        "units": 0.0, "roi": 0.0, "priced_n": 0
     }
     if df.empty or "actual_total_goals" not in df.columns:
         return empty_stats if min_date else None
@@ -237,6 +261,7 @@ def compute_official_action_stats(df, min_date=None, max_date=None):
     w, l, p = 0, 0, 0
     sw, sl, sp = 0, 0, 0
     t1_w, t1_l, t1_p = 0, 0, 0
+    units_sum, priced_n = 0.0, 0
 
     for _, r in plays.iterrows():
         pick = str(r["resolved_pick"]).upper()
@@ -245,6 +270,12 @@ def compute_official_action_stats(df, min_date=None, max_date=None):
             continue
         prob = _pick_probability(r, pick)
         is_straight = not pick.startswith("ALT ")
+
+        u = calc_pick_units(res, pick_odds_for_row(r, pick))
+        if u is not None:
+            units_sum += u
+            if res in ("W", "L"):
+                priced_n += 1
 
         if res == "W":
             w += 1
@@ -268,11 +299,13 @@ def compute_official_action_stats(df, min_date=None, max_date=None):
     pct = round(w / (w + l) * 100, 1) if (w + l) > 0 else 0.0
     s_pct = round(sw / (sw + sl) * 100, 1) if (sw + sl) > 0 else 0.0
     t1_pct = round(t1_w / (t1_w + t1_l) * 100, 1) if (t1_w + t1_l) > 0 else 0.0
+    roi = round(units_sum / priced_n * 100, 1) if priced_n > 0 else 0.0
 
     return {
         "w": w, "l": l, "p": p, "pct": pct, "total": (w + l + p),
         "sw": sw, "sl": sl, "sp": sp, "s_pct": s_pct, "s_total": (sw + sl + sp),
-        "t1_w": t1_w, "t1_l": t1_l, "t1_p": t1_p, "t1_pct": t1_pct
+        "t1_w": t1_w, "t1_l": t1_l, "t1_p": t1_p, "t1_pct": t1_pct,
+        "units": round(units_sum, 2), "roi": roi, "priced_n": priced_n
     }
 
 
@@ -353,7 +386,6 @@ def compute_model_comparison_stats(df, min_date=None):
         "goalie_brier_u65": round(float(np.mean((y_u65 - sub["under_65_goalie_pct"].values) ** 2)), 5),
     }
 
-    # Only include + Skaters (Final) when ALL rows in this slice have it (no apples-to-oranges mix)
     if "fair_total_final" in sub.columns:
         f_sub = sub.dropna(subset=["fair_total_final", "over_55_final_pct", "under_65_final_pct"]).copy()
         if len(f_sub) == len(sub) and not f_sub.empty:
@@ -418,9 +450,10 @@ def score():
         if v2_stats:
             rec = f"{v2_stats['w']}-{v2_stats['l']}" + (f"-{v2_stats['p']}" if v2_stats["p"] else "")
             t1_rec = f"{v2_stats['t1_w']}-{v2_stats['t1_l']}" + (f"-{v2_stats['t1_p']}" if v2_stats["t1_p"] else "")
+            unit_txt = f" | **{v2_stats['units']:+.2f}u ({v2_stats['roi']:+.1f}% ROI)**" if v2_stats["priced_n"] > 0 else ""
             lines += [
                 f"## 🏆 Official Record (Since {V2_START_DATE})",
-                f"- **Official Plays:** **{rec} ({v2_stats['pct']}%)** across {v2_stats['total']} plays",
+                f"- **Official Plays:** **{rec} ({v2_stats['pct']}%)** across {v2_stats['total']} plays{unit_txt}",
                 f"- **🔥🔥 Tier 1 Plays (60%+):** **{t1_rec} ({v2_stats['t1_pct']}%)**",
                 ""
             ]
