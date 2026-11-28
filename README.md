@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Nov 28, 10:08 AM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (114 listed, K=245m) [39 unmapped] · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
+*Nov 28, 10:23 AM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (118 listed, K=245m) [43 unmapped] · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -29,7 +29,7 @@
 | **WPG @ NJD** 🔋<br>6:00pm CT | 🟢 Daws / 🟢 Hellebuyck<br>🏥 *+0.26* | **6.83** vs 6.5<br>*(+0.33)* | ✅ 🔥 **OVER 6.5 (56%)** `-100`<br>*EV +12.4%* |
 | **CGY @ NYR** 🔋<br>6:00pm CT | ⚪ Wolf / ⚪ Korpisalo | **6.72** vs 5.5<br>*(+1.22)* | *⏳ Pending · O5.5 65%* `-125` *(EV +16.9%)* |
 | **TOR @ PIT** 🔋<br>6:00pm CT | 🟢 Bobrovsky / ⚪ Silovs<br>🏥 *+0.13* | **6.97** vs 6.5<br>*(+0.47)* | *⏳ Pending · O6.5 58%* `-135` *(EV +1.8%)* |
-| **OTT @ CAR** 🔋<br>6:00pm CT | ⚪ Ersson / ⚪ Kochetkov | **6.49** vs 6.5<br>*(-0.01)* | *⏳ Pending · O6.5 50%* `-105` *(EV -1.4%)* |
+| **OTT @ CAR** 🔋<br>6:00pm CT | ⚪ Ersson / 🟢 Kochetkov | **6.49** vs 6.5<br>*(-0.01)* | *⏳ Pending · O6.5 50%* `-105` *(EV -1.4%)* |
 | **WSH @ STL** 🔋<br>6:00pm CT | ⚪ Lindgren / ⚪ Binnington<br>🏥 *-0.06* | **6.81** vs 6.5<br>*(+0.31)* | *⏳ Pending · O6.5 56%* `-148` *(EV -6.4%)* |
 | **NYI @ PHI** 🔋<br>6:30pm CT | 🟢 Sorokin / 🟢 Woll<br>🏥 *-0.12* | **6.21** vs 5.5<br>*(+0.71)* | *Pass · O5.5 57%* `-130` *(EV +0.2%)* |
 | **UTA @ DAL** 🔋<br>7:00pm CT | 🟡 Cossa / ⚪ Oettinger<br>🏥 *+0.11* | **6.40** vs 5.5<br>*(+0.90)* | *⏳ Pending · O5.5 60%* `-130` *(EV +5.8%)* |
