@@ -1,11 +1,11 @@
-# NHL TOTALS MODEL - STATE (v4.0 — Updated Nov 25, 2026)
+# NHL TOTALS MODEL - STATE (v4.0 — Updated Nov 28, 2026)
 
 - **PURPOSE:** Automated pregame NHL total-goals prediction & juice-aware market-line edge engine.
 - **DATA SOURCES (All Free):**
   - NHL API (`nhl_api.py`): Schedule & UTC start times.
   - MoneyPuck (`dataset.py`, `goalies.py`, `skaters.py`): Game-by-game team stats (`all_teams.csv`), multi-season goalies (`2022–2026 goalies.csv`), and multi-season skaters (`2023–2026 skaters.csv`).
   - Daily Faceoff (`dailyfaceoff.py`): Live starting goalie confirmations (`CONFIRMED` / `PROJECTED` / `UNKNOWN`, with scratch clearing).
-  - ESPN Public API (`market_lines.py`, `skaters.py`): Consensus pregame Over/Under book lines (median across `>= 3` books, `5.5` / `6.0` / `6.5`), `overOdds`/`underOdds` vig, and active NHL injuries (`Out` / `Injured Reserve` / `Suspension`).
+  - ESPN Public API (`market_lines.py`, `skaters.py`): Pregame Over/Under median across all available ESPN books (`MIN_CONSENSUS_BOOKS=1`, `5.5` / `6.0` / `6.5`, line-matched `overOdds`/`underOdds` vig), and active NHL injuries (`Out` / `Injured Reserve` / `Suspension`).
 
 ### MODEL ARCHITECTURE (v4.0 Champion)
 - **Target:** `sportsbook_total_goals` (`actual_total_goals + 1.0` when `away_goals == home_goals` to account for the +1 shootout-winner goal).
@@ -24,8 +24,8 @@
   - Applies ESPN definite absences (`Out`, `Injured Reserve`, `Suspension`; excludes `Day-To-Day`) weighted by `(gp / team_gp) * 0.5^(missed / 15)` at `0.50x` transfer weight; unmapped players logged to `data/skater_misses.csv`.
 - **Probability, Decision & CLV Rules (`project.py`, `forward_log.py`):**
   - Empirical goal PMF exponentially tilted (`brentq`) to `fair_total_final`.
-  - Priced straight market lines (`5.5`, `6.0`, `6.5`) only, verified goalies + live consensus market line required: `abs(fair_total_final - book_line) >= 0.30` AND `prob >= max(0.555, break_even_prob + 0.03)`.
-  - Clean record epoch starting **`2026-11-24`**, preserving `was_triggered` / `trigger_pick` / `trigger_book_line` even if a later pregame snapshot reverts to `PASS`, with zero legacy phantom pick fabrication (`_resolve_row_pick`).
+  - Priced straight market lines (`5.5`, `6.0`, `6.5`) only, verified goalies + live market line required: `abs(fair_total_final - book_line) >= 0.30` AND `prob >= max(0.555, break_even_prob + 0.03)`.
+  - Clean record epoch starting **`2026-11-24`**, preserving `was_triggered` / `trigger_pick` / `trigger_prob` / `trigger_book_line` even if a later pregame snapshot reverts to `PASS`, with flat-1u ROI and zero legacy phantom pick fabrication.
 - **Workflow Hardening:** Both `phase7_project.yml` and `phase2_pipeline.yml` run `pytest` first and exit non-zero on any `RED` step failure.
 
 ### TESTED & REJECTED (Do NOT Re-Test)
