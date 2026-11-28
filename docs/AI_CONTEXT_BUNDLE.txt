@@ -60,8 +60,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Nov 28, 3:46 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (113 listed, K=245m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
+*Nov 28, 3:52 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (118 listed, K=245m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -86,7 +86,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 ## 📋 Today's Slate (Sat, Nov 28)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **TBL @ FLA** 🔋<br>5:00pm CT | 🟢 Vasilevskiy / 🟢 Schmid<br>🏥 *+0.44* | **6.74** vs 6.5<br>*(+0.24)* | *Pass · O6.5 55%* `+110` *(EV +14.9%)* |
+| **TBL @ FLA** 🔋<br>5:00pm CT | 🟢 Vasilevskiy / 🟢 Schmid<br>🏥 *+0.12* | **6.42** vs 6.5<br>*(-0.08)* | *Pass · U6.5 51%* `-130` *(EV -10.3%)* |
 | **NSH @ DET** 🔋<br>6:00pm CT | ⚪ Annunen / ⚪ Tarasov | **6.54** vs 5.5<br>*(+1.04)* | *⏳ Pending · O5.5 62%* `-130` *(EV +9.9%)* |
 | **WPG @ NJD** 🔋<br>6:00pm CT | 🟢 Daws / 🟢 Hellebuyck<br>🏥 *+0.23* | **6.82** vs 6.5<br>*(+0.32)* | ✅ 🔥 **OVER 6.5 (56%)** `+105`<br>*EV +14.9%* |
 | **CGY @ NYR** 🔋<br>6:00pm CT | ⚪ Wolf / 🟡 Korpisalo | **6.65** vs 5.5<br>*(+1.15)* | *⏳ Pending · O5.5 64%* `-125` *(EV +14.9%)* |
@@ -95,7 +95,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **WSH @ STL** 🔋<br>6:00pm CT | ⚪ Lindgren / 🟢 Binnington<br>🏥 *-0.06* | **6.75** vs 6.5<br>*(+0.25)* | *⏳ Pending · O6.5 55%* `-148` *(EV -8.0%)* |
 | **NYI @ PHI** 🔋<br>6:30pm CT | 🟢 Sorokin / 🟢 Woll<br>🏥 *-0.11* | **6.27** vs 5.5<br>*(+0.77)* | *Pass · O5.5 58%* `-130` *(EV +2.0%)* |
 | **UTA @ DAL** 🔋<br>7:00pm CT | 🟡 Cossa / 🟢 Oettinger<br>🏥 *+0.10* | **6.35** vs 5.5<br>*(+0.85)* | *Pass · O5.5 59%* `-130` *(EV +4.4%)* |
-| **SJS @ COL** 🔋<br>8:00pm CT | ⚪ Nedeljkovic / 🟡 Wedgewood<br>🏥 *-0.29* | **6.38** vs 6.5<br>*(-0.12)* | *⏳ Pending · U6.5 51%* `-112` *(EV -2.7%)* |
+| **SJS @ COL** 🔋<br>8:00pm CT | 🟢 Nedeljkovic / 🟡 Wedgewood<br>🏥 *-0.29* | **6.36** vs 6.5<br>*(-0.14)* | *Pass · U6.5 52%* `-112` *(EV -2.0%)* |
 | **ANA @ LAK** 🔋<br>8:00pm CT | 🟢 Dostal / 🟢 Forsberg<br>🏥 *-0.14* | **6.19** vs 6.5<br>*(-0.31)* | *Pass · U6.5 55%* `-115` *(EV +2.3%)* |
 | **EDM @ SEA** 🔋<br>9:00pm CT | ⚪ Levi / ⚪ Daccord<br>🏥 *-0.06* | **6.15** vs 6.5<br>*(-0.35)* | *⏳ Pending · U6.5 55%* `-112` *(EV +4.9%)* |
 | **MTL @ VGK** 🔋<br>🔒 3:00pm CT | 🟢 Dobes / 🟢 Hill<br>🏥 *-0.19* | **6.56** vs 6.5<br>*(+0.06)* | *Pass · O6.5 52%* `-110` *(EV -1.3%)* |
@@ -108,12 +108,12 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 | Date | Matchup | Adj | Missing Impact Players |
 |:---|:---|---:|:---|
-| 11/28 | **TBL @ FLA** | `+0.44` | TBL:Holmberg(+0.20), TBL:Geekie(+0.08), FLA:Hathaway(+0.16) |
 | 11/28 | **SJS @ COL** | `-0.29` | COL:Necas(-0.15), COL:MacKinnon(-0.22) |
 | 11/28 | **WPG @ NJD** | `+0.23` | WPG:DeMelo(+0.05), WPG:Rosen(+0.08) |
 | 11/28 | **MTL @ VGK** | `-0.19` | MTL:Guhle(+0.09), MTL:Kreider(-0.04), VGK:Stone(-0.21) |
 | 11/29 | **MIN @ CHI** | `-0.16` | CHI:Kane(-0.09), CHI:Bedard(-0.06) |
 | 11/28 | **ANA @ LAK** | `-0.14` | ANA:Carlsson(-0.11), LAK:Gustafsson(-0.04) |
+| 11/28 | **TBL @ FLA** | `+0.12` | TBL:Hagel(-0.32), TBL:Holmberg(+0.20), TBL:Geekie(+0.08), FLA:Hathaway(+0.16) |
 | 11/28 | **TOR @ PIT** | `+0.12` | PIT:Chinakhov(+0.05), PIT:Robertson(+0.06) |
 | 11/28 | **NYI @ PHI** | `-0.11` | NYI:Palmieri(-0.11) |
 | 11/28 | **UTA @ DAL** | `+0.10` | UTA:Schmaltz(-0.09), UTA:Schmidt(+0.07), DAL:Bichsel(+0.09) |
@@ -1937,17 +1937,18 @@ if __name__ == "__main__":
 
 --- START OF FILE main.py ---
 import os
+import sys
+import traceback
 import config
 from nhl_api import fetch_schedule
 from dailyfaceoff import fetch_goalies
 from archive import append_csv
-import traceback
+
 
 def main():
     os.makedirs(config.DATA_DIR, exist_ok=True)
     os.makedirs(config.REPORTS_DIR, exist_ok=True)
-    
-    # 1. NHL Schedule
+
     sched_res = fetch_schedule()
     sched_added = append_csv(
         os.path.join(config.DATA_DIR, "schedule.csv"),
@@ -1955,8 +1956,7 @@ def main():
         sched_res.get("games", []),
         ["game_id"]
     )
-    
-    # 2. Daily Faceoff Goalies
+
     dfo_res = fetch_goalies()
     dfo_added = append_csv(
         os.path.join(config.DATA_DIR, "dfo_snapshots.csv"),
@@ -1964,31 +1964,36 @@ def main():
         dfo_res.get("goalies", []),
         ["retrieved_at_utc", "game_date", "team", "goalie_name"]
     )
-    
-    # Write Report
+
     report_path = os.path.join(config.REPORTS_DIR, "latest.md")
     with open(report_path, "w", encoding="utf-8") as f:
         f.write(f"### Run Time: {config.get_utc_timestamp()}\n")
         f.write(f"- NHL Schedule: {sched_res['status']} ({sched_added} new games)\n")
         f.write(f"- DFO Goalies: {dfo_res['status']} ({dfo_added} new rows)\n")
-        
-        if dfo_res['status'] in ['YELLOW', 'RED']:
+
+        if dfo_res["status"] in ["YELLOW", "RED"]:
             f.write(f"**DFO Discovery:** {dfo_res.get('snippet', '')}\n")
-        if any(r.get('error') for r in [sched_res, dfo_res]):
+        if any(r.get("error") for r in [sched_res, dfo_res]):
             f.write("**Errors:**\n")
-            if sched_res.get('error'): f.write(f"- NHL: {sched_res['error']}\n")
-            if dfo_res.get('error'): f.write(f"- DFO: {dfo_res['error']}\n")
+            if sched_res.get("error"):
+                f.write(f"- NHL: {sched_res['error']}\n")
+            if dfo_res.get("error"):
+                f.write(f"- DFO: {dfo_res['error']}\n")
+
+    if sched_res.get("status") == "RED" and dfo_res.get("status") == "RED":
+        sys.exit(1)
+
 
 if __name__ == "__main__":
     try:
         main()
-    except Exception as e:
+    except Exception:
         report_path = os.path.join(config.REPORTS_DIR, "latest.md")
         os.makedirs(config.REPORTS_DIR, exist_ok=True)
         with open(report_path, "w", encoding="utf-8") as f:
             f.write("### CRITICAL FAILURE\n")
             f.write("\n".join(traceback.format_exc().splitlines()[-15:]))
-        exit(1)
+        sys.exit(1)
 
 --- START OF FILE market_lines.py ---
 # market_lines.py
@@ -3239,7 +3244,6 @@ def _get_fair_total(r):
 
 
 def _check_on_deck(r):
-    """Returns pending high-edge call label if an unverified upcoming game currently clears straight EV gates."""
     if str(r.get("goalies_verified", "")).strip().lower() == "true":
         return None
     bk = pd.to_numeric(r.get("book_line"), errors="coerce")
@@ -3331,7 +3335,7 @@ def _read_feed_status():
                 with open(fpath, "r", encoding="utf-8") as f:
                     txt = f.read().strip()
                 if txt:
-                    txt = re.sub(r"\s*\[\d+\s+unmapped\]", "", txt)
+                    txt = re.sub(r"\s*\[\d+\s+(?:unmatched|unmapped)\]", "", txt)
                     txt = txt.replace("Live MoneyPuck Synced", "Goalies").replace("Skaters & ESPN Injuries", "Skaters/Inj").replace("ESPN Market Lines", "ESPN")
                     parts.append(txt)
             except Exception:
@@ -3726,7 +3730,7 @@ def generate_signals_report():
                 report.append("*No official plays active right now. Check the slate below for leans and pending goalie locks.*\n")
 
             if on_deck_items:
-                report.append(f"**👀 On Deck (Pending Goalies):** " + " · ".join(on_deck_items) + "\n")
+                report.append("**👀 On Deck (Pending Goalies):** " + " · ".join(on_deck_items) + "\n")
 
             report.append("---\n")
 
@@ -4203,7 +4207,6 @@ def test_team_normalization():
 
 def test_append_csv_idempotency_and_zero_byte_file(tmp_path):
     filepath = os.path.join(tmp_path, "test_archive.csv")
-    # Create empty 0-byte file first (M7 regression test)
     open(filepath, "w").close()
 
     fieldnames = ["id", "val"]
@@ -4229,11 +4232,11 @@ def test_dailyfaceoff_status_parsing():
 
 
 def test_verified_starter_rejects_unknown_confirmed():
-    ok, name, status = _is_verified_starter("UNKNOWN (CONFIRMED)")
+    ok, _, status = _is_verified_starter("UNKNOWN (CONFIRMED)")
     assert ok is False
     assert status == "CONFIRMED"
 
-    ok2, name2, status2 = _is_verified_starter("Connor Hellebuyck (CONFIRMED)")
+    ok2, name2, _ = _is_verified_starter("Connor Hellebuyck (CONFIRMED)")
     assert ok2 is True
     assert name2 == "Connor Hellebuyck"
 
@@ -4302,7 +4305,6 @@ def test_skater_injury_delta_and_alias_matching():
         ],
     }
     delta, notes = get_game_skater_delta("ANA", "COL", skater_map, team_gp_map, injuries, transfer_weight=0.50)
-    # MacKinnon (-0.30) + Alex Killorn matched via alias (-0.10) = -0.40; Old IR skipped (gp < 3)
     assert delta == pytest.approx(-0.40, abs=1e-4)
     assert "COL:MacKinnon(-0.30)" in notes
     assert "ANA:Killorn(-0.10)" in notes
@@ -4343,14 +4345,14 @@ def test_clv_trigger_and_revert_preservation(tmp_path, monkeypatch):
         "date": "2026-11-24", "game_id": "2026020999", "away": "VGK", "home": "EDM",
         "fair_total": 6.20, "fair_total_goalie": 6.20, "fair_total_final": 6.20,
         "goalies_verified": True, "book_line": 5.5, "over_odds": -110, "under_odds": -110,
-        "book_over_pct": 0.58, "book_under_pct": 0.42,
-        "official_pick": "OVER 5.5", "call_display": "🔥 Over 5.5 (58%)", "pick_prob": 0.58,
+        "book_over_pct": 0.61, "book_under_pct": 0.39,
+        "official_pick": "OVER 5.5", "call_display": "🔥 Over 5.5 (61%)", "pick_prob": 0.61,
         "projection_timestamp": t1.isoformat(),
     }])
     proj1.to_csv(tmp_path / "projections.csv", index=False)
     assert forward_log.log_predictions(now=t1)["logged"] == 1
 
-    # Market moves 5.5 -> 6.0 AND official_pick reverts to PASS before puck drop; must preserve trigger_pick & trigger_book_line
+    # Line moves 5.5 -> 6.0 and pick downgrades/reverts; trigger_pick, trigger_prob, trigger_book_line must stay locked
     t2 = datetime(2026, 11, 25, 0, 45, tzinfo=timezone.utc)
     proj2 = proj1.copy()
     proj2["book_line"] = 6.0
@@ -4365,6 +4367,7 @@ def test_clv_trigger_and_revert_preservation(tmp_path, monkeypatch):
     row = logged.iloc[0]
     assert str(row["was_triggered"]).lower() == "true"
     assert row["trigger_pick"] == "OVER 5.5"
+    assert float(row["trigger_prob"]) == pytest.approx(0.61)
     assert float(row["trigger_book_line"]) == pytest.approx(5.5)
     assert float(row["closing_book_line"]) == pytest.approx(6.0)
     assert _resolve_row_pick(row) == "OVER 5.5"
@@ -4392,15 +4395,18 @@ def test_forward_log_no_fabrication_and_push_grading():
     df = pd.DataFrame([
         {
             "actual_total_goals": 7.0, "settlement_total_goals": 7.0,
-            "official_pick": "OVER 6.0", "was_triggered": "True", "trigger_pick": "OVER 6.0", "pick_prob": 0.61,
+            "official_pick": "OVER 6.0", "was_triggered": "True", "trigger_pick": "OVER 6.0",
+            "trigger_prob": 0.61, "pick_prob": 0.57,
         },
         {
             "actual_total_goals": 6.0, "settlement_total_goals": 6.0,
-            "official_pick": "OVER 6.0", "was_triggered": "True", "trigger_pick": "OVER 6.0", "pick_prob": 0.58,
+            "official_pick": "OVER 6.0", "was_triggered": "True", "trigger_pick": "OVER 6.0",
+            "trigger_prob": 0.58, "pick_prob": 0.58,
         },
         {
             "actual_total_goals": 5.0, "settlement_total_goals": 5.0,
             "official_pick": "PASS", "was_triggered": "True", "trigger_pick": "UNDER 6.5",
+            "trigger_prob": 0.62, "pick_prob": 0.0,
             "book_under_pct": 0.62, "over_55_goalie_pct": 0.40,
         },
     ])
@@ -4482,7 +4488,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: data-collection
+  group: data-writers
   cancel-in-progress: false
 
 jobs:
@@ -4527,7 +4533,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: phase2-model
+  group: data-writers
   cancel-in-progress: false
 
 jobs:
@@ -4598,7 +4604,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: daily-projection
+  group: data-writers
   cancel-in-progress: false
 
 jobs:
@@ -4692,8 +4698,8 @@ jobs:
 
 --- START OF FILE reports/daily_signals.md ---
 # 🏒 NHL Totals Command Center
-*Nov 28, 3:46 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (113 listed, K=245m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
+*Nov 28, 3:52 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (118 listed, K=245m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -4718,7 +4724,7 @@ jobs:
 ## 📋 Today's Slate (Sat, Nov 28)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **TBL @ FLA** 🔋<br>5:00pm CT | 🟢 Vasilevskiy / 🟢 Schmid<br>🏥 *+0.44* | **6.74** vs 6.5<br>*(+0.24)* | *Pass · O6.5 55%* `+110` *(EV +14.9%)* |
+| **TBL @ FLA** 🔋<br>5:00pm CT | 🟢 Vasilevskiy / 🟢 Schmid<br>🏥 *+0.12* | **6.42** vs 6.5<br>*(-0.08)* | *Pass · U6.5 51%* `-130` *(EV -10.3%)* |
 | **NSH @ DET** 🔋<br>6:00pm CT | ⚪ Annunen / ⚪ Tarasov | **6.54** vs 5.5<br>*(+1.04)* | *⏳ Pending · O5.5 62%* `-130` *(EV +9.9%)* |
 | **WPG @ NJD** 🔋<br>6:00pm CT | 🟢 Daws / 🟢 Hellebuyck<br>🏥 *+0.23* | **6.82** vs 6.5<br>*(+0.32)* | ✅ 🔥 **OVER 6.5 (56%)** `+105`<br>*EV +14.9%* |
 | **CGY @ NYR** 🔋<br>6:00pm CT | ⚪ Wolf / 🟡 Korpisalo | **6.65** vs 5.5<br>*(+1.15)* | *⏳ Pending · O5.5 64%* `-125` *(EV +14.9%)* |
@@ -4727,7 +4733,7 @@ jobs:
 | **WSH @ STL** 🔋<br>6:00pm CT | ⚪ Lindgren / 🟢 Binnington<br>🏥 *-0.06* | **6.75** vs 6.5<br>*(+0.25)* | *⏳ Pending · O6.5 55%* `-148` *(EV -8.0%)* |
 | **NYI @ PHI** 🔋<br>6:30pm CT | 🟢 Sorokin / 🟢 Woll<br>🏥 *-0.11* | **6.27** vs 5.5<br>*(+0.77)* | *Pass · O5.5 58%* `-130` *(EV +2.0%)* |
 | **UTA @ DAL** 🔋<br>7:00pm CT | 🟡 Cossa / 🟢 Oettinger<br>🏥 *+0.10* | **6.35** vs 5.5<br>*(+0.85)* | *Pass · O5.5 59%* `-130` *(EV +4.4%)* |
-| **SJS @ COL** 🔋<br>8:00pm CT | ⚪ Nedeljkovic / 🟡 Wedgewood<br>🏥 *-0.29* | **6.38** vs 6.5<br>*(-0.12)* | *⏳ Pending · U6.5 51%* `-112` *(EV -2.7%)* |
+| **SJS @ COL** 🔋<br>8:00pm CT | 🟢 Nedeljkovic / 🟡 Wedgewood<br>🏥 *-0.29* | **6.36** vs 6.5<br>*(-0.14)* | *Pass · U6.5 52%* `-112` *(EV -2.0%)* |
 | **ANA @ LAK** 🔋<br>8:00pm CT | 🟢 Dostal / 🟢 Forsberg<br>🏥 *-0.14* | **6.19** vs 6.5<br>*(-0.31)* | *Pass · U6.5 55%* `-115` *(EV +2.3%)* |
 | **EDM @ SEA** 🔋<br>9:00pm CT | ⚪ Levi / ⚪ Daccord<br>🏥 *-0.06* | **6.15** vs 6.5<br>*(-0.35)* | *⏳ Pending · U6.5 55%* `-112` *(EV +4.9%)* |
 | **MTL @ VGK** 🔋<br>🔒 3:00pm CT | 🟢 Dobes / 🟢 Hill<br>🏥 *-0.19* | **6.56** vs 6.5<br>*(+0.06)* | *Pass · O6.5 52%* `-110` *(EV -1.3%)* |
@@ -4740,12 +4746,12 @@ jobs:
 
 | Date | Matchup | Adj | Missing Impact Players |
 |:---|:---|---:|:---|
-| 11/28 | **TBL @ FLA** | `+0.44` | TBL:Holmberg(+0.20), TBL:Geekie(+0.08), FLA:Hathaway(+0.16) |
 | 11/28 | **SJS @ COL** | `-0.29` | COL:Necas(-0.15), COL:MacKinnon(-0.22) |
 | 11/28 | **WPG @ NJD** | `+0.23` | WPG:DeMelo(+0.05), WPG:Rosen(+0.08) |
 | 11/28 | **MTL @ VGK** | `-0.19` | MTL:Guhle(+0.09), MTL:Kreider(-0.04), VGK:Stone(-0.21) |
 | 11/29 | **MIN @ CHI** | `-0.16` | CHI:Kane(-0.09), CHI:Bedard(-0.06) |
 | 11/28 | **ANA @ LAK** | `-0.14` | ANA:Carlsson(-0.11), LAK:Gustafsson(-0.04) |
+| 11/28 | **TBL @ FLA** | `+0.12` | TBL:Hagel(-0.32), TBL:Holmberg(+0.20), TBL:Geekie(+0.08), FLA:Hathaway(+0.16) |
 | 11/28 | **TOR @ PIT** | `+0.12` | PIT:Chinakhov(+0.05), PIT:Robertson(+0.06) |
 | 11/28 | **NYI @ PHI** | `-0.11` | NYI:Palmieri(-0.11) |
 | 11/28 | **UTA @ DAL** | `+0.10` | UTA:Schmaltz(-0.09), UTA:Schmidt(+0.07), DAL:Bichsel(+0.09) |
@@ -4900,7 +4906,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.2880
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-11-28T21:46:25.684308+00:00
+### Run Time: 2026-11-28T21:52:17.228001+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (26 new rows)
 
@@ -5070,7 +5076,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 5901 lines]
+# [TRUNCATED to first 4 of 5927 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -5166,9 +5172,9 @@ game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,ov
 --- START OF FILE data/projections.csv ---
 # [TRUNCATED to first 4 of 50 lines]
 date,game_id,away,home,away_goalie,home_goalie,goalies_verified,away_gsax,home_gsax,net_goalie_delta,skater_delta,skater_notes,fair_total,fair_total_goalie,fair_total_final,book_line,over_odds,under_odds,market_edge,book_over_pct,book_under_pct,over_55_pct,under_55_pct,over_65_pct,under_65_pct,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,official_pick,call_display,pick_prob,expected_score,projection_timestamp
-2026-11-28,2026020415,MTL,VGK,Jakub Dobes (CONFIRMED),Adin Hill (CONFIRMED),True,0.0953,0.0181,0.05,-0.186,"MTL:Guhle(+0.09), MTL:Kreider(-0.04), VGK:Stone(-0.21)",6.8,6.75,6.56,6.5,-110.0,-110.0,0.06,0.5169,0.4831,0.6614,0.3386,0.5571,0.4429,0.6538,0.3462,0.5488,0.4512,0.6242,0.3758,0.5169,0.4831,PASS,➖ Pass (6.56 vs 6.5),0.0,MTL 3.00 - VGK 3.56,2026-11-28T21:46:28.904441+00:00
-2026-11-28,2026020416,TBL,FLA,Andrei Vasilevskiy (CONFIRMED),Akira Schmid (CONFIRMED),True,0.243,0.0214,0.11,0.442,"TBL:Holmberg(+0.20), TBL:Geekie(+0.08), FLA:Hathaway(+0.16)",6.41,6.3,6.74,6.5,110.0,-130.0,0.24,0.5472,0.4528,0.5999,0.4001,0.4912,0.5088,0.5816,0.4184,0.4721,0.5279,0.6523,0.3477,0.5472,0.4528,PASS,➖ Pass (6.74 vs 6.5),0.0,TBL 3.38 - FLA 3.36,2026-11-28T21:46:28.904441+00:00
-2026-11-28,2026020417,NSH,DET,Justus Annunen (UNKNOWN),Daniil Tarasov (UNKNOWN),False,0.0,0.0,0.0,0.0,,6.54,6.54,6.54,5.5,-130.0,110.0,1.04,0.621,0.379,0.621,0.379,0.5135,0.4865,0.621,0.379,0.5135,0.4865,0.621,0.379,0.5135,0.4865,PASS,⏳ Pending (Lean O5.5),0.621,NSH 3.13 - DET 3.41,2026-11-28T21:46:28.904441+00:00
+2026-11-28,2026020415,MTL,VGK,Jakub Dobes (CONFIRMED),Adin Hill (CONFIRMED),True,0.0953,0.0181,0.05,-0.186,"MTL:Guhle(+0.09), MTL:Kreider(-0.04), VGK:Stone(-0.21)",6.8,6.75,6.56,6.5,-110.0,-110.0,0.06,0.5169,0.4831,0.6614,0.3386,0.5571,0.4429,0.6538,0.3462,0.5488,0.4512,0.6242,0.3758,0.5169,0.4831,PASS,➖ Pass (6.56 vs 6.5),0.0,MTL 3.00 - VGK 3.56,2026-11-28T21:52:20.233264+00:00
+2026-11-28,2026020416,TBL,FLA,Andrei Vasilevskiy (CONFIRMED),Akira Schmid (CONFIRMED),True,0.243,0.0214,0.11,0.125,"TBL:Hagel(-0.32), TBL:Holmberg(+0.20), TBL:Geekie(+0.08), FLA:Hathaway(+0.16)",6.41,6.3,6.42,6.5,110.0,-130.0,-0.08,0.4929,0.5071,0.5999,0.4001,0.4912,0.5088,0.5816,0.4184,0.4721,0.5279,0.6015,0.3985,0.4929,0.5071,PASS,➖ Pass (6.42 vs 6.5),0.0,TBL 3.22 - FLA 3.20,2026-11-28T21:52:20.233264+00:00
+2026-11-28,2026020417,NSH,DET,Justus Annunen (UNKNOWN),Daniil Tarasov (UNKNOWN),False,0.0,0.0,0.0,0.0,,6.54,6.54,6.54,5.5,-130.0,110.0,1.04,0.621,0.379,0.621,0.379,0.5135,0.4865,0.621,0.379,0.5135,0.4865,0.621,0.379,0.5135,0.4865,PASS,⏳ Pending (Lean O5.5),0.621,NSH 3.13 - DET 3.41,2026-11-28T21:52:20.233264+00:00
 
 --- START OF FILE data/schedule.csv ---
 # [TRUNCATED to first 4 of 456 lines]
@@ -5178,11 +5184,11 @@ game_id,game_date,start_time_utc,away_team,home_team,status
 2026020011,2026-10-01,2026-10-01T23:00:00Z,BUF,CBJ,OFF
 
 --- START OF FILE data/skater_misses.csv ---
-# [TRUNCATED to first 4 of 41 lines]
+# [TRUNCATED to first 4 of 45 lines]
 team,espn_name,status,reason
 BUF,Matt Grzelcyk,Injured Reserve,not_in_2026_skaters
+CGY,Jonathan Huberdeau,Injured Reserve,not_in_2026_skaters
 COL,Gavin Brindley,Injured Reserve,not_in_2026_skaters
-COL,Zachary L'Heureux,Injured Reserve,not_in_2026_skaters
 
 --- START OF FILE data/skaters_season_2023.csv ---
 # [TRUNCATED to first 4 of 809 lines]
