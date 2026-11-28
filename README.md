@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Nov 27, 6:02 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (118 listed, K=245m) [43 unmapped] · 🟢 ESPN (16 pregame lines, 16 w/ vig)*
+*Nov 27, 9:13 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (119 listed, K=245m) [43 unmapped] · 🟢 ESPN (13 pregame lines, 13 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -61,8 +61,8 @@
 | 11/28 | **NYI @ PHI** | `-0.13` | NYI:Palmieri(-0.12) |
 | 11/28 | **UTA @ DAL** | `+0.11` | UTA:Schmaltz(-0.10), UTA:Schmidt(+0.07), DAL:Bichsel(+0.10) |
 | 11/27 | **FLA @ WSH** | `+0.08` | FLA:Hathaway(+0.17), WSH:Kyrou(-0.09) |
-| 11/27 | **SEA @ EDM** | `-0.06` | EDM:Hyman(-0.07) |
 | 11/28 | **EDM @ SEA** | `-0.06` | EDM:Hyman(-0.07) |
+| 11/27 | **SEA @ EDM** | `-0.06` | EDM:Hyman(-0.07) |
 | 11/28 | **WSH @ STL** | `-0.06` | WSH:Kyrou(-0.09), STL:Carlo(+0.06) |
 | 11/28 | **NSH @ DET** | `+0.05` | DET:Wallinder(+0.05) |
 | 11/28 | **CGY @ NYR** | `+0.04` | CGY:Pospisil(+0.06), NYR:Perreault(+0.04), NYR:Dorofeyev(-0.13), NYR:Smits(+0.06) |
@@ -77,15 +77,15 @@
 |:---|:---:|:---|
 | **MTL @ VGK**<br>11/28 · 3:00pm CT | **6.82** vs 6.5 | ✅ 🔥 **O6.5 (56%)** `-105` *(EV +9.4%)* |
 | **TBL @ FLA**<br>11/28 · 5:00pm CT | **6.96** vs 6.5<br>*(🏥+0.55)* | ⚡ 🔥 **O6.5 (58%)** `+102` *(EV +17.8%)* |
-| **NSH @ DET**<br>11/28 · 6:00pm CT | **6.57** vs 5.5 | 🔥🔥 🔥 **O5.5 (63%)** `-135` *(EV +8.9%)* |
-| **WPG @ NJD**<br>11/28 · 6:00pm CT | **7.10** vs 6.5<br>*(🏥+0.41)* | 🔥🔥 🔥 **O6.5 (61%)** `-108` *(EV +16.6%)* |
-| **CGY @ NYR**<br>11/28 · 6:00pm CT | **6.72** vs 5.5 | 🔥🔥 🔥 **O5.5 (65%)** `-130` *(EV +14.9%)* |
+| **NSH @ DET**<br>11/28 · 6:00pm CT | **6.57** vs 5.5 | 🔥🔥 🔥 **O5.5 (63%)** `-130` *(EV +10.7%)* |
+| **WPG @ NJD**<br>11/28 · 6:00pm CT | **7.10** vs 6.5<br>*(🏥+0.41)* | 🔥🔥 🔥 **O6.5 (61%)** `-105` *(EV +18.2%)* |
+| **CGY @ NYR**<br>11/28 · 6:00pm CT | **6.72** vs 5.5 | 🔥🔥 🔥 **O5.5 (65%)** `-125` *(EV +16.9%)* |
 | **TOR @ PIT**<br>11/28 · 6:00pm CT | **7.02** vs 6.5<br>*(🏥+0.18)* | ➖ Pass · O6.5 59% `-130` *(EV +4.8%)* |
 | **OTT @ CAR**<br>11/28 · 6:00pm CT | **6.49** vs 6.5 | ➖ Pass · O6.5 50% `+105` *(EV +3.5%)* |
-| **WSH @ STL**<br>11/28 · 6:00pm CT | **6.81** vs 6.5<br>*(🏥-0.06)* | ➖ Pass · O6.5 56% `-135` *(EV -2.8%)* |
+| **WSH @ STL**<br>11/28 · 6:00pm CT | **6.81** vs 6.5<br>*(🏥-0.06)* | ➖ Pass · O6.5 56% `-148` *(EV -6.4%)* |
 | **NYI @ PHI**<br>11/28 · 6:30pm CT | **6.34** vs 5.5<br>*(🏥-0.13)* | ➖ Pass · O5.5 59% `-135` *(EV +2.4%)* |
 | **UTA @ DAL**<br>11/28 · 7:00pm CT | **6.40** vs 5.5<br>*(🏥+0.11)* | ⚡ 🔥 **O5.5 (60%)** `-130` *(EV +5.8%)* |
-| **SJS @ COL**<br>11/28 · 8:00pm CT | **6.40** vs 6.5<br>*(🏥-0.32)* | ➖ Pass · U6.5 51% `-105` *(EV -0.3%)* |
+| **SJS @ COL**<br>11/28 · 8:00pm CT | **6.40** vs 6.5<br>*(🏥-0.32)* | ➖ Pass · U6.5 51% `-108` *(EV -1.6%)* |
 | **ANA @ LAK**<br>11/28 · 8:00pm CT | **6.23** vs 6.5<br>*(🏥-0.14)* | ➖ Pass · U6.5 54% `-115` *(EV +1.0%)* |
 | **EDM @ SEA**<br>11/28 · 9:00pm CT | **6.21** vs 6.5<br>*(🏥-0.06)* | ➖ Pass · U6.5 54% `-108` *(EV +4.7%)* |
 
