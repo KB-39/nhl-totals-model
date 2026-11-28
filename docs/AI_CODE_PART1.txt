@@ -60,8 +60,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Nov 28, 4:23 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (118 listed, K=245m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
+*Nov 28, 4:29 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (114 listed, K=245m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -92,7 +92,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **CGY @ NYR** 🔋<br>6:00pm CT | ⚪ Wolf / 🟡 Korpisalo | **6.65** vs 5.5<br>*(+1.15)* | *⏳ Pending · O5.5 64%* `-125` *(EV +14.9%)* |
 | **TOR @ PIT** 🔋<br>6:00pm CT | 🟢 Bobrovsky / 🟢 Silovs<br>🏥 *-0.18* | **6.68** vs 6.5<br>*(+0.18)* | *Pass · O6.5 54%* `-135` *(EV -6.5%)* |
 | **OTT @ CAR** 🔋<br>6:00pm CT | ⚪ Ersson / 🟢 Kochetkov | **6.39** vs 6.5<br>*(-0.11)* | *⏳ Pending · U6.5 51%* `-125` *(EV -7.8%)* |
-| **WSH @ STL** 🔋<br>6:00pm CT | 🟢 Stevenson / 🟢 Binnington<br>🏥 *-0.06* | **6.81** vs 6.5<br>*(+0.31)* | *Pass · O6.5 56%* `-148` *(EV -6.4%)* |
+| **WSH @ STL** 🔋<br>6:00pm CT | 🟢 Stevenson / 🟢 Binnington<br>🏥 *-0.06* | **6.81** vs 6.5<br>*(+0.31)* | *Pass · O6.5 56%* `-155` *(EV -8.1%)* |
 | **NYI @ PHI** 🔋<br>6:30pm CT | 🟢 Sorokin / 🟢 Woll<br>🏥 *-0.11* | **6.27** vs 5.5<br>*(+0.77)* | *Pass · O5.5 58%* `-130` *(EV +2.0%)* |
 | **UTA @ DAL** 🔋<br>7:00pm CT | 🟡 Cossa / 🟢 Oettinger<br>🏥 *+0.10* | **6.35** vs 5.5<br>*(+0.85)* | *💡 Lean · O5.5 59%* `-130` *(EV +4.4%)* |
 | **SJS @ COL** 🔋<br>8:00pm CT | 🟢 Nedeljkovic / 🟡 Wedgewood<br>🏥 *-0.29* | **6.36** vs 6.5<br>*(-0.14)* | *Pass · U6.5 52%* `-112` *(EV -2.0%)* |
