@@ -1,15 +1,18 @@
 # signals.py
 import os
-from datetime import datetime, timedelta
+import re
+from datetime import datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 import config
 from forward_log import (
     V2_START_DATE,
+    calc_pick_units,
     compute_clv_stats,
     compute_model_comparison_stats,
     compute_official_action_stats,
     grade_pick_outcome,
+    pick_odds_for_row,
     _pick_probability,
     _resolve_row_pick,
 )
@@ -35,6 +38,11 @@ def _format_ct_time(utc_str):
         return f"{hour}:{ct.strftime('%M%p').lower()} CT"
     except Exception:
         return "TBD"
+
+
+def _is_game_started(utc_str, now_utc):
+    dt = pd.to_datetime(utc_str, utc=True, errors="coerce")
+    return bool(pd.notna(dt) and now_utc >= dt)
 
 
 def _format_day_label(date_str):
@@ -114,6 +122,35 @@ def _get_fair_total(r):
     return 0.0
 
 
+def _check_on_deck(r):
+    """Returns pending high-edge call label if an unverified upcoming game currently clears straight EV gates."""
+    if str(r.get("goalies_verified", "")).strip().lower() == "true":
+        return None
+    bk = pd.to_numeric(r.get("book_line"), errors="coerce")
+    bo = pd.to_numeric(r.get("book_over_pct"), errors="coerce")
+    bu = pd.to_numeric(r.get("book_under_pct"), errors="coerce")
+    if pd.isna(bk) or pd.isna(bo) or pd.isna(bu):
+        return None
+
+    fair = _get_fair_total(r)
+    bk_f, bo_f, bu_f = float(bk), float(bo), float(bu)
+    o_odds, u_odds = r.get("over_odds"), r.get("under_odds")
+    be_o = american_to_implied_prob(pd.to_numeric(o_odds, errors="coerce"))
+    be_u = american_to_implied_prob(pd.to_numeric(u_odds, errors="coerce"))
+    req_o = max(MIN_STRAIGHT_PROB, be_o + MIN_EV_PROB_BUFFER) if be_o is not None else MIN_STRAIGHT_PROB
+    req_u = max(MIN_STRAIGHT_PROB, be_u + MIN_EV_PROB_BUFFER) if be_u is not None else MIN_STRAIGHT_PROB
+
+    if bo_f >= req_o and (fair - bk_f) >= MIN_STRAIGHT_EDGE:
+        ev_pct, _, _ = _calc_ev_and_fair_odds(bo_f, o_odds)
+        ev_s = f" (EV {ev_pct:+.1f}%)" if ev_pct is not None else ""
+        return f"**{r['away']} @ {r['home']}** O{bk_f:.1f} `{round(bo_f * 100)}%`{_format_odds_tag(o_odds)}{ev_s}"
+    if bu_f >= req_u and (bk_f - fair) >= MIN_STRAIGHT_EDGE:
+        ev_pct, _, _ = _calc_ev_and_fair_odds(bu_f, u_odds)
+        ev_s = f" (EV {ev_pct:+.1f}%)" if ev_pct is not None else ""
+        return f"**{r['away']} @ {r['home']}** U{bk_f:.1f} `{round(bu_f * 100)}%`{_format_odds_tag(u_odds)}{ev_s}"
+    return None
+
+
 def _format_master_call(r):
     pick = str(r.get("official_pick", "PASS")).strip().upper()
     prob = _safe_float(r.get("pick_prob"), fallback=0.0)
@@ -178,6 +215,7 @@ def _read_feed_status():
                 with open(fpath, "r", encoding="utf-8") as f:
                     txt = f.read().strip()
                 if txt:
+                    txt = re.sub(r"\s*\[\d+\s+unmapped\]", "", txt)
                     txt = txt.replace("Live MoneyPuck Synced", "Goalies").replace("Skaters & ESPN Injuries", "Skaters/Inj").replace("ESPN Market Lines", "ESPN")
                     parts.append(txt)
             except Exception:
@@ -203,19 +241,21 @@ def _build_hud_table():
     rec = _fmt_record(stats["w"], stats["l"], stats["p"])
     t1_rec = _fmt_record(stats["t1_w"], stats["t1_l"], stats["t1_p"])
     pct_str = f"{stats['pct']}%" if (stats["w"] + stats["l"]) > 0 else "—"
-    t1_pct_str = f"{stats['t1_pct']}%" if (stats["t1_w"] + stats["t1_l"]) > 0 else "—"
+    unit_str = f"**{stats['units']:+.2f}u**" if stats["priced_n"] > 0 else "**—**"
+    play_word = "Play" if stats["total"] == 1 else "Plays"
 
     lines = [
-        f"## 🏆 Official Record (Since {V2_START_DATE} — {stats['total']} Plays)",
-        "| Record | Win % | 🔥🔥 Tier 1 (60%+) | Tier 1 % |",
+        f"## 🏆 Official Record (Since {V2_START_DATE} — {stats['total']} {play_word})",
+        "| Record | Win % | Units | 🔥🔥 Tier 1 (60%+) |",
         "|:---:|:---:|:---:|:---:|",
-        f"| **{rec}** | **{pct_str}** | **{t1_rec}** | **{t1_pct_str}** |",
+        f"| **{rec}** | **{pct_str}** | {unit_str} | **{t1_rec}** |",
     ]
 
     clv = compute_clv_stats(m, min_date=V2_START_DATE)
     if clv:
         prob_txt = f" · Prob CLV: **{clv['avg_prob_clv_pct']:+.2f}%**" if clv["avg_prob_clv_pct"] is not None else ""
-        lines.append(f"\n*CLV ({clv['n']} plays): Line CLV **{clv['avg_line_clv']:+.3f}**{prob_txt}*")
+        p_word = "play" if clv["n"] == 1 else "plays"
+        lines.append(f"\n*CLV ({clv['n']} {p_word}): Line CLV **{clv['avg_line_clv']:+.3f}**{prob_txt}*")
 
     lines.append("")
     return lines
@@ -231,9 +271,10 @@ def _build_injury_drawer(df_all, today, tomorrow):
     if impacted.empty:
         return []
 
+    g_word = "Game" if len(impacted) == 1 else "Games"
     lines = [
         "<details>",
-        f"<summary>🏥 Active Injury Impacts ({len(impacted)} Games Today/Tomorrow) — Tap to expand</summary>",
+        f"<summary>🏥 Active Injury Impacts ({len(impacted)} {g_word} Today/Tomorrow) — Tap to expand</summary>",
         "",
         "| Date | Matchup | Adj | Missing Impact Players |",
         "|:---|:---|---:|:---|",
@@ -308,9 +349,11 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
 
         table_rows.append(f"| **{r['away']} @ {r['home']}**<br>{short_md} · {tm} | {fb_str} | {lean} |")
 
+    g_word = "Game" if len(df_tom) == 1 else "Games"
+    l_word = "Lean" if lean_count == 1 else "Leans"
     lines = [
         "<details>",
-        f"<summary>🔮 Tomorrow's Market Lookahead ({day_lbl} — {len(df_tom)} Games · {lean_count} Leans) — Tap to expand</summary>",
+        f"<summary>🔮 Tomorrow's Market Lookahead ({day_lbl} — {len(df_tom)} {g_word} · {lean_count} {l_word}) — Tap to expand</summary>",
         "",
         "| Matchup | Fair / Book | Market Lean (Unverified Goalies) |",
         "|:---|:---:|:---|",
@@ -371,11 +414,16 @@ def _build_latest_slate_drawer():
                 rp += 1
                 badge = "🅿️"
 
+            odds_v = pick_odds_for_row(r, pick)
+            u_val = calc_pick_units(res, odds_v)
+            u_tag = f" `{u_val:+.2f}u`" if u_val is not None else ""
+            odds_tag = _format_odds_tag(odds_v)
+
             sig_disp = _format_recap_call(r, pick)
             bk_raw = pd.to_numeric(r.get("book_line"), errors="coerce")
             bk_val = f"{float(bk_raw):.1f}" if pd.notna(bk_raw) else "-"
             recap_bullets.append(
-                f"- **{r['away_team']} @ {r['home_team']}** | Model: {g_fair:.2f} (Book: {bk_val}) | Final: **{int(act)}** | {sig_disp} {badge}"
+                f"- **{r['away_team']} @ {r['home_team']}** | Model: {g_fair:.2f} (Book: {bk_val}) | Final: **{int(act)}** | {sig_disp}{odds_tag} {badge}{u_tag}"
             )
 
         rpct = round(rw / (rw + rl) * 100, 1) if (rw + rl) > 0 else 0.0
@@ -387,6 +435,11 @@ def _build_latest_slate_drawer():
         ] + recap_bullets + ["", "</details>", ""]
     except Exception:
         return []
+
+
+def _bold_min(vals, fmt):
+    best = min(vals)
+    return [f"**{fmt.format(v)}**" if v == best else fmt.format(v) for v in vals]
 
 
 def _build_accuracy_drawer():
@@ -404,38 +457,49 @@ def _build_accuracy_drawer():
         if not active:
             return []
 
+        g_word = "Game" if active["n"] == 1 else "Games"
         lines = [
             "<details>",
-            f"<summary>📊 Model Layer Accuracy ({active['n']} Games) — Tap to expand</summary>",
+            f"<summary>📊 Model Layer Accuracy ({active['n']} {g_word}) — Tap to expand</summary>",
             "",
         ]
         blocks = []
         if comp_v2:
-            blocks.append((f"Since {V2_START_DATE} ({comp_v2['n']} Games)", comp_v2))
+            gw = "Game" if comp_v2["n"] == 1 else "Games"
+            blocks.append((f"Since {V2_START_DATE} ({comp_v2['n']} {gw})", comp_v2))
         if comp_all:
-            blocks.append((f"All Graded Pregame Logs w/ Goalies ({comp_all['n']} Games)", comp_all))
+            gw = "Game" if comp_all["n"] == 1 else "Games"
+            blocks.append((f"All Graded Pregame Logs w/ Goalies ({comp_all['n']} {gw})", comp_all))
 
         for title, c in blocks:
             has_fin = "final_rmse" in c
             lines.append(f"**{title}**")
             if has_fin:
+                r_cells = _bold_min([c["base_rmse"], c["goalie_rmse"], c["final_rmse"]], "{:.4f}")
+                m_cells = _bold_min([c["base_mae"], c["goalie_mae"], c["final_mae"]], "{:.4f}")
+                o_cells = _bold_min([c["base_brier_o55"], c["goalie_brier_o55"], c["final_brier_o55"]], "{:.5f}")
+                u_cells = _bold_min([c["base_brier_u65"], c["goalie_brier_u65"], c["final_brier_u65"]], "{:.5f}")
                 lines += [
                     "| Metric | Base xG | + Goalies | + Skaters (Final) |",
                     "|:---|---:|---:|---:|",
-                    f"| RMSE | {c['base_rmse']:.4f} | {c['goalie_rmse']:.4f} | {c['final_rmse']:.4f} |",
-                    f"| MAE | {c['base_mae']:.4f} | {c['goalie_mae']:.4f} | {c['final_mae']:.4f} |",
-                    f"| Brier (O5.5) | {c['base_brier_o55']:.5f} | {c['goalie_brier_o55']:.5f} | {c['final_brier_o55']:.5f} |",
-                    f"| Brier (U6.5) | {c['base_brier_u65']:.5f} | {c['goalie_brier_u65']:.5f} | {c['final_brier_u65']:.5f} |",
+                    f"| RMSE | {r_cells[0]} | {r_cells[1]} | {r_cells[2]} |",
+                    f"| MAE | {m_cells[0]} | {m_cells[1]} | {m_cells[2]} |",
+                    f"| Brier (O5.5) | {o_cells[0]} | {o_cells[1]} | {o_cells[2]} |",
+                    f"| Brier (U6.5) | {u_cells[0]} | {u_cells[1]} | {u_cells[2]} |",
                     "",
                 ]
             else:
+                r_cells = _bold_min([c["base_rmse"], c["goalie_rmse"]], "{:.4f}")
+                m_cells = _bold_min([c["base_mae"], c["goalie_mae"]], "{:.4f}")
+                o_cells = _bold_min([c["base_brier_o55"], c["goalie_brier_o55"]], "{:.5f}")
+                u_cells = _bold_min([c["base_brier_u65"], c["goalie_brier_u65"]], "{:.5f}")
                 lines += [
                     "| Metric | Base xG | + Goalies | Goalie Edge |",
                     "|:---|---:|---:|---:|",
-                    f"| RMSE | {c['base_rmse']:.4f} | {c['goalie_rmse']:.4f} | {c['goalie_rmse'] - c['base_rmse']:+.4f} |",
-                    f"| MAE | {c['base_mae']:.4f} | {c['goalie_mae']:.4f} | {c['goalie_mae'] - c['base_mae']:+.4f} |",
-                    f"| Brier (O5.5) | {c['base_brier_o55']:.5f} | {c['goalie_brier_o55']:.5f} | {c['goalie_brier_o55'] - c['base_brier_o55']:+.5f} |",
-                    f"| Brier (U6.5) | {c['base_brier_u65']:.5f} | {c['goalie_brier_u65']:.5f} | {c['goalie_brier_u65'] - c['base_brier_u65']:+.5f} |",
+                    f"| RMSE | {r_cells[0]} | {r_cells[1]} | {c['goalie_rmse'] - c['base_rmse']:+.4f} |",
+                    f"| MAE | {m_cells[0]} | {m_cells[1]} | {c['goalie_mae'] - c['base_mae']:+.4f} |",
+                    f"| Brier (O5.5) | {o_cells[0]} | {o_cells[1]} | {c['goalie_brier_o55'] - c['base_brier_o55']:+.5f} |",
+                    f"| Brier (U6.5) | {u_cells[0]} | {u_cells[1]} | {c['goalie_brier_u65'] - c['base_brier_u65']:+.5f} |",
                     "",
                 ]
         lines += ["</details>", ""]
@@ -459,10 +523,11 @@ def generate_signals_report():
             sched = pd.read_csv(sched_path, dtype={"game_id": str})
             df_all = df_all.merge(sched[["game_id", "start_time_utc"]].drop_duplicates("game_id"), on="game_id", how="left")
 
-        today = config.get_nhl_date()
+        now_utc = datetime.now(timezone.utc)
+        today = config.get_nhl_date(now=now_utc)
         tomorrow = (datetime.strptime(today, "%Y-%m-%d") + timedelta(days=1)).strftime("%Y-%m-%d")
         today_lbl = _format_day_label(today)
-        now_ct = config.format_ct_timestamp()
+        now_ct = config.format_ct_timestamp(now=now_utc)
         feed_status = _read_feed_status()
 
         b2b_teams = _get_b2b_teams(today)
@@ -493,15 +558,26 @@ def generate_signals_report():
                 f"*No NHL games scheduled for {today_lbl}.*\n",
             ]
         else:
+            df["_started"] = df["start_time_utc"].apply(lambda s: _is_game_started(s, now_utc))
+            df["_sort_ts"] = pd.to_datetime(df["start_time_utc"], utc=True, errors="coerce")
+            df = df.sort_values(["_started", "_sort_ts"]).reset_index(drop=True)
+
             official_mask = df["official_pick"].astype(str).str.upper().str.startswith(("OVER ", "UNDER "))
             official_plays = df[official_mask].copy()
 
+            on_deck_items = []
+            for _, r in df[~df["_started"] & ~official_mask].iterrows():
+                od = _check_on_deck(r)
+                if od:
+                    on_deck_items.append(od)
+
             report.append(f"## 🎯 Today's Official Plays ({today_lbl})")
             if not official_plays.empty:
-                for _, best in official_plays.sort_values("start_time_utc").iterrows():
+                for _, best in official_plays.iterrows():
                     pick = str(best.get("official_pick", "")).upper()
                     prob = _safe_float(best.get("pick_prob"), fallback=0.0)
                     tm = _format_ct_time(best.get("start_time_utc", ""))
+                    lock_tag = "🔒 Started · " if best["_started"] else ""
                     fair = _get_fair_total(best)
                     bk = best["book_line"]
                     g_a = _compact_goalie(best["away_goalie"])
@@ -527,21 +603,26 @@ def generate_signals_report():
 
                     report.append(
                         f"### {_call_prefix(prob, is_over)} {best['away']} @ {best['home']}{b2b} — {label}\n"
-                        f"**{tm}** | Model: **`{fair:.2f}`** vs Book: **`{bk}`**{ev_line}\n"
+                        f"**{lock_tag}{tm}** | Model: **`{fair:.2f}`** vs Book: **`{bk}`**{ev_line}\n"
                         f"{g_a} / {g_h}{sc}{inj_str}\n"
                     )
             else:
                 report.append("*No official plays active right now. Check the slate below for leans and pending goalie locks.*\n")
+
+            if on_deck_items:
+                report.append(f"**👀 On Deck (Pending Goalies):** " + " · ".join(on_deck_items) + "\n")
+
             report.append("---\n")
 
             report.append(f"## 📋 Today's Slate ({today_lbl})")
             report.append("| Matchup | Goalies | Fair / Book | Call |")
             report.append("|:---|:---|:---:|:---|")
 
-            for _, r in df.sort_values("start_time_utc").iterrows():
+            for _, r in df.iterrows():
                 tm = _format_ct_time(r.get("start_time_utc", ""))
+                tm_lbl = f"🔒 {tm}" if r["_started"] else tm
                 b2b = " 🔋" if (str(r["away"]) in b2b_teams or str(r["home"]) in b2b_teams) else ""
-                match_str = f"**{r['away']} @ {r['home']}**{b2b}<br>{tm}"
+                match_str = f"**{r['away']} @ {r['home']}**{b2b}<br>{tm_lbl}"
 
                 g_str = f"{_compact_goalie(r['away_goalie'])} / {_compact_goalie(r['home_goalie'])}"
                 sk_d = pd.to_numeric(r.get("skater_delta"), errors="coerce")
@@ -567,7 +648,7 @@ def generate_signals_report():
         report.extend(_build_latest_slate_drawer())
         report.extend(_build_accuracy_drawer())
 
-        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🏥 Skater Inj Adj | 🔋 Back-to-Back*\n")
+        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Skater Inj Adj | 🔋 Back-to-Back*\n")
 
         full_output = "\n".join(report)
 
