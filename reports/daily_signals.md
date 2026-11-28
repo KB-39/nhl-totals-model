@@ -1,15 +1,15 @@
 # 🏒 NHL Totals Command Center
-*Nov 28, 12:38 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (112 listed, K=245m) [40 unmapped] · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
+*Nov 28, 12:51 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (116 listed, K=245m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
-## 🏆 Official Record (Since 2026-11-24 — 1 Plays)
-| Record | Win % | 🔥🔥 Tier 1 (60%+) | Tier 1 % |
+## 🏆 Official Record (Since 2026-11-24 — 1 Play)
+| Record | Win % | Units | 🔥🔥 Tier 1 (60%+) |
 |:---:|:---:|:---:|:---:|
-| **1-0** | **100.0%** | **0-0** | **—** |
+| **1-0** | **100.0%** | **+1.14u** | **0-0** |
 
-*CLV (1 plays): Line CLV **+0.000** · Prob CLV: **+0.00%***
+*CLV (1 play): Line CLV **+0.000** · Prob CLV: **+0.00%***
 
 ---
 
@@ -17,6 +17,8 @@
 ### ✅ 🔥 WPG @ NJD 🔋 — **OVER 6.5 (`56%`)** `+105`
 **6:00pm CT** | Model: **`6.83`** vs Book: **`6.5`** | EV: **`+15.2%`** · BE: `48.8%` · Fair Odds: `-128`
 🟢 Daws / 🟢 Hellebuyck | Proj: `WPG 2.90 - NJD 3.93` | 🏥 `WPG:DeMelo(+0.05), WPG:Rosen(+0.09), NJD:Dillon(+0.04), NJD:Kovacevic(+0.04)`
+
+**👀 On Deck (Pending Goalies):** **MTL @ VGK** O6.5 `56%` `-105` (EV +9.4%) · **TBL @ FLA** O6.5 `57%` `+110` (EV +19.7%) · **NSH @ DET** O5.5 `62%` `-130` (EV +9.3%) · **CGY @ NYR** O5.5 `64%` `-125` (EV +15.5%)
 
 ---
 
@@ -72,7 +74,7 @@
 <details>
 <summary>📅 Latest Slate (2026-11-25): <strong>1-0 (100.0%)</strong> — Tap to expand</summary>
 
-- **CGY @ PIT** | Model: 6.97 (Book: 6.5) | Final: **9** | 🔥 Over 6.5 (58%) ✅
+- **CGY @ PIT** | Model: 6.97 (Book: 6.5) | Final: **9** | 🔥 Over 6.5 (58%) `+114` ✅ `+1.14u`
 
 </details>
 
@@ -82,20 +84,20 @@
 **Since 2026-11-24 (15 Games)**
 | Metric | Base xG | + Goalies | + Skaters (Final) |
 |:---|---:|---:|---:|
-| RMSE | 1.8059 | 1.7933 | 1.7937 |
-| MAE | 1.5373 | 1.5093 | 1.4940 |
-| Brier (O5.5) | 0.22327 | 0.22128 | 0.22384 |
-| Brier (U6.5) | 0.25926 | 0.25459 | 0.25203 |
+| RMSE | 1.8059 | **1.7933** | 1.7937 |
+| MAE | 1.5373 | 1.5093 | **1.4940** |
+| Brier (O5.5) | 0.22327 | **0.22128** | 0.22384 |
+| Brier (U6.5) | 0.25926 | 0.25459 | **0.25203** |
 
 **All Graded Pregame Logs w/ Goalies (74 Games)**
 | Metric | Base xG | + Goalies | Goalie Edge |
 |:---|---:|---:|---:|
-| RMSE | 2.4844 | 2.4663 | -0.0181 |
-| MAE | 1.8497 | 1.8438 | -0.0059 |
-| Brier (O5.5) | 0.22744 | 0.22856 | +0.00112 |
-| Brier (U6.5) | 0.25864 | 0.25774 | -0.00090 |
+| RMSE | 2.4844 | **2.4663** | -0.0181 |
+| MAE | 1.8497 | **1.8438** | -0.0059 |
+| Brier (O5.5) | **0.22744** | 0.22856 | +0.00112 |
+| Brier (U6.5) | 0.25864 | **0.25774** | -0.00090 |
 
 </details>
 
 ---
-*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🏥 Skater Inj Adj | 🔋 Back-to-Back*
+*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Skater Inj Adj | 🔋 Back-to-Back*
