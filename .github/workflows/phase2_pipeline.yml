@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: phase2-model
+  group: data-writers
   cancel-in-progress: false
 
 jobs:
