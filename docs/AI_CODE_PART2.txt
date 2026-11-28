@@ -918,7 +918,10 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
                 side, sp, s_o = ("O", bo_f, o_odds) if bo_f >= bu_f else ("U", bu_f, u_odds)
                 ev_pct, _, _ = _calc_ev_and_fair_odds(sp, s_o)
                 ev_s = f" *(EV {ev_pct:+.1f}%)*" if ev_pct is not None else ""
-                tag = "💡 Lean" if (ev_pct is not None and ev_pct >= LEAN_MIN_EV_PCT) else "➖ Pass"
+                is_ev_lean = (ev_pct is not None and ev_pct >= LEAN_MIN_EV_PCT)
+                if is_ev_lean:
+                    lean_count += 1
+                tag = "💡 Lean" if is_ev_lean else "➖ Pass"
                 lean = f"{tag} · {side}{bk_f:.1f} {round(sp * 100)}%{_format_odds_tag(s_o)}{ev_s}"
         else:
             o55 = _safe_float(r.get("over_55_final_pct"), _safe_float(r.get("over_55_pct"), 0.5))
