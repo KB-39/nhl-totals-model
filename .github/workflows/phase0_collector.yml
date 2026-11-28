@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: data-collection
+  group: data-writers
   cancel-in-progress: false
 
 jobs:
