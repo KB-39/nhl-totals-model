@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Nov 28, 3:53 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (118 listed, K=245m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
+*Nov 28, 4:08 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (115 listed, K=245m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -25,15 +25,15 @@
 ## 📋 Today's Slate (Sat, Nov 28)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **TBL @ FLA** 🔋<br>5:00pm CT | 🟢 Vasilevskiy / 🟢 Schmid<br>🏥 *+0.12* | **6.42** vs 6.5<br>*(-0.08)* | *Pass · U6.5 51%* `-130` *(EV -10.3%)* |
+| **TBL @ FLA** 🔋<br>5:00pm CT | 🟢 Vasilevskiy / 🟢 Schmid<br>🏥 *+0.24* | **6.54** vs 6.5<br>*(+0.04)* | *💡 Lean · O6.5 51%* `+114` *(EV +9.9%)* |
 | **NSH @ DET** 🔋<br>6:00pm CT | ⚪ Annunen / ⚪ Tarasov | **6.54** vs 5.5<br>*(+1.04)* | *⏳ Pending · O5.5 62%* `-130` *(EV +9.9%)* |
 | **WPG @ NJD** 🔋<br>6:00pm CT | 🟢 Daws / 🟢 Hellebuyck<br>🏥 *+0.23* | **6.82** vs 6.5<br>*(+0.32)* | ✅ 🔥 **OVER 6.5 (56%)** `+105`<br>*EV +14.9%* |
 | **CGY @ NYR** 🔋<br>6:00pm CT | ⚪ Wolf / 🟡 Korpisalo | **6.65** vs 5.5<br>*(+1.15)* | *⏳ Pending · O5.5 64%* `-125` *(EV +14.9%)* |
-| **TOR @ PIT** 🔋<br>6:00pm CT | 🟢 Bobrovsky / ⚪ Silovs<br>🏥 *+0.12* | **6.92** vs 6.5<br>*(+0.42)* | *⏳ Pending · O6.5 58%* `-135` *(EV +0.4%)* |
+| **TOR @ PIT** 🔋<br>6:00pm CT | 🟢 Bobrovsky / 🟢 Silovs<br>🏥 *-0.18* | **6.68** vs 6.5<br>*(+0.18)* | *Pass · O6.5 54%* `-135` *(EV -6.5%)* |
 | **OTT @ CAR** 🔋<br>6:00pm CT | ⚪ Ersson / 🟢 Kochetkov | **6.39** vs 6.5<br>*(-0.11)* | *⏳ Pending · U6.5 51%* `-125` *(EV -7.8%)* |
-| **WSH @ STL** 🔋<br>6:00pm CT | ⚪ Lindgren / 🟢 Binnington<br>🏥 *-0.06* | **6.75** vs 6.5<br>*(+0.25)* | *⏳ Pending · O6.5 55%* `-148` *(EV -8.0%)* |
+| **WSH @ STL** 🔋<br>6:00pm CT | 🟢 Stevenson / 🟢 Binnington<br>🏥 *-0.06* | **6.81** vs 6.5<br>*(+0.31)* | *Pass · O6.5 56%* `-148` *(EV -6.4%)* |
 | **NYI @ PHI** 🔋<br>6:30pm CT | 🟢 Sorokin / 🟢 Woll<br>🏥 *-0.11* | **6.27** vs 5.5<br>*(+0.77)* | *Pass · O5.5 58%* `-130` *(EV +2.0%)* |
-| **UTA @ DAL** 🔋<br>7:00pm CT | 🟡 Cossa / 🟢 Oettinger<br>🏥 *+0.10* | **6.35** vs 5.5<br>*(+0.85)* | *Pass · O5.5 59%* `-130` *(EV +4.4%)* |
+| **UTA @ DAL** 🔋<br>7:00pm CT | 🟡 Cossa / 🟢 Oettinger<br>🏥 *+0.10* | **6.35** vs 5.5<br>*(+0.85)* | *💡 Lean · O5.5 59%* `-130` *(EV +4.4%)* |
 | **SJS @ COL** 🔋<br>8:00pm CT | 🟢 Nedeljkovic / 🟡 Wedgewood<br>🏥 *-0.29* | **6.36** vs 6.5<br>*(-0.14)* | *Pass · U6.5 52%* `-112` *(EV -2.0%)* |
 | **ANA @ LAK** 🔋<br>8:00pm CT | 🟢 Dostal / 🟢 Forsberg<br>🏥 *-0.14* | **6.19** vs 6.5<br>*(-0.31)* | *Pass · U6.5 55%* `-115` *(EV +2.3%)* |
 | **EDM @ SEA** 🔋<br>9:00pm CT | ⚪ Levi / ⚪ Daccord<br>🏥 *-0.06* | **6.15** vs 6.5<br>*(-0.35)* | *⏳ Pending · U6.5 55%* `-112` *(EV +4.9%)* |
@@ -48,12 +48,12 @@
 | Date | Matchup | Adj | Missing Impact Players |
 |:---|:---|---:|:---|
 | 11/28 | **SJS @ COL** | `-0.29` | COL:Necas(-0.15), COL:MacKinnon(-0.22) |
+| 11/28 | **TBL @ FLA** | `+0.24` | TBL:Hedman(+0.05), TBL:Cernak(+0.07), TBL:Hagel(-0.32), TBL:Holmberg(+0.20), TBL:Geekie(+0.08), FLA:Hathaway(+0.16) |
 | 11/28 | **WPG @ NJD** | `+0.23` | WPG:DeMelo(+0.05), WPG:Rosen(+0.08) |
 | 11/28 | **MTL @ VGK** | `-0.19` | MTL:Guhle(+0.09), MTL:Kreider(-0.04), VGK:Stone(-0.21) |
+| 11/28 | **TOR @ PIT** | `-0.18` | PIT:Rakell(-0.30), PIT:Chinakhov(+0.05), PIT:Robertson(+0.06) |
 | 11/29 | **MIN @ CHI** | `-0.16` | CHI:Kane(-0.09), CHI:Bedard(-0.06) |
 | 11/28 | **ANA @ LAK** | `-0.14` | ANA:Carlsson(-0.11), LAK:Gustafsson(-0.04) |
-| 11/28 | **TBL @ FLA** | `+0.12` | TBL:Hagel(-0.32), TBL:Holmberg(+0.20), TBL:Geekie(+0.08), FLA:Hathaway(+0.16) |
-| 11/28 | **TOR @ PIT** | `+0.12` | PIT:Chinakhov(+0.05), PIT:Robertson(+0.06) |
 | 11/28 | **NYI @ PHI** | `-0.11` | NYI:Palmieri(-0.11) |
 | 11/28 | **UTA @ DAL** | `+0.10` | UTA:Schmaltz(-0.09), UTA:Schmidt(+0.07), DAL:Bichsel(+0.09) |
 | 11/28 | **EDM @ SEA** | `-0.06` | EDM:Hyman(-0.06) |
@@ -68,7 +68,7 @@
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
 | **MIN @ CHI**<br>11/29 · 1:00pm CT | **6.33** vs 5.5<br>*(🏥-0.16)* | ➖ Pass · O5.5 59% `-135` *(EV +2.1%)* |
-| **VAN @ BOS**<br>11/29 · 4:00pm CT | **6.74** vs 6.5 | ➖ Pass · O6.5 55% `-108` *(EV +5.4%)* |
+| **VAN @ BOS**<br>11/29 · 4:00pm CT | **6.74** vs 6.5 | 💡 Lean · O6.5 55% `-108` *(EV +5.4%)* |
 
 </details>
 
@@ -76,6 +76,9 @@
 <summary>📅 Latest Slate (2026-11-27): <em>0 Official Plays (Disciplined Passes Only)</em></summary>
 
 *All games on this slate were disciplined market passes.*
+
+**Most Recent Graded Action (2026-11-25):**
+- **CGY @ PIT** | Model: 6.97 (Book: 6.5) | Final: **9** | 🔥 Over 6.5 (58%) `+114` ✅ `+1.14u`
 
 </details>
 
@@ -101,4 +104,4 @@
 </details>
 
 ---
-*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Skater Inj Adj | 🔋 Back-to-Back*
+*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Skater Inj Adj | 🔋 Back-to-Back*
