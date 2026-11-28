@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Nov 28, 12:08 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (113 listed, K=245m) [40 unmapped] · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
+*Nov 28, 12:23 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (111 listed, K=245m) [40 unmapped] · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -34,7 +34,7 @@
 | **NYI @ PHI** 🔋<br>6:30pm CT | 🟢 Sorokin / 🟢 Woll<br>🏥 *-0.12* | **6.21** vs 5.5<br>*(+0.71)* | *Pass · O5.5 57%* `-130` *(EV +0.2%)* |
 | **UTA @ DAL** 🔋<br>7:00pm CT | 🟡 Cossa / 🟢 Oettinger<br>🏥 *+0.11* | **6.35** vs 5.5<br>*(+0.85)* | *Pass · O5.5 59%* `-130` *(EV +4.4%)* |
 | **SJS @ COL** 🔋<br>8:00pm CT | ⚪ Nedeljkovic / ⚪ Wedgewood<br>🏥 *-0.15* | **6.57** vs 6.5<br>*(+0.07)* | *⏳ Pending · O6.5 52%* `-108` *(EV -0.1%)* |
-| **ANA @ LAK** 🔋<br>8:00pm CT | 🟢 Dostal / ⚪ Forsberg<br>🏥 *-0.14* | **6.23** vs 6.5<br>*(-0.27)* | *⏳ Pending · U6.5 54%* `-115` *(EV +1.0%)* |
+| **ANA @ LAK** 🔋<br>8:00pm CT | 🟢 Dostal / ⚪ Forsberg<br>🏥 *-0.15* | **6.22** vs 6.5<br>*(-0.28)* | *⏳ Pending · U6.5 54%* `-115` *(EV +1.3%)* |
 | **EDM @ SEA** 🔋<br>9:00pm CT | ⚪ Levi / ⚪ Daccord<br>🏥 *-0.06* | **6.21** vs 6.5<br>*(-0.29)* | *⏳ Pending · U6.5 54%* `-112` *(EV +2.9%)* |
 
 ---
@@ -49,7 +49,7 @@
 | 11/28 | **WPG @ NJD** | `+0.26` | WPG:DeMelo(+0.05), WPG:Rosen(+0.09), NJD:Dillon(+0.04), NJD:Kovacevic(+0.04) |
 | 11/29 | **MIN @ CHI** | `-0.17` | MIN:Hughes(-0.04), CHI:Kane(-0.10), CHI:Bedard(-0.06) |
 | 11/28 | **SJS @ COL** | `-0.15` | COL:MacKinnon(-0.24) |
-| 11/28 | **ANA @ LAK** | `-0.14` | ANA:Carlsson(-0.12), LAK:Gustafsson(-0.05) |
+| 11/28 | **ANA @ LAK** | `-0.15` | ANA:Carlsson(-0.12), LAK:Gustafsson(-0.05) |
 | 11/28 | **TOR @ PIT** | `+0.13` | PIT:Chinakhov(+0.05), PIT:Robertson(+0.06) |
 | 11/28 | **NYI @ PHI** | `-0.12` | NYI:Palmieri(-0.12) |
 | 11/28 | **UTA @ DAL** | `+0.11` | UTA:Schmaltz(-0.10), UTA:Schmidt(+0.07), DAL:Bichsel(+0.10) |
