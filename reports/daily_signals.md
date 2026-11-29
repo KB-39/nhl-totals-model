@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Nov 28, 7:53 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (119 listed, K=245m) · 🟢 ESPN (5 pregame lines, 5 w/ vig)*
+*Nov 28, 8:08 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (120 listed, K=245m) · 🟢 ESPN (5 pregame lines, 5 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -39,8 +39,6 @@
 ## 📋 Today's Slate (Sat, Nov 28)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **SJS @ COL** 🔋<br>8:00pm CT | 🟢 Nedeljkovic / 🟢 Wedgewood<br>🏥 *-0.29* | **6.36** vs 6.5<br>*(-0.14)* | *Pass · U6.5 52%* `-112` *(EV -2.0%)* |
-| **ANA @ LAK** 🔋<br>8:00pm CT | 🟢 Dostal / 🟢 Forsberg<br>🏥 *-0.14* | **6.19** vs 6.5<br>*(-0.31)* | *💡 Lean · U6.5 55%* `-112` *(EV +3.6%)* |
 | **EDM @ SEA** 🔋<br>9:00pm CT | ⚪ Levi / ⚪ Daccord<br>🏥 *-0.06* | **6.15** vs 6.5<br>*(-0.35)* | *⏳ Pending · U6.5 55%* `-118` *(EV +2.4%)* |
 | **MTL @ VGK** 🔋<br>🔒 3:00pm CT | 🟢 Dobes / 🟢 Hill<br>🏥 *-0.19* | **6.56** vs 6.5<br>*(+0.06)* | *Pass · O6.5 52%* `-110` *(EV -1.3%)* |
 | **TBL @ FLA** 🔋<br>🔒 5:00pm CT | 🟢 Vasilevskiy / 🟢 Schmid<br>🏥 *+0.24* | **6.54** vs 5.5<br>*(+1.04)* | 🔥🔥 🔥 **OVER 5.5 (62%)** `-112`<br>*EV +17.5%* |
@@ -52,6 +50,8 @@
 | **WSH @ STL** 🔋<br>🔒 6:00pm CT | 🟢 Stevenson / 🟢 Binnington<br>🏥 *-0.06* | **6.81** vs 6.5<br>*(+0.31)* | *Pass · O6.5 56%* `-155` *(EV -8.1%)* |
 | **NYI @ PHI** 🔋<br>🔒 6:30pm CT | 🟢 Sorokin / 🟢 Woll<br>🏥 *-0.18* | **6.20** vs 5.5<br>*(+0.70)* | *Pass · O5.5 56%* `-122` *(EV +2.7%)* |
 | **UTA @ DAL** 🔋<br>🔒 7:00pm CT | 🟡 Cossa / 🟢 Oettinger<br>🏥 *+0.10* | **6.35** vs 5.5<br>*(+0.85)* | ⚡ 🔥 **OVER 5.5 (59%)** `-118`<br>*EV +9.0%* |
+| **SJS @ COL** 🔋<br>🔒 8:00pm CT | 🟢 Nedeljkovic / 🟢 Wedgewood<br>🏥 *-0.29* | **6.36** vs 6.5<br>*(-0.14)* | *Pass · U6.5 52%* `-112` *(EV -2.0%)* |
+| **ANA @ LAK** 🔋<br>🔒 8:00pm CT | 🟢 Dostal / 🟢 Forsberg<br>🏥 *-0.14* | **6.19** vs 6.5<br>*(-0.31)* | *Pass · U6.5 55%* `-112` *(EV +3.6%)* |
 
 ---
 
