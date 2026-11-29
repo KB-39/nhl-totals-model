@@ -69,13 +69,6 @@ def get_nhl_empirical_probs(pmf, line):
 
 
 def determine_official_call(fair_total, book_line, book_over_pct, book_under_pct, over_odds, under_odds, confirmed):
-    """
-    Juice-aware Decision Engine on priced market lines (5.5, 6.0, 6.5):
-    - Never issues official bets when goalies are unconfirmed or market line is missing.
-    - Never bets unpriced Alt lines.
-    - Requires >= MIN_STRAIGHT_EDGE goal discrepancy AND clears both MIN_STRAIGHT_PROB
-      and actual book break-even probability + MIN_EV_PROB_BUFFER when vig is known.
-    """
     if pd.isna(book_line):
         if not confirmed:
             return "PASS", "⏳ Pending Goalies", 0.0
@@ -114,6 +107,17 @@ def _current_nhl_season(date_str):
 
 def generate_projections():
     try:
+        out_path = os.path.join(config.DATA_DIR, "projections.csv")
+        prev_proj_map = {}
+        if os.path.exists(out_path):
+            try:
+                prev_df = pd.read_csv(out_path, dtype={"game_id": str})
+                if "fair_total_final" in prev_df.columns:
+                    for _, pr in prev_df.iterrows():
+                        prev_proj_map[str(pr["game_id"])] = pr.to_dict()
+            except Exception:
+                prev_proj_map = {}
+
         sched = pd.read_csv(os.path.join(config.DATA_DIR, "schedule.csv"))
         df_feat = pd.read_csv(os.path.join(config.DATA_DIR, "model_features.csv"))
 
@@ -139,7 +143,8 @@ def generate_projections():
             "away_post_ewm_hdGF", "home_post_ewm_hdGF", "away_post_ewm_hdGA", "home_post_ewm_hdGA"
         ]
 
-        today = config.get_nhl_date()
+        now_utc = datetime.now(timezone.utc)
+        today = config.get_nhl_date(now=now_utc)
         current_season = _current_nhl_season(today)
         target_col = "sportsbook_total_goals" if "sportsbook_total_goals" in df_feat.columns else "actual_total_goals"
 
@@ -223,7 +228,12 @@ def generate_projections():
             try:
                 scheduled_start = pd.to_datetime(game["start_time_utc"], utc=True)
             except Exception:
-                scheduled_start = pd.to_datetime(datetime.now(timezone.utc), utc=True)
+                scheduled_start = pd.to_datetime(now_utc, utc=True)
+
+            # Freeze pregame projection row once puck has dropped (prevents post-start injury/odds overwrites)
+            if pd.notna(scheduled_start) and now_utc >= scheduled_start and game_id in prev_proj_map:
+                projections.append(prev_proj_map[game_id])
+                continue
 
             dfo = dfo_full[dfo_full["retrieved_dt"] < scheduled_start].copy() if not dfo_full.empty else dfo_full
 
@@ -379,7 +389,6 @@ def generate_projections():
 
         if projections:
             df_proj = pd.DataFrame(projections)
-            out_path = os.path.join(config.DATA_DIR, "projections.csv")
             df_proj.to_csv(out_path, index=False)
             return {"status": "GREEN", "games_projected": len(projections), "error": ""}
 
