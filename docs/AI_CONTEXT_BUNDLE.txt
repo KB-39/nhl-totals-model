@@ -60,8 +60,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Nov 28, 6:53 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (119 listed, K=245m) · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
+*Nov 28, 7:01 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (115 listed, K=245m) · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -75,10 +75,6 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 ---
 
 ## 🎯 Today's Official Plays (Sat, Nov 28)
-### ⚡ 🔥 UTA @ DAL 🔋 — **OVER 5.5 (`59%`)** `-118`
-**7:00pm CT** | Model: **`6.35`** vs Book: **`5.5`** | EV: **`+9.0%`** · BE: `54.1%` · Fair Odds: `-144`
-🟡 Cossa / 🟢 Oettinger | Proj: `UTA 3.34 - DAL 3.01` | 🏥 `UTA:Schmaltz(-0.09), UTA:Schmidt(+0.07), DAL:Bichsel(+0.09)`
-
 ### 🔥🔥 🔥 TBL @ FLA 🔋 — **OVER 5.5 (`62%`)** `-112`
 **🔒 Started · 5:00pm CT** | Model: **`6.54`** vs Book: **`5.5`** | EV: **`+17.5%`** · BE: `52.8%` · Fair Odds: `-164`
 🟢 Vasilevskiy / 🟢 Schmid | Proj: `TBL 3.28 - FLA 3.26` | 🏥 `TBL:Hedman(+0.05), TBL:Cernak(+0.07), TBL:Hagel(-0.32), TBL:Holmberg(+0.20), TBL:Geekie(+0.08), FLA:Hathaway(+0.16)`
@@ -87,16 +83,23 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 **🔒 Started · 6:00pm CT** | Model: **`6.56`** vs Book: **`5.5`** | EV: **`+8.7%`** · BE: `57.4%` · Fair Odds: `-166`
 🟢 Annunen / 🟢 Gibson | Proj: `NSH 3.14 - DET 3.42` | 🏥 `DET:Wallinder(+0.04)`
 
+### ✅ 🔥 WPG @ NJD 🔋 — **OVER 6.5 (`56%`)** `-100` *(Locked pre-drop; later inj shifted latest snapshot to Pass)*
+**🔒 Started · 6:00pm CT** | Model: **`6.76`** vs Book: **`6.5`** | EV: **`+12.4%`** · BE: `50.0%` · Fair Odds: `-128`
+🟢 Daws / 🟢 Hellebuyck | Proj: `WPG 2.91 - NJD 3.85` | 🏥 `WPG:Morrissey(-0.05), WPG:DeMelo(+0.05), WPG:Rosen(+0.08)`
+
 ### 🔥🔥 🔥 CGY @ NYR 🔋 — **OVER 5.5 (`64%`)** `-125`
 **🔒 Started · 6:00pm CT** | Model: **`6.67`** vs Book: **`5.5`** | EV: **`+15.5%`** · BE: `55.6%` · Fair Odds: `-179`
 🟢 Wolf / 🟢 Korpisalo | Proj: `CGY 2.86 - NYR 3.81` | 🏥 `NYR:Dorofeyev(-0.12), NYR:Smits(+0.05)`
+
+### ⚡ 🔥 UTA @ DAL 🔋 — **OVER 5.5 (`59%`)** `-118`
+**🔒 Started · 7:00pm CT** | Model: **`6.35`** vs Book: **`5.5`** | EV: **`+9.0%`** · BE: `54.1%` · Fair Odds: `-144`
+🟡 Cossa / 🟢 Oettinger | Proj: `UTA 3.34 - DAL 3.01` | 🏥 `UTA:Schmaltz(-0.09), UTA:Schmidt(+0.07), DAL:Bichsel(+0.09)`
 
 ---
 
 ## 📋 Today's Slate (Sat, Nov 28)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **UTA @ DAL** 🔋<br>7:00pm CT | 🟡 Cossa / 🟢 Oettinger<br>🏥 *+0.10* | **6.35** vs 5.5<br>*(+0.85)* | ⚡ 🔥 **OVER 5.5 (59%)** `-118`<br>*EV +9.0%* |
 | **SJS @ COL** 🔋<br>8:00pm CT | 🟢 Nedeljkovic / 🟢 Wedgewood<br>🏥 *-0.29* | **6.36** vs 6.5<br>*(-0.14)* | *Pass · U6.5 52%* `-112` *(EV -2.0%)* |
 | **ANA @ LAK** 🔋<br>8:00pm CT | 🟢 Dostal / 🟢 Forsberg<br>🏥 *-0.14* | **6.19** vs 6.5<br>*(-0.31)* | *Pass · U6.5 55%* `-115` *(EV +2.3%)* |
 | **EDM @ SEA** 🔋<br>9:00pm CT | ⚪ Levi / ⚪ Daccord<br>🏥 *-0.06* | **6.15** vs 6.5<br>*(-0.35)* | *⏳ Pending · U6.5 55%* `-118` *(EV +2.4%)* |
@@ -109,6 +112,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **OTT @ CAR** 🔋<br>🔒 6:00pm CT | 🟢 Ersson / 🟢 Kochetkov | **6.44** vs 6.5<br>*(-0.06)* | *Pass · U6.5 50%* `-125` *(EV -9.3%)* |
 | **WSH @ STL** 🔋<br>🔒 6:00pm CT | 🟢 Stevenson / 🟢 Binnington<br>🏥 *-0.06* | **6.81** vs 6.5<br>*(+0.31)* | *Pass · O6.5 56%* `-155` *(EV -8.1%)* |
 | **NYI @ PHI** 🔋<br>🔒 6:30pm CT | 🟢 Sorokin / 🟢 Woll<br>🏥 *-0.18* | **6.20** vs 5.5<br>*(+0.70)* | *Pass · O5.5 56%* `-122` *(EV +2.7%)* |
+| **UTA @ DAL** 🔋<br>🔒 7:00pm CT | 🟡 Cossa / 🟢 Oettinger<br>🏥 *+0.10* | **6.35** vs 5.5<br>*(+0.85)* | ⚡ 🔥 **OVER 5.5 (59%)** `-118`<br>*EV +9.0%* |
 
 ---
 
@@ -2512,13 +2516,6 @@ def get_nhl_empirical_probs(pmf, line):
 
 
 def determine_official_call(fair_total, book_line, book_over_pct, book_under_pct, over_odds, under_odds, confirmed):
-    """
-    Juice-aware Decision Engine on priced market lines (5.5, 6.0, 6.5):
-    - Never issues official bets when goalies are unconfirmed or market line is missing.
-    - Never bets unpriced Alt lines.
-    - Requires >= MIN_STRAIGHT_EDGE goal discrepancy AND clears both MIN_STRAIGHT_PROB
-      and actual book break-even probability + MIN_EV_PROB_BUFFER when vig is known.
-    """
     if pd.isna(book_line):
         if not confirmed:
             return "PASS", "⏳ Pending Goalies", 0.0
@@ -2557,6 +2554,17 @@ def _current_nhl_season(date_str):
 
 def generate_projections():
     try:
+        out_path = os.path.join(config.DATA_DIR, "projections.csv")
+        prev_proj_map = {}
+        if os.path.exists(out_path):
+            try:
+                prev_df = pd.read_csv(out_path, dtype={"game_id": str})
+                if "fair_total_final" in prev_df.columns:
+                    for _, pr in prev_df.iterrows():
+                        prev_proj_map[str(pr["game_id"])] = pr.to_dict()
+            except Exception:
+                prev_proj_map = {}
+
         sched = pd.read_csv(os.path.join(config.DATA_DIR, "schedule.csv"))
         df_feat = pd.read_csv(os.path.join(config.DATA_DIR, "model_features.csv"))
 
@@ -2582,7 +2590,8 @@ def generate_projections():
             "away_post_ewm_hdGF", "home_post_ewm_hdGF", "away_post_ewm_hdGA", "home_post_ewm_hdGA"
         ]
 
-        today = config.get_nhl_date()
+        now_utc = datetime.now(timezone.utc)
+        today = config.get_nhl_date(now=now_utc)
         current_season = _current_nhl_season(today)
         target_col = "sportsbook_total_goals" if "sportsbook_total_goals" in df_feat.columns else "actual_total_goals"
 
@@ -2666,7 +2675,12 @@ def generate_projections():
             try:
                 scheduled_start = pd.to_datetime(game["start_time_utc"], utc=True)
             except Exception:
-                scheduled_start = pd.to_datetime(datetime.now(timezone.utc), utc=True)
+                scheduled_start = pd.to_datetime(now_utc, utc=True)
+
+            # Freeze pregame projection row once puck has dropped (prevents post-start injury/odds overwrites)
+            if pd.notna(scheduled_start) and now_utc >= scheduled_start and game_id in prev_proj_map:
+                projections.append(prev_proj_map[game_id])
+                continue
 
             dfo = dfo_full[dfo_full["retrieved_dt"] < scheduled_start].copy() if not dfo_full.empty else dfo_full
 
@@ -2822,7 +2836,6 @@ def generate_projections():
 
         if projections:
             df_proj = pd.DataFrame(projections)
-            out_path = os.path.join(config.DATA_DIR, "projections.csv")
             df_proj.to_csv(out_path, index=False)
             return {"status": "GREEN", "games_projected": len(projections), "error": ""}
 
@@ -3141,6 +3154,7 @@ import numpy as np
 import pandas as pd
 import config
 from forward_log import (
+    LOG_PATH,
     V2_START_DATE,
     calc_pick_units,
     compute_clv_stats,
@@ -3361,6 +3375,23 @@ def _read_feed_status():
             except Exception:
                 pass
     return " · ".join(parts) if parts else "🟡 Feed Status Unknown"
+
+
+def _load_triggered_today_map(today_str):
+    tmap = {}
+    if not os.path.exists(LOG_PATH):
+        return tmap
+    try:
+        log_df = pd.read_csv(LOG_PATH, dtype=str, keep_default_na=False)
+        sub = log_df[log_df["game_date"] == today_str]
+        for _, r in sub.iterrows():
+            if str(r.get("was_triggered", "")).strip().lower() == "true":
+                tp = str(r.get("trigger_pick", "")).strip().upper()
+                if tp.startswith(("OVER ", "UNDER ")):
+                    tmap[str(r["game_id"])] = r.to_dict()
+    except Exception:
+        pass
+    return tmap
 
 
 def _fmt_record(w, l, p):
@@ -3683,6 +3714,7 @@ def generate_signals_report():
         today_lbl = _format_day_label(today)
         now_ct = config.format_ct_timestamp(now=now_utc)
         feed_status = _read_feed_status()
+        triggered_map = _load_triggered_today_map(today)
 
         b2b_teams = _get_b2b_teams(today)
         df = df_all[df_all["date"] == today].copy()
@@ -3716,7 +3748,9 @@ def generate_signals_report():
             df["_sort_ts"] = pd.to_datetime(df["start_time_utc"], utc=True, errors="coerce")
             df = df.sort_values(["_started", "_sort_ts"]).reset_index(drop=True)
 
-            official_mask = df["official_pick"].astype(str).str.upper().str.startswith(("OVER ", "UNDER "))
+            cur_official_mask = df["official_pick"].astype(str).str.upper().str.startswith(("OVER ", "UNDER "))
+            triggered_mask = df["game_id"].astype(str).isin(triggered_map.keys())
+            official_mask = cur_official_mask | triggered_mask
             official_plays = df[official_mask].copy()
 
             on_deck_items = []
@@ -3728,12 +3762,31 @@ def generate_signals_report():
             report.append(f"## 🎯 Today's Official Plays ({today_lbl})")
             if not official_plays.empty:
                 for _, best in official_plays.iterrows():
-                    pick = str(best.get("official_pick", "")).upper()
-                    prob = _safe_float(best.get("pick_prob"), fallback=0.0)
+                    gid = str(best["game_id"])
+                    cur_pick = str(best.get("official_pick", "")).upper()
+                    t_rec = triggered_map.get(gid)
+                    reverted = bool(t_rec and not cur_pick.startswith(("OVER ", "UNDER ")))
+
+                    if reverted:
+                        pick = str(t_rec["trigger_pick"]).upper()
+                        prob = _safe_float(t_rec.get("trigger_prob"), _safe_float(best.get("pick_prob"), 0.55))
+                        bk = t_rec.get("trigger_book_line") or best["book_line"]
+                        is_over = pick.startswith("OVER ")
+                        odds_val = t_rec.get("trigger_over_odds") if is_over else t_rec.get("trigger_under_odds")
+                        if pd.isna(pd.to_numeric(odds_val, errors="coerce")):
+                            odds_val = best.get("over_odds") if is_over else best.get("under_odds")
+                        revert_note = " *(Locked pre-drop; later inj shifted latest snapshot to Pass)*"
+                    else:
+                        pick = cur_pick
+                        prob = _safe_float(best.get("pick_prob"), fallback=0.0)
+                        bk = best["book_line"]
+                        is_over = pick.startswith("OVER ")
+                        odds_val = best.get("over_odds") if is_over else best.get("under_odds")
+                        revert_note = ""
+
                     tm = _format_ct_time(best.get("start_time_utc", ""))
                     lock_tag = "🔒 Started · " if best["_started"] else ""
                     fair = _get_fair_total(best)
-                    bk = best["book_line"]
                     g_a = _compact_goalie(best["away_goalie"])
                     g_h = _compact_goalie(best["home_goalie"])
                     sc = f" | Proj: `{best['expected_score']}`" if pd.notna(best.get("expected_score")) else ""
@@ -3741,10 +3794,8 @@ def generate_signals_report():
                     inj_str = f" | 🏥 `{sk_n}`" if sk_n and sk_n.lower() != "nan" else ""
                     b2b = " 🔋" if (str(best["away"]) in b2b_teams or str(best["home"]) in b2b_teams) else ""
 
-                    is_over = pick.startswith("OVER ")
-                    odds_val = best.get("over_odds") if is_over else best.get("under_odds")
                     ev_pct, be_pct, fair_odds = _calc_ev_and_fair_odds(prob, odds_val)
-                    label = f"**{pick} (`{round(prob * 100)}%`)**{_format_odds_tag(odds_val)}"
+                    label = f"**{pick} (`{round(prob * 100)}%`)**{_format_odds_tag(odds_val)}{revert_note}"
 
                     ev_bits = []
                     if ev_pct is not None:
@@ -4731,9 +4782,10 @@ jobs:
           git push
 
 --- START OF FILE reports/daily_signals.md ---
+# [TRUNCATED to first 120 of 122 lines]
 # 🏒 NHL Totals Command Center
-*Nov 28, 6:53 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (119 listed, K=245m) · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
+*Nov 28, 7:01 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (115 listed, K=245m) · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -4747,10 +4799,6 @@ jobs:
 ---
 
 ## 🎯 Today's Official Plays (Sat, Nov 28)
-### ⚡ 🔥 UTA @ DAL 🔋 — **OVER 5.5 (`59%`)** `-118`
-**7:00pm CT** | Model: **`6.35`** vs Book: **`5.5`** | EV: **`+9.0%`** · BE: `54.1%` · Fair Odds: `-144`
-🟡 Cossa / 🟢 Oettinger | Proj: `UTA 3.34 - DAL 3.01` | 🏥 `UTA:Schmaltz(-0.09), UTA:Schmidt(+0.07), DAL:Bichsel(+0.09)`
-
 ### 🔥🔥 🔥 TBL @ FLA 🔋 — **OVER 5.5 (`62%`)** `-112`
 **🔒 Started · 5:00pm CT** | Model: **`6.54`** vs Book: **`5.5`** | EV: **`+17.5%`** · BE: `52.8%` · Fair Odds: `-164`
 🟢 Vasilevskiy / 🟢 Schmid | Proj: `TBL 3.28 - FLA 3.26` | 🏥 `TBL:Hedman(+0.05), TBL:Cernak(+0.07), TBL:Hagel(-0.32), TBL:Holmberg(+0.20), TBL:Geekie(+0.08), FLA:Hathaway(+0.16)`
@@ -4759,16 +4807,23 @@ jobs:
 **🔒 Started · 6:00pm CT** | Model: **`6.56`** vs Book: **`5.5`** | EV: **`+8.7%`** · BE: `57.4%` · Fair Odds: `-166`
 🟢 Annunen / 🟢 Gibson | Proj: `NSH 3.14 - DET 3.42` | 🏥 `DET:Wallinder(+0.04)`
 
+### ✅ 🔥 WPG @ NJD 🔋 — **OVER 6.5 (`56%`)** `-100` *(Locked pre-drop; later inj shifted latest snapshot to Pass)*
+**🔒 Started · 6:00pm CT** | Model: **`6.76`** vs Book: **`6.5`** | EV: **`+12.4%`** · BE: `50.0%` · Fair Odds: `-128`
+🟢 Daws / 🟢 Hellebuyck | Proj: `WPG 2.91 - NJD 3.85` | 🏥 `WPG:Morrissey(-0.05), WPG:DeMelo(+0.05), WPG:Rosen(+0.08)`
+
 ### 🔥🔥 🔥 CGY @ NYR 🔋 — **OVER 5.5 (`64%`)** `-125`
 **🔒 Started · 6:00pm CT** | Model: **`6.67`** vs Book: **`5.5`** | EV: **`+15.5%`** · BE: `55.6%` · Fair Odds: `-179`
 🟢 Wolf / 🟢 Korpisalo | Proj: `CGY 2.86 - NYR 3.81` | 🏥 `NYR:Dorofeyev(-0.12), NYR:Smits(+0.05)`
+
+### ⚡ 🔥 UTA @ DAL 🔋 — **OVER 5.5 (`59%`)** `-118`
+**🔒 Started · 7:00pm CT** | Model: **`6.35`** vs Book: **`5.5`** | EV: **`+9.0%`** · BE: `54.1%` · Fair Odds: `-144`
+🟡 Cossa / 🟢 Oettinger | Proj: `UTA 3.34 - DAL 3.01` | 🏥 `UTA:Schmaltz(-0.09), UTA:Schmidt(+0.07), DAL:Bichsel(+0.09)`
 
 ---
 
 ## 📋 Today's Slate (Sat, Nov 28)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **UTA @ DAL** 🔋<br>7:00pm CT | 🟡 Cossa / 🟢 Oettinger<br>🏥 *+0.10* | **6.35** vs 5.5<br>*(+0.85)* | ⚡ 🔥 **OVER 5.5 (59%)** `-118`<br>*EV +9.0%* |
 | **SJS @ COL** 🔋<br>8:00pm CT | 🟢 Nedeljkovic / 🟢 Wedgewood<br>🏥 *-0.29* | **6.36** vs 6.5<br>*(-0.14)* | *Pass · U6.5 52%* `-112` *(EV -2.0%)* |
 | **ANA @ LAK** 🔋<br>8:00pm CT | 🟢 Dostal / 🟢 Forsberg<br>🏥 *-0.14* | **6.19** vs 6.5<br>*(-0.31)* | *Pass · U6.5 55%* `-115` *(EV +2.3%)* |
 | **EDM @ SEA** 🔋<br>9:00pm CT | ⚪ Levi / ⚪ Daccord<br>🏥 *-0.06* | **6.15** vs 6.5<br>*(-0.35)* | *⏳ Pending · U6.5 55%* `-118` *(EV +2.4%)* |
@@ -4781,6 +4836,7 @@ jobs:
 | **OTT @ CAR** 🔋<br>🔒 6:00pm CT | 🟢 Ersson / 🟢 Kochetkov | **6.44** vs 6.5<br>*(-0.06)* | *Pass · U6.5 50%* `-125` *(EV -9.3%)* |
 | **WSH @ STL** 🔋<br>🔒 6:00pm CT | 🟢 Stevenson / 🟢 Binnington<br>🏥 *-0.06* | **6.81** vs 6.5<br>*(+0.31)* | *Pass · O6.5 56%* `-155` *(EV -8.1%)* |
 | **NYI @ PHI** 🔋<br>🔒 6:30pm CT | 🟢 Sorokin / 🟢 Woll<br>🏥 *-0.18* | **6.20** vs 5.5<br>*(+0.70)* | *Pass · O5.5 56%* `-122` *(EV +2.7%)* |
+| **UTA @ DAL** 🔋<br>🔒 7:00pm CT | 🟡 Cossa / 🟢 Oettinger<br>🏥 *+0.10* | **6.35** vs 5.5<br>*(+0.85)* | ⚡ 🔥 **OVER 5.5 (59%)** `-118`<br>*EV +9.0%* |
 
 ---
 
@@ -4846,9 +4902,6 @@ jobs:
 | Brier (U6.5) | 0.25746 | **0.25667** | -0.00079 |
 
 </details>
-
----
-*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Skater Inj Adj | 🔋 Back-to-Back*
 
 --- START OF FILE reports/forward_scorecard.md ---
 # Official Action Scorecard
@@ -4954,12 +5007,9 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.2880
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-11-29T00:53:27.436566+00:00
+### Run Time: 2026-11-29T01:01:02.041336+00:00
 - NHL Schedule: GREEN (0 new games)
-- DFO Goalies: RED (0 new rows)
-**DFO Discovery:** 
-**Errors:**
-- DFO: 403 Client Error: Forbidden for url: https://www.dailyfaceoff.com/starting-goalies?bypass=0.30163300125335446
+- DFO Goalies: GREEN (26 new rows)
 
 --- START OF FILE reports/model_evaluation.md ---
 # Sportsbook-Settled Walk-Forward Model Evaluation (v4.0 — 12-Feature HD Core)
@@ -5127,7 +5177,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 6317 lines]
+# [TRUNCATED to first 4 of 6343 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -5235,11 +5285,11 @@ game_id,game_date,start_time_utc,away_team,home_team,status
 2026020011,2026-10-01,2026-10-01T23:00:00Z,BUF,CBJ,OFF
 
 --- START OF FILE data/skater_misses.csv ---
-# [TRUNCATED to first 4 of 45 lines]
+# [TRUNCATED to first 4 of 41 lines]
 team,espn_name,status,reason
 BUF,Matt Grzelcyk,Injured Reserve,not_in_2026_skaters
-CGY,Jonathan Huberdeau,Injured Reserve,not_in_2026_skaters
 COL,Gavin Brindley,Injured Reserve,not_in_2026_skaters
+COL,Zachary L'Heureux,Injured Reserve,not_in_2026_skaters
 
 --- START OF FILE data/skaters_season_2023.csv ---
 # [TRUNCATED to first 4 of 809 lines]

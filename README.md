@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Nov 28, 6:53 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (119 listed, K=245m) · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
+*Nov 28, 7:01 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (115 listed, K=245m) · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -14,10 +14,6 @@
 ---
 
 ## 🎯 Today's Official Plays (Sat, Nov 28)
-### ⚡ 🔥 UTA @ DAL 🔋 — **OVER 5.5 (`59%`)** `-118`
-**7:00pm CT** | Model: **`6.35`** vs Book: **`5.5`** | EV: **`+9.0%`** · BE: `54.1%` · Fair Odds: `-144`
-🟡 Cossa / 🟢 Oettinger | Proj: `UTA 3.34 - DAL 3.01` | 🏥 `UTA:Schmaltz(-0.09), UTA:Schmidt(+0.07), DAL:Bichsel(+0.09)`
-
 ### 🔥🔥 🔥 TBL @ FLA 🔋 — **OVER 5.5 (`62%`)** `-112`
 **🔒 Started · 5:00pm CT** | Model: **`6.54`** vs Book: **`5.5`** | EV: **`+17.5%`** · BE: `52.8%` · Fair Odds: `-164`
 🟢 Vasilevskiy / 🟢 Schmid | Proj: `TBL 3.28 - FLA 3.26` | 🏥 `TBL:Hedman(+0.05), TBL:Cernak(+0.07), TBL:Hagel(-0.32), TBL:Holmberg(+0.20), TBL:Geekie(+0.08), FLA:Hathaway(+0.16)`
@@ -26,16 +22,23 @@
 **🔒 Started · 6:00pm CT** | Model: **`6.56`** vs Book: **`5.5`** | EV: **`+8.7%`** · BE: `57.4%` · Fair Odds: `-166`
 🟢 Annunen / 🟢 Gibson | Proj: `NSH 3.14 - DET 3.42` | 🏥 `DET:Wallinder(+0.04)`
 
+### ✅ 🔥 WPG @ NJD 🔋 — **OVER 6.5 (`56%`)** `-100` *(Locked pre-drop; later inj shifted latest snapshot to Pass)*
+**🔒 Started · 6:00pm CT** | Model: **`6.76`** vs Book: **`6.5`** | EV: **`+12.4%`** · BE: `50.0%` · Fair Odds: `-128`
+🟢 Daws / 🟢 Hellebuyck | Proj: `WPG 2.91 - NJD 3.85` | 🏥 `WPG:Morrissey(-0.05), WPG:DeMelo(+0.05), WPG:Rosen(+0.08)`
+
 ### 🔥🔥 🔥 CGY @ NYR 🔋 — **OVER 5.5 (`64%`)** `-125`
 **🔒 Started · 6:00pm CT** | Model: **`6.67`** vs Book: **`5.5`** | EV: **`+15.5%`** · BE: `55.6%` · Fair Odds: `-179`
 🟢 Wolf / 🟢 Korpisalo | Proj: `CGY 2.86 - NYR 3.81` | 🏥 `NYR:Dorofeyev(-0.12), NYR:Smits(+0.05)`
+
+### ⚡ 🔥 UTA @ DAL 🔋 — **OVER 5.5 (`59%`)** `-118`
+**🔒 Started · 7:00pm CT** | Model: **`6.35`** vs Book: **`5.5`** | EV: **`+9.0%`** · BE: `54.1%` · Fair Odds: `-144`
+🟡 Cossa / 🟢 Oettinger | Proj: `UTA 3.34 - DAL 3.01` | 🏥 `UTA:Schmaltz(-0.09), UTA:Schmidt(+0.07), DAL:Bichsel(+0.09)`
 
 ---
 
 ## 📋 Today's Slate (Sat, Nov 28)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **UTA @ DAL** 🔋<br>7:00pm CT | 🟡 Cossa / 🟢 Oettinger<br>🏥 *+0.10* | **6.35** vs 5.5<br>*(+0.85)* | ⚡ 🔥 **OVER 5.5 (59%)** `-118`<br>*EV +9.0%* |
 | **SJS @ COL** 🔋<br>8:00pm CT | 🟢 Nedeljkovic / 🟢 Wedgewood<br>🏥 *-0.29* | **6.36** vs 6.5<br>*(-0.14)* | *Pass · U6.5 52%* `-112` *(EV -2.0%)* |
 | **ANA @ LAK** 🔋<br>8:00pm CT | 🟢 Dostal / 🟢 Forsberg<br>🏥 *-0.14* | **6.19** vs 6.5<br>*(-0.31)* | *Pass · U6.5 55%* `-115` *(EV +2.3%)* |
 | **EDM @ SEA** 🔋<br>9:00pm CT | ⚪ Levi / ⚪ Daccord<br>🏥 *-0.06* | **6.15** vs 6.5<br>*(-0.35)* | *⏳ Pending · U6.5 55%* `-118` *(EV +2.4%)* |
@@ -48,6 +51,7 @@
 | **OTT @ CAR** 🔋<br>🔒 6:00pm CT | 🟢 Ersson / 🟢 Kochetkov | **6.44** vs 6.5<br>*(-0.06)* | *Pass · U6.5 50%* `-125` *(EV -9.3%)* |
 | **WSH @ STL** 🔋<br>🔒 6:00pm CT | 🟢 Stevenson / 🟢 Binnington<br>🏥 *-0.06* | **6.81** vs 6.5<br>*(+0.31)* | *Pass · O6.5 56%* `-155` *(EV -8.1%)* |
 | **NYI @ PHI** 🔋<br>🔒 6:30pm CT | 🟢 Sorokin / 🟢 Woll<br>🏥 *-0.18* | **6.20** vs 5.5<br>*(+0.70)* | *Pass · O5.5 56%* `-122` *(EV +2.7%)* |
+| **UTA @ DAL** 🔋<br>🔒 7:00pm CT | 🟡 Cossa / 🟢 Oettinger<br>🏥 *+0.10* | **6.35** vs 5.5<br>*(+0.85)* | ⚡ 🔥 **OVER 5.5 (59%)** `-118`<br>*EV +9.0%* |
 
 ---
 
