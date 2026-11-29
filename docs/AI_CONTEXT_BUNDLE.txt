@@ -60,7 +60,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Nov 29, 11:38 AM CT*
+*Nov 29, 11:53 AM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (120 listed, K=245m) · 🟢 ESPN (8 pregame lines, 8 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -82,20 +82,21 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 ## 📋 Today's Slate (Sun, Nov 29)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **MIN @ CHI**<br>1:00pm CT | ⚪ Gustavsson / ⚪ Knight<br>🏥 *-0.16* | **6.33** vs 6.5<br>*(-0.17)* | *⏳ Pending · U6.5 52%* `-135` *(EV -9.0%)* |
+| **MIN @ CHI**<br>1:00pm CT | ⚪ Gustavsson / ⚪ Knight<br>🏥 *-0.23* | **6.26** vs 6.5<br>*(-0.24)* | *⏳ Pending · U6.5 53%* `-142` *(EV -8.8%)* |
 | **VAN @ BOS**<br>4:00pm CT | ⚪ Merilainen / 🟢 DiPietro<br>🏥 *-0.24* | **6.47** vs 6.5<br>*(-0.03)* | *⏳ Pending · O6.5 50%* `-112` *(EV -5.1%)* |
 
 ---
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>🏥 Active Injury Impacts (4 Games Today/Tomorrow) — Tap to expand</summary>
+<summary>🏥 Active Injury Impacts (5 Games Today/Tomorrow) — Tap to expand</summary>
 
 | Date | Matchup | Adj | Missing Impact Players |
 |:---|:---|---:|:---|
 | 11/29 | **VAN @ BOS** | `-0.24` | VAN:Pettersson(-0.18), VAN:Gallagher(+0.04), BOS:Pastrnak(-0.13) |
-| 11/29 | **MIN @ CHI** | `-0.16` | CHI:Kane(-0.09), CHI:Bedard(-0.06) |
+| 11/29 | **MIN @ CHI** | `-0.23` | CHI:Bertuzzi(-0.11), CHI:Greenway(+0.04), CHI:Kane(-0.09), CHI:Bedard(-0.06) |
 | 11/30 | **CBJ @ PIT** | `+0.09` | PIT:Chinakhov(+0.05), PIT:Robertson(+0.06) |
+| 11/30 | **CHI @ WPG** | `-0.09` | CHI:Bertuzzi(-0.11), CHI:Greenway(+0.04), CHI:Kane(-0.09), CHI:Bedard(-0.06), WPG:DeMelo(+0.05), WPG:Rosen(+0.08) |
 | 11/30 | **MTL @ UTA** | `-0.06` | MTL:Kreider(-0.04), UTA:Schmaltz(-0.09), UTA:Schmidt(+0.07) |
 
 </details>
@@ -109,7 +110,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **CAR @ NYR**<br>11/30 · 6:00pm CT | **6.37** vs 6.5 | ➖ Pass · U6.5 52% `-115` *(EV -3.6%)* |
 | **CBJ @ PIT**<br>11/30 · 6:00pm CT | **6.53** vs 6.5<br>*(🏥+0.09)* | ➖ Pass · O6.5 51% `-108` *(EV -1.4%)* |
 | **PHI @ TOR**<br>11/30 · 6:30pm CT | **6.38** vs 6.5 | ➖ Pass · U6.5 51% `-130` *(EV -9.1%)* |
-| **CHI @ WPG**<br>11/30 · 6:30pm CT | **6.75** vs 6.5 | 💡 Lean · O6.5 55% `+105` *(EV +12.5%)* |
+| **CHI @ WPG**<br>11/30 · 6:30pm CT | **6.68** vs 6.5<br>*(🏥-0.09)* | 💡 Lean · O6.5 54% `+105` *(EV +10.1%)* |
 | **MTL @ UTA**<br>11/30 · 8:30pm CT | **6.61** vs 6.5<br>*(🏥-0.06)* | ➖ Pass · O6.5 53% `-112` *(EV -0.5%)* |
 
 </details>
@@ -4749,7 +4750,7 @@ jobs:
 
 --- START OF FILE reports/daily_signals.md ---
 # 🏒 NHL Totals Command Center
-*Nov 29, 11:38 AM CT*
+*Nov 29, 11:53 AM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (120 listed, K=245m) · 🟢 ESPN (8 pregame lines, 8 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -4771,20 +4772,21 @@ jobs:
 ## 📋 Today's Slate (Sun, Nov 29)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **MIN @ CHI**<br>1:00pm CT | ⚪ Gustavsson / ⚪ Knight<br>🏥 *-0.16* | **6.33** vs 6.5<br>*(-0.17)* | *⏳ Pending · U6.5 52%* `-135` *(EV -9.0%)* |
+| **MIN @ CHI**<br>1:00pm CT | ⚪ Gustavsson / ⚪ Knight<br>🏥 *-0.23* | **6.26** vs 6.5<br>*(-0.24)* | *⏳ Pending · U6.5 53%* `-142` *(EV -8.8%)* |
 | **VAN @ BOS**<br>4:00pm CT | ⚪ Merilainen / 🟢 DiPietro<br>🏥 *-0.24* | **6.47** vs 6.5<br>*(-0.03)* | *⏳ Pending · O6.5 50%* `-112` *(EV -5.1%)* |
 
 ---
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>🏥 Active Injury Impacts (4 Games Today/Tomorrow) — Tap to expand</summary>
+<summary>🏥 Active Injury Impacts (5 Games Today/Tomorrow) — Tap to expand</summary>
 
 | Date | Matchup | Adj | Missing Impact Players |
 |:---|:---|---:|:---|
 | 11/29 | **VAN @ BOS** | `-0.24` | VAN:Pettersson(-0.18), VAN:Gallagher(+0.04), BOS:Pastrnak(-0.13) |
-| 11/29 | **MIN @ CHI** | `-0.16` | CHI:Kane(-0.09), CHI:Bedard(-0.06) |
+| 11/29 | **MIN @ CHI** | `-0.23` | CHI:Bertuzzi(-0.11), CHI:Greenway(+0.04), CHI:Kane(-0.09), CHI:Bedard(-0.06) |
 | 11/30 | **CBJ @ PIT** | `+0.09` | PIT:Chinakhov(+0.05), PIT:Robertson(+0.06) |
+| 11/30 | **CHI @ WPG** | `-0.09` | CHI:Bertuzzi(-0.11), CHI:Greenway(+0.04), CHI:Kane(-0.09), CHI:Bedard(-0.06), WPG:DeMelo(+0.05), WPG:Rosen(+0.08) |
 | 11/30 | **MTL @ UTA** | `-0.06` | MTL:Kreider(-0.04), UTA:Schmaltz(-0.09), UTA:Schmidt(+0.07) |
 
 </details>
@@ -4798,7 +4800,7 @@ jobs:
 | **CAR @ NYR**<br>11/30 · 6:00pm CT | **6.37** vs 6.5 | ➖ Pass · U6.5 52% `-115` *(EV -3.6%)* |
 | **CBJ @ PIT**<br>11/30 · 6:00pm CT | **6.53** vs 6.5<br>*(🏥+0.09)* | ➖ Pass · O6.5 51% `-108` *(EV -1.4%)* |
 | **PHI @ TOR**<br>11/30 · 6:30pm CT | **6.38** vs 6.5 | ➖ Pass · U6.5 51% `-130` *(EV -9.1%)* |
-| **CHI @ WPG**<br>11/30 · 6:30pm CT | **6.75** vs 6.5 | 💡 Lean · O6.5 55% `+105` *(EV +12.5%)* |
+| **CHI @ WPG**<br>11/30 · 6:30pm CT | **6.68** vs 6.5<br>*(🏥-0.09)* | 💡 Lean · O6.5 54% `+105` *(EV +10.1%)* |
 | **MTL @ UTA**<br>11/30 · 8:30pm CT | **6.61** vs 6.5<br>*(🏥-0.06)* | ➖ Pass · O6.5 53% `-112` *(EV -0.5%)* |
 
 </details>
@@ -4941,7 +4943,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.2880
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-11-29T17:38:30.142432+00:00
+### Run Time: 2026-11-29T17:53:27.487234+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (4 new rows)
 
@@ -5111,7 +5113,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 6691 lines]
+# [TRUNCATED to first 4 of 6695 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -5207,9 +5209,9 @@ game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,ov
 --- START OF FILE data/projections.csv ---
 # [TRUNCATED to first 4 of 49 lines]
 date,game_id,away,home,away_goalie,home_goalie,goalies_verified,away_gsax,home_gsax,net_goalie_delta,skater_delta,skater_notes,fair_total,fair_total_goalie,fair_total_final,book_line,over_odds,under_odds,market_edge,book_over_pct,book_under_pct,over_55_pct,under_55_pct,over_65_pct,under_65_pct,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,official_pick,call_display,pick_prob,expected_score,projection_timestamp
-2026-11-29,2026020428,MIN,CHI,Filip Gustavsson (UNKNOWN),Spencer Knight (UNKNOWN),False,0.0,0.0,0.0,-0.159,"CHI:Kane(-0.09), CHI:Bedard(-0.06)",6.49,6.49,6.33,6.5,114.0,-135.0,-0.17,0.4773,0.5227,0.6129,0.3871,0.5049,0.4951,0.6129,0.3871,0.5049,0.4951,0.5866,0.4134,0.4773,0.5227,PASS,⏳ Pending Goalies,0.0,MIN 3.86 - CHI 2.47,2026-11-29T17:38:33.794966+00:00
-2026-11-29,2026020429,VAN,BOS,Leevi Merilainen (UNKNOWN),Michael DiPietro (CONFIRMED),False,0.0,0.0348,0.0,-0.24,"VAN:Pettersson(-0.18), VAN:Gallagher(+0.04), BOS:Pastrnak(-0.13)",6.71,6.71,6.47,6.5,-112.0,-108.0,-0.03,0.5015,0.4985,0.6477,0.3523,0.5422,0.4578,0.6477,0.3523,0.5422,0.4578,0.6097,0.3903,0.5015,0.4985,PASS,⏳ Pending Goalies,0.0,VAN 2.51 - BOS 3.96,2026-11-29T17:38:33.794966+00:00
-2026-11-30,2026020430,OTT,NSH,UNKNOWN,UNKNOWN,False,0.0,0.0,0.0,0.037,,6.44,6.44,6.48,6.5,114.0,-135.0,-0.02,0.5032,0.4968,0.6048,0.3952,0.4963,0.5037,0.6048,0.3952,0.4963,0.5037,0.6113,0.3887,0.5032,0.4968,PASS,⏳ Pending Goalies,0.0,OTT 3.67 - NSH 2.81,2026-11-29T17:38:33.794966+00:00
+2026-11-29,2026020428,MIN,CHI,Filip Gustavsson (UNKNOWN),Spencer Knight (UNKNOWN),False,0.0,0.0,0.0,-0.228,"CHI:Bertuzzi(-0.11), CHI:Greenway(+0.04), CHI:Kane(-0.09), CHI:Bedard(-0.06)",6.49,6.49,6.26,6.5,120.0,-142.0,-0.24,0.4651,0.5349,0.6129,0.3871,0.5049,0.4951,0.6129,0.3871,0.5049,0.4951,0.5748,0.4252,0.4651,0.5349,PASS,⏳ Pending Goalies,0.0,MIN 3.81 - CHI 2.45,2026-11-29T17:53:30.969276+00:00
+2026-11-29,2026020429,VAN,BOS,Leevi Merilainen (UNKNOWN),Michael DiPietro (CONFIRMED),False,0.0,0.0348,0.0,-0.24,"VAN:Pettersson(-0.18), VAN:Gallagher(+0.04), BOS:Pastrnak(-0.13)",6.71,6.71,6.47,6.5,-112.0,-108.0,-0.03,0.5015,0.4985,0.6477,0.3523,0.5422,0.4578,0.6477,0.3523,0.5422,0.4578,0.6097,0.3903,0.5015,0.4985,PASS,⏳ Pending Goalies,0.0,VAN 2.51 - BOS 3.96,2026-11-29T17:53:30.969276+00:00
+2026-11-30,2026020430,OTT,NSH,UNKNOWN,UNKNOWN,False,0.0,0.0,0.0,0.037,,6.44,6.44,6.48,6.5,114.0,-135.0,-0.02,0.5032,0.4968,0.6048,0.3952,0.4963,0.5037,0.6048,0.3952,0.4963,0.5037,0.6113,0.3887,0.5032,0.4968,PASS,⏳ Pending Goalies,0.0,OTT 3.67 - NSH 2.81,2026-11-29T17:53:30.969276+00:00
 
 --- START OF FILE data/schedule.csv ---
 # [TRUNCATED to first 4 of 468 lines]

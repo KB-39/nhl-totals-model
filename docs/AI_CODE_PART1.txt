@@ -60,7 +60,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Nov 29, 11:38 AM CT*
+*Nov 29, 11:53 AM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (120 listed, K=245m) · 🟢 ESPN (8 pregame lines, 8 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -82,20 +82,21 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 ## 📋 Today's Slate (Sun, Nov 29)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **MIN @ CHI**<br>1:00pm CT | ⚪ Gustavsson / ⚪ Knight<br>🏥 *-0.16* | **6.33** vs 6.5<br>*(-0.17)* | *⏳ Pending · U6.5 52%* `-135` *(EV -9.0%)* |
+| **MIN @ CHI**<br>1:00pm CT | ⚪ Gustavsson / ⚪ Knight<br>🏥 *-0.23* | **6.26** vs 6.5<br>*(-0.24)* | *⏳ Pending · U6.5 53%* `-142` *(EV -8.8%)* |
 | **VAN @ BOS**<br>4:00pm CT | ⚪ Merilainen / 🟢 DiPietro<br>🏥 *-0.24* | **6.47** vs 6.5<br>*(-0.03)* | *⏳ Pending · O6.5 50%* `-112` *(EV -5.1%)* |
 
 ---
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>🏥 Active Injury Impacts (4 Games Today/Tomorrow) — Tap to expand</summary>
+<summary>🏥 Active Injury Impacts (5 Games Today/Tomorrow) — Tap to expand</summary>
 
 | Date | Matchup | Adj | Missing Impact Players |
 |:---|:---|---:|:---|
 | 11/29 | **VAN @ BOS** | `-0.24` | VAN:Pettersson(-0.18), VAN:Gallagher(+0.04), BOS:Pastrnak(-0.13) |
-| 11/29 | **MIN @ CHI** | `-0.16` | CHI:Kane(-0.09), CHI:Bedard(-0.06) |
+| 11/29 | **MIN @ CHI** | `-0.23` | CHI:Bertuzzi(-0.11), CHI:Greenway(+0.04), CHI:Kane(-0.09), CHI:Bedard(-0.06) |
 | 11/30 | **CBJ @ PIT** | `+0.09` | PIT:Chinakhov(+0.05), PIT:Robertson(+0.06) |
+| 11/30 | **CHI @ WPG** | `-0.09` | CHI:Bertuzzi(-0.11), CHI:Greenway(+0.04), CHI:Kane(-0.09), CHI:Bedard(-0.06), WPG:DeMelo(+0.05), WPG:Rosen(+0.08) |
 | 11/30 | **MTL @ UTA** | `-0.06` | MTL:Kreider(-0.04), UTA:Schmaltz(-0.09), UTA:Schmidt(+0.07) |
 
 </details>
@@ -109,7 +110,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **CAR @ NYR**<br>11/30 · 6:00pm CT | **6.37** vs 6.5 | ➖ Pass · U6.5 52% `-115` *(EV -3.6%)* |
 | **CBJ @ PIT**<br>11/30 · 6:00pm CT | **6.53** vs 6.5<br>*(🏥+0.09)* | ➖ Pass · O6.5 51% `-108` *(EV -1.4%)* |
 | **PHI @ TOR**<br>11/30 · 6:30pm CT | **6.38** vs 6.5 | ➖ Pass · U6.5 51% `-130` *(EV -9.1%)* |
-| **CHI @ WPG**<br>11/30 · 6:30pm CT | **6.75** vs 6.5 | 💡 Lean · O6.5 55% `+105` *(EV +12.5%)* |
+| **CHI @ WPG**<br>11/30 · 6:30pm CT | **6.68** vs 6.5<br>*(🏥-0.09)* | 💡 Lean · O6.5 54% `+105` *(EV +10.1%)* |
 | **MTL @ UTA**<br>11/30 · 8:30pm CT | **6.61** vs 6.5<br>*(🏥-0.06)* | ➖ Pass · O6.5 53% `-112` *(EV -0.5%)* |
 
 </details>
