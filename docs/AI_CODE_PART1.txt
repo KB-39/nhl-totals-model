@@ -60,7 +60,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Nov 28, 6:23 PM CT*
+*Nov 28, 6:38 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (119 listed, K=245m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -75,6 +75,10 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 ---
 
 ## 🎯 Today's Official Plays (Sat, Nov 28)
+### ⚡ 🔥 UTA @ DAL 🔋 — **OVER 5.5 (`59%`)** `-118`
+**7:00pm CT** | Model: **`6.35`** vs Book: **`5.5`** | EV: **`+9.0%`** · BE: `54.1%` · Fair Odds: `-144`
+🟡 Cossa / 🟢 Oettinger | Proj: `UTA 3.34 - DAL 3.01` | 🏥 `UTA:Schmaltz(-0.09), UTA:Schmidt(+0.07), DAL:Bichsel(+0.09)`
+
 ### 🔥🔥 🔥 TBL @ FLA 🔋 — **OVER 5.5 (`62%`)** `-112`
 **🔒 Started · 5:00pm CT** | Model: **`6.54`** vs Book: **`5.5`** | EV: **`+17.5%`** · BE: `52.8%` · Fair Odds: `-164`
 🟢 Vasilevskiy / 🟢 Schmid | Proj: `TBL 3.28 - FLA 3.26` | 🏥 `TBL:Hedman(+0.05), TBL:Cernak(+0.07), TBL:Hagel(-0.32), TBL:Holmberg(+0.20), TBL:Geekie(+0.08), FLA:Hathaway(+0.16)`
@@ -92,8 +96,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 ## 📋 Today's Slate (Sat, Nov 28)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **NYI @ PHI** 🔋<br>6:30pm CT | 🟢 Sorokin / 🟢 Woll<br>🏥 *-0.18* | **6.20** vs 5.5<br>*(+0.70)* | *Pass · O5.5 56%* `-130` *(EV -0.1%)* |
-| **UTA @ DAL** 🔋<br>7:00pm CT | 🟡 Cossa / 🟢 Oettinger<br>🏥 *+0.10* | **6.35** vs 5.5<br>*(+0.85)* | *💡 Lean · O5.5 59%* `-130` *(EV +4.4%)* |
+| **UTA @ DAL** 🔋<br>7:00pm CT | 🟡 Cossa / 🟢 Oettinger<br>🏥 *+0.10* | **6.35** vs 5.5<br>*(+0.85)* | ⚡ 🔥 **OVER 5.5 (59%)** `-118`<br>*EV +9.0%* |
 | **SJS @ COL** 🔋<br>8:00pm CT | 🟢 Nedeljkovic / 🟢 Wedgewood<br>🏥 *-0.29* | **6.36** vs 6.5<br>*(-0.14)* | *Pass · U6.5 52%* `-112` *(EV -2.0%)* |
 | **ANA @ LAK** 🔋<br>8:00pm CT | 🟢 Dostal / 🟢 Forsberg<br>🏥 *-0.14* | **6.19** vs 6.5<br>*(-0.31)* | *Pass · U6.5 55%* `-115` *(EV +2.3%)* |
 | **EDM @ SEA** 🔋<br>9:00pm CT | ⚪ Levi / ⚪ Daccord<br>🏥 *-0.06* | **6.15** vs 6.5<br>*(-0.35)* | *⏳ Pending · U6.5 55%* `-118` *(EV +2.4%)* |
@@ -105,6 +108,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **TOR @ PIT** 🔋<br>🔒 6:00pm CT | 🟢 Bobrovsky / 🟢 Silovs<br>🏥 *-0.18* | **6.68** vs 6.5<br>*(+0.18)* | *Pass · O6.5 54%* `-135` *(EV -6.5%)* |
 | **OTT @ CAR** 🔋<br>🔒 6:00pm CT | 🟢 Ersson / 🟢 Kochetkov | **6.44** vs 6.5<br>*(-0.06)* | *Pass · U6.5 50%* `-125` *(EV -9.3%)* |
 | **WSH @ STL** 🔋<br>🔒 6:00pm CT | 🟢 Stevenson / 🟢 Binnington<br>🏥 *-0.06* | **6.81** vs 6.5<br>*(+0.31)* | *Pass · O6.5 56%* `-155` *(EV -8.1%)* |
+| **NYI @ PHI** 🔋<br>🔒 6:30pm CT | 🟢 Sorokin / 🟢 Woll<br>🏥 *-0.18* | **6.20** vs 5.5<br>*(+0.70)* | *Pass · O5.5 56%* `-122` *(EV +2.7%)* |
 
 ---
 
