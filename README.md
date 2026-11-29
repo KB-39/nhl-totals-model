@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Nov 29, 7:25 AM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (120 listed, K=245m) · 🟢 ESPN (2 pregame lines, 2 w/ vig)*
+*Nov 29, 10:08 AM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (125 listed, K=245m) · 🟢 ESPN (2 pregame lines, 2 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -21,22 +21,21 @@
 ## 📋 Today's Slate (Sun, Nov 29)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **MIN @ CHI**<br>1:00pm CT | ⚪ Wallstedt / ⚪ Knight<br>🏥 *-0.16* | **6.33** vs 5.5<br>*(+0.83)* | *⏳ Pending · O5.5 59%* `-142` *(EV -0.0%)* |
-| **VAN @ BOS**<br>4:00pm CT | ⚪ Lankinen / 🟢 DiPietro<br>🏥 *-0.24* | **6.47** vs 6.5<br>*(-0.03)* | *⏳ Pending · O6.5 50%* `-108` *(EV -3.4%)* |
+| **MIN @ CHI**<br>1:00pm CT | ⚪ Gustavsson / ⚪ Knight<br>🏥 *-0.16* | **6.33** vs 5.5<br>*(+0.83)* | *⏳ Pending · O5.5 59%* `-142` *(EV -0.0%)* |
+| **VAN @ BOS**<br>4:00pm CT | ⚪ Merilainen / 🟢 DiPietro<br>🏥 *-0.24* | **6.47** vs 6.5<br>*(-0.03)* | *⏳ Pending · O6.5 50%* `-108` *(EV -3.4%)* |
 
 ---
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>🏥 Active Injury Impacts (5 Games Today/Tomorrow) — Tap to expand</summary>
+<summary>🏥 Active Injury Impacts (4 Games Today/Tomorrow) — Tap to expand</summary>
 
 | Date | Matchup | Adj | Missing Impact Players |
 |:---|:---|---:|:---|
 | 11/29 | **VAN @ BOS** | `-0.24` | VAN:Pettersson(-0.18), VAN:Gallagher(+0.04), BOS:Pastrnak(-0.13) |
-| 11/30 | **CBJ @ PIT** | `-0.21` | PIT:Rakell(-0.30), PIT:Chinakhov(+0.05), PIT:Robertson(+0.06) |
 | 11/29 | **MIN @ CHI** | `-0.16` | CHI:Kane(-0.09), CHI:Bedard(-0.06) |
-| 11/30 | **CAR @ NYR** | `-0.07` | CAR:Ehlers(-0.08), NYR:Dorofeyev(-0.12), NYR:Smits(+0.05) |
-| 11/30 | **CHI @ WPG** | `-0.07` | CHI:Kane(-0.09), CHI:Bedard(-0.06), WPG:Morrissey(-0.05), WPG:DeMelo(+0.05), WPG:Rosen(+0.08) |
+| 11/30 | **CBJ @ PIT** | `+0.09` | PIT:Chinakhov(+0.05), PIT:Robertson(+0.06) |
+| 11/30 | **MTL @ UTA** | `-0.06` | MTL:Kreider(-0.04), UTA:Schmaltz(-0.09), UTA:Schmidt(+0.07) |
 
 </details>
 
@@ -46,11 +45,11 @@
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
 | **OTT @ NSH**<br>11/30 · 12:00pm CT | **6.48** vs - | 🔥🔥 🔥 O5.5 (61%) |
-| **CAR @ NYR**<br>11/30 · 6:00pm CT | **6.29** vs -<br>*(🏥-0.07)* | ⚡ 🔥 O5.5 (58%) |
-| **CBJ @ PIT**<br>11/30 · 6:00pm CT | **6.23** vs -<br>*(🏥-0.21)* | ✅ 🔥 O5.5 (57%) |
-| **PHI @ TOR**<br>11/30 · 6:30pm CT | **6.32** vs - | ⚡ 🔥 O5.5 (58%) |
-| **CHI @ WPG**<br>11/30 · 6:30pm CT | **6.70** vs -<br>*(🏥-0.07)* | 🔥🔥 🔥 O5.5 (65%) |
-| **MTL @ UTA**<br>11/30 · 8:30pm CT | **6.69** vs - | 🔥🔥 🔥 O5.5 (64%) |
+| **CAR @ NYR**<br>11/30 · 6:00pm CT | **6.37** vs - | ⚡ 🔥 O5.5 (59%) |
+| **CBJ @ PIT**<br>11/30 · 6:00pm CT | **6.53** vs -<br>*(🏥+0.09)* | 🔥🔥 🔥 O5.5 (62%) |
+| **PHI @ TOR**<br>11/30 · 6:30pm CT | **6.38** vs - | ⚡ 🔥 O5.5 (59%) |
+| **CHI @ WPG**<br>11/30 · 6:30pm CT | **6.75** vs - | 🔥🔥 🔥 O5.5 (65%) |
+| **MTL @ UTA**<br>11/30 · 8:30pm CT | **6.61** vs -<br>*(🏥-0.06)* | 🔥🔥 🔥 O5.5 (63%) |
 
 </details>
 
