@@ -60,8 +60,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Nov 29, 11:53 AM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (120 listed, K=245m) · 🟢 ESPN (8 pregame lines, 8 w/ vig)*
+*Nov 29, 12:08 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (124 listed, K=245m) · 🟢 ESPN (8 pregame lines, 8 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -82,7 +82,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 ## 📋 Today's Slate (Sun, Nov 29)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **MIN @ CHI**<br>1:00pm CT | ⚪ Gustavsson / ⚪ Knight<br>🏥 *-0.23* | **6.26** vs 6.5<br>*(-0.24)* | *⏳ Pending · U6.5 53%* `-142` *(EV -8.8%)* |
+| **MIN @ CHI**<br>1:00pm CT | ⚪ Gustavsson / ⚪ Knight<br>🏥 *-0.23* | **6.26** vs 5.5<br>*(+0.76)* | *⏳ Pending · O5.5 57%* `-135` *(EV +0.1%)* |
 | **VAN @ BOS**<br>4:00pm CT | ⚪ Merilainen / 🟢 DiPietro<br>🏥 *-0.24* | **6.47** vs 6.5<br>*(-0.03)* | *⏳ Pending · O6.5 50%* `-112` *(EV -5.1%)* |
 
 ---
