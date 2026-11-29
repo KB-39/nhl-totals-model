@@ -60,17 +60,17 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Nov 29, 1:08 PM CT*
+*Nov 29, 1:16 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (125 listed, K=245m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
-## 🏆 Official Record (Since 2026-11-24 — 1 Play)
+## 🏆 Official Record (Since 2026-11-24 — 6 Plays)
 | Record | Win % | Units | 🔥🔥 Tier 1 (60%+) |
 |:---:|:---:|:---:|:---:|
-| **1-0** | **100.0%** | **+1.14u** | **0-0** |
+| **2-4** | **33.3%** | **-2.01u** | **0-3** |
 
-*CLV (1 play): Line CLV **+0.000** · Prob CLV: **+0.00%***
+*CLV (6 plays): Line CLV **+0.000** · Prob CLV: **-0.05%***
 
 ---
 
@@ -82,7 +82,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 ## 📋 Today's Slate (Sun, Nov 29)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **VAN @ BOS**<br>4:00pm CT | ⚪ Merilainen / 🟢 DiPietro<br>🏥 *-0.24* | **6.47** vs 6.5<br>*(-0.03)* | *⏳ Pending · O6.5 50%* `-112` *(EV -5.1%)* |
+| **VAN @ BOS**<br>4:00pm CT | ⚪ Merilainen / 🟢 DiPietro<br>🏥 *-0.24* | **6.46** vs 6.5<br>*(-0.04)* | *⏳ Pending · U6.5 50%* `-108` *(EV -3.6%)* |
 | **MIN @ CHI**<br>🔒 1:00pm CT | 🟢 Gustavsson / 🟢 Knight<br>🏥 *-0.15* | **6.27** vs 5.5<br>*(+0.77)* | *Pass · O5.5 58%* `-135` *(EV +0.4%)* |
 
 ---
@@ -95,9 +95,9 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 |:---|:---|---:|:---|
 | 11/29 | **VAN @ BOS** | `-0.24` | VAN:Pettersson(-0.18), VAN:Gallagher(+0.04), BOS:Pastrnak(-0.13) |
 | 11/29 | **MIN @ CHI** | `-0.15` | MIN:Yurov(+0.08), CHI:Bertuzzi(-0.11), CHI:Greenway(+0.04), CHI:Kane(-0.09), CHI:Bedard(-0.06) |
-| 11/30 | **CBJ @ PIT** | `+0.09` | PIT:Chinakhov(+0.05), PIT:Robertson(+0.06) |
-| 11/30 | **CHI @ WPG** | `-0.09` | CHI:Bertuzzi(-0.11), CHI:Greenway(+0.04), CHI:Kane(-0.09), CHI:Bedard(-0.06), WPG:DeMelo(+0.05), WPG:Rosen(+0.08) |
-| 11/30 | **MTL @ UTA** | `-0.06` | MTL:Kreider(-0.04), UTA:Schmaltz(-0.09), UTA:Schmidt(+0.07) |
+| 11/30 | **CHI @ WPG** | `-0.10` | CHI:Bertuzzi(-0.11), CHI:Greenway(+0.04), CHI:Kane(-0.09), CHI:Bedard(-0.06), WPG:DeMelo(+0.05), WPG:Rosen(+0.07) |
+| 11/30 | **CBJ @ PIT** | `+0.08` | PIT:Chinakhov(+0.04), PIT:Robertson(+0.05) |
+| 11/30 | **MTL @ UTA** | `-0.05` | UTA:Schmaltz(-0.08), UTA:Schmidt(+0.06) |
 
 </details>
 
@@ -106,43 +106,44 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
-| **OTT @ NSH**<br>11/30 · 12:00pm CT | **6.48** vs 6.5 | 💡 Lean · O6.5 50% `+114` *(EV +7.7%)* |
-| **CAR @ NYR**<br>11/30 · 6:00pm CT | **6.37** vs 6.5 | ➖ Pass · U6.5 52% `-115` *(EV -3.6%)* |
-| **CBJ @ PIT**<br>11/30 · 6:00pm CT | **6.53** vs 6.5<br>*(🏥+0.09)* | ➖ Pass · O6.5 51% `-108` *(EV -1.4%)* |
-| **PHI @ TOR**<br>11/30 · 6:30pm CT | **6.38** vs 6.5 | ➖ Pass · U6.5 51% `-130` *(EV -9.1%)* |
-| **CHI @ WPG**<br>11/30 · 6:30pm CT | **6.68** vs 6.5<br>*(🏥-0.09)* | 💡 Lean · O6.5 54% `+105` *(EV +10.1%)* |
-| **MTL @ UTA**<br>11/30 · 8:30pm CT | **6.61** vs 6.5<br>*(🏥-0.06)* | ➖ Pass · O6.5 53% `-112` *(EV -0.5%)* |
+| **OTT @ NSH**<br>11/30 · 12:00pm CT | **6.53** vs 6.5 | 💡 Lean · O6.5 51% `+114` *(EV +9.5%)* |
+| **CAR @ NYR**<br>11/30 · 6:00pm CT | **6.35** vs 6.5 | ➖ Pass · U6.5 52% `-115` *(EV -2.9%)* |
+| **CBJ @ PIT**<br>11/30 · 6:00pm CT | **6.50** vs 6.5<br>*(🏥+0.08)* | ➖ Pass · O6.5 51% `-108` *(EV -2.4%)* |
+| **PHI @ TOR**<br>11/30 · 6:30pm CT | **6.38** vs 6.5 | ➖ Pass · U6.5 51% `-130` *(EV -9.0%)* |
+| **CHI @ WPG**<br>11/30 · 6:30pm CT | **6.64** vs 6.5<br>*(🏥-0.10)* | 💡 Lean · O6.5 53% `+105` *(EV +8.7%)* |
+| **MTL @ UTA**<br>11/30 · 8:30pm CT | **6.60** vs 6.5<br>*(🏥-0.05)* | ➖ Pass · O6.5 52% `-112` *(EV -0.9%)* |
 
 </details>
 
 <details>
-<summary>📅 Latest Slate (2026-11-27): <em>0 Official Plays (Disciplined Passes Only)</em></summary>
+<summary>📅 Latest Slate (2026-11-28): <strong>1-4 (20.0%)</strong> — Tap to expand</summary>
 
-*All games on this slate were disciplined market passes.*
-
-**Most Recent Graded Action (2026-11-25):**
-- **CGY @ PIT** | Model: 6.97 (Book: 6.5) | Final: **9** | 🔥 Over 6.5 (58%) `+114` ✅ `+1.14u`
+- **TBL @ FLA** | Model: 6.54 (Book: 5.5) | Final: **3** | 🔥 Over 5.5 (62%) `-112` ❌ `-1.00u`
+- **NSH @ DET** | Model: 6.52 (Book: 5.5) | Final: **5** | 🔥 Over 5.5 (62%) `-130` ❌ `-1.00u`
+- **WPG @ NJD** | Model: 6.82 (Book: 6.5) | Final: **3** | 🔥 Over 6.5 (56%) `-100` ❌ `-1.00u`
+- **CGY @ NYR** | Model: 6.67 (Book: 5.5) | Final: **1** | 🔥 Over 5.5 (64%) `-125` ❌ `-1.00u`
+- **UTA @ DAL** | Model: 6.35 (Book: 5.5) | Final: **11** | 🔥 Over 5.5 (59%) `-118` ✅ `+0.85u`
 
 </details>
 
 <details>
-<summary>📊 Model Layer Accuracy (30 Games) — Tap to expand</summary>
+<summary>📊 Model Layer Accuracy (43 Games) — Tap to expand</summary>
 
-**Since 2026-11-24 (30 Games)**
+**Since 2026-11-24 (43 Games)**
 | Metric | Base xG | + Goalies | + Skaters (Final) |
 |:---|---:|---:|---:|
-| RMSE | 2.1289 | 2.1213 | **2.1196** |
-| MAE | 1.7887 | 1.7740 | **1.7617** |
-| Brier (O5.5) | 0.23529 | **0.23372** | 0.23556 |
-| Brier (U6.5) | 0.25545 | 0.25298 | **0.25120** |
+| RMSE | 2.4314 | **2.4211** | 2.4344 |
+| MAE | 2.0614 | **2.0488** | 2.0533 |
+| Brier (O5.5) | 0.25962 | **0.25784** | 0.26080 |
+| Brier (U6.5) | 0.25686 | **0.25476** | 0.25569 |
 
-**All Graded Pregame Logs w/ Goalies (89 Games)**
+**All Graded Pregame Logs w/ Goalies (102 Games)**
 | Metric | Base xG | + Goalies | Goalie Edge |
 |:---|---:|---:|---:|
-| RMSE | 2.4719 | **2.4560** | -0.0159 |
-| MAE | 1.8818 | **1.8766** | -0.0052 |
-| Brier (O5.5) | **0.23079** | 0.23152 | +0.00073 |
-| Brier (U6.5) | 0.25746 | **0.25667** | -0.00079 |
+| RMSE | 2.5476 | **2.5320** | -0.0156 |
+| MAE | 1.9849 | **1.9794** | -0.0055 |
+| Brier (O5.5) | **0.24162** | 0.24197 | +0.00035 |
+| Brier (U6.5) | 0.25780 | **0.25695** | -0.00085 |
 
 </details>
 
@@ -4750,17 +4751,17 @@ jobs:
 
 --- START OF FILE reports/daily_signals.md ---
 # 🏒 NHL Totals Command Center
-*Nov 29, 1:08 PM CT*
+*Nov 29, 1:16 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (125 listed, K=245m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
-## 🏆 Official Record (Since 2026-11-24 — 1 Play)
+## 🏆 Official Record (Since 2026-11-24 — 6 Plays)
 | Record | Win % | Units | 🔥🔥 Tier 1 (60%+) |
 |:---:|:---:|:---:|:---:|
-| **1-0** | **100.0%** | **+1.14u** | **0-0** |
+| **2-4** | **33.3%** | **-2.01u** | **0-3** |
 
-*CLV (1 play): Line CLV **+0.000** · Prob CLV: **+0.00%***
+*CLV (6 plays): Line CLV **+0.000** · Prob CLV: **-0.05%***
 
 ---
 
@@ -4772,7 +4773,7 @@ jobs:
 ## 📋 Today's Slate (Sun, Nov 29)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **VAN @ BOS**<br>4:00pm CT | ⚪ Merilainen / 🟢 DiPietro<br>🏥 *-0.24* | **6.47** vs 6.5<br>*(-0.03)* | *⏳ Pending · O6.5 50%* `-112` *(EV -5.1%)* |
+| **VAN @ BOS**<br>4:00pm CT | ⚪ Merilainen / 🟢 DiPietro<br>🏥 *-0.24* | **6.46** vs 6.5<br>*(-0.04)* | *⏳ Pending · U6.5 50%* `-108` *(EV -3.6%)* |
 | **MIN @ CHI**<br>🔒 1:00pm CT | 🟢 Gustavsson / 🟢 Knight<br>🏥 *-0.15* | **6.27** vs 5.5<br>*(+0.77)* | *Pass · O5.5 58%* `-135` *(EV +0.4%)* |
 
 ---
@@ -4785,9 +4786,9 @@ jobs:
 |:---|:---|---:|:---|
 | 11/29 | **VAN @ BOS** | `-0.24` | VAN:Pettersson(-0.18), VAN:Gallagher(+0.04), BOS:Pastrnak(-0.13) |
 | 11/29 | **MIN @ CHI** | `-0.15` | MIN:Yurov(+0.08), CHI:Bertuzzi(-0.11), CHI:Greenway(+0.04), CHI:Kane(-0.09), CHI:Bedard(-0.06) |
-| 11/30 | **CBJ @ PIT** | `+0.09` | PIT:Chinakhov(+0.05), PIT:Robertson(+0.06) |
-| 11/30 | **CHI @ WPG** | `-0.09` | CHI:Bertuzzi(-0.11), CHI:Greenway(+0.04), CHI:Kane(-0.09), CHI:Bedard(-0.06), WPG:DeMelo(+0.05), WPG:Rosen(+0.08) |
-| 11/30 | **MTL @ UTA** | `-0.06` | MTL:Kreider(-0.04), UTA:Schmaltz(-0.09), UTA:Schmidt(+0.07) |
+| 11/30 | **CHI @ WPG** | `-0.10` | CHI:Bertuzzi(-0.11), CHI:Greenway(+0.04), CHI:Kane(-0.09), CHI:Bedard(-0.06), WPG:DeMelo(+0.05), WPG:Rosen(+0.07) |
+| 11/30 | **CBJ @ PIT** | `+0.08` | PIT:Chinakhov(+0.04), PIT:Robertson(+0.05) |
+| 11/30 | **MTL @ UTA** | `-0.05` | UTA:Schmaltz(-0.08), UTA:Schmidt(+0.06) |
 
 </details>
 
@@ -4796,43 +4797,44 @@ jobs:
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
-| **OTT @ NSH**<br>11/30 · 12:00pm CT | **6.48** vs 6.5 | 💡 Lean · O6.5 50% `+114` *(EV +7.7%)* |
-| **CAR @ NYR**<br>11/30 · 6:00pm CT | **6.37** vs 6.5 | ➖ Pass · U6.5 52% `-115` *(EV -3.6%)* |
-| **CBJ @ PIT**<br>11/30 · 6:00pm CT | **6.53** vs 6.5<br>*(🏥+0.09)* | ➖ Pass · O6.5 51% `-108` *(EV -1.4%)* |
-| **PHI @ TOR**<br>11/30 · 6:30pm CT | **6.38** vs 6.5 | ➖ Pass · U6.5 51% `-130` *(EV -9.1%)* |
-| **CHI @ WPG**<br>11/30 · 6:30pm CT | **6.68** vs 6.5<br>*(🏥-0.09)* | 💡 Lean · O6.5 54% `+105` *(EV +10.1%)* |
-| **MTL @ UTA**<br>11/30 · 8:30pm CT | **6.61** vs 6.5<br>*(🏥-0.06)* | ➖ Pass · O6.5 53% `-112` *(EV -0.5%)* |
+| **OTT @ NSH**<br>11/30 · 12:00pm CT | **6.53** vs 6.5 | 💡 Lean · O6.5 51% `+114` *(EV +9.5%)* |
+| **CAR @ NYR**<br>11/30 · 6:00pm CT | **6.35** vs 6.5 | ➖ Pass · U6.5 52% `-115` *(EV -2.9%)* |
+| **CBJ @ PIT**<br>11/30 · 6:00pm CT | **6.50** vs 6.5<br>*(🏥+0.08)* | ➖ Pass · O6.5 51% `-108` *(EV -2.4%)* |
+| **PHI @ TOR**<br>11/30 · 6:30pm CT | **6.38** vs 6.5 | ➖ Pass · U6.5 51% `-130` *(EV -9.0%)* |
+| **CHI @ WPG**<br>11/30 · 6:30pm CT | **6.64** vs 6.5<br>*(🏥-0.10)* | 💡 Lean · O6.5 53% `+105` *(EV +8.7%)* |
+| **MTL @ UTA**<br>11/30 · 8:30pm CT | **6.60** vs 6.5<br>*(🏥-0.05)* | ➖ Pass · O6.5 52% `-112` *(EV -0.9%)* |
 
 </details>
 
 <details>
-<summary>📅 Latest Slate (2026-11-27): <em>0 Official Plays (Disciplined Passes Only)</em></summary>
+<summary>📅 Latest Slate (2026-11-28): <strong>1-4 (20.0%)</strong> — Tap to expand</summary>
 
-*All games on this slate were disciplined market passes.*
-
-**Most Recent Graded Action (2026-11-25):**
-- **CGY @ PIT** | Model: 6.97 (Book: 6.5) | Final: **9** | 🔥 Over 6.5 (58%) `+114` ✅ `+1.14u`
+- **TBL @ FLA** | Model: 6.54 (Book: 5.5) | Final: **3** | 🔥 Over 5.5 (62%) `-112` ❌ `-1.00u`
+- **NSH @ DET** | Model: 6.52 (Book: 5.5) | Final: **5** | 🔥 Over 5.5 (62%) `-130` ❌ `-1.00u`
+- **WPG @ NJD** | Model: 6.82 (Book: 6.5) | Final: **3** | 🔥 Over 6.5 (56%) `-100` ❌ `-1.00u`
+- **CGY @ NYR** | Model: 6.67 (Book: 5.5) | Final: **1** | 🔥 Over 5.5 (64%) `-125` ❌ `-1.00u`
+- **UTA @ DAL** | Model: 6.35 (Book: 5.5) | Final: **11** | 🔥 Over 5.5 (59%) `-118` ✅ `+0.85u`
 
 </details>
 
 <details>
-<summary>📊 Model Layer Accuracy (30 Games) — Tap to expand</summary>
+<summary>📊 Model Layer Accuracy (43 Games) — Tap to expand</summary>
 
-**Since 2026-11-24 (30 Games)**
+**Since 2026-11-24 (43 Games)**
 | Metric | Base xG | + Goalies | + Skaters (Final) |
 |:---|---:|---:|---:|
-| RMSE | 2.1289 | 2.1213 | **2.1196** |
-| MAE | 1.7887 | 1.7740 | **1.7617** |
-| Brier (O5.5) | 0.23529 | **0.23372** | 0.23556 |
-| Brier (U6.5) | 0.25545 | 0.25298 | **0.25120** |
+| RMSE | 2.4314 | **2.4211** | 2.4344 |
+| MAE | 2.0614 | **2.0488** | 2.0533 |
+| Brier (O5.5) | 0.25962 | **0.25784** | 0.26080 |
+| Brier (U6.5) | 0.25686 | **0.25476** | 0.25569 |
 
-**All Graded Pregame Logs w/ Goalies (89 Games)**
+**All Graded Pregame Logs w/ Goalies (102 Games)**
 | Metric | Base xG | + Goalies | Goalie Edge |
 |:---|---:|---:|---:|
-| RMSE | 2.4719 | **2.4560** | -0.0159 |
-| MAE | 1.8818 | **1.8766** | -0.0052 |
-| Brier (O5.5) | **0.23079** | 0.23152 | +0.00073 |
-| Brier (U6.5) | 0.25746 | **0.25667** | -0.00079 |
+| RMSE | 2.5476 | **2.5320** | -0.0156 |
+| MAE | 1.9849 | **1.9794** | -0.0055 |
+| Brier (O5.5) | **0.24162** | 0.24197 | +0.00035 |
+| Brier (U6.5) | 0.25780 | **0.25695** | -0.00085 |
 
 </details>
 
@@ -4842,93 +4844,93 @@ jobs:
 --- START OF FILE reports/forward_scorecard.md ---
 # Official Action Scorecard
 
-*Updated: 2026-11-28T21:46:24.926289+00:00*
+*Updated: 2026-11-29T19:16:52.041513+00:00*
 
-- **Total Games Graded in Database:** 184
+- **Total Games Graded in Database:** 197
 
 ## 🏆 Official Record (Since 2026-11-24)
-- **Official Plays:** **1-0 (100.0%)** across 1 plays | **+1.14u (+114.0% ROI)**
-- **🔥🔥 Tier 1 Plays (60%+):** **0-0 (0.0%)**
+- **Official Plays:** **2-4 (33.3%)** across 6 plays | **-2.01u (-33.5% ROI)**
+- **🔥🔥 Tier 1 Plays (60%+):** **0-3 (0.0%)**
 
-- **Closing Line Value (1 plays):** Avg Line CLV `+0.000` goals | Avg Implied Prob CLV `+0.00%` (1 plays)
+- **Closing Line Value (6 plays):** Avg Line CLV `+0.000` goals | Avg Implied Prob CLV `-0.05%` (6 plays)
 
 ## 📦 Legacy v1 Archive (Pre-2026-11-24)
 - **Verified Plays:** **0-1 (0.0%)** | Straight Priced: **0-0 (0.0%)**
 
-## 📊 Model Layer Accuracy — Since 2026-11-24 (30 Games)
+## 📊 Model Layer Accuracy — Since 2026-11-24 (43 Games)
 | Metric | Base xG | + Goalies | + Skaters (Final) |
 |:---|---:|---:|---:|
-| **RMSE** | 2.1289 | 2.1213 | 2.1196 |
-| **MAE** | 1.7887 | 1.7740 | 1.7617 |
-| **Brier (O5.5)** | 0.23529 | 0.23372 | 0.23556 |
-| **Brier (U6.5)** | 0.25545 | 0.25298 | 0.25120 |
+| **RMSE** | 2.4314 | 2.4211 | 2.4344 |
+| **MAE** | 2.0614 | 2.0488 | 2.0533 |
+| **Brier (O5.5)** | 0.25962 | 0.25784 | 0.26080 |
+| **Brier (U6.5)** | 0.25686 | 0.25476 | 0.25569 |
 
-## 📊 Model Layer Accuracy — All Graded Games w/ Goalies (89 Games)
+## 📊 Model Layer Accuracy — All Graded Games w/ Goalies (102 Games)
 | Metric | Base xG | + Goalies | Goalie Edge |
 |:---|---:|---:|---:|
-| **RMSE** | 2.4719 | 2.4560 | -0.0159 |
-| **MAE** | 1.8818 | 1.8766 | -0.0052 |
-| **Brier (O5.5)** | 0.23079 | 0.23152 | +0.00073 |
-| **Brier (U6.5)** | 0.25746 | 0.25667 | -0.00079 |
+| **RMSE** | 2.5476 | 2.5320 | -0.0156 |
+| **MAE** | 1.9849 | 1.9794 | -0.0055 |
+| **Brier (O5.5)** | 0.24162 | 0.24197 | +0.00035 |
+| **Brier (U6.5)** | 0.25780 | 0.25695 | -0.00085 |
 
 --- START OF FILE reports/historical_backtest.md ---
 # Historical Backtest & Calibration Audit (2024-2026 Walk-Forward)
 
-**Total Games Scored:** 3038
+**Total Games Scored:** 3051
 **Target:** `sportsbook_total_goals`
-**Overall Mean Absolute Error (MAE):** 1.855 goals
-**Average settled total:** 6.196 | **Average fair_total:** 6.176
+**Overall Mean Absolute Error (MAE):** 1.858 goals
+**Average settled total:** 6.193 | **Average fair_total:** 6.178
 
 ## Threshold: 5.5 Goals (Sportsbook Settlement)
 
-- **Base rate (all games) Over 5.5:** 56.1%
-- **Base rate Under 5.5:** 43.9%
+- **Base rate (all games) Over 5.5:** 56.0%
+- **Base rate Under 5.5:** 44.0%
 
 | Model fair_total group | Games | Avg fair_total | Avg settled total | Over 5.5 hit % |
 |---|---|---|---|---|
-| Low third | 1013 | 5.98 | 5.99 | 52.2 |
-| Middle third | 1012 | 6.17 | 6.16 | 54.2 |
-| High third | 1013 | 6.39 | 6.44 | 61.8 |
+| Low third | 1017 | 5.98 | 5.99 | 52.2 |
+| Middle third | 1017 | 6.17 | 6.16 | 54.5 |
+| High third | 1017 | 6.39 | 6.43 | 61.3 |
 
-- **High third minus Low third (Over 5.5 hit %):** +9.6 points (95% bootstrap CI [+5.5, +13.8])
+- **High third minus Low third (Over 5.5 hit %):** +9.0 points (95% bootstrap CI [+4.9, +13.4])
 
 ## Threshold: 6.5 Goals (Sportsbook Settlement)
 
-- **Base rate (all games) Over 6.5:** 45.2%
-- **Base rate Under 6.5:** 54.8%
+- **Base rate (all games) Over 6.5:** 45.1%
+- **Base rate Under 6.5:** 54.9%
 
 | Model fair_total group | Games | Avg fair_total | Avg settled total | Over 6.5 hit % |
 |---|---|---|---|---|
-| Low third | 1013 | 5.98 | 5.99 | 41.9 |
-| Middle third | 1012 | 6.17 | 6.16 | 44.2 |
-| High third | 1013 | 6.39 | 6.44 | 49.5 |
+| Low third | 1017 | 5.98 | 5.99 | 41.9 |
+| Middle third | 1017 | 6.17 | 6.16 | 44.1 |
+| High third | 1017 | 6.39 | 6.43 | 49.3 |
 
-- **High third minus Low third (Over 6.5 hit %):** +7.6 points (95% bootstrap CI [+3.6, +11.7])
+- **High third minus Low third (Over 6.5 hit %):** +7.4 points (95% bootstrap CI [+3.2, +12.0])
 
 ## Probability Calibration: Over 5.5
 
-- **Model Brier:** 0.24443 vs **Base Rate Brier:** 0.24629 (diff: -0.00186)
-- **Model Log Loss:** 0.68189 vs **Base Rate Log Loss:** 0.68571 (diff: -0.00382)
+- **Model Brier:** 0.24473 vs **Base Rate Brier:** 0.24642 (diff: -0.00169)
+- **Model Log Loss:** 0.68251 vs **Base Rate Log Loss:** 0.68597 (diff: -0.00347)
 
 | Model Prob Bucket | Games | Avg Pred % | Actual Hit % | Gap (Act - Pred) |
 |---|---:|---:|---:|---:|
 | <50.0% | 74 | 48.9% | 50.0% | +1.1% |
 | 50.0-52.5% | 310 | 51.5% | 48.4% | -3.2% |
 | 52.5-55.5% | 949 | 54.2% | 55.1% | +0.9% |
-| 55.5-58.0% | 931 | 56.7% | 55.2% | -1.5% |
-| 58.0-60.0% | 455 | 58.9% | 60.0% | +1.1% |
-| 60.0%+ | 319 | 62.2% | 64.9% | +2.7% |
+| 55.5-58.0% | 933 | 56.7% | 55.2% | -1.5% |
+| 58.0-60.0% | 457 | 58.9% | 60.0% | +1.0% |
+| 60.0%+ | 328 | 62.2% | 63.7% | +1.5% |
 
 ## Probability Calibration: Under 6.5
 
-- **Model Brier:** 0.24620 vs **Base Rate Brier:** 0.24766 (diff: -0.00146)
-- **Model Log Loss:** 0.68550 vs **Base Rate Log Loss:** 0.68846 (diff: -0.00296)
+- **Model Brier:** 0.24625 vs **Base Rate Brier:** 0.24760 (diff: -0.00134)
+- **Model Log Loss:** 0.68562 vs **Base Rate Log Loss:** 0.68834 (diff: -0.00272)
 
 | Model Prob Bucket | Games | Avg Pred % | Actual Hit % | Gap (Act - Pred) |
 |---|---:|---:|---:|---:|
-| <50.0% | 222 | 47.8% | 46.8% | -1.0% |
-| 50.0-52.5% | 415 | 51.5% | 50.6% | -0.9% |
-| 52.5-55.5% | 1021 | 54.1% | 55.1% | +1.0% |
+| <50.0% | 230 | 47.8% | 47.8% | +0.1% |
+| 50.0-52.5% | 417 | 51.5% | 50.8% | -0.6% |
+| 52.5-55.5% | 1024 | 54.1% | 55.1% | +0.9% |
 | 55.5-58.0% | 834 | 56.6% | 54.9% | -1.7% |
 | 58.0-60.0% | 394 | 58.9% | 59.6% | +0.8% |
 | 60.0%+ | 152 | 61.3% | 63.2% | +1.9% |
@@ -4936,14 +4938,14 @@ jobs:
 ## Empirical Goalie Transfer Audit (2026 Out-of-Sample)
 
 - **Pre-2026 EB Stabilization Constant:** `K = 9189.3` mins
-- **Verified 2026 Games Analyzed:** 280
-- **Empirical Transfer Weight (OLS w/ intercept):** **-0.121 ± 1.045** (intercept: `-0.085`)
-- **RMSE (Weight=0.00 / No Goalies):** 2.2893
-- **RMSE (Weight=0.40 / Current):** 2.2893
-- **RMSE (OLS Fit w/ Intercept):** 2.2880
+- **Verified 2026 Games Analyzed:** 293
+- **Empirical Transfer Weight (OLS w/ intercept):** **0.023 ± 1.032** (intercept: `-0.112`)
+- **RMSE (Weight=0.00 / No Goalies):** 2.3261
+- **RMSE (Weight=0.40 / Current):** 2.3250
+- **RMSE (OLS Fit w/ Intercept):** 2.3233
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-11-29T19:08:32.543087+00:00
+### Run Time: 2026-11-29T19:16:52.523277+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (4 new rows)
 
@@ -4953,20 +4955,20 @@ jobs:
 - **Evaluation Protocol:** Expanding walk-forward (2021..(s-1) -> s for s in 2024, 2025, 2026)
 
 ## Champion: 12-Feature Ridge (alpha=10.0, HD hl=25) vs Trailing Season Baseline
-- **Baseline Total RMSE:** 2.3157
-- **Model Total RMSE:** 2.3029
-- **RMSE Improvement:** 0.55%
-- **95% Bootstrap CI:** [0.24%, 0.84%]
-- **Holdout Correlation:** 0.0945
+- **Baseline Total RMSE:** 2.3184
+- **Model Total RMSE:** 2.3064
+- **RMSE Improvement:** 0.52%
+- **95% Bootstrap CI:** [0.18%, 0.82%]
+- **Holdout Correlation:** 0.0898
 
 ## Diagnostic Candidate: StandardScaler + TimeSeriesSplit RidgeCV (alpha=562.34)
-- **Candidate Total RMSE:** 2.3037
-- **RMSE Improvement:** 0.52%
-- **95% Bootstrap CI:** [0.25%, 0.77%]
-- **Holdout Correlation:** 0.0906
+- **Candidate Total RMSE:** 2.3071
+- **RMSE Improvement:** 0.48%
+- **95% Bootstrap CI:** [0.17%, 0.75%]
+- **Holdout Correlation:** 0.0859
 
 ## Live Production Parameters (2021+ Fit)
-- **Coefficients:** {'away_proj_fxGF': 0.7108, 'home_proj_fxGF': 0.5749, 'away_proj_fxGA': 0.6147, 'home_proj_fxGA': 0.6201, 'away_proj_sp_fxGF': 0.1309, 'home_proj_sp_fxGF': 0.2577, 'away_proj_sp_fxGA': 0.5754, 'home_proj_sp_fxGA': 0.018, 'away_proj_hdGF': -1.3007, 'home_proj_hdGF': -0.608, 'away_proj_hdGA': -0.2278, 'home_proj_hdGA': 0.27, 'intercept': 1.2671}
+- **Coefficients:** {'away_proj_fxGF': 0.6926, 'home_proj_fxGF': 0.5705, 'away_proj_fxGA': 0.6021, 'home_proj_fxGA': 0.6119, 'away_proj_sp_fxGF': 0.1412, 'home_proj_sp_fxGF': 0.2472, 'away_proj_sp_fxGA': 0.5724, 'home_proj_sp_fxGA': 0.014, 'away_proj_hdGF': -1.2573, 'home_proj_hdGF': -0.6022, 'away_proj_hdGA': -0.2072, 'home_proj_hdGA': 0.2797, 'intercept': 1.3157}
 
 ## Acceptance Result
 - **PASSED:** True
@@ -4976,14 +4978,14 @@ jobs:
 - **Status:** GREEN
 
 ## Performance vs Trailing League Average
-- **Baseline RMSE:** 2.3157
-- **Model RMSE:** 2.3029
-- **RMSE Improvement:** 0.55%
-- **95% Bootstrap CI:** [0.24%, 0.84%]
-- **Scaled RidgeCV RMSE:** 2.3037 (0.52%)
+- **Baseline RMSE:** 2.3184
+- **Model RMSE:** 2.3064
+- **RMSE Improvement:** 0.52%
+- **95% Bootstrap CI:** [0.18%, 0.82%]
+- **Scaled RidgeCV RMSE:** 2.3071 (0.48%)
 
 ## Model Parameters
-- **Coefficients:** {"away_proj_fxGF": 0.7108, "home_proj_fxGF": 0.5749, "away_proj_fxGA": 0.6147, "home_proj_fxGA": 0.6201, "away_proj_sp_fxGF": 0.1309, "home_proj_sp_fxGF": 0.2577, "away_proj_sp_fxGA": 0.5754, "home_proj_sp_fxGA": 0.018, "away_proj_hdGF": -1.3007, "home_proj_hdGF": -0.608, "away_proj_hdGA": -0.2278, "home_proj_hdGA": 0.27, "intercept": 1.2671}
+- **Coefficients:** {"away_proj_fxGF": 0.6926, "home_proj_fxGF": 0.5705, "away_proj_fxGA": 0.6021, "home_proj_fxGA": 0.6119, "away_proj_sp_fxGF": 0.1412, "home_proj_sp_fxGF": 0.2472, "away_proj_sp_fxGA": 0.5724, "home_proj_sp_fxGA": 0.014, "away_proj_hdGF": -1.2573, "home_proj_hdGF": -0.6022, "away_proj_hdGA": -0.2072, "home_proj_hdGA": 0.2797, "intercept": 1.3157}
 
 ## Acceptance Test Result
 - **PASSED:** True
@@ -5113,7 +5115,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 6715 lines]
+# [TRUNCATED to first 4 of 6719 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -5158,25 +5160,25 @@ yaroslav askarov,1087.1333333333334,2.8200000000000003
 karel vejmelka,1040.4333333333334,-10.350000000000001
 
 --- START OF FILE data/graded_predictions.csv ---
-# [TRUNCATED to first 4 of 185 lines]
+# [TRUNCATED to first 4 of 198 lines]
 game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,over_55_pct,under_55_pct,over_65_pct,under_65_pct,fair_total_goalie,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,skater_delta,skater_notes,fair_total_final,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,goalies_verified,book_line,book_over_pct,book_under_pct,official_pick,call_display,pick_prob,over_odds,under_odds,was_triggered,trigger_pick,trigger_prob,trigger_book_line,trigger_over_odds,trigger_under_odds,closing_book_line,closing_over_odds,closing_under_odds,gameId,season,away_goals,home_goals,actual_total_goals,sportsbook_total_goals,settlement_total_goals
 2026020228,2026-11-01,MIN,WSH,2026-11-01T20:30:00Z,2026-11-01T19:53:47.126570+00:00,6.24,0.5832,0.4168,0.4489,0.5511,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2026020228,2026,5.0,1.0,6.0,6.0,6.0
 2026020229,2026-11-01,UTA,PHI,2026-11-01T21:00:00Z,2026-11-01T19:53:47.126570+00:00,6.11,0.5613,0.4387,0.4265,0.5735,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2026020229,2026,3.0,6.0,9.0,9.0,9.0
 2026020230,2026-11-01,EDM,NYR,2026-11-01T23:00:00Z,2026-11-01T19:53:47.126570+00:00,6.01,0.5441,0.4559,0.4091,0.5909,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2026020230,2026,4.0,1.0,5.0,5.0,5.0
 
 --- START OF FILE data/historical_games.csv ---
-# [TRUNCATED to first 4 of 21917 lines]
+# [TRUNCATED to first 4 of 21930 lines]
 gameId,season,game_date,away_team,home_team,away_goals,home_goals,actual_total_goals,sportsbook_total_goals,away_5v5_fxGF,home_5v5_fxGF,away_5v5_fxGA,home_5v5_fxGA,away_sp_fxGF,home_sp_fxGF,away_sp_fxGA,home_sp_fxGA,away_5v5_hdGF,home_5v5_hdGF,away_5v5_hdGA,home_5v5_hdGA
 2008020001,2008,2008-10-04,NYR,TBL,2.0,1.0,3.0,3.0,1.764,1.559,1.559,1.764,0.5930000000000002,0.891,0.891,0.5930000000000002,0.0,0.606,0.606,0.0
 2008020002,2008,2008-10-04,PIT,OTT,4.0,3.0,7.0,7.0,1.218,1.168,1.168,1.218,1.1890000000000003,1.345,1.345,1.1890000000000003,0.0,0.0,0.0,0.0
 2008020003,2008,2008-10-05,TBL,NYR,1.0,2.0,3.0,3.0,0.803,1.102,1.102,0.803,0.11299999999999999,0.6020000000000001,0.6020000000000001,0.11299999999999999,0.0,0.0,0.0,0.0
 
 --- START OF FILE data/holdout_predictions.csv ---
-# [TRUNCATED to first 4 of 3039 lines]
+# [TRUNCATED to first 4 of 3052 lines]
 gameId,season,game_date,away_team,home_team,away_goals,home_goals,actual_total_goals,sportsbook_total_goals,away_5v5_fxGF,home_5v5_fxGF,away_5v5_fxGA,home_5v5_fxGA,away_sp_fxGF,home_sp_fxGF,away_sp_fxGA,home_sp_fxGA,away_5v5_hdGF,home_5v5_hdGF,away_5v5_hdGA,home_5v5_hdGA,away_proj_fxGF,away_proj_fxGA,away_post_proj_fxGF,away_post_proj_fxGA,away_post_ewm_fxGF,away_post_ewm_fxGA,away_proj_sp_fxGF,away_proj_sp_fxGA,away_post_proj_sp_fxGF,away_post_proj_sp_fxGA,away_post_ewm_sp_fxGF,away_post_ewm_sp_fxGA,away_proj_hdGF,away_proj_hdGA,away_post_proj_hdGF,away_post_proj_hdGA,away_post_ewm_hdGF,away_post_ewm_hdGA,home_proj_fxGF,home_proj_fxGA,home_post_proj_fxGF,home_post_proj_fxGA,home_post_ewm_fxGF,home_post_ewm_fxGA,home_proj_sp_fxGF,home_proj_sp_fxGA,home_post_proj_sp_fxGF,home_post_proj_sp_fxGA,home_post_ewm_sp_fxGF,home_post_ewm_sp_fxGA,home_proj_hdGF,home_proj_hdGA,home_post_proj_hdGF,home_post_proj_hdGA,home_post_ewm_hdGF,home_post_ewm_hdGA,baseline_pred,model_pred,scaled_ridgecv_pred
 2024020001,2024,2024-10-04,NJD,BUF,4.0,1.0,5.0,5.0,1.787,2.164,2.164,1.787,1.152,0.9170000000000004,0.9170000000000004,1.152,0.0,0.701,0.701,0.0,2.0833036654064263,2.156044062183474,2.062849990443177,2.1565932560852903,2.0699230671212074,2.156403339574657,0.8650452591380808,1.0726761455752822,0.8848535831110645,1.0619299090184018,0.8780036749857072,1.065646060531694,0.7481865754177138,0.6662317409689954,0.709534189813307,0.668027918819567,0.7277273741674943,0.6671824808405815,1.9504863746813763,2.245477104978775,1.9652250998554368,2.2138286889172845,1.9601283075440377,2.224773014274138,1.023332991152873,0.963396432671388,1.0159928847254764,0.9764156305870038,1.0185311638210015,0.9719134672687216,0.5587320430287418,0.6542782589210316,0.566081808598826,0.6204773108857418,0.5626223677936676,0.6363869855238378,6.225609756097561,6.281621818717064,6.289906596558111
 2024020002,2024,2024-10-05,BUF,NJD,1.0,3.0,4.0,4.0,1.44,2.573,2.573,1.44,0.619,2.853,2.853,0.619,0.0,1.178,1.178,0.0,1.9779875998554368,2.2251411889172847,1.9299081400438312,2.237473467103397,1.9366401474145591,2.2404983864246284,1.0170053847254763,0.9675281305870036,0.9888645284112884,1.104142302092953,1.0004889772750405,1.0568603179925822,0.5683318085988259,0.6338523108857418,0.5374005580813589,0.648087550792535,0.5472374295593252,0.651197421886879,2.0622999904431776,2.15536825608529,2.097009153793697,2.107949128115932,2.092641214519681,2.124051713806244,0.8756410831110645,1.0615674090184015,1.0189567742408656,1.031602428777434,0.9671913413061743,1.0454762408183516,0.722209189813307,0.667815418819567,0.7324880976597079,0.6340164237755743,0.7400401027996926,0.648938340816394,6.225609756097561,6.303219372354321,6.310270163940048
-2024020004,2024,2024-10-08,BOS,FLA,4.0,6.0,10.0,10.0,2.41,4.188,4.188,2.41,1.5509999999999995,1.7729999999999997,1.7729999999999997,1.5509999999999995,1.84,1.844,1.844,1.84,1.9473202996206216,1.956846253094722,1.9792588184731392,2.1108615382908726,1.9682141727929636,2.0576015777342285,0.8715320644097149,1.0170612154351266,0.9184353529108908,1.0692432435257857,0.9022157465752726,1.0511981984879857,0.6224366518252703,0.6069627655656874,0.6853377109697326,0.6708698734493983,0.6557309856099821,0.6407896137942547,1.9326362391863203,1.6910338461939347,2.088322727992656,1.7406636744289508,2.034484849223237,1.7235012045425138,1.4066849246376532,0.9768408363336242,1.4319714477568402,1.0164747196833108,1.4232271259044516,1.0027689432649345,0.5811565758891617,0.5469490841493599,0.6463968683382342,0.613749938705841,0.6156890957315222,0.5823076294418882,6.225609756097561,6.060276070086369,6.121102562058333
+2024020003,2024,2024-10-08,STL,SEA,3.0,2.0,5.0,5.0,1.87,3.095,3.095,1.87,0.7369999999999999,0.2909999999999999,0.2909999999999999,0.7369999999999999,0.502,0.289,0.289,0.502,1.7411714756864258,2.1207287989259465,1.7500644360846394,2.187982190629655,1.746989165215015,2.164725323722723,0.993869873359243,1.028660785047275,0.97613829082774,0.9777404769579484,0.9822700418746052,0.9953492071363572,0.4819992442871483,0.5654526257424637,0.4830325118538125,0.5511706887996862,0.4825461660039102,0.5578930141535243,1.7891135807588183,1.806664145126333,1.8792588188853303,1.8110362142706395,1.8480859680875183,1.8095243223288608,0.92764804890864,0.7031810387827913,0.8837002835241152,0.7055155590497897,0.8988977266914002,0.704708265692092,0.4537257387582052,0.487189446996924,0.445211106312341,0.4879550007961774,0.4492165192947087,0.487594872611464,6.225609756097561,5.989523281349082,6.055064316442912
 
 --- START OF FILE data/live_goalies.csv ---
 # [TRUNCATED to first 4 of 80 lines]
@@ -5193,7 +5195,7 @@ retrieved_at_utc,game_date,away_team,home_team,book_line,over_odds,under_odds
 2026-11-19T23:58:36.310288+00:00,2026-11-19,STL,PIT,6.5,,
 
 --- START OF FILE data/model_features.csv ---
-# [TRUNCATED to first 4 of 21917 lines]
+# [TRUNCATED to first 4 of 21930 lines]
 gameId,season,game_date,away_team,home_team,away_goals,home_goals,actual_total_goals,sportsbook_total_goals,away_5v5_fxGF,home_5v5_fxGF,away_5v5_fxGA,home_5v5_fxGA,away_sp_fxGF,home_sp_fxGF,away_sp_fxGA,home_sp_fxGA,away_5v5_hdGF,home_5v5_hdGF,away_5v5_hdGA,home_5v5_hdGA,away_proj_fxGF,away_proj_fxGA,away_post_proj_fxGF,away_post_proj_fxGA,away_post_ewm_fxGF,away_post_ewm_fxGA,away_proj_sp_fxGF,away_proj_sp_fxGA,away_post_proj_sp_fxGF,away_post_proj_sp_fxGA,away_post_ewm_sp_fxGF,away_post_ewm_sp_fxGA,away_proj_hdGF,away_proj_hdGA,away_post_proj_hdGF,away_post_proj_hdGA,away_post_ewm_hdGF,away_post_ewm_hdGA,home_proj_fxGF,home_proj_fxGA,home_post_proj_fxGF,home_post_proj_fxGA,home_post_ewm_fxGF,home_post_ewm_fxGA,home_proj_sp_fxGF,home_proj_sp_fxGA,home_post_proj_sp_fxGF,home_post_proj_sp_fxGA,home_post_ewm_sp_fxGF,home_post_ewm_sp_fxGA,home_proj_hdGF,home_proj_hdGA,home_post_proj_hdGF,home_post_proj_hdGA,home_post_ewm_hdGF,home_post_ewm_hdGA
 2008020001,2008,2008-10-04,NYR,TBL,2.0,1.0,3.0,3.0,1.764,1.559,1.559,1.764,0.5930000000000002,0.891,0.891,0.5930000000000002,0.0,0.606,0.606,0.0,2.0,2.0,1.764,1.559,1.764,1.559,0.5,0.5,0.5930000000000002,0.891,0.5930000000000002,0.891,0.8,0.8,0.0,0.606,0.0,0.606,2.0,2.0,1.559,1.764,1.559,1.764,0.5,0.5,0.891,0.5930000000000002,0.891,0.5930000000000002,0.8,0.8,0.606,0.0,0.606,0.0
 2008020002,2008,2008-10-04,PIT,OTT,4.0,3.0,7.0,7.0,1.218,1.168,1.168,1.218,1.1890000000000005,1.345,1.345,1.1890000000000005,0.0,0.0,0.0,0.0,2.0,2.0,1.218,1.1679999999999997,1.218,1.168,0.5,0.5,1.1890000000000005,1.345,1.1890000000000005,1.345,0.8,0.8,0.0,0.0,0.0,0.0,2.0,2.0,1.1679999999999997,1.218,1.168,1.218,0.5,0.5,1.345,1.1890000000000005,1.345,1.1890000000000005,0.8,0.8,0.0,0.0,0.0,0.0
@@ -5210,8 +5212,8 @@ game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,ov
 # [TRUNCATED to first 4 of 49 lines]
 date,game_id,away,home,away_goalie,home_goalie,goalies_verified,away_gsax,home_gsax,net_goalie_delta,skater_delta,skater_notes,fair_total,fair_total_goalie,fair_total_final,book_line,over_odds,under_odds,market_edge,book_over_pct,book_under_pct,over_55_pct,under_55_pct,over_65_pct,under_65_pct,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,official_pick,call_display,pick_prob,expected_score,projection_timestamp
 2026-11-29,2026020428,MIN,CHI,Filip Gustavsson (CONFIRMED),Spencer Knight (CONFIRMED),True,0.0995,0.0691,0.07,-0.147,"MIN:Yurov(+0.08), CHI:Bertuzzi(-0.11), CHI:Greenway(+0.04), CHI:Kane(-0.09), CHI:Bedard(-0.06)",6.49,6.42,6.27,5.5,-135.0,114.0,0.77,0.5765,0.4235,0.6129,0.3871,0.5049,0.4951,0.6015,0.3985,0.4929,0.5071,0.5765,0.4235,0.4668,0.5332,PASS,➖ Pass (6.27 vs 5.5),0.0,MIN 3.83 - CHI 2.44,2026-11-29T18:53:36.353557+00:00
-2026-11-29,2026020429,VAN,BOS,Leevi Merilainen (UNKNOWN),Michael DiPietro (CONFIRMED),False,0.0,0.0348,0.0,-0.24,"VAN:Pettersson(-0.18), VAN:Gallagher(+0.04), BOS:Pastrnak(-0.13)",6.71,6.71,6.47,6.5,-112.0,-108.0,-0.03,0.5015,0.4985,0.6477,0.3523,0.5422,0.4578,0.6477,0.3523,0.5422,0.4578,0.6097,0.3903,0.5015,0.4985,PASS,⏳ Pending Goalies,0.0,VAN 2.51 - BOS 3.96,2026-11-29T19:08:37.873909+00:00
-2026-11-30,2026020430,OTT,NSH,UNKNOWN,UNKNOWN,False,0.0,0.0,0.0,0.037,,6.44,6.44,6.48,6.5,114.0,-135.0,-0.02,0.5032,0.4968,0.6048,0.3952,0.4963,0.5037,0.6048,0.3952,0.4963,0.5037,0.6113,0.3887,0.5032,0.4968,PASS,⏳ Pending Goalies,0.0,OTT 3.67 - NSH 2.81,2026-11-29T19:08:37.873909+00:00
+2026-11-29,2026020429,VAN,BOS,Leevi Merilainen (UNKNOWN),Michael DiPietro (CONFIRMED),False,0.0,0.0348,0.0,-0.24,"VAN:Pettersson(-0.18), VAN:Gallagher(+0.04), BOS:Pastrnak(-0.13)",6.7,6.7,6.46,6.5,-112.0,-108.0,-0.04,0.4997,0.5003,0.6459,0.3541,0.5404,0.4596,0.6459,0.3541,0.5404,0.4596,0.6078,0.3922,0.4997,0.5003,PASS,⏳ Pending Goalies,0.0,VAN 2.50 - BOS 3.96,2026-11-29T19:16:55.288832+00:00
+2026-11-30,2026020430,OTT,NSH,UNKNOWN,UNKNOWN,False,0.0,0.0,0.0,0.034,,6.5,6.5,6.53,6.5,114.0,-135.0,0.03,0.5117,0.4883,0.6143,0.3857,0.5066,0.4934,0.6143,0.3857,0.5066,0.4934,0.6191,0.3809,0.5117,0.4883,PASS,⏳ Pending Goalies,0.0,OTT 3.65 - NSH 2.88,2026-11-29T19:16:55.288832+00:00
 
 --- START OF FILE data/schedule.csv ---
 # [TRUNCATED to first 4 of 468 lines]
