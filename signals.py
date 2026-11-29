@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 import config
 from forward_log import (
+    LOG_PATH,
     V2_START_DATE,
     calc_pick_units,
     compute_clv_stats,
@@ -226,6 +227,23 @@ def _read_feed_status():
             except Exception:
                 pass
     return " · ".join(parts) if parts else "🟡 Feed Status Unknown"
+
+
+def _load_triggered_today_map(today_str):
+    tmap = {}
+    if not os.path.exists(LOG_PATH):
+        return tmap
+    try:
+        log_df = pd.read_csv(LOG_PATH, dtype=str, keep_default_na=False)
+        sub = log_df[log_df["game_date"] == today_str]
+        for _, r in sub.iterrows():
+            if str(r.get("was_triggered", "")).strip().lower() == "true":
+                tp = str(r.get("trigger_pick", "")).strip().upper()
+                if tp.startswith(("OVER ", "UNDER ")):
+                    tmap[str(r["game_id"])] = r.to_dict()
+    except Exception:
+        pass
+    return tmap
 
 
 def _fmt_record(w, l, p):
@@ -548,6 +566,7 @@ def generate_signals_report():
         today_lbl = _format_day_label(today)
         now_ct = config.format_ct_timestamp(now=now_utc)
         feed_status = _read_feed_status()
+        triggered_map = _load_triggered_today_map(today)
 
         b2b_teams = _get_b2b_teams(today)
         df = df_all[df_all["date"] == today].copy()
@@ -581,7 +600,9 @@ def generate_signals_report():
             df["_sort_ts"] = pd.to_datetime(df["start_time_utc"], utc=True, errors="coerce")
             df = df.sort_values(["_started", "_sort_ts"]).reset_index(drop=True)
 
-            official_mask = df["official_pick"].astype(str).str.upper().str.startswith(("OVER ", "UNDER "))
+            cur_official_mask = df["official_pick"].astype(str).str.upper().str.startswith(("OVER ", "UNDER "))
+            triggered_mask = df["game_id"].astype(str).isin(triggered_map.keys())
+            official_mask = cur_official_mask | triggered_mask
             official_plays = df[official_mask].copy()
 
             on_deck_items = []
@@ -593,12 +614,31 @@ def generate_signals_report():
             report.append(f"## 🎯 Today's Official Plays ({today_lbl})")
             if not official_plays.empty:
                 for _, best in official_plays.iterrows():
-                    pick = str(best.get("official_pick", "")).upper()
-                    prob = _safe_float(best.get("pick_prob"), fallback=0.0)
+                    gid = str(best["game_id"])
+                    cur_pick = str(best.get("official_pick", "")).upper()
+                    t_rec = triggered_map.get(gid)
+                    reverted = bool(t_rec and not cur_pick.startswith(("OVER ", "UNDER ")))
+
+                    if reverted:
+                        pick = str(t_rec["trigger_pick"]).upper()
+                        prob = _safe_float(t_rec.get("trigger_prob"), _safe_float(best.get("pick_prob"), 0.55))
+                        bk = t_rec.get("trigger_book_line") or best["book_line"]
+                        is_over = pick.startswith("OVER ")
+                        odds_val = t_rec.get("trigger_over_odds") if is_over else t_rec.get("trigger_under_odds")
+                        if pd.isna(pd.to_numeric(odds_val, errors="coerce")):
+                            odds_val = best.get("over_odds") if is_over else best.get("under_odds")
+                        revert_note = " *(Locked pre-drop; later inj shifted latest snapshot to Pass)*"
+                    else:
+                        pick = cur_pick
+                        prob = _safe_float(best.get("pick_prob"), fallback=0.0)
+                        bk = best["book_line"]
+                        is_over = pick.startswith("OVER ")
+                        odds_val = best.get("over_odds") if is_over else best.get("under_odds")
+                        revert_note = ""
+
                     tm = _format_ct_time(best.get("start_time_utc", ""))
                     lock_tag = "🔒 Started · " if best["_started"] else ""
                     fair = _get_fair_total(best)
-                    bk = best["book_line"]
                     g_a = _compact_goalie(best["away_goalie"])
                     g_h = _compact_goalie(best["home_goalie"])
                     sc = f" | Proj: `{best['expected_score']}`" if pd.notna(best.get("expected_score")) else ""
@@ -606,10 +646,8 @@ def generate_signals_report():
                     inj_str = f" | 🏥 `{sk_n}`" if sk_n and sk_n.lower() != "nan" else ""
                     b2b = " 🔋" if (str(best["away"]) in b2b_teams or str(best["home"]) in b2b_teams) else ""
 
-                    is_over = pick.startswith("OVER ")
-                    odds_val = best.get("over_odds") if is_over else best.get("under_odds")
                     ev_pct, be_pct, fair_odds = _calc_ev_and_fair_odds(prob, odds_val)
-                    label = f"**{pick} (`{round(prob * 100)}%`)**{_format_odds_tag(odds_val)}"
+                    label = f"**{pick} (`{round(prob * 100)}%`)**{_format_odds_tag(odds_val)}{revert_note}"
 
                     ev_bits = []
                     if ev_pct is not None:
