@@ -60,7 +60,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Nov 29, 4:08 PM CT*
+*Nov 29, 4:23 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (124 listed, K=245m) · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -4750,7 +4750,7 @@ jobs:
 
 --- START OF FILE reports/daily_signals.md ---
 # 🏒 NHL Totals Command Center
-*Nov 29, 4:08 PM CT*
+*Nov 29, 4:23 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (124 listed, K=245m) · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -4943,7 +4943,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3233
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-11-29T22:08:26.127955+00:00
+### Run Time: 2026-11-29T22:23:28.658637+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (4 new rows)
 
@@ -5113,7 +5113,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 6771 lines]
+# [TRUNCATED to first 4 of 6775 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -5211,7 +5211,7 @@ game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,ov
 date,game_id,away,home,away_goalie,home_goalie,goalies_verified,away_gsax,home_gsax,net_goalie_delta,skater_delta,skater_notes,fair_total,fair_total_goalie,fair_total_final,book_line,over_odds,under_odds,market_edge,book_over_pct,book_under_pct,over_55_pct,under_55_pct,over_65_pct,under_65_pct,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,official_pick,call_display,pick_prob,expected_score,projection_timestamp
 2026-11-29,2026020428,MIN,CHI,Filip Gustavsson (CONFIRMED),Spencer Knight (CONFIRMED),True,0.0995,0.0691,0.07,-0.147,"MIN:Yurov(+0.08), CHI:Bertuzzi(-0.11), CHI:Greenway(+0.04), CHI:Kane(-0.09), CHI:Bedard(-0.06)",6.49,6.42,6.27,5.5,-135.0,114.0,0.77,0.5765,0.4235,0.6129,0.3871,0.5049,0.4951,0.6015,0.3985,0.4929,0.5071,0.5765,0.4235,0.4668,0.5332,PASS,➖ Pass (6.27 vs 5.5),0.0,MIN 3.83 - CHI 2.44,2026-11-29T18:53:36.353557+00:00
 2026-11-29,2026020429,VAN,BOS,Leevi Merilainen (CONFIRMED),Michael DiPietro (CONFIRMED),True,-0.0044,0.0348,0.01,-0.034,"VAN:Pettersson(+0.10), VAN:Gallagher(+0.04), BOS:Pastrnak(-0.13)",6.7,6.69,6.66,6.5,-105.0,-115.0,0.16,0.5337,0.4663,0.6459,0.3541,0.5404,0.4596,0.6443,0.3557,0.5388,0.4612,0.6397,0.3603,0.5337,0.4663,PASS,➖ Pass (6.66 vs 6.5),0.0,VAN 2.57 - BOS 4.09,2026-11-29T21:53:35.012886+00:00
-2026-11-30,2026020430,OTT,NSH,UNKNOWN,UNKNOWN,False,0.0,0.0,0.0,0.034,,6.5,6.5,6.53,5.5,-130.0,110.0,1.03,0.6191,0.3809,0.6143,0.3857,0.5066,0.4934,0.6143,0.3857,0.5066,0.4934,0.6191,0.3809,0.5117,0.4883,PASS,⏳ Pending (Lean O5.5),0.6191,OTT 3.65 - NSH 2.88,2026-11-29T22:08:29.710303+00:00
+2026-11-30,2026020430,OTT,NSH,UNKNOWN,UNKNOWN,False,0.0,0.0,0.0,0.034,,6.5,6.5,6.53,5.5,-130.0,110.0,1.03,0.6191,0.3809,0.6143,0.3857,0.5066,0.4934,0.6143,0.3857,0.5066,0.4934,0.6191,0.3809,0.5117,0.4883,PASS,⏳ Pending (Lean O5.5),0.6191,OTT 3.65 - NSH 2.88,2026-11-29T22:23:31.550374+00:00
 
 --- START OF FILE data/schedule.csv ---
 # [TRUNCATED to first 4 of 468 lines]
