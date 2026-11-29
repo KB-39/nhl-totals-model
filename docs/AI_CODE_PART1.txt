@@ -60,8 +60,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Nov 29, 12:38 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (124 listed, K=245m) · 🟢 ESPN (8 pregame lines, 8 w/ vig)*
+*Nov 29, 12:53 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (121 listed, K=245m) · 🟢 ESPN (8 pregame lines, 8 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -82,7 +82,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 ## 📋 Today's Slate (Sun, Nov 29)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **MIN @ CHI**<br>1:00pm CT | 🟢 Gustavsson / 🟢 Knight<br>🏥 *-0.23* | **6.19** vs 5.5<br>*(+0.69)* | *Pass · O5.5 56%* `-135` *(EV -2.0%)* |
+| **MIN @ CHI**<br>1:00pm CT | 🟢 Gustavsson / 🟢 Knight<br>🏥 *-0.15* | **6.27** vs 5.5<br>*(+0.77)* | *Pass · O5.5 58%* `-135` *(EV +0.4%)* |
 | **VAN @ BOS**<br>4:00pm CT | ⚪ Merilainen / 🟢 DiPietro<br>🏥 *-0.24* | **6.47** vs 6.5<br>*(-0.03)* | *⏳ Pending · O6.5 50%* `-112` *(EV -5.1%)* |
 
 ---
@@ -94,7 +94,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | Date | Matchup | Adj | Missing Impact Players |
 |:---|:---|---:|:---|
 | 11/29 | **VAN @ BOS** | `-0.24` | VAN:Pettersson(-0.18), VAN:Gallagher(+0.04), BOS:Pastrnak(-0.13) |
-| 11/29 | **MIN @ CHI** | `-0.23` | CHI:Bertuzzi(-0.11), CHI:Greenway(+0.04), CHI:Kane(-0.09), CHI:Bedard(-0.06) |
+| 11/29 | **MIN @ CHI** | `-0.15` | MIN:Yurov(+0.08), CHI:Bertuzzi(-0.11), CHI:Greenway(+0.04), CHI:Kane(-0.09), CHI:Bedard(-0.06) |
 | 11/30 | **CBJ @ PIT** | `+0.09` | PIT:Chinakhov(+0.05), PIT:Robertson(+0.06) |
 | 11/30 | **CHI @ WPG** | `-0.09` | CHI:Bertuzzi(-0.11), CHI:Greenway(+0.04), CHI:Kane(-0.09), CHI:Bedard(-0.06), WPG:DeMelo(+0.05), WPG:Rosen(+0.08) |
 | 11/30 | **MTL @ UTA** | `-0.06` | MTL:Kreider(-0.04), UTA:Schmaltz(-0.09), UTA:Schmidt(+0.07) |
