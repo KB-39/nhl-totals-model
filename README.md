@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Nov 28, 8:23 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (121 listed, K=245m) · 🟢 ESPN (3 pregame lines, 3 w/ vig)*
+*Nov 28, 8:38 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (122 listed, K=245m) · 🟢 ESPN (3 pregame lines, 3 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -39,7 +39,7 @@
 ## 📋 Today's Slate (Sat, Nov 28)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **EDM @ SEA** 🔋<br>9:00pm CT | ⚪ Levi / ⚪ Daccord<br>🏥 *-0.06* | **6.15** vs 6.5<br>*(-0.35)* | *⏳ Pending · U6.5 55%* `-118` *(EV +2.4%)* |
+| **EDM @ SEA** 🔋<br>9:00pm CT | 🟢 Levi / ⚪ Daccord | **6.24** vs 6.5<br>*(-0.26)* | *⏳ Pending · U6.5 54%* `-118` *(EV -0.5%)* |
 | **MTL @ VGK** 🔋<br>🔒 3:00pm CT | 🟢 Dobes / 🟢 Hill<br>🏥 *-0.19* | **6.56** vs 6.5<br>*(+0.06)* | *Pass · O6.5 52%* `-110` *(EV -1.3%)* |
 | **TBL @ FLA** 🔋<br>🔒 5:00pm CT | 🟢 Vasilevskiy / 🟢 Schmid<br>🏥 *+0.24* | **6.54** vs 5.5<br>*(+1.04)* | 🔥🔥 🔥 **OVER 5.5 (62%)** `-112`<br>*EV +17.5%* |
 | **NSH @ DET** 🔋<br>🔒 6:00pm CT | 🟢 Annunen / 🟢 Gibson | **6.56** vs 5.5<br>*(+1.06)* | 🔥🔥 🔥 **OVER 5.5 (62%)** `-135`<br>*EV +8.7%* |
@@ -57,7 +57,7 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>🏥 Active Injury Impacts (13 Games Today/Tomorrow) — Tap to expand</summary>
+<summary>🏥 Active Injury Impacts (12 Games Today/Tomorrow) — Tap to expand</summary>
 
 | Date | Matchup | Adj | Missing Impact Players |
 |:---|:---|---:|:---|
@@ -70,7 +70,6 @@
 | 11/29 | **MIN @ CHI** | `-0.16` | CHI:Kane(-0.09), CHI:Bedard(-0.06) |
 | 11/28 | **ANA @ LAK** | `-0.14` | ANA:Carlsson(-0.11), LAK:Gustafsson(-0.04) |
 | 11/28 | **UTA @ DAL** | `+0.10` | UTA:Schmaltz(-0.09), UTA:Schmidt(+0.07), DAL:Bichsel(+0.09) |
-| 11/28 | **EDM @ SEA** | `-0.06` | EDM:Hyman(-0.06) |
 | 11/28 | **WSH @ STL** | `-0.06` | WSH:Kyrou(-0.08), STL:Carlo(+0.06) |
 | 11/28 | **NSH @ DET** | `+0.04` | DET:Wallinder(+0.04) |
 | 11/28 | **OTT @ CAR** | `-0.04` | CAR:Ehlers(-0.08) |
