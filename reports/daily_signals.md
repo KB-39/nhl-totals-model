@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Nov 29, 1:38 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (125 listed, K=245m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
+*Nov 29, 1:53 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (121 listed, K=245m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -45,11 +45,11 @@
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
-| **OTT @ NSH**<br>11/30 · 12:00pm CT | **6.53** vs 6.5 | 💡 Lean · O6.5 51% `+114` *(EV +9.5%)* |
-| **CAR @ NYR**<br>11/30 · 6:00pm CT | **6.35** vs 6.5 | ➖ Pass · U6.5 52% `-115` *(EV -2.9%)* |
+| **OTT @ NSH**<br>11/30 · 12:00pm CT | **6.53** vs 5.5 | 🔥🔥 🔥 **O5.5 (62%)** `-130` *(EV +9.5%)* |
+| **CAR @ NYR**<br>11/30 · 6:00pm CT | **6.35** vs 6.5 | ➖ Pass · U6.5 52% `-135` *(EV -9.6%)* |
 | **CBJ @ PIT**<br>11/30 · 6:00pm CT | **6.50** vs 6.5<br>*(🏥+0.08)* | ➖ Pass · O6.5 51% `-108` *(EV -2.4%)* |
 | **PHI @ TOR**<br>11/30 · 6:30pm CT | **6.38** vs 6.5 | ➖ Pass · U6.5 51% `-130` *(EV -9.0%)* |
-| **CHI @ WPG**<br>11/30 · 6:30pm CT | **6.64** vs 6.5<br>*(🏥-0.10)* | 💡 Lean · O6.5 53% `+105` *(EV +8.7%)* |
+| **CHI @ WPG**<br>11/30 · 6:30pm CT | **6.64** vs 6.5<br>*(🏥-0.10)* | 💡 Lean · O6.5 53% `+110` *(EV +11.4%)* |
 | **MTL @ UTA**<br>11/30 · 8:30pm CT | **6.60** vs 6.5<br>*(🏥-0.05)* | ➖ Pass · O6.5 52% `-112` *(EV -0.9%)* |
 
 </details>
