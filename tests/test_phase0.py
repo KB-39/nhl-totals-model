@@ -12,7 +12,7 @@ from dailyfaceoff import _parse_status
 from forward_log import _resolve_row_pick, compute_clv_stats, compute_official_action_stats, grade_pick_outcome
 from goalies import lookup_goalie_gsax, normalize_goalie_name
 from historical_backtest import _tercile_table
-from market_lines import american_to_implied_prob
+from market_lines import _extract_consensus_from_espn, _implied_prob_to_american, american_to_implied_prob
 from project import _is_verified_starter, build_base_pmf, determine_official_call, get_nhl_empirical_probs, tilt_pmf_to_mean
 from signals import _calc_ev_and_fair_odds, _call_prefix, _safe_float
 from skaters import get_game_skater_delta
@@ -69,10 +69,18 @@ def test_goalie_name_normalization_and_alias():
     assert lookup_goalie_gsax("Unknown Rookie", ratings) == 0.0
 
 
-def test_american_odds_conversion():
+def test_american_odds_and_consensus_split_guard():
     assert american_to_implied_prob(-110) == pytest.approx(110 / 210, abs=1e-5)
     assert american_to_implied_prob(100) == pytest.approx(0.5, abs=1e-5)
     assert american_to_implied_prob(None) is None
+    assert _implied_prob_to_american(0.50) == 100.0
+
+    # Even 5.5 / 6.5 split produces 6.0 median with 0 matching books -> reject safely
+    line, oo, uo, n = _extract_consensus_from_espn([
+        {"overUnder": 5.5, "overOdds": -120, "underOdds": 100},
+        {"overUnder": 6.5, "overOdds": 110, "underOdds": -130},
+    ])
+    assert line is None and oo is None and uo is None and n == 2
 
 
 def test_pmf_tilting_and_integer_line_probs():
@@ -97,16 +105,15 @@ def test_official_call_rules_and_lock_window():
     pick, _, _ = determine_official_call(6.60, np.nan, np.nan, np.nan, None, None, True)
     assert pick == "PASS"
 
-    pick, _, _ = determine_official_call(6.10, 5.5, 0.57, 0.43, -140, 120, True)
+    # -130 BE is 56.52% + 4% buffer = 60.52% required -> blocks 59% play
+    pick, _, _ = determine_official_call(6.40, 5.5, 0.59, 0.41, -130, 110, True)
     assert pick == "PASS"
 
-    # Outside T-90m lock window -> Early Value PASS (not yet locked)
     pick_early, disp_early, prob_early = determine_official_call(6.45, 6.0, 0.58, 0.42, -110, -110, True, within_lock_window=False)
     assert pick_early == "PASS"
     assert "Early Value" in disp_early
     assert prob_early == pytest.approx(0.58)
 
-    # Inside T-90m lock window -> Fires official play
     pick, _, prob = determine_official_call(6.45, 6.0, 0.58, 0.42, -110, -110, True, within_lock_window=True)
     assert pick == "OVER 6.0"
     assert prob == pytest.approx(0.58)
