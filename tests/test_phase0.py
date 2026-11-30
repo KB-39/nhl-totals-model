@@ -90,7 +90,7 @@ def test_pmf_tilting_and_integer_line_probs():
     assert o55 + u55 == pytest.approx(1.0, abs=1e-3)
 
 
-def test_official_call_rules():
+def test_official_call_rules_and_lock_window():
     pick, _, _ = determine_official_call(6.60, 5.5, 0.62, 0.38, -110, -110, False)
     assert pick == "PASS"
 
@@ -100,7 +100,14 @@ def test_official_call_rules():
     pick, _, _ = determine_official_call(6.10, 5.5, 0.57, 0.43, -140, 120, True)
     assert pick == "PASS"
 
-    pick, _, prob = determine_official_call(6.45, 6.0, 0.58, 0.42, -110, -110, True)
+    # Outside T-90m lock window -> Early Value PASS (not yet locked)
+    pick_early, disp_early, prob_early = determine_official_call(6.45, 6.0, 0.58, 0.42, -110, -110, True, within_lock_window=False)
+    assert pick_early == "PASS"
+    assert "Early Value" in disp_early
+    assert prob_early == pytest.approx(0.58)
+
+    # Inside T-90m lock window -> Fires official play
+    pick, _, prob = determine_official_call(6.45, 6.0, 0.58, 0.42, -110, -110, True, within_lock_window=True)
     assert pick == "OVER 6.0"
     assert prob == pytest.approx(0.58)
 
@@ -160,7 +167,7 @@ def test_clv_trigger_and_revert_preservation(tmp_path, monkeypatch):
     }])
     sched.to_csv(tmp_path / "schedule.csv", index=False)
 
-    t1 = datetime(2026, 11, 24, 18, 0, tzinfo=timezone.utc)
+    t1 = datetime(2026, 11, 24, 23, 45, tzinfo=timezone.utc)
     proj1 = pd.DataFrame([{
         "date": "2026-11-24", "game_id": "2026020999", "away": "VGK", "home": "EDM",
         "fair_total": 6.20, "fair_total_goalie": 6.20, "fair_total_final": 6.20,
@@ -172,7 +179,6 @@ def test_clv_trigger_and_revert_preservation(tmp_path, monkeypatch):
     proj1.to_csv(tmp_path / "projections.csv", index=False)
     assert forward_log.log_predictions(now=t1)["logged"] == 1
 
-    # Line moves 5.5 -> 6.0 and pick downgrades/reverts; trigger_pick, trigger_prob, trigger_book_line must stay locked
     t2 = datetime(2026, 11, 25, 0, 45, tzinfo=timezone.utc)
     proj2 = proj1.copy()
     proj2["book_line"] = 6.0
