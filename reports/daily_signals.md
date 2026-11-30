@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Nov 30, 2:38 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (125 listed, K=245m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
+*Nov 30, 2:53 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (124 listed, K=245m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -46,10 +46,10 @@
 | 11/30 | **MTL @ UTA** | `-0.45` | UTA:Sergachev(-0.31), UTA:But(+0.07), UTA:Cooley(-0.15), UTA:Schmaltz(-0.08), UTA:Schmidt(+0.06) |
 | 11/30 | **CBJ @ PIT** | `+0.21` | CBJ:Mateychuk(+0.10), PIT:Chinakhov(+0.04), PIT:Robertson(+0.05) |
 | 12/1 | **VAN @ WSH** | `-0.13` | VAN:Pettersson(+0.10), VAN:Gallagher(+0.04), WSH:Chychrun(-0.16), WSH:Kyrou(-0.08) |
+| 12/1 | **BUF @ EDM** | `-0.12` | BUF:Benson(-0.16), BUF:Kozak(+0.04), EDM:Hyman(-0.06) |
 | 11/30 | **CAR @ NYR** | `+0.12` | NYR:Smits(+0.05) |
 | 12/1 | **FLA @ NYI** | `+0.11` | FLA:Hathaway(+0.15), NYI:Duclair(+0.06), NYI:Palmieri(-0.10) |
 | 12/1 | **DAL @ SEA** | `+0.11` | DAL:Bichsel(+0.09), SEA:Catton(+0.05) |
-| 12/1 | **BUF @ EDM** | `-0.10` | BUF:Benson(-0.16), BUF:Kozak(+0.04), EDM:Hyman(-0.06) |
 
 </details>
 
@@ -63,7 +63,7 @@
 | **VAN @ WSH**<br>12/1 · 6:00pm CT | **6.69** vs 6.5<br>*(🏥-0.13)* | ➖ Pass · O6.5 54% `-120` *(EV -1.2%)* |
 | **SJS @ NJD**<br>12/1 · 6:30pm CT | **6.83** vs 6.5<br>*(🏥+0.13)* | 💡 Lean · O6.5 56% `-115` *(EV +5.1%)* |
 | **COL @ BOS**<br>12/1 · 7:00pm CT | **5.97** vs 6.5<br>*(🏥-0.47)* | 💡 Lean · U6.5 59% `-130` *(EV +3.7%)* |
-| **BUF @ EDM**<br>12/1 · 7:00pm CT | **6.13** vs 6.5<br>*(🏥-0.10)* | ✅ 🧊 **U6.5 (56%)** `-110` *(EV +6.5%)* |
+| **BUF @ EDM**<br>12/1 · 7:00pm CT | **6.11** vs 6.5<br>*(🏥-0.12)* | ✅ 🧊 **U6.5 (56%)** `-110` *(EV +7.2%)* |
 | **DAL @ SEA**<br>12/1 · 8:40pm CT | **6.49** vs 5.5<br>*(🏥+0.11)* | 🔥🔥 🔥 **O5.5 (61%)** `-122` *(EV +11.5%)* |
 | **MIN @ ANA**<br>12/1 · 9:00pm CT | **6.45** vs 6.5 | ➖ Pass · U6.5 50% `-115` *(EV -6.1%)* |
 | **VGK @ LAK**<br>12/1 · 9:00pm CT | **6.23** vs 6.5 | ➖ Pass · U6.5 54% `-135` *(EV -6.0%)* |
