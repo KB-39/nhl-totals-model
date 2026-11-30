@@ -18,50 +18,43 @@ I am continuing an NHL pregame TOTAL GOALS prediction project (`KB-39/nhl-totals
 Confirm you understand, list the current model state briefly, and wait for my next instruction.
 
 --- START OF FILE docs/STATE.md ---
-# NHL TOTALS MODEL - STATE (v4.0 — Updated Nov 28, 2026)
+# NHL TOTALS MODEL - STATE (v4.1 — Updated Nov 30, 2026)
 
-- **PURPOSE:** Automated pregame NHL total-goals prediction & juice-aware market-line edge engine.
+- **PURPOSE:** Automated pregame NHL total-goals prediction & market-calibrated EV engine.
 - **DATA SOURCES (All Free):**
   - NHL API (`nhl_api.py`): Schedule & UTC start times.
   - MoneyPuck (`dataset.py`, `goalies.py`, `skaters.py`): Game-by-game team stats (`all_teams.csv`), multi-season goalies (`2022–2026 goalies.csv`), and multi-season skaters (`2023–2026 skaters.csv`).
   - Daily Faceoff (`dailyfaceoff.py`): Live starting goalie confirmations (`CONFIRMED` / `PROJECTED` / `UNKNOWN`, with scratch clearing).
-  - ESPN Public API (`market_lines.py`, `skaters.py`): Pregame Over/Under median across all available ESPN books (`MIN_CONSENSUS_BOOKS=1`, `5.5` / `6.0` / `6.5`, line-matched `overOdds`/`underOdds` vig), and active NHL injuries (`Out` / `Injured Reserve` / `Suspension`).
+  - ESPN Public API (`market_lines.py`, `skaters.py`): Pregame Over/Under median across available ESPN books (`MIN_CONSENSUS_BOOKS=1`, line-matched vig, rejects split empty-match medians), and active NHL injuries.
 
-### MODEL ARCHITECTURE (v4.0 Champion)
-- **Target:** `sportsbook_total_goals` (`actual_total_goals + 1.0` when `away_goals == home_goals` to account for the +1 shootout-winner goal).
+### MODEL ARCHITECTURE (v4.1 Champion)
+- **Target:** `sportsbook_total_goals` (`actual_total_goals + 1.0` when `away_goals == home_goals` for shootout winner).
 - **Features (12 Dimensions, `features.py` & `dataset.py`):**
-  - 5v5 Score-Venue Flurry-Adjusted xGF/xGA (`flurryScoreVenueAdjustedxGoalsFor/Against`: `fxGF`, `fxGA`, `ewm(halflife=15)`).
-  - Special Teams xGF/xGA (`All - 5v5` using Flurry-Adjusted `flurryAdjustedxGoalsFor/Against`: `sp_fxGF`, `sp_fxGA`, `ewm(halflife=15)` — intentionally flurry-only because `All` includes empty-net/extra-attacker situations).
-  - 5v5 High-Danger xGF/xGA (`highDangerxGoalsFor/Against`: `hdGF`, `hdGA`, `ewm(halflife=25)`).
-  - Hard schema guards in `dataset.py` fail loudly rather than substituting duplicate columns.
-  - All `shift(1)` Exponential Recency blended up to 50/50 with season-to-date expanding mean (with `post_ewm_*` carryover for season openers).
-- **Core Regression (`model.py`, `project.py`):** Joint 12-feature `Ridge(alpha=10.0)` trained on 2021+, evaluated via strict expanding walk-forward (`2021..(s-1) -> s`) across 2024–2026 (`3,008` games):
-  - **Walk-Forward Result:** Model RMSE **`2.3047`** (`+0.56%` improvement over trailing baseline, 95% CI **`[+0.26%, +0.85%]`**, corr `0.0958`, `PASSED: True`).
+  - 5v5 Score-Venue Flurry-Adjusted xGF/xGA (`ewm(halflife=15)`), Special Teams `All - 5v5` Flurry-Adjusted xGF/xGA (`ewm(halflife=15)`), and 5v5 High-Danger xGF/xGA (`ewm(halflife=25)`), all `shift(1)` blended up to 50/50 with season expanding mean.
+- **Core Regression (`model.py`, `project.py`):** Joint 12-feature `Ridge(alpha=10.0)` trained on `2021+`:
+  - **Walk-Forward Result (`3,008` games, `2024–2026`):** Model RMSE **`2.3047`** (`+0.56%`, 95% CI **`[+0.26%, +0.85%]`**, `PASSED: True`).
 - **Goalie Layer (`goalies.py`, `project.py`):**
-  - Zero hardcoded baselines. Sequential Empirical Bayes across `2022–2026` MoneyPuck seasons starting from `0.00` (`EB K = 9189.3 mins`, pinned in `data/goalie_k.json`), applied at `0.40x` transfer weight ONLY when BOTH starters are non-`UNKNOWN` `CONFIRMED` or `PROJECTED`. Unmatched starters logged to `data/goalie_misses.csv`.
-- **Skater Injury Layer (`skaters.py`, `project.py`):**
-  - Sequential Empirical Bayes on `2025–2026` skater `(OnIce - OffIce)` total xG/60 × TOI/game (`K_skater = 245.0 mins`, pinned in `data/skater_k.json`), explicit `KeyError` schema guard, and `candidate_names` first-name alias matching.
-  - Applies ESPN definite absences (`Out`, `Injured Reserve`, `Suspension`; excludes `Day-To-Day`) weighted by `(gp / team_gp) * 0.5^(missed / 15)` at `0.50x` transfer weight; unmapped players logged to `data/skater_misses.csv`.
-- **Probability, Decision & CLV Rules (`project.py`, `forward_log.py`):**
-  - Empirical goal PMF exponentially tilted (`brentq`) to `fair_total_final`.
-  - Priced straight market lines (`5.5`, `6.0`, `6.5`) only, verified goalies + live market line required: `abs(fair_total_final - book_line) >= 0.30` AND `prob >= max(0.555, break_even_prob + 0.03)`.
-  - Clean record epoch starting **`2026-11-24`**, preserving `was_triggered` / `trigger_pick` / `trigger_prob` / `trigger_book_line` even if a later pregame snapshot reverts to `PASS`, with flat-1u ROI and zero legacy phantom pick fabrication.
-- **Workflow Hardening:** Both `phase7_project.yml` and `phase2_pipeline.yml` run `pytest` first and exit non-zero on any `RED` step failure.
+  - Sequential Empirical Bayes across `2022–2026` MoneyPuck seasons starting from `0.00` (`EB K = 9189.3 mins`, pinned in `data/goalie_k.json`), applied at **`1.00x`** transfer weight ONLY when both starters are non-`UNKNOWN` `CONFIRMED` or `PROJECTED`.
+  - **Live Empirical Validation (`75` verified games):** `w = 1.00` improved RMSE **`2.6919 → 2.6598`** (beating double-shrunk `0.40x` at `2.6717`; empirical slope `1.233 ± 0.799`).
+- **Skater Injury Layer (`skaters.py`, Shadow-Only):**
+  - Tracked in `skater_delta`/`skater_notes` (`K_skater = 245.0m`) for monitoring, but set to **`0.00` active weight** after live 43-game evaluation showed it worsened all 4 accuracy metrics vs. `+ Goalies` (`RMSE 2.4344` vs `2.4211`; Brier higher across every market blend).
+- **Market-Prior Calibration & Decision Rules (`project.py`, `forward_log.py`):**
+  - Probabilities computed by tilting empirical goal PMF to `0.85 * fair_total_final + 0.15 * book_line` (improves live 43-game Brier vs. Book from `0.26083 → 0.25816`).
+  - Official lock window: **`<= 90` minutes before `start_time_utc`** (`> 90m` previews as `⏰ Early Value` in `👀 On Deck`).
+  - Official call gates: verified goalies + live line + `abs(fair_total_final - book_line) >= 0.30` AND `prob >= max(0.555, break_even_prob + 0.04)` (filters `-125`/`-135` `Over 5.5` traps; simulated `+41.3% ROI` across 43 live-odds games).
+- **Automation (`cron-job.org` + `data-writers` concurrency):** `phase7_project.yml` every 15m (`10 AM–9 PM CT`) + `phase2_pipeline.yml` at `10:02 AM CT`.
 
 ### TESTED & REJECTED (Do NOT Re-Test)
-1. `away_b2b` / `home_b2b` binary flags, `3-in-4` schedule density, & rest mismatch (`+0.51%` < `+0.56%`).
-2. Team-level rolling `GSAx` in Ridge (`0.28%`, CI crossed zero).
-3. Unscaled `RidgeCV(alpha=100.0)` & 8-feat `StandardScaler + RidgeCV(alpha=1467.8)` (`0.28%` / `0.34%`).
-4. 5v5 `unblockedShotAttempts` Pace (`2.3098` vs `2.3097`).
-5. Two independent 4-feature Bivariate Regressions (`CI [-0.03%, 0.90%]`).
-6. Unpriced `ALT OVER 5.5` at `59.5%` (negative EV against `-175` to `-200` alt juice).
-7. Per-60 5v5 + clean `5on4`/`4on5` (`+0.21%`) and Discipline/PP×PK (`+0.17%`).
-8. Matchup parity/interactions (`+0.32%`), damped finishing (`+0.33%`), Rebounds (`+0.49%`), Medium-Danger (`+0.57%`), Negative Binomial PMF, and Two-Stage Reg+OT + P(SO) (`2.3161` worse in 2026).
+1. `away_b2b` / `home_b2b`, `3-in-4` schedule density, & rest mismatch (`+0.51%` < `+0.56%`).
+2. Team-level rolling `GSAx` in Ridge (`0.28%`), unscaled `RidgeCV(100)`, `StandardScaler+RidgeCV(1467.8)` (`0.34%`), 5v5 pace (`2.3098`), bivariate split regressions, unpriced `ALT OVER 5.5`.
+3. Per-60 `5on5`/`5on4`/`4on5` (`+0.21%`), Discipline/PP×PK (`+0.17%`), parity (`+0.32%`), finishing (`+0.33%`), rebounds (`+0.49%`), Negative Binomial PMF, Two-Stage `Reg+OT + P(SO)`.
+4. `GOALIE_TRANSFER_WEIGHT = 0.40` (double-shrunk `K=9189m`, worse RMSE than `1.00`).
+5. Active `0.50x` ESPN Skater Injury weight (`K=245m` noisy role-player deltas hurt live RMSE & Brier across 43 games).
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Nov 30, 4:38 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (124 listed, K=245m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
+*Nov 30, 4:44 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Inj Watch (124 listed, K=245m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -75,9 +68,9 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 ---
 
 ## 🎯 Today's Official Plays (Mon, Nov 30)
-### ✅ 🧊 MTL @ UTA — **UNDER 6.5 (`56%`)** `-108` *(Locked pre-drop; later inj shifted latest snapshot to Pass)*
-**8:30pm CT** | Model: **`6.15`** vs Book: **`6.5`** | EV: **`+8.8%`** · BE: `51.9%` · Fair Odds: `-130`
-🟢 Fowler / 🟡 Vejmelka | Proj: `MTL 2.77 - UTA 3.38` | 🏥 `UTA:Sergachev(-0.31), UTA:But(+0.07), UTA:Cooley(-0.15), UTA:Schmaltz(-0.08), UTA:Schmidt(+0.06)`
+### ✅ 🧊 MTL @ UTA — **UNDER 6.5 (`56%`)** `-108` *(Locked pre-drop; later snapshot shifted to Pass)*
+**8:30pm CT** | Model: **`6.53`** vs Book: **`6.5`** | EV: **`+8.8%`** · BE: `51.9%` · Fair Odds: `-130`
+🟢 Fowler / 🟡 Vejmelka | Proj: `MTL 2.96 - UTA 3.57`
 
 ### 🔥🔥 🔥 OTT @ NSH — **OVER 5.5 (`60%`)** `-122`
 **🔒 Started · 12:00pm CT** | Model: **`6.43`** vs Book: **`5.5`** | EV: **`+9.7%`** · BE: `55.0%` · Fair Odds: `-152`
@@ -88,20 +81,20 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 ## 📋 Today's Slate (Mon, Nov 30)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **CAR @ NYR**<br>6:00pm CT | 🟡 Bussi / 🟢 Korpisalo<br>🏥 *+0.12* | **6.47** vs 6.5<br>*(-0.03)* | *💡 Lean · O6.5 50%* `+110` *(EV +5.3%)* |
-| **CBJ @ PIT**<br>6:00pm CT | 🟢 Talbot / 🟢 Murashov<br>🏥 *+0.21* | **6.62** vs 6.5<br>*(+0.12)* | *💡 Lean · O6.5 53%* `+105` *(EV +8.0%)* |
-| **PHI @ TOR**<br>6:30pm CT | 🟢 Vladar / 🟡 Stolarz | **6.33** vs 6.5<br>*(-0.17)* | *Pass · U6.5 52%* `-130` *(EV -7.5%)* |
-| **CHI @ WPG** 🔋<br>6:30pm CT | 🟡 Commesso / 🟡 Skinner | **6.68** vs 6.5<br>*(+0.18)* | *💡 Lean · O6.5 54%* `+110` *(EV +12.8%)* |
-| **MTL @ UTA**<br>8:30pm CT | 🟢 Fowler / 🟡 Vejmelka<br>🏥 *-0.45* | **6.15** vs 6.5<br>*(-0.35)* | *💡 Lean · U6.5 55%* `-108` *(EV +6.7%)* |
+| **CAR @ NYR**<br>6:00pm CT | 🟡 Bussi / 🟢 Korpisalo | **6.35** vs 6.5<br>*(-0.15)* | *Pass · U6.5 52%* `-130` *(EV -8.8%)* |
+| **CBJ @ PIT**<br>6:00pm CT | 🟢 Talbot / 🟢 Murashov | **6.40** vs 6.5<br>*(-0.10)* | *Pass · U6.5 51%* `-125` *(EV -8.6%)* |
+| **PHI @ TOR**<br>6:30pm CT | 🟢 Vladar / 🟡 Stolarz | **6.21** vs 6.5<br>*(-0.29)* | *Pass · U6.5 54%* `-130` *(EV -5.2%)* |
+| **CHI @ WPG** 🔋<br>6:30pm CT | 🟡 Commesso / 🟡 Skinner | **6.66** vs 6.5<br>*(+0.16)* | *💡 Lean · O6.5 53%* `+110` *(EV +11.2%)* |
+| **MTL @ UTA**<br>8:30pm CT | 🟢 Fowler / 🟡 Vejmelka | **6.53** vs 6.5<br>*(+0.03)* | *Pass · O6.5 51%* `-112` *(EV -3.3%)* |
 | **OTT @ NSH**<br>🔒 12:00pm CT | 🟢 Ullmark / 🟢 Saros | **6.43** vs 5.5<br>*(+0.93)* | 🔥🔥 🔥 **OVER 5.5 (60%)** `-122`<br>*EV +9.7%* |
 
 ---
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>🏥 Active Injury Impacts (8 Games Today/Tomorrow) — Tap to expand</summary>
+<summary>🏥 Injury Watch (8 Games — Shadow Info Only) — Tap to expand</summary>
 
-| Date | Matchup | Adj | Missing Impact Players |
+| Date | Matchup | Shadow | Missing Impact Players |
 |:---|:---|---:|:---|
 | 12/1 | **COL @ BOS** | `-0.47` | COL:MacKinnon(-0.20), BOS:Lindholm(-0.15), BOS:Pastrnak(-0.13) |
 | 11/30 | **MTL @ UTA** | `-0.45` | UTA:Sergachev(-0.31), UTA:But(+0.07), UTA:Cooley(-0.15), UTA:Schmaltz(-0.08), UTA:Schmidt(+0.06) |
@@ -115,19 +108,19 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 </details>
 
 <details>
-<summary>🔮 Tomorrow's Market Lookahead (Tue, Dec 1 — 9 Games · 6 Leans) — Tap to expand</summary>
+<summary>🔮 Tomorrow's Market Lookahead (Tue, Dec 1 — 9 Games · 3 Leans) — Tap to expand</summary>
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
-| **CGY @ DET**<br>12/1 · 6:00pm CT | **6.81** vs 5.5 | 🔥🔥 🔥 **O5.5 (66%)** `-115` *(EV +23.9%)* |
-| **FLA @ NYI**<br>12/1 · 6:00pm CT | **6.67** vs 5.5<br>*(🏥+0.11)* | 🔥🔥 🔥 **O5.5 (64%)** `-118` *(EV +18.5%)* |
-| **VAN @ WSH**<br>12/1 · 6:00pm CT | **6.69** vs 6.5<br>*(🏥-0.13)* | ➖ Pass · O6.5 54% `-120` *(EV -1.2%)* |
-| **SJS @ NJD**<br>12/1 · 6:30pm CT | **6.83** vs 6.5<br>*(🏥+0.13)* | 💡 Lean · O6.5 56% `-115` *(EV +5.1%)* |
-| **COL @ BOS**<br>12/1 · 7:00pm CT | **5.97** vs 6.5<br>*(🏥-0.47)* | 💡 Lean · U6.5 59% `-130` *(EV +3.7%)* |
-| **BUF @ EDM**<br>12/1 · 7:00pm CT | **6.19** vs 6.5 | 💡 Lean · U6.5 55% `-110` *(EV +4.5%)* |
-| **DAL @ SEA**<br>12/1 · 8:40pm CT | **6.49** vs 5.5<br>*(🏥+0.11)* | 🔥🔥 🔥 **O5.5 (61%)** `-122` *(EV +11.5%)* |
-| **MIN @ ANA**<br>12/1 · 9:00pm CT | **6.45** vs 6.5 | ➖ Pass · U6.5 50% `-115` *(EV -6.1%)* |
-| **VGK @ LAK**<br>12/1 · 9:00pm CT | **6.23** vs 6.5 | ➖ Pass · U6.5 54% `-135` *(EV -6.0%)* |
+| **CGY @ DET**<br>12/1 · 6:00pm CT | **6.79** vs 5.5 | 🔥🔥 🔥 **O5.5 (63%)** `-115` *(EV +17.7%)* |
+| **FLA @ NYI**<br>12/1 · 6:00pm CT | **6.56** vs 5.5 | ⚡ 🔥 **O5.5 (60%)** `-118` *(EV +10.5%)* |
+| **VAN @ WSH**<br>12/1 · 6:00pm CT | **6.82** vs 6.5 | ➖ Pass · O6.5 55% `-120` *(EV +1.3%)* |
+| **SJS @ NJD**<br>12/1 · 6:30pm CT | **6.70** vs 6.5 | ➖ Pass · O6.5 54% `-115` *(EV +0.1%)* |
+| **COL @ BOS**<br>12/1 · 7:00pm CT | **6.44** vs 6.5 | ➖ Pass · U6.5 50% `-130` *(EV -11.1%)* |
+| **BUF @ EDM**<br>12/1 · 7:00pm CT | **6.23** vs 6.5 | ➖ Pass · U6.5 53% `-110` *(EV +1.8%)* |
+| **DAL @ SEA**<br>12/1 · 8:40pm CT | **6.38** vs 5.5 | 💡 Lean · O5.5 57% `-122` *(EV +4.2%)* |
+| **MIN @ ANA**<br>12/1 · 9:00pm CT | **6.46** vs 6.5 | ➖ Pass · O6.5 50% `-105` *(EV -2.2%)* |
+| **VGK @ LAK**<br>12/1 · 9:00pm CT | **6.27** vs 6.5 | ➖ Pass · U6.5 53% `-135` *(EV -8.2%)* |
 
 </details>
 
@@ -146,7 +139,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 <summary>📊 Model Layer Accuracy (43 Games) — Tap to expand</summary>
 
 **Since 2026-11-24 (43 Games)**
-| Metric | Base xG | + Goalies | + Skaters (Final) |
+| Metric | Base xG | + Goalies | + Skaters (Shadow) |
 |:---|---:|---:|---:|
 | RMSE | 2.4314 | **2.4211** | 2.4344 |
 | MAE | 2.0614 | **2.0488** | 2.0533 |
@@ -164,7 +157,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 </details>
 
 ---
-*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | ⏰ Locks at T-90m | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Skater Inj Adj | 🔋 Back-to-Back*
+*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | ⏰ Locks at T-90m | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🔋 Back-to-Back*
 
 --- START OF FILE requirements.txt ---
 requests==2.31.0
@@ -1983,7 +1976,7 @@ def american_to_implied_prob(odds):
 def _implied_prob_to_american(prob):
     if prob is None or prob <= 0.01 or prob >= 0.99:
         return None
-    if prob >= 0.5:
+    if prob > 0.5:
         return float(-round(100.0 * prob / (1.0 - prob)))
     return float(round(100.0 * (1.0 - prob) / prob))
 
@@ -2012,9 +2005,10 @@ def _extract_consensus_from_espn(odds_list):
         return None, None, None, len(entries)
 
     med_line = round(float(np.median([e[0] for e in entries])) * 2.0) / 2.0
-
-    # Only pool odds from books actually quoting med_line (prevents cross-line vig distortion)
     matched = [e for e in entries if abs(e[0] - med_line) <= 0.05]
+    if not matched:
+        return None, None, None, len(entries)
+
     over_probs, under_probs = [], []
     for _, oo, uo in matched:
         po = american_to_implied_prob(oo)
@@ -2050,10 +2044,6 @@ def _load_cached_quotes():
 
 
 def fetch_market_quotes(target_dates):
-    """
-    Fetches pregame Over/Under median consensus lines and line-matched vig from
-    ESPN's public scoreboard API. Strictly ignores live/in-game lines ('state != pre').
-    """
     os.makedirs(config.DATA_DIR, exist_ok=True)
     quotes = _load_cached_quotes()
     fresh_rows = []
@@ -2149,7 +2139,6 @@ def fetch_market_quotes(target_dates):
 
 
 def fetch_market_lines(target_dates):
-    """Backward-compatible wrapper returning {key: float_book_line}."""
     quotes = fetch_market_quotes(target_dates)
     return {k: v["book_line"] for k, v in quotes.items()}
 

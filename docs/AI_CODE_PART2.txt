@@ -202,10 +202,11 @@ from skaters import fetch_and_build_skater_data, get_game_skater_delta
 
 MAX_GOALS = 15
 RIDGE_ALPHA = 10.0
-GOALIE_TRANSFER_WEIGHT = 0.40
+GOALIE_TRANSFER_WEIGHT = 1.00
+MARKET_MODEL_ALPHA = 0.85
 MIN_STRAIGHT_EDGE = 0.30
 MIN_STRAIGHT_PROB = 0.555
-MIN_EV_PROB_BUFFER = 0.03
+MIN_EV_PROB_BUFFER = 0.04
 PRE_DROP_LOCK_MINS = 90.0
 
 
@@ -499,23 +500,12 @@ def generate_projections():
             p_o55_g, p_u55_g, _ = get_nhl_empirical_probs(pmf_goalie, 5.5)
             p_o65_g, p_u65_g, _ = get_nhl_empirical_probs(pmf_goalie, 6.5)
 
+            # Skater injuries logged for shadow monitoring only (active weight = 0.00)
             skater_delta, skater_notes = get_game_skater_delta(
                 away, home, skater_map, team_gp_map, injuries_by_team
             )
-            fair_total_final = round(max(2.5, fair_total_goalie + skater_delta), 2)
-
-            if abs(skater_delta) > 0:
-                g_sum = active_away_score + active_home_score
-                final_a_share = (active_away_score / g_sum) if g_sum > 0 else 0.5
-                final_away_score = max(0.5, fair_total_final * final_a_share)
-                final_home_score = max(0.5, fair_total_final - final_away_score)
-            else:
-                final_away_score = active_away_score
-                final_home_score = active_home_score
-
-            pmf_final = tilt_pmf_to_mean(base_pmf, fair_total_final)
-            p_o55_f, p_u55_f, _ = get_nhl_empirical_probs(pmf_final, 5.5)
-            p_o65_f, p_u65_f, _ = get_nhl_empirical_probs(pmf_final, 6.5)
+            fair_total_final = fair_total_goalie
+            p_o55_f, p_u55_f, p_o65_f, p_u65_f = p_o55_g, p_u55_g, p_o65_g, p_u65_g
 
             quote = market_quotes.get((date, away, home), {})
             book_line = quote.get("book_line", np.nan)
@@ -523,11 +513,14 @@ def generate_projections():
             under_odds = quote.get("under_odds")
 
             if pd.notna(book_line):
-                b_over, b_under, _ = get_nhl_empirical_probs(pmf_final, float(book_line))
+                bk_f = float(book_line)
+                fair_post = round(MARKET_MODEL_ALPHA * fair_total_final + (1.0 - MARKET_MODEL_ALPHA) * bk_f, 3)
+                pmf_post = tilt_pmf_to_mean(base_pmf, fair_post)
+                b_over, b_under, _ = get_nhl_empirical_probs(pmf_post, bk_f)
                 decisive = b_over + b_under
                 book_over_pct = round(b_over / decisive, 4) if decisive > 0 else 0.5
                 book_under_pct = round(b_under / decisive, 4) if decisive > 0 else 0.5
-                market_edge = round(fair_total_final - float(book_line), 2)
+                market_edge = round(fair_total_final - bk_f, 2)
             else:
                 book_over_pct, book_under_pct, market_edge = np.nan, np.nan, np.nan
 
@@ -536,7 +529,7 @@ def generate_projections():
                 over_odds, under_odds, goalies_verified, within_lock_window=within_lock_window
             )
 
-            expected_score_str = f"{away} {final_away_score:.2f} - {home} {final_home_score:.2f}"
+            expected_score_str = f"{away} {active_away_score:.2f} - {home} {active_home_score:.2f}"
 
             row = {
                 "date": date,
@@ -620,7 +613,7 @@ from market_lines import american_to_implied_prob
 
 MIN_STRAIGHT_EDGE = 0.30
 MIN_STRAIGHT_PROB = 0.555
-MIN_EV_PROB_BUFFER = 0.03
+MIN_EV_PROB_BUFFER = 0.04
 LEAN_MIN_EV_PCT = 3.0
 
 
@@ -828,7 +821,7 @@ def _read_feed_status():
                     txt = f.read().strip()
                 if txt:
                     txt = re.sub(r"\s*\[\d+\s+(?:unmatched|unmapped)\]", "", txt)
-                    txt = txt.replace("Live MoneyPuck Synced", "Goalies").replace("Skaters & ESPN Injuries", "Skaters/Inj").replace("ESPN Market Lines", "ESPN")
+                    txt = txt.replace("Live MoneyPuck Synced", "Goalies").replace("Skaters & ESPN Injuries", "Inj Watch").replace("ESPN Market Lines", "ESPN")
                     parts.append(txt)
             except Exception:
                 pass
@@ -903,9 +896,9 @@ def _build_injury_drawer(df_all, today, tomorrow):
     g_word = "Game" if len(impacted) == 1 else "Games"
     lines = [
         "<details>",
-        f"<summary>🏥 Active Injury Impacts ({len(impacted)} {g_word} Today/Tomorrow) — Tap to expand</summary>",
+        f"<summary>🏥 Injury Watch ({len(impacted)} {g_word} — Shadow Info Only) — Tap to expand</summary>",
         "",
-        "| Date | Matchup | Adj | Missing Impact Players |",
+        "| Date | Matchup | Shadow | Missing Impact Players |",
         "|:---|:---|---:|:---|",
     ]
     for _, r in impacted.iterrows():
@@ -929,8 +922,6 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
 
     for _, r in df_tom.sort_values("start_time_utc").iterrows():
         fair = _get_fair_total(r)
-        sk_d = pd.to_numeric(r.get("skater_delta"), errors="coerce")
-        inj_note = f"<br>*(🏥{float(sk_d):+.2f})*" if pd.notna(sk_d) and abs(float(sk_d)) >= 0.05 else ""
         tm = _format_ct_time(r.get("start_time_utc", ""))
 
         bk = pd.to_numeric(r.get("book_line"), errors="coerce")
@@ -939,7 +930,7 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
 
         if pd.notna(bk) and pd.notna(bo) and pd.notna(bu):
             bk_f, bo_f, bu_f = float(bk), float(bo), float(bu)
-            fb_str = f"**{fair:.2f}** vs {bk_f:.1f}{inj_note}"
+            fb_str = f"**{fair:.2f}** vs {bk_f:.1f}"
 
             o_odds = r.get("over_odds")
             u_odds = r.get("under_odds")
@@ -970,7 +961,7 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
         else:
             o55 = _safe_float(r.get("over_55_final_pct"), _safe_float(r.get("over_55_pct"), 0.5))
             u65 = _safe_float(r.get("under_65_final_pct"), _safe_float(r.get("under_65_pct"), 0.5))
-            fb_str = f"**{fair:.2f}** vs -{inj_note}"
+            fb_str = f"**{fair:.2f}** vs -"
             if o55 >= 0.555:
                 lean_count += 1
                 lean = f"{_call_prefix(o55, True)} O5.5 ({round(o55 * 100)}%)"
@@ -1123,7 +1114,7 @@ def _build_accuracy_drawer():
                 o_cells = _bold_min([c["base_brier_o55"], c["goalie_brier_o55"], c["final_brier_o55"]], "{:.5f}")
                 u_cells = _bold_min([c["base_brier_u65"], c["goalie_brier_u65"], c["final_brier_u65"]], "{:.5f}")
                 lines += [
-                    "| Metric | Base xG | + Goalies | + Skaters (Final) |",
+                    "| Metric | Base xG | + Goalies | + Skaters (Shadow) |",
                     "|:---|---:|---:|---:|",
                     f"| RMSE | {r_cells[0]} | {r_cells[1]} | {r_cells[2]} |",
                     f"| MAE | {m_cells[0]} | {m_cells[1]} | {m_cells[2]} |",
@@ -1233,7 +1224,7 @@ def generate_signals_report():
                         odds_val = t_rec.get("trigger_over_odds") if is_over else t_rec.get("trigger_under_odds")
                         if pd.isna(pd.to_numeric(odds_val, errors="coerce")):
                             odds_val = best.get("over_odds") if is_over else best.get("under_odds")
-                        revert_note = " *(Locked pre-drop; later inj shifted latest snapshot to Pass)*"
+                        revert_note = " *(Locked pre-drop; later snapshot shifted to Pass)*"
                     else:
                         pick = cur_pick
                         prob = _safe_float(best.get("pick_prob"), fallback=0.0)
@@ -1248,8 +1239,6 @@ def generate_signals_report():
                     g_a = _compact_goalie(best["away_goalie"])
                     g_h = _compact_goalie(best["home_goalie"])
                     sc = f" | Proj: `{best['expected_score']}`" if pd.notna(best.get("expected_score")) else ""
-                    sk_n = str(best.get("skater_notes", "")).strip()
-                    inj_str = f" | 🏥 `{sk_n}`" if sk_n and sk_n.lower() != "nan" else ""
                     b2b = " 🔋" if (str(best["away"]) in b2b_teams or str(best["home"]) in b2b_teams) else ""
 
                     ev_pct, be_pct, fair_odds = _calc_ev_and_fair_odds(prob, odds_val)
@@ -1267,7 +1256,7 @@ def generate_signals_report():
                     report.append(
                         f"### {_call_prefix(prob, is_over)} {best['away']} @ {best['home']}{b2b} — {label}\n"
                         f"**{lock_tag}{tm}** | Model: **`{fair:.2f}`** vs Book: **`{bk}`**{ev_line}\n"
-                        f"{g_a} / {g_h}{sc}{inj_str}\n"
+                        f"{g_a} / {g_h}{sc}\n"
                     )
             else:
                 report.append("*No official plays active right now. Check the slate below for leans and pending goalie locks.*\n")
@@ -1288,9 +1277,6 @@ def generate_signals_report():
                 match_str = f"**{r['away']} @ {r['home']}**{b2b}<br>{tm_lbl}"
 
                 g_str = f"{_compact_goalie(r['away_goalie'])} / {_compact_goalie(r['home_goalie'])}"
-                sk_d = pd.to_numeric(r.get("skater_delta"), errors="coerce")
-                if pd.notna(sk_d) and abs(float(sk_d)) >= 0.05:
-                    g_str += f"<br>🏥 *{float(sk_d):+.2f}*"
 
                 fair_val = _get_fair_total(r)
                 bk_val = pd.to_numeric(r.get("book_line"), errors="coerce")
@@ -1311,7 +1297,7 @@ def generate_signals_report():
         report.extend(_build_latest_slate_drawer())
         report.extend(_build_accuracy_drawer())
 
-        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | ⏰ Locks at T-90m | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Skater Inj Adj | 🔋 Back-to-Back*\n")
+        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | ⏰ Locks at T-90m | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🔋 Back-to-Back*\n")
 
         full_output = "\n".join(report)
 
@@ -1735,7 +1721,7 @@ from dailyfaceoff import _parse_status
 from forward_log import _resolve_row_pick, compute_clv_stats, compute_official_action_stats, grade_pick_outcome
 from goalies import lookup_goalie_gsax, normalize_goalie_name
 from historical_backtest import _tercile_table
-from market_lines import american_to_implied_prob
+from market_lines import _extract_consensus_from_espn, _implied_prob_to_american, american_to_implied_prob
 from project import _is_verified_starter, build_base_pmf, determine_official_call, get_nhl_empirical_probs, tilt_pmf_to_mean
 from signals import _calc_ev_and_fair_odds, _call_prefix, _safe_float
 from skaters import get_game_skater_delta
@@ -1792,10 +1778,18 @@ def test_goalie_name_normalization_and_alias():
     assert lookup_goalie_gsax("Unknown Rookie", ratings) == 0.0
 
 
-def test_american_odds_conversion():
+def test_american_odds_and_consensus_split_guard():
     assert american_to_implied_prob(-110) == pytest.approx(110 / 210, abs=1e-5)
     assert american_to_implied_prob(100) == pytest.approx(0.5, abs=1e-5)
     assert american_to_implied_prob(None) is None
+    assert _implied_prob_to_american(0.50) == 100.0
+
+    # Even 5.5 / 6.5 split produces 6.0 median with 0 matching books -> reject safely
+    line, oo, uo, n = _extract_consensus_from_espn([
+        {"overUnder": 5.5, "overOdds": -120, "underOdds": 100},
+        {"overUnder": 6.5, "overOdds": 110, "underOdds": -130},
+    ])
+    assert line is None and oo is None and uo is None and n == 2
 
 
 def test_pmf_tilting_and_integer_line_probs():
@@ -1820,16 +1814,15 @@ def test_official_call_rules_and_lock_window():
     pick, _, _ = determine_official_call(6.60, np.nan, np.nan, np.nan, None, None, True)
     assert pick == "PASS"
 
-    pick, _, _ = determine_official_call(6.10, 5.5, 0.57, 0.43, -140, 120, True)
+    # -130 BE is 56.52% + 4% buffer = 60.52% required -> blocks 59% play
+    pick, _, _ = determine_official_call(6.40, 5.5, 0.59, 0.41, -130, 110, True)
     assert pick == "PASS"
 
-    # Outside T-90m lock window -> Early Value PASS (not yet locked)
     pick_early, disp_early, prob_early = determine_official_call(6.45, 6.0, 0.58, 0.42, -110, -110, True, within_lock_window=False)
     assert pick_early == "PASS"
     assert "Early Value" in disp_early
     assert prob_early == pytest.approx(0.58)
 
-    # Inside T-90m lock window -> Fires official play
     pick, _, prob = determine_official_call(6.45, 6.0, 0.58, 0.42, -110, -110, True, within_lock_window=True)
     assert pick == "OVER 6.0"
     assert prob == pytest.approx(0.58)

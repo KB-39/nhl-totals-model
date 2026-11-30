@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Nov 30, 4:38 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (124 listed, K=245m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
+*Nov 30, 4:44 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Inj Watch (124 listed, K=245m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -14,9 +14,9 @@
 ---
 
 ## 🎯 Today's Official Plays (Mon, Nov 30)
-### ✅ 🧊 MTL @ UTA — **UNDER 6.5 (`56%`)** `-108` *(Locked pre-drop; later inj shifted latest snapshot to Pass)*
-**8:30pm CT** | Model: **`6.15`** vs Book: **`6.5`** | EV: **`+8.8%`** · BE: `51.9%` · Fair Odds: `-130`
-🟢 Fowler / 🟡 Vejmelka | Proj: `MTL 2.77 - UTA 3.38` | 🏥 `UTA:Sergachev(-0.31), UTA:But(+0.07), UTA:Cooley(-0.15), UTA:Schmaltz(-0.08), UTA:Schmidt(+0.06)`
+### ✅ 🧊 MTL @ UTA — **UNDER 6.5 (`56%`)** `-108` *(Locked pre-drop; later snapshot shifted to Pass)*
+**8:30pm CT** | Model: **`6.53`** vs Book: **`6.5`** | EV: **`+8.8%`** · BE: `51.9%` · Fair Odds: `-130`
+🟢 Fowler / 🟡 Vejmelka | Proj: `MTL 2.96 - UTA 3.57`
 
 ### 🔥🔥 🔥 OTT @ NSH — **OVER 5.5 (`60%`)** `-122`
 **🔒 Started · 12:00pm CT** | Model: **`6.43`** vs Book: **`5.5`** | EV: **`+9.7%`** · BE: `55.0%` · Fair Odds: `-152`
@@ -27,20 +27,20 @@
 ## 📋 Today's Slate (Mon, Nov 30)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **CAR @ NYR**<br>6:00pm CT | 🟡 Bussi / 🟢 Korpisalo<br>🏥 *+0.12* | **6.47** vs 6.5<br>*(-0.03)* | *💡 Lean · O6.5 50%* `+110` *(EV +5.3%)* |
-| **CBJ @ PIT**<br>6:00pm CT | 🟢 Talbot / 🟢 Murashov<br>🏥 *+0.21* | **6.62** vs 6.5<br>*(+0.12)* | *💡 Lean · O6.5 53%* `+105` *(EV +8.0%)* |
-| **PHI @ TOR**<br>6:30pm CT | 🟢 Vladar / 🟡 Stolarz | **6.33** vs 6.5<br>*(-0.17)* | *Pass · U6.5 52%* `-130` *(EV -7.5%)* |
-| **CHI @ WPG** 🔋<br>6:30pm CT | 🟡 Commesso / 🟡 Skinner | **6.68** vs 6.5<br>*(+0.18)* | *💡 Lean · O6.5 54%* `+110` *(EV +12.8%)* |
-| **MTL @ UTA**<br>8:30pm CT | 🟢 Fowler / 🟡 Vejmelka<br>🏥 *-0.45* | **6.15** vs 6.5<br>*(-0.35)* | *💡 Lean · U6.5 55%* `-108` *(EV +6.7%)* |
+| **CAR @ NYR**<br>6:00pm CT | 🟡 Bussi / 🟢 Korpisalo | **6.35** vs 6.5<br>*(-0.15)* | *Pass · U6.5 52%* `-130` *(EV -8.8%)* |
+| **CBJ @ PIT**<br>6:00pm CT | 🟢 Talbot / 🟢 Murashov | **6.40** vs 6.5<br>*(-0.10)* | *Pass · U6.5 51%* `-125` *(EV -8.6%)* |
+| **PHI @ TOR**<br>6:30pm CT | 🟢 Vladar / 🟡 Stolarz | **6.21** vs 6.5<br>*(-0.29)* | *Pass · U6.5 54%* `-130` *(EV -5.2%)* |
+| **CHI @ WPG** 🔋<br>6:30pm CT | 🟡 Commesso / 🟡 Skinner | **6.66** vs 6.5<br>*(+0.16)* | *💡 Lean · O6.5 53%* `+110` *(EV +11.2%)* |
+| **MTL @ UTA**<br>8:30pm CT | 🟢 Fowler / 🟡 Vejmelka | **6.53** vs 6.5<br>*(+0.03)* | *Pass · O6.5 51%* `-112` *(EV -3.3%)* |
 | **OTT @ NSH**<br>🔒 12:00pm CT | 🟢 Ullmark / 🟢 Saros | **6.43** vs 5.5<br>*(+0.93)* | 🔥🔥 🔥 **OVER 5.5 (60%)** `-122`<br>*EV +9.7%* |
 
 ---
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>🏥 Active Injury Impacts (8 Games Today/Tomorrow) — Tap to expand</summary>
+<summary>🏥 Injury Watch (8 Games — Shadow Info Only) — Tap to expand</summary>
 
-| Date | Matchup | Adj | Missing Impact Players |
+| Date | Matchup | Shadow | Missing Impact Players |
 |:---|:---|---:|:---|
 | 12/1 | **COL @ BOS** | `-0.47` | COL:MacKinnon(-0.20), BOS:Lindholm(-0.15), BOS:Pastrnak(-0.13) |
 | 11/30 | **MTL @ UTA** | `-0.45` | UTA:Sergachev(-0.31), UTA:But(+0.07), UTA:Cooley(-0.15), UTA:Schmaltz(-0.08), UTA:Schmidt(+0.06) |
@@ -54,19 +54,19 @@
 </details>
 
 <details>
-<summary>🔮 Tomorrow's Market Lookahead (Tue, Dec 1 — 9 Games · 6 Leans) — Tap to expand</summary>
+<summary>🔮 Tomorrow's Market Lookahead (Tue, Dec 1 — 9 Games · 3 Leans) — Tap to expand</summary>
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
-| **CGY @ DET**<br>12/1 · 6:00pm CT | **6.81** vs 5.5 | 🔥🔥 🔥 **O5.5 (66%)** `-115` *(EV +23.9%)* |
-| **FLA @ NYI**<br>12/1 · 6:00pm CT | **6.67** vs 5.5<br>*(🏥+0.11)* | 🔥🔥 🔥 **O5.5 (64%)** `-118` *(EV +18.5%)* |
-| **VAN @ WSH**<br>12/1 · 6:00pm CT | **6.69** vs 6.5<br>*(🏥-0.13)* | ➖ Pass · O6.5 54% `-120` *(EV -1.2%)* |
-| **SJS @ NJD**<br>12/1 · 6:30pm CT | **6.83** vs 6.5<br>*(🏥+0.13)* | 💡 Lean · O6.5 56% `-115` *(EV +5.1%)* |
-| **COL @ BOS**<br>12/1 · 7:00pm CT | **5.97** vs 6.5<br>*(🏥-0.47)* | 💡 Lean · U6.5 59% `-130` *(EV +3.7%)* |
-| **BUF @ EDM**<br>12/1 · 7:00pm CT | **6.19** vs 6.5 | 💡 Lean · U6.5 55% `-110` *(EV +4.5%)* |
-| **DAL @ SEA**<br>12/1 · 8:40pm CT | **6.49** vs 5.5<br>*(🏥+0.11)* | 🔥🔥 🔥 **O5.5 (61%)** `-122` *(EV +11.5%)* |
-| **MIN @ ANA**<br>12/1 · 9:00pm CT | **6.45** vs 6.5 | ➖ Pass · U6.5 50% `-115` *(EV -6.1%)* |
-| **VGK @ LAK**<br>12/1 · 9:00pm CT | **6.23** vs 6.5 | ➖ Pass · U6.5 54% `-135` *(EV -6.0%)* |
+| **CGY @ DET**<br>12/1 · 6:00pm CT | **6.79** vs 5.5 | 🔥🔥 🔥 **O5.5 (63%)** `-115` *(EV +17.7%)* |
+| **FLA @ NYI**<br>12/1 · 6:00pm CT | **6.56** vs 5.5 | ⚡ 🔥 **O5.5 (60%)** `-118` *(EV +10.5%)* |
+| **VAN @ WSH**<br>12/1 · 6:00pm CT | **6.82** vs 6.5 | ➖ Pass · O6.5 55% `-120` *(EV +1.3%)* |
+| **SJS @ NJD**<br>12/1 · 6:30pm CT | **6.70** vs 6.5 | ➖ Pass · O6.5 54% `-115` *(EV +0.1%)* |
+| **COL @ BOS**<br>12/1 · 7:00pm CT | **6.44** vs 6.5 | ➖ Pass · U6.5 50% `-130` *(EV -11.1%)* |
+| **BUF @ EDM**<br>12/1 · 7:00pm CT | **6.23** vs 6.5 | ➖ Pass · U6.5 53% `-110` *(EV +1.8%)* |
+| **DAL @ SEA**<br>12/1 · 8:40pm CT | **6.38** vs 5.5 | 💡 Lean · O5.5 57% `-122` *(EV +4.2%)* |
+| **MIN @ ANA**<br>12/1 · 9:00pm CT | **6.46** vs 6.5 | ➖ Pass · O6.5 50% `-105` *(EV -2.2%)* |
+| **VGK @ LAK**<br>12/1 · 9:00pm CT | **6.27** vs 6.5 | ➖ Pass · U6.5 53% `-135` *(EV -8.2%)* |
 
 </details>
 
@@ -85,7 +85,7 @@
 <summary>📊 Model Layer Accuracy (43 Games) — Tap to expand</summary>
 
 **Since 2026-11-24 (43 Games)**
-| Metric | Base xG | + Goalies | + Skaters (Final) |
+| Metric | Base xG | + Goalies | + Skaters (Shadow) |
 |:---|---:|---:|---:|
 | RMSE | 2.4314 | **2.4211** | 2.4344 |
 | MAE | 2.0614 | **2.0488** | 2.0533 |
@@ -103,4 +103,4 @@
 </details>
 
 ---
-*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | ⏰ Locks at T-90m | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Skater Inj Adj | 🔋 Back-to-Back*
+*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | ⏰ Locks at T-90m | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🔋 Back-to-Back*
