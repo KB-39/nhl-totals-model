@@ -68,7 +68,7 @@ def american_to_implied_prob(odds):
 def _implied_prob_to_american(prob):
     if prob is None or prob <= 0.01 or prob >= 0.99:
         return None
-    if prob >= 0.5:
+    if prob > 0.5:
         return float(-round(100.0 * prob / (1.0 - prob)))
     return float(round(100.0 * (1.0 - prob) / prob))
 
@@ -97,9 +97,10 @@ def _extract_consensus_from_espn(odds_list):
         return None, None, None, len(entries)
 
     med_line = round(float(np.median([e[0] for e in entries])) * 2.0) / 2.0
-
-    # Only pool odds from books actually quoting med_line (prevents cross-line vig distortion)
     matched = [e for e in entries if abs(e[0] - med_line) <= 0.05]
+    if not matched:
+        return None, None, None, len(entries)
+
     over_probs, under_probs = [], []
     for _, oo, uo in matched:
         po = american_to_implied_prob(oo)
@@ -135,10 +136,6 @@ def _load_cached_quotes():
 
 
 def fetch_market_quotes(target_dates):
-    """
-    Fetches pregame Over/Under median consensus lines and line-matched vig from
-    ESPN's public scoreboard API. Strictly ignores live/in-game lines ('state != pre').
-    """
     os.makedirs(config.DATA_DIR, exist_ok=True)
     quotes = _load_cached_quotes()
     fresh_rows = []
@@ -234,7 +231,6 @@ def fetch_market_quotes(target_dates):
 
 
 def fetch_market_lines(target_dates):
-    """Backward-compatible wrapper returning {key: float_book_line}."""
     quotes = fetch_market_quotes(target_dates)
     return {k: v["book_line"] for k, v in quotes.items()}
 
