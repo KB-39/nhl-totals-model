@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Nov 30, 2:23 PM CT*
+*Nov 30, 2:31 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (126 listed, K=245m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -49,12 +49,12 @@
 | 11/30 | **CAR @ NYR** | `+0.12` | NYR:Smits(+0.05) |
 | 12/1 | **FLA @ NYI** | `+0.11` | FLA:Hathaway(+0.15), NYI:Duclair(+0.06), NYI:Palmieri(-0.10) |
 | 12/1 | **DAL @ SEA** | `+0.11` | DAL:Bichsel(+0.09), SEA:Catton(+0.05) |
-| 12/1 | **BUF @ EDM** | `+0.06` | BUF:Kozak(+0.04), EDM:Hyman(-0.06) |
+| 12/1 | **BUF @ EDM** | `-0.10` | BUF:Benson(-0.16), BUF:Kozak(+0.04), EDM:Hyman(-0.06) |
 
 </details>
 
 <details>
-<summary>🔮 Tomorrow's Market Lookahead (Tue, Dec 1 — 9 Games · 5 Leans) — Tap to expand</summary>
+<summary>🔮 Tomorrow's Market Lookahead (Tue, Dec 1 — 9 Games · 6 Leans) — Tap to expand</summary>
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
@@ -63,7 +63,7 @@
 | **VAN @ WSH**<br>12/1 · 6:00pm CT | **6.69** vs 6.5<br>*(🏥-0.13)* | ➖ Pass · O6.5 54% `-120` *(EV -1.2%)* |
 | **SJS @ NJD**<br>12/1 · 6:30pm CT | **6.83** vs 6.5<br>*(🏥+0.13)* | 💡 Lean · O6.5 56% `-115` *(EV +5.1%)* |
 | **COL @ BOS**<br>12/1 · 7:00pm CT | **5.97** vs 6.5<br>*(🏥-0.47)* | 💡 Lean · U6.5 59% `-130` *(EV +3.7%)* |
-| **BUF @ EDM**<br>12/1 · 7:00pm CT | **6.29** vs 6.5<br>*(🏥+0.06)* | ➖ Pass · U6.5 53% `-110` *(EV +1.1%)* |
+| **BUF @ EDM**<br>12/1 · 7:00pm CT | **6.13** vs 6.5<br>*(🏥-0.10)* | ✅ 🧊 **U6.5 (56%)** `-110` *(EV +6.5%)* |
 | **DAL @ SEA**<br>12/1 · 8:40pm CT | **6.49** vs 5.5<br>*(🏥+0.11)* | 🔥🔥 🔥 **O5.5 (61%)** `-122` *(EV +11.5%)* |
 | **MIN @ ANA**<br>12/1 · 9:00pm CT | **6.45** vs 6.5 | ➖ Pass · U6.5 50% `-115` *(EV -6.1%)* |
 | **VGK @ LAK**<br>12/1 · 9:00pm CT | **6.23** vs 6.5 | ➖ Pass · U6.5 54% `-135` *(EV -6.0%)* |
@@ -103,4 +103,4 @@
 </details>
 
 ---
-*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Skater Inj Adj | 🔋 Back-to-Back*
+*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | ⏰ Locks at T-90m | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Skater Inj Adj | 🔋 Back-to-Back*

@@ -60,7 +60,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Nov 30, 2:23 PM CT*
+*Nov 30, 2:31 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (126 listed, K=245m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -110,12 +110,12 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | 11/30 | **CAR @ NYR** | `+0.12` | NYR:Smits(+0.05) |
 | 12/1 | **FLA @ NYI** | `+0.11` | FLA:Hathaway(+0.15), NYI:Duclair(+0.06), NYI:Palmieri(-0.10) |
 | 12/1 | **DAL @ SEA** | `+0.11` | DAL:Bichsel(+0.09), SEA:Catton(+0.05) |
-| 12/1 | **BUF @ EDM** | `+0.06` | BUF:Kozak(+0.04), EDM:Hyman(-0.06) |
+| 12/1 | **BUF @ EDM** | `-0.10` | BUF:Benson(-0.16), BUF:Kozak(+0.04), EDM:Hyman(-0.06) |
 
 </details>
 
 <details>
-<summary>🔮 Tomorrow's Market Lookahead (Tue, Dec 1 — 9 Games · 5 Leans) — Tap to expand</summary>
+<summary>🔮 Tomorrow's Market Lookahead (Tue, Dec 1 — 9 Games · 6 Leans) — Tap to expand</summary>
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
@@ -124,7 +124,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **VAN @ WSH**<br>12/1 · 6:00pm CT | **6.69** vs 6.5<br>*(🏥-0.13)* | ➖ Pass · O6.5 54% `-120` *(EV -1.2%)* |
 | **SJS @ NJD**<br>12/1 · 6:30pm CT | **6.83** vs 6.5<br>*(🏥+0.13)* | 💡 Lean · O6.5 56% `-115` *(EV +5.1%)* |
 | **COL @ BOS**<br>12/1 · 7:00pm CT | **5.97** vs 6.5<br>*(🏥-0.47)* | 💡 Lean · U6.5 59% `-130` *(EV +3.7%)* |
-| **BUF @ EDM**<br>12/1 · 7:00pm CT | **6.29** vs 6.5<br>*(🏥+0.06)* | ➖ Pass · U6.5 53% `-110` *(EV +1.1%)* |
+| **BUF @ EDM**<br>12/1 · 7:00pm CT | **6.13** vs 6.5<br>*(🏥-0.10)* | ✅ 🧊 **U6.5 (56%)** `-110` *(EV +6.5%)* |
 | **DAL @ SEA**<br>12/1 · 8:40pm CT | **6.49** vs 5.5<br>*(🏥+0.11)* | 🔥🔥 🔥 **O5.5 (61%)** `-122` *(EV +11.5%)* |
 | **MIN @ ANA**<br>12/1 · 9:00pm CT | **6.45** vs 6.5 | ➖ Pass · U6.5 50% `-115` *(EV -6.1%)* |
 | **VGK @ LAK**<br>12/1 · 9:00pm CT | **6.23** vs 6.5 | ➖ Pass · U6.5 54% `-135` *(EV -6.0%)* |
@@ -164,7 +164,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 </details>
 
 ---
-*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Skater Inj Adj | 🔋 Back-to-Back*
+*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | ⏰ Locks at T-90m | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Skater Inj Adj | 🔋 Back-to-Back*
 
 --- START OF FILE requirements.txt ---
 requests==2.31.0
@@ -2452,6 +2452,7 @@ GOALIE_TRANSFER_WEIGHT = 0.40
 MIN_STRAIGHT_EDGE = 0.30
 MIN_STRAIGHT_PROB = 0.555
 MIN_EV_PROB_BUFFER = 0.03
+PRE_DROP_LOCK_MINS = 90.0
 
 
 def _is_verified_starter(goalie_str):
@@ -2499,7 +2500,10 @@ def get_nhl_empirical_probs(pmf, line):
     return round(p_over, 4), round(p_under, 4), round(p_push, 4)
 
 
-def determine_official_call(fair_total, book_line, book_over_pct, book_under_pct, over_odds, under_odds, confirmed):
+def determine_official_call(
+    fair_total, book_line, book_over_pct, book_under_pct,
+    over_odds, under_odds, confirmed, within_lock_window=True
+):
     if pd.isna(book_line):
         if not confirmed:
             return "PASS", "⏳ Pending Goalies", 0.0
@@ -2524,8 +2528,12 @@ def determine_official_call(fair_total, book_line, book_over_pct, book_under_pct
 
     line_str = f"{bk:.1f}"
     if float(book_over_pct) >= req_over and (fair - bk) >= MIN_STRAIGHT_EDGE:
+        if not within_lock_window:
+            return "PASS", f"⏰ Early Value (O{line_str} {round(float(book_over_pct) * 100)}%)", float(book_over_pct)
         return f"OVER {line_str}", f"🔥 Over {line_str} ({round(float(book_over_pct) * 100)}%)", float(book_over_pct)
     if float(book_under_pct) >= req_under and (bk - fair) >= MIN_STRAIGHT_EDGE:
+        if not within_lock_window:
+            return "PASS", f"⏰ Early Value (U{line_str} {round(float(book_under_pct) * 100)}%)", float(book_under_pct)
         return f"UNDER {line_str}", f"🧊 Under {line_str} ({round(float(book_under_pct) * 100)}%)", float(book_under_pct)
 
     return "PASS", f"➖ Pass ({fair:.2f} vs {line_str})", 0.0
@@ -2661,10 +2669,12 @@ def generate_projections():
             except Exception:
                 scheduled_start = pd.to_datetime(now_utc, utc=True)
 
-            # Freeze pregame projection row once puck has dropped (prevents post-start injury/odds overwrites)
             if pd.notna(scheduled_start) and now_utc >= scheduled_start and game_id in prev_proj_map:
                 projections.append(prev_proj_map[game_id])
                 continue
+
+            mins_to_start = (scheduled_start - now_utc).total_seconds() / 60.0 if pd.notna(scheduled_start) else 999.0
+            within_lock_window = (0.0 < mins_to_start <= PRE_DROP_LOCK_MINS)
 
             dfo = dfo_full[dfo_full["retrieved_dt"] < scheduled_start].copy() if not dfo_full.empty else dfo_full
 
@@ -2769,7 +2779,7 @@ def generate_projections():
 
             official_pick, call_display, pick_prob = determine_official_call(
                 fair_total_final, book_line, book_over_pct, book_under_pct,
-                over_odds, under_odds, goalies_verified
+                over_odds, under_odds, goalies_verified, within_lock_window=within_lock_window
             )
 
             expected_score_str = f"{away} {final_away_score:.2f} - {home} {final_home_score:.2f}"
@@ -3257,8 +3267,12 @@ def _get_fair_total(r):
 
 
 def _check_on_deck(r):
-    if str(r.get("goalies_verified", "")).strip().lower() == "true":
+    disp = str(r.get("call_display", ""))
+    is_early = "Early Value" in disp
+    verified = str(r.get("goalies_verified", "")).strip().lower() == "true"
+    if verified and not is_early:
         return None
+
     bk = pd.to_numeric(r.get("book_line"), errors="coerce")
     bo = pd.to_numeric(r.get("book_over_pct"), errors="coerce")
     bu = pd.to_numeric(r.get("book_under_pct"), errors="coerce")
@@ -3272,15 +3286,16 @@ def _check_on_deck(r):
     be_u = american_to_implied_prob(pd.to_numeric(u_odds, errors="coerce"))
     req_o = max(MIN_STRAIGHT_PROB, be_o + MIN_EV_PROB_BUFFER) if be_o is not None else MIN_STRAIGHT_PROB
     req_u = max(MIN_STRAIGHT_PROB, be_u + MIN_EV_PROB_BUFFER) if be_u is not None else MIN_STRAIGHT_PROB
+    tag = " [T-90m]" if is_early else ""
 
     if bo_f >= req_o and (fair - bk_f) >= MIN_STRAIGHT_EDGE:
         ev_pct, _, _ = _calc_ev_and_fair_odds(bo_f, o_odds)
         ev_s = f" (EV {ev_pct:+.1f}%)" if ev_pct is not None else ""
-        return f"**{r['away']} @ {r['home']}** O{bk_f:.1f} `{round(bo_f * 100)}%`{_format_odds_tag(o_odds)}{ev_s}"
+        return f"**{r['away']} @ {r['home']}** O{bk_f:.1f} `{round(bo_f * 100)}%`{_format_odds_tag(o_odds)}{ev_s}{tag}"
     if bu_f >= req_u and (bk_f - fair) >= MIN_STRAIGHT_EDGE:
         ev_pct, _, _ = _calc_ev_and_fair_odds(bu_f, u_odds)
         ev_s = f" (EV {ev_pct:+.1f}%)" if ev_pct is not None else ""
-        return f"**{r['away']} @ {r['home']}** U{bk_f:.1f} `{round(bu_f * 100)}%`{_format_odds_tag(u_odds)}{ev_s}"
+        return f"**{r['away']} @ {r['home']}** U{bk_f:.1f} `{round(bu_f * 100)}%`{_format_odds_tag(u_odds)}{ev_s}{tag}"
     return None
 
 
@@ -3315,7 +3330,9 @@ def _format_master_call(r, started=False):
         odds_tag = _format_odds_tag(s_odds)
         ev_pct, _, _ = _calc_ev_and_fair_odds(sp, s_odds)
         ev_tag = f" *(EV {ev_pct:+.1f}%)*" if ev_pct is not None else ""
-        if "Pending" in disp:
+        if "Early Value" in disp:
+            prefix = "⏰ Early"
+        elif "Pending" in disp:
             prefix = "⏳ Pending"
         elif (not started) and (ev_pct is not None) and (ev_pct >= LEAN_MIN_EV_PCT):
             prefix = "💡 Lean"
@@ -3799,7 +3816,7 @@ def generate_signals_report():
                 report.append("*No official plays active right now. Check the slate below for leans and pending goalie locks.*\n")
 
             if on_deck_items:
-                report.append("**👀 On Deck (Pending Goalies):** " + " · ".join(on_deck_items) + "\n")
+                report.append("**👀 On Deck:** " + " · ".join(on_deck_items) + "\n")
 
             report.append("---\n")
 
@@ -3837,7 +3854,7 @@ def generate_signals_report():
         report.extend(_build_latest_slate_drawer())
         report.extend(_build_accuracy_drawer())
 
-        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Skater Inj Adj | 🔋 Back-to-Back*\n")
+        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | ⏰ Locks at T-90m | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Skater Inj Adj | 🔋 Back-to-Back*\n")
 
         full_output = "\n".join(report)
 
@@ -4339,7 +4356,7 @@ def test_pmf_tilting_and_integer_line_probs():
     assert o55 + u55 == pytest.approx(1.0, abs=1e-3)
 
 
-def test_official_call_rules():
+def test_official_call_rules_and_lock_window():
     pick, _, _ = determine_official_call(6.60, 5.5, 0.62, 0.38, -110, -110, False)
     assert pick == "PASS"
 
@@ -4349,7 +4366,14 @@ def test_official_call_rules():
     pick, _, _ = determine_official_call(6.10, 5.5, 0.57, 0.43, -140, 120, True)
     assert pick == "PASS"
 
-    pick, _, prob = determine_official_call(6.45, 6.0, 0.58, 0.42, -110, -110, True)
+    # Outside T-90m lock window -> Early Value PASS (not yet locked)
+    pick_early, disp_early, prob_early = determine_official_call(6.45, 6.0, 0.58, 0.42, -110, -110, True, within_lock_window=False)
+    assert pick_early == "PASS"
+    assert "Early Value" in disp_early
+    assert prob_early == pytest.approx(0.58)
+
+    # Inside T-90m lock window -> Fires official play
+    pick, _, prob = determine_official_call(6.45, 6.0, 0.58, 0.42, -110, -110, True, within_lock_window=True)
     assert pick == "OVER 6.0"
     assert prob == pytest.approx(0.58)
 
@@ -4409,7 +4433,7 @@ def test_clv_trigger_and_revert_preservation(tmp_path, monkeypatch):
     }])
     sched.to_csv(tmp_path / "schedule.csv", index=False)
 
-    t1 = datetime(2026, 11, 24, 18, 0, tzinfo=timezone.utc)
+    t1 = datetime(2026, 11, 24, 23, 45, tzinfo=timezone.utc)
     proj1 = pd.DataFrame([{
         "date": "2026-11-24", "game_id": "2026020999", "away": "VGK", "home": "EDM",
         "fair_total": 6.20, "fair_total_goalie": 6.20, "fair_total_final": 6.20,
@@ -4421,7 +4445,6 @@ def test_clv_trigger_and_revert_preservation(tmp_path, monkeypatch):
     proj1.to_csv(tmp_path / "projections.csv", index=False)
     assert forward_log.log_predictions(now=t1)["logged"] == 1
 
-    # Line moves 5.5 -> 6.0 and pick downgrades/reverts; trigger_pick, trigger_prob, trigger_book_line must stay locked
     t2 = datetime(2026, 11, 25, 0, 45, tzinfo=timezone.utc)
     proj2 = proj1.copy()
     proj2["book_line"] = 6.0
@@ -4767,7 +4790,7 @@ jobs:
 
 --- START OF FILE reports/daily_signals.md ---
 # 🏒 NHL Totals Command Center
-*Nov 30, 2:23 PM CT*
+*Nov 30, 2:31 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (126 listed, K=245m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -4817,12 +4840,12 @@ jobs:
 | 11/30 | **CAR @ NYR** | `+0.12` | NYR:Smits(+0.05) |
 | 12/1 | **FLA @ NYI** | `+0.11` | FLA:Hathaway(+0.15), NYI:Duclair(+0.06), NYI:Palmieri(-0.10) |
 | 12/1 | **DAL @ SEA** | `+0.11` | DAL:Bichsel(+0.09), SEA:Catton(+0.05) |
-| 12/1 | **BUF @ EDM** | `+0.06` | BUF:Kozak(+0.04), EDM:Hyman(-0.06) |
+| 12/1 | **BUF @ EDM** | `-0.10` | BUF:Benson(-0.16), BUF:Kozak(+0.04), EDM:Hyman(-0.06) |
 
 </details>
 
 <details>
-<summary>🔮 Tomorrow's Market Lookahead (Tue, Dec 1 — 9 Games · 5 Leans) — Tap to expand</summary>
+<summary>🔮 Tomorrow's Market Lookahead (Tue, Dec 1 — 9 Games · 6 Leans) — Tap to expand</summary>
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
@@ -4831,7 +4854,7 @@ jobs:
 | **VAN @ WSH**<br>12/1 · 6:00pm CT | **6.69** vs 6.5<br>*(🏥-0.13)* | ➖ Pass · O6.5 54% `-120` *(EV -1.2%)* |
 | **SJS @ NJD**<br>12/1 · 6:30pm CT | **6.83** vs 6.5<br>*(🏥+0.13)* | 💡 Lean · O6.5 56% `-115` *(EV +5.1%)* |
 | **COL @ BOS**<br>12/1 · 7:00pm CT | **5.97** vs 6.5<br>*(🏥-0.47)* | 💡 Lean · U6.5 59% `-130` *(EV +3.7%)* |
-| **BUF @ EDM**<br>12/1 · 7:00pm CT | **6.29** vs 6.5<br>*(🏥+0.06)* | ➖ Pass · U6.5 53% `-110` *(EV +1.1%)* |
+| **BUF @ EDM**<br>12/1 · 7:00pm CT | **6.13** vs 6.5<br>*(🏥-0.10)* | ✅ 🧊 **U6.5 (56%)** `-110` *(EV +6.5%)* |
 | **DAL @ SEA**<br>12/1 · 8:40pm CT | **6.49** vs 5.5<br>*(🏥+0.11)* | 🔥🔥 🔥 **O5.5 (61%)** `-122` *(EV +11.5%)* |
 | **MIN @ ANA**<br>12/1 · 9:00pm CT | **6.45** vs 6.5 | ➖ Pass · U6.5 50% `-115` *(EV -6.1%)* |
 | **VGK @ LAK**<br>12/1 · 9:00pm CT | **6.23** vs 6.5 | ➖ Pass · U6.5 54% `-135` *(EV -6.0%)* |
@@ -4871,7 +4894,7 @@ jobs:
 </details>
 
 ---
-*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Skater Inj Adj | 🔋 Back-to-Back*
+*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | ⏰ Locks at T-90m | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Skater Inj Adj | 🔋 Back-to-Back*
 
 --- START OF FILE reports/forward_scorecard.md ---
 # Official Action Scorecard
@@ -4977,7 +5000,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3233
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-11-30T20:23:23.413843+00:00
+### Run Time: 2026-11-30T20:31:21.582913+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (12 new rows)
 
@@ -5147,7 +5170,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 7099 lines]
+# [TRUNCATED to first 4 of 7111 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -5244,8 +5267,8 @@ game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,ov
 # [TRUNCATED to first 4 of 53 lines]
 date,game_id,away,home,away_goalie,home_goalie,goalies_verified,away_gsax,home_gsax,net_goalie_delta,skater_delta,skater_notes,fair_total,fair_total_goalie,fair_total_final,book_line,over_odds,under_odds,market_edge,book_over_pct,book_under_pct,over_55_pct,under_55_pct,over_65_pct,under_65_pct,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,official_pick,call_display,pick_prob,expected_score,projection_timestamp
 2026-11-30,2026020430,OTT,NSH,Linus Ullmark (CONFIRMED),Juuse Saros (CONFIRMED),True,0.1934,0.0609,0.1,0.034,,6.5,6.4,6.43,5.5,-122.0,102.0,0.93,0.6029,0.3971,0.6143,0.3857,0.5066,0.4934,0.598,0.402,0.4894,0.5106,0.6029,0.3971,0.4945,0.5055,OVER 5.5,🔥 Over 5.5 (60%),0.6029,OTT 3.62 - NSH 2.81,2026-11-30T17:53:39.222782+00:00
-2026-11-30,2026020431,CAR,NYR,Brandon Bussi (PROJECTED),Joonas Korpisalo (CONFIRMED),True,0.013,-0.0152,0.0,0.118,NYR:Smits(+0.05),6.35,6.35,6.47,6.5,110.0,-130.0,-0.03,0.5014,0.4986,0.5897,0.4103,0.4807,0.5193,0.5897,0.4103,0.4807,0.5193,0.6094,0.3906,0.5014,0.4986,PASS,➖ Pass (6.47 vs 6.5),0.0,CAR 3.70 - NYR 2.77,2026-11-30T20:23:28.031056+00:00
-2026-11-30,2026020432,CBJ,PIT,Cam Talbot (CONFIRMED),Sergei Murashov (CONFIRMED),True,0.0496,-0.0327,0.01,0.209,"CBJ:Mateychuk(+0.10), PIT:Chinakhov(+0.04), PIT:Robertson(+0.05)",6.42,6.41,6.62,6.5,105.0,-125.0,0.12,0.527,0.473,0.6013,0.3987,0.4928,0.5072,0.5996,0.4004,0.4911,0.5089,0.6334,0.3666,0.527,0.473,PASS,➖ Pass (6.62 vs 6.5),0.0,CBJ 3.07 - PIT 3.55,2026-11-30T20:23:28.031056+00:00
+2026-11-30,2026020431,CAR,NYR,Brandon Bussi (PROJECTED),Joonas Korpisalo (CONFIRMED),True,0.013,-0.0152,0.0,0.118,NYR:Smits(+0.05),6.35,6.35,6.47,6.5,110.0,-130.0,-0.03,0.5014,0.4986,0.5897,0.4103,0.4807,0.5193,0.5897,0.4103,0.4807,0.5193,0.6094,0.3906,0.5014,0.4986,PASS,➖ Pass (6.47 vs 6.5),0.0,CAR 3.70 - NYR 2.77,2026-11-30T20:31:26.585188+00:00
+2026-11-30,2026020432,CBJ,PIT,Cam Talbot (CONFIRMED),Sergei Murashov (CONFIRMED),True,0.0496,-0.0327,0.01,0.209,"CBJ:Mateychuk(+0.10), PIT:Chinakhov(+0.04), PIT:Robertson(+0.05)",6.42,6.41,6.62,6.5,105.0,-125.0,0.12,0.527,0.473,0.6013,0.3987,0.4928,0.5072,0.5996,0.4004,0.4911,0.5089,0.6334,0.3666,0.527,0.473,PASS,➖ Pass (6.62 vs 6.5),0.0,CBJ 3.07 - PIT 3.55,2026-11-30T20:31:26.585188+00:00
 
 --- START OF FILE data/schedule.csv ---
 # [TRUNCATED to first 4 of 474 lines]

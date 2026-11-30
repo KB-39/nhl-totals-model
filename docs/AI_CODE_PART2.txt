@@ -206,6 +206,7 @@ GOALIE_TRANSFER_WEIGHT = 0.40
 MIN_STRAIGHT_EDGE = 0.30
 MIN_STRAIGHT_PROB = 0.555
 MIN_EV_PROB_BUFFER = 0.03
+PRE_DROP_LOCK_MINS = 90.0
 
 
 def _is_verified_starter(goalie_str):
@@ -253,7 +254,10 @@ def get_nhl_empirical_probs(pmf, line):
     return round(p_over, 4), round(p_under, 4), round(p_push, 4)
 
 
-def determine_official_call(fair_total, book_line, book_over_pct, book_under_pct, over_odds, under_odds, confirmed):
+def determine_official_call(
+    fair_total, book_line, book_over_pct, book_under_pct,
+    over_odds, under_odds, confirmed, within_lock_window=True
+):
     if pd.isna(book_line):
         if not confirmed:
             return "PASS", "⏳ Pending Goalies", 0.0
@@ -278,8 +282,12 @@ def determine_official_call(fair_total, book_line, book_over_pct, book_under_pct
 
     line_str = f"{bk:.1f}"
     if float(book_over_pct) >= req_over and (fair - bk) >= MIN_STRAIGHT_EDGE:
+        if not within_lock_window:
+            return "PASS", f"⏰ Early Value (O{line_str} {round(float(book_over_pct) * 100)}%)", float(book_over_pct)
         return f"OVER {line_str}", f"🔥 Over {line_str} ({round(float(book_over_pct) * 100)}%)", float(book_over_pct)
     if float(book_under_pct) >= req_under and (bk - fair) >= MIN_STRAIGHT_EDGE:
+        if not within_lock_window:
+            return "PASS", f"⏰ Early Value (U{line_str} {round(float(book_under_pct) * 100)}%)", float(book_under_pct)
         return f"UNDER {line_str}", f"🧊 Under {line_str} ({round(float(book_under_pct) * 100)}%)", float(book_under_pct)
 
     return "PASS", f"➖ Pass ({fair:.2f} vs {line_str})", 0.0
@@ -415,10 +423,12 @@ def generate_projections():
             except Exception:
                 scheduled_start = pd.to_datetime(now_utc, utc=True)
 
-            # Freeze pregame projection row once puck has dropped (prevents post-start injury/odds overwrites)
             if pd.notna(scheduled_start) and now_utc >= scheduled_start and game_id in prev_proj_map:
                 projections.append(prev_proj_map[game_id])
                 continue
+
+            mins_to_start = (scheduled_start - now_utc).total_seconds() / 60.0 if pd.notna(scheduled_start) else 999.0
+            within_lock_window = (0.0 < mins_to_start <= PRE_DROP_LOCK_MINS)
 
             dfo = dfo_full[dfo_full["retrieved_dt"] < scheduled_start].copy() if not dfo_full.empty else dfo_full
 
@@ -523,7 +533,7 @@ def generate_projections():
 
             official_pick, call_display, pick_prob = determine_official_call(
                 fair_total_final, book_line, book_over_pct, book_under_pct,
-                over_odds, under_odds, goalies_verified
+                over_odds, under_odds, goalies_verified, within_lock_window=within_lock_window
             )
 
             expected_score_str = f"{away} {final_away_score:.2f} - {home} {final_home_score:.2f}"
@@ -714,8 +724,12 @@ def _get_fair_total(r):
 
 
 def _check_on_deck(r):
-    if str(r.get("goalies_verified", "")).strip().lower() == "true":
+    disp = str(r.get("call_display", ""))
+    is_early = "Early Value" in disp
+    verified = str(r.get("goalies_verified", "")).strip().lower() == "true"
+    if verified and not is_early:
         return None
+
     bk = pd.to_numeric(r.get("book_line"), errors="coerce")
     bo = pd.to_numeric(r.get("book_over_pct"), errors="coerce")
     bu = pd.to_numeric(r.get("book_under_pct"), errors="coerce")
@@ -729,15 +743,16 @@ def _check_on_deck(r):
     be_u = american_to_implied_prob(pd.to_numeric(u_odds, errors="coerce"))
     req_o = max(MIN_STRAIGHT_PROB, be_o + MIN_EV_PROB_BUFFER) if be_o is not None else MIN_STRAIGHT_PROB
     req_u = max(MIN_STRAIGHT_PROB, be_u + MIN_EV_PROB_BUFFER) if be_u is not None else MIN_STRAIGHT_PROB
+    tag = " [T-90m]" if is_early else ""
 
     if bo_f >= req_o and (fair - bk_f) >= MIN_STRAIGHT_EDGE:
         ev_pct, _, _ = _calc_ev_and_fair_odds(bo_f, o_odds)
         ev_s = f" (EV {ev_pct:+.1f}%)" if ev_pct is not None else ""
-        return f"**{r['away']} @ {r['home']}** O{bk_f:.1f} `{round(bo_f * 100)}%`{_format_odds_tag(o_odds)}{ev_s}"
+        return f"**{r['away']} @ {r['home']}** O{bk_f:.1f} `{round(bo_f * 100)}%`{_format_odds_tag(o_odds)}{ev_s}{tag}"
     if bu_f >= req_u and (bk_f - fair) >= MIN_STRAIGHT_EDGE:
         ev_pct, _, _ = _calc_ev_and_fair_odds(bu_f, u_odds)
         ev_s = f" (EV {ev_pct:+.1f}%)" if ev_pct is not None else ""
-        return f"**{r['away']} @ {r['home']}** U{bk_f:.1f} `{round(bu_f * 100)}%`{_format_odds_tag(u_odds)}{ev_s}"
+        return f"**{r['away']} @ {r['home']}** U{bk_f:.1f} `{round(bu_f * 100)}%`{_format_odds_tag(u_odds)}{ev_s}{tag}"
     return None
 
 
@@ -772,7 +787,9 @@ def _format_master_call(r, started=False):
         odds_tag = _format_odds_tag(s_odds)
         ev_pct, _, _ = _calc_ev_and_fair_odds(sp, s_odds)
         ev_tag = f" *(EV {ev_pct:+.1f}%)*" if ev_pct is not None else ""
-        if "Pending" in disp:
+        if "Early Value" in disp:
+            prefix = "⏰ Early"
+        elif "Pending" in disp:
             prefix = "⏳ Pending"
         elif (not started) and (ev_pct is not None) and (ev_pct >= LEAN_MIN_EV_PCT):
             prefix = "💡 Lean"
@@ -1256,7 +1273,7 @@ def generate_signals_report():
                 report.append("*No official plays active right now. Check the slate below for leans and pending goalie locks.*\n")
 
             if on_deck_items:
-                report.append("**👀 On Deck (Pending Goalies):** " + " · ".join(on_deck_items) + "\n")
+                report.append("**👀 On Deck:** " + " · ".join(on_deck_items) + "\n")
 
             report.append("---\n")
 
@@ -1294,7 +1311,7 @@ def generate_signals_report():
         report.extend(_build_latest_slate_drawer())
         report.extend(_build_accuracy_drawer())
 
-        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Skater Inj Adj | 🔋 Back-to-Back*\n")
+        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | ⏰ Locks at T-90m | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Skater Inj Adj | 🔋 Back-to-Back*\n")
 
         full_output = "\n".join(report)
 
@@ -1796,7 +1813,7 @@ def test_pmf_tilting_and_integer_line_probs():
     assert o55 + u55 == pytest.approx(1.0, abs=1e-3)
 
 
-def test_official_call_rules():
+def test_official_call_rules_and_lock_window():
     pick, _, _ = determine_official_call(6.60, 5.5, 0.62, 0.38, -110, -110, False)
     assert pick == "PASS"
 
@@ -1806,7 +1823,14 @@ def test_official_call_rules():
     pick, _, _ = determine_official_call(6.10, 5.5, 0.57, 0.43, -140, 120, True)
     assert pick == "PASS"
 
-    pick, _, prob = determine_official_call(6.45, 6.0, 0.58, 0.42, -110, -110, True)
+    # Outside T-90m lock window -> Early Value PASS (not yet locked)
+    pick_early, disp_early, prob_early = determine_official_call(6.45, 6.0, 0.58, 0.42, -110, -110, True, within_lock_window=False)
+    assert pick_early == "PASS"
+    assert "Early Value" in disp_early
+    assert prob_early == pytest.approx(0.58)
+
+    # Inside T-90m lock window -> Fires official play
+    pick, _, prob = determine_official_call(6.45, 6.0, 0.58, 0.42, -110, -110, True, within_lock_window=True)
     assert pick == "OVER 6.0"
     assert prob == pytest.approx(0.58)
 
@@ -1866,7 +1890,7 @@ def test_clv_trigger_and_revert_preservation(tmp_path, monkeypatch):
     }])
     sched.to_csv(tmp_path / "schedule.csv", index=False)
 
-    t1 = datetime(2026, 11, 24, 18, 0, tzinfo=timezone.utc)
+    t1 = datetime(2026, 11, 24, 23, 45, tzinfo=timezone.utc)
     proj1 = pd.DataFrame([{
         "date": "2026-11-24", "game_id": "2026020999", "away": "VGK", "home": "EDM",
         "fair_total": 6.20, "fair_total_goalie": 6.20, "fair_total_final": 6.20,
@@ -1878,7 +1902,6 @@ def test_clv_trigger_and_revert_preservation(tmp_path, monkeypatch):
     proj1.to_csv(tmp_path / "projections.csv", index=False)
     assert forward_log.log_predictions(now=t1)["logged"] == 1
 
-    # Line moves 5.5 -> 6.0 and pick downgrades/reverts; trigger_pick, trigger_prob, trigger_book_line must stay locked
     t2 = datetime(2026, 11, 25, 0, 45, tzinfo=timezone.utc)
     proj2 = proj1.copy()
     proj2["book_line"] = 6.0
