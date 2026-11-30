@@ -60,7 +60,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Nov 30, 1:38 PM CT*
+*Nov 30, 1:53 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (126 listed, K=245m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -91,7 +91,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **CAR @ NYR**<br>6:00pm CT | 🟡 Bussi / 🟢 Korpisalo<br>🏥 *+0.12* | **6.47** vs 6.5<br>*(-0.03)* | *💡 Lean · O6.5 50%* `+110` *(EV +5.3%)* |
 | **CBJ @ PIT**<br>6:00pm CT | 🟢 Talbot / 🟢 Murashov<br>🏥 *+0.21* | **6.62** vs 6.5<br>*(+0.12)* | *💡 Lean · O6.5 53%* `+105` *(EV +8.0%)* |
 | **PHI @ TOR**<br>6:30pm CT | 🟢 Vladar / 🟡 Stolarz | **6.33** vs 6.5<br>*(-0.17)* | *Pass · U6.5 52%* `-130` *(EV -7.5%)* |
-| **CHI @ WPG** 🔋<br>6:30pm CT | ⚪ Commesso / 🟡 Skinner | **6.71** vs 6.5<br>*(+0.21)* | *⏳ Pending · O6.5 54%* `+110` *(EV +13.8%)* |
+| **CHI @ WPG** 🔋<br>6:30pm CT | 🟡 Commesso / 🟡 Skinner | **6.68** vs 6.5<br>*(+0.18)* | *💡 Lean · O6.5 54%* `+110` *(EV +12.8%)* |
 | **MTL @ UTA**<br>8:30pm CT | 🟢 Fowler / 🟡 Vejmelka<br>🏥 *-0.45* | **6.15** vs 6.5<br>*(-0.35)* | *💡 Lean · U6.5 55%* `-108` *(EV +6.7%)* |
 | **OTT @ NSH**<br>🔒 12:00pm CT | 🟢 Ullmark / 🟢 Saros | **6.43** vs 5.5<br>*(+0.93)* | 🔥🔥 🔥 **OVER 5.5 (60%)** `-122`<br>*EV +9.7%* |
 
