@@ -21,7 +21,7 @@ from market_lines import american_to_implied_prob
 
 MIN_STRAIGHT_EDGE = 0.30
 MIN_STRAIGHT_PROB = 0.555
-MIN_EV_PROB_BUFFER = 0.03
+MIN_EV_PROB_BUFFER = 0.04
 LEAN_MIN_EV_PCT = 3.0
 
 
@@ -229,7 +229,7 @@ def _read_feed_status():
                     txt = f.read().strip()
                 if txt:
                     txt = re.sub(r"\s*\[\d+\s+(?:unmatched|unmapped)\]", "", txt)
-                    txt = txt.replace("Live MoneyPuck Synced", "Goalies").replace("Skaters & ESPN Injuries", "Skaters/Inj").replace("ESPN Market Lines", "ESPN")
+                    txt = txt.replace("Live MoneyPuck Synced", "Goalies").replace("Skaters & ESPN Injuries", "Inj Watch").replace("ESPN Market Lines", "ESPN")
                     parts.append(txt)
             except Exception:
                 pass
@@ -304,9 +304,9 @@ def _build_injury_drawer(df_all, today, tomorrow):
     g_word = "Game" if len(impacted) == 1 else "Games"
     lines = [
         "<details>",
-        f"<summary>🏥 Active Injury Impacts ({len(impacted)} {g_word} Today/Tomorrow) — Tap to expand</summary>",
+        f"<summary>🏥 Injury Watch ({len(impacted)} {g_word} — Shadow Info Only) — Tap to expand</summary>",
         "",
-        "| Date | Matchup | Adj | Missing Impact Players |",
+        "| Date | Matchup | Shadow | Missing Impact Players |",
         "|:---|:---|---:|:---|",
     ]
     for _, r in impacted.iterrows():
@@ -330,8 +330,6 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
 
     for _, r in df_tom.sort_values("start_time_utc").iterrows():
         fair = _get_fair_total(r)
-        sk_d = pd.to_numeric(r.get("skater_delta"), errors="coerce")
-        inj_note = f"<br>*(🏥{float(sk_d):+.2f})*" if pd.notna(sk_d) and abs(float(sk_d)) >= 0.05 else ""
         tm = _format_ct_time(r.get("start_time_utc", ""))
 
         bk = pd.to_numeric(r.get("book_line"), errors="coerce")
@@ -340,7 +338,7 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
 
         if pd.notna(bk) and pd.notna(bo) and pd.notna(bu):
             bk_f, bo_f, bu_f = float(bk), float(bo), float(bu)
-            fb_str = f"**{fair:.2f}** vs {bk_f:.1f}{inj_note}"
+            fb_str = f"**{fair:.2f}** vs {bk_f:.1f}"
 
             o_odds = r.get("over_odds")
             u_odds = r.get("under_odds")
@@ -371,7 +369,7 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
         else:
             o55 = _safe_float(r.get("over_55_final_pct"), _safe_float(r.get("over_55_pct"), 0.5))
             u65 = _safe_float(r.get("under_65_final_pct"), _safe_float(r.get("under_65_pct"), 0.5))
-            fb_str = f"**{fair:.2f}** vs -{inj_note}"
+            fb_str = f"**{fair:.2f}** vs -"
             if o55 >= 0.555:
                 lean_count += 1
                 lean = f"{_call_prefix(o55, True)} O5.5 ({round(o55 * 100)}%)"
@@ -524,7 +522,7 @@ def _build_accuracy_drawer():
                 o_cells = _bold_min([c["base_brier_o55"], c["goalie_brier_o55"], c["final_brier_o55"]], "{:.5f}")
                 u_cells = _bold_min([c["base_brier_u65"], c["goalie_brier_u65"], c["final_brier_u65"]], "{:.5f}")
                 lines += [
-                    "| Metric | Base xG | + Goalies | + Skaters (Final) |",
+                    "| Metric | Base xG | + Goalies | + Skaters (Shadow) |",
                     "|:---|---:|---:|---:|",
                     f"| RMSE | {r_cells[0]} | {r_cells[1]} | {r_cells[2]} |",
                     f"| MAE | {m_cells[0]} | {m_cells[1]} | {m_cells[2]} |",
@@ -634,7 +632,7 @@ def generate_signals_report():
                         odds_val = t_rec.get("trigger_over_odds") if is_over else t_rec.get("trigger_under_odds")
                         if pd.isna(pd.to_numeric(odds_val, errors="coerce")):
                             odds_val = best.get("over_odds") if is_over else best.get("under_odds")
-                        revert_note = " *(Locked pre-drop; later inj shifted latest snapshot to Pass)*"
+                        revert_note = " *(Locked pre-drop; later snapshot shifted to Pass)*"
                     else:
                         pick = cur_pick
                         prob = _safe_float(best.get("pick_prob"), fallback=0.0)
@@ -649,8 +647,6 @@ def generate_signals_report():
                     g_a = _compact_goalie(best["away_goalie"])
                     g_h = _compact_goalie(best["home_goalie"])
                     sc = f" | Proj: `{best['expected_score']}`" if pd.notna(best.get("expected_score")) else ""
-                    sk_n = str(best.get("skater_notes", "")).strip()
-                    inj_str = f" | 🏥 `{sk_n}`" if sk_n and sk_n.lower() != "nan" else ""
                     b2b = " 🔋" if (str(best["away"]) in b2b_teams or str(best["home"]) in b2b_teams) else ""
 
                     ev_pct, be_pct, fair_odds = _calc_ev_and_fair_odds(prob, odds_val)
@@ -668,7 +664,7 @@ def generate_signals_report():
                     report.append(
                         f"### {_call_prefix(prob, is_over)} {best['away']} @ {best['home']}{b2b} — {label}\n"
                         f"**{lock_tag}{tm}** | Model: **`{fair:.2f}`** vs Book: **`{bk}`**{ev_line}\n"
-                        f"{g_a} / {g_h}{sc}{inj_str}\n"
+                        f"{g_a} / {g_h}{sc}\n"
                     )
             else:
                 report.append("*No official plays active right now. Check the slate below for leans and pending goalie locks.*\n")
@@ -689,9 +685,6 @@ def generate_signals_report():
                 match_str = f"**{r['away']} @ {r['home']}**{b2b}<br>{tm_lbl}"
 
                 g_str = f"{_compact_goalie(r['away_goalie'])} / {_compact_goalie(r['home_goalie'])}"
-                sk_d = pd.to_numeric(r.get("skater_delta"), errors="coerce")
-                if pd.notna(sk_d) and abs(float(sk_d)) >= 0.05:
-                    g_str += f"<br>🏥 *{float(sk_d):+.2f}*"
 
                 fair_val = _get_fair_total(r)
                 bk_val = pd.to_numeric(r.get("book_line"), errors="coerce")
@@ -712,7 +705,7 @@ def generate_signals_report():
         report.extend(_build_latest_slate_drawer())
         report.extend(_build_accuracy_drawer())
 
-        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | ⏰ Locks at T-90m | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Skater Inj Adj | 🔋 Back-to-Back*\n")
+        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | ⏰ Locks at T-90m | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🔋 Back-to-Back*\n")
 
         full_output = "\n".join(report)
 
