@@ -21,6 +21,7 @@ GOALIE_TRANSFER_WEIGHT = 0.40
 MIN_STRAIGHT_EDGE = 0.30
 MIN_STRAIGHT_PROB = 0.555
 MIN_EV_PROB_BUFFER = 0.03
+PRE_DROP_LOCK_MINS = 90.0
 
 
 def _is_verified_starter(goalie_str):
@@ -68,7 +69,10 @@ def get_nhl_empirical_probs(pmf, line):
     return round(p_over, 4), round(p_under, 4), round(p_push, 4)
 
 
-def determine_official_call(fair_total, book_line, book_over_pct, book_under_pct, over_odds, under_odds, confirmed):
+def determine_official_call(
+    fair_total, book_line, book_over_pct, book_under_pct,
+    over_odds, under_odds, confirmed, within_lock_window=True
+):
     if pd.isna(book_line):
         if not confirmed:
             return "PASS", "⏳ Pending Goalies", 0.0
@@ -93,8 +97,12 @@ def determine_official_call(fair_total, book_line, book_over_pct, book_under_pct
 
     line_str = f"{bk:.1f}"
     if float(book_over_pct) >= req_over and (fair - bk) >= MIN_STRAIGHT_EDGE:
+        if not within_lock_window:
+            return "PASS", f"⏰ Early Value (O{line_str} {round(float(book_over_pct) * 100)}%)", float(book_over_pct)
         return f"OVER {line_str}", f"🔥 Over {line_str} ({round(float(book_over_pct) * 100)}%)", float(book_over_pct)
     if float(book_under_pct) >= req_under and (bk - fair) >= MIN_STRAIGHT_EDGE:
+        if not within_lock_window:
+            return "PASS", f"⏰ Early Value (U{line_str} {round(float(book_under_pct) * 100)}%)", float(book_under_pct)
         return f"UNDER {line_str}", f"🧊 Under {line_str} ({round(float(book_under_pct) * 100)}%)", float(book_under_pct)
 
     return "PASS", f"➖ Pass ({fair:.2f} vs {line_str})", 0.0
@@ -230,10 +238,12 @@ def generate_projections():
             except Exception:
                 scheduled_start = pd.to_datetime(now_utc, utc=True)
 
-            # Freeze pregame projection row once puck has dropped (prevents post-start injury/odds overwrites)
             if pd.notna(scheduled_start) and now_utc >= scheduled_start and game_id in prev_proj_map:
                 projections.append(prev_proj_map[game_id])
                 continue
+
+            mins_to_start = (scheduled_start - now_utc).total_seconds() / 60.0 if pd.notna(scheduled_start) else 999.0
+            within_lock_window = (0.0 < mins_to_start <= PRE_DROP_LOCK_MINS)
 
             dfo = dfo_full[dfo_full["retrieved_dt"] < scheduled_start].copy() if not dfo_full.empty else dfo_full
 
@@ -338,7 +348,7 @@ def generate_projections():
 
             official_pick, call_display, pick_prob = determine_official_call(
                 fair_total_final, book_line, book_over_pct, book_under_pct,
-                over_odds, under_odds, goalies_verified
+                over_odds, under_odds, goalies_verified, within_lock_window=within_lock_window
             )
 
             expected_score_str = f"{away} {final_away_score:.2f} - {home} {final_home_score:.2f}"
