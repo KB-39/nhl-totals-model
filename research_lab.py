@@ -7,7 +7,7 @@ from market_lines import american_to_implied_prob
 from project import build_base_pmf, get_nhl_empirical_probs, tilt_pmf_to_mean
 
 
-def run_calibration_and_market_audit():
+def run_w100_sweep():
     gd = pd.read_csv(os.path.join(config.DATA_DIR, "graded_predictions.csv"))
     mkt = pd.read_csv(os.path.join(config.DATA_DIR, "market_lines.csv"))
     feat = pd.read_csv(os.path.join(config.DATA_DIR, "model_features.csv"))
@@ -16,8 +16,8 @@ def run_calibration_and_market_audit():
     y_col = "settlement_total_goals" if "settlement_total_goals" in gd.columns else "actual_total_goals"
     gd["y"] = pd.to_numeric(gd[y_col], errors="coerce")
     gd["fair_base"] = pd.to_numeric(gd["fair_total"], errors="coerce")
-    gd["fair_goalie"] = pd.to_numeric(gd["fair_total_goalie"], errors="coerce")
-    gd["fair_final"] = pd.to_numeric(gd.get("fair_total_final"), errors="coerce")
+    gd["fair_goalie_040"] = pd.to_numeric(gd["fair_total_goalie"], errors="coerce")
+    gd["fair_goalie_100"] = gd["fair_base"] + 2.5 * (gd["fair_goalie_040"] - gd["fair_base"])
     gd["bk"] = pd.to_numeric(gd.get("book_line"), errors="coerce")
     gd["oo"] = pd.to_numeric(gd.get("over_odds"), errors="coerce")
     gd["uo"] = pd.to_numeric(gd.get("under_odds"), errors="coerce")
@@ -33,41 +33,20 @@ def run_calibration_and_market_audit():
     gd["oo"] = gd["oo"].fillna(gd["oo_m"])
     gd["uo"] = gd["uo"].fillna(gd["uo_m"])
 
-    lines = ["# Live 102-Game Goalie & Market-Blend Audit", ""]
+    bm = gd.dropna(subset=["y", "fair_goalie_100", "bk", "oo", "uo"]).copy()
 
-    # 1. All rows where goalie delta was applied (fair_base != fair_goalie)
-    g_sub = gd.dropna(subset=["y", "fair_base", "fair_goalie"]).copy()
-    g_active = g_sub[(g_sub["fair_base"] - g_sub["fair_goalie"]).abs() > 1e-6].copy()
-    if len(g_active) >= 15:
-        # fair_goalie = fair_base - 0.40 * net_gsax => implied -net_gsax = (fair_goalie - fair_base) / 0.40
-        x = ((g_active["fair_goalie"] - g_active["fair_base"]) / 0.40).values
-        resid = (g_active["y"] - g_active["fair_base"]).values
-        xm = np.column_stack([np.ones(len(x)), x])
-        coef, _, _, _ = np.linalg.lstsq(xm, resid, rcond=None)
-        inter, slope = float(coef[0]), float(coef[1])
-        s2 = float(np.sum((resid - xm @ coef) ** 2)) / max(1, len(g_active) - 2)
-        se = float(np.sqrt(max(0.0, (s2 * np.linalg.pinv(xm.T @ xm))[1, 1])))
-        lines += [
-            f"## 1. Goalie Transfer Weight Across {len(g_active)} Active-Goalie Games",
-            f"- **Empirical Transfer Weight (currently `0.40`):** **`{slope:.3f} ± {se:.3f}`** (intercept `{inter:+.3f}`)",
-            f"- **RMSE (w=0.00):** {np.sqrt(np.mean(resid ** 2)):.4f} | **RMSE (w=0.40):** {np.sqrt(np.mean((resid - 0.40 * x) ** 2)):.4f} | **RMSE (w=0.80):** {np.sqrt(np.mean((resid - 0.80 * x) ** 2)):.4f} | **RMSE (w=1.00):** {np.sqrt(np.mean((resid - 1.00 * x) ** 2)):.4f}",
-            "",
-        ]
-
-    # 2. Simulated betting & Brier across all games with live market line & odds
-    bm = gd.dropna(subset=["y", "fair_goalie", "bk", "oo", "uo"]).copy()
-    lines += [
-        f"## 2. Simulated Decision Audit ({len(bm)} Games w/ Book Line & Vig)",
+    lines = [
+        f"# Goalies w=1.00 + Market Blend & Vig Sweep ({len(bm)} Games w/ Book & Vig)",
         "",
-        "| Spec (`alpha * Model + (1-alpha) * Book`) | Plays | W-L-P | Win % | Units | ROI % | Brier vs Book |",
+        "| Spec | Plays | W-L-P | Win % | Units | ROI % | Brier vs Book |",
         "|:---|---:|:---|---:|---:|---:|---:|",
     ]
 
-    def sim_spec(label, use_skaters, alpha, min_raw_edge=0.30, buf=0.03):
+    def sim(label, g_col, alpha, buf, min_prob=0.555, min_edge=0.30):
         w, l, p, units = 0, 0, 0, 0.0
         briers = []
         for _, r in bm.iterrows():
-            mod = float(r["fair_final"]) if (use_skaters and pd.notna(r["fair_final"])) else float(r["fair_goalie"])
+            mod = float(r[g_col])
             bk = float(r["bk"])
             post = alpha * mod + (1.0 - alpha) * bk
             pmf = tilt_pmf_to_mean(base_pmf, post)
@@ -82,13 +61,13 @@ def run_calibration_and_market_audit():
 
             be_o = american_to_implied_prob(float(r["oo"]))
             be_u = american_to_implied_prob(float(r["uo"]))
-            req_o = max(0.555, be_o + buf)
-            req_u = max(0.555, be_u + buf)
+            req_o = max(min_prob, be_o + buf)
+            req_u = max(min_prob, be_u + buf)
 
             pick, odds = None, None
-            if po >= req_o and (mod - bk) >= min_raw_edge:
+            if po >= req_o and (mod - bk) >= min_edge:
                 pick, odds = "OVER", float(r["oo"])
-            elif pu >= req_u and (bk - mod) >= min_raw_edge:
+            elif pu >= req_u and (bk - mod) >= min_edge:
                 pick, odds = "UNDER", float(r["uo"])
 
             if pick:
@@ -107,10 +86,10 @@ def run_calibration_and_market_audit():
         br = float(np.mean(briers)) if briers else 0.0
         lines.append(f"| {label} | {n_dec + p} | {w}-{l}-{p} | {wp}% | {units:+.2f}u | {roi:+.1f}% | {br:.5f} |")
 
-    for use_sk, sk_lbl in [(True, "Goalie+Skater"), (False, "Goalie Only (No Skaters)")]:
-        for alpha in (1.00, 0.65, 0.50, 0.35):
-            sim_spec(f"{sk_lbl} · a={alpha:.2f} (edge>=0.30)", use_sk, alpha, 0.30, 0.03)
-        sim_spec(f"{sk_lbl} · a=0.50 (edge>=0.50)", use_sk, 0.50, 0.50, 0.03)
+    sim("Old w=0.40 · a=1.00 · buf=3%", "fair_goalie_040", 1.00, 0.03)
+    for alpha in (1.00, 0.85, 0.75):
+        for buf in (0.03, 0.04, 0.05):
+            sim(f"Goalies w=1.00 · a={alpha:.2f} · buf={round(buf*100)}%", "fair_goalie_100", alpha, buf)
 
     os.makedirs(config.REPORTS_DIR, exist_ok=True)
     out_path = os.path.join(config.REPORTS_DIR, "research_lab.md")
@@ -120,4 +99,4 @@ def run_calibration_and_market_audit():
 
 
 if __name__ == "__main__":
-    print(run_calibration_and_market_audit())
+    print(run_w100_sweep())
