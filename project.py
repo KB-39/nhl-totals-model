@@ -17,10 +17,11 @@ from skaters import fetch_and_build_skater_data, get_game_skater_delta
 
 MAX_GOALS = 15
 RIDGE_ALPHA = 10.0
-GOALIE_TRANSFER_WEIGHT = 0.40
+GOALIE_TRANSFER_WEIGHT = 1.00
+MARKET_MODEL_ALPHA = 0.85
 MIN_STRAIGHT_EDGE = 0.30
 MIN_STRAIGHT_PROB = 0.555
-MIN_EV_PROB_BUFFER = 0.03
+MIN_EV_PROB_BUFFER = 0.04
 PRE_DROP_LOCK_MINS = 90.0
 
 
@@ -314,23 +315,12 @@ def generate_projections():
             p_o55_g, p_u55_g, _ = get_nhl_empirical_probs(pmf_goalie, 5.5)
             p_o65_g, p_u65_g, _ = get_nhl_empirical_probs(pmf_goalie, 6.5)
 
+            # Skater injuries logged for shadow monitoring only (active weight = 0.00)
             skater_delta, skater_notes = get_game_skater_delta(
                 away, home, skater_map, team_gp_map, injuries_by_team
             )
-            fair_total_final = round(max(2.5, fair_total_goalie + skater_delta), 2)
-
-            if abs(skater_delta) > 0:
-                g_sum = active_away_score + active_home_score
-                final_a_share = (active_away_score / g_sum) if g_sum > 0 else 0.5
-                final_away_score = max(0.5, fair_total_final * final_a_share)
-                final_home_score = max(0.5, fair_total_final - final_away_score)
-            else:
-                final_away_score = active_away_score
-                final_home_score = active_home_score
-
-            pmf_final = tilt_pmf_to_mean(base_pmf, fair_total_final)
-            p_o55_f, p_u55_f, _ = get_nhl_empirical_probs(pmf_final, 5.5)
-            p_o65_f, p_u65_f, _ = get_nhl_empirical_probs(pmf_final, 6.5)
+            fair_total_final = fair_total_goalie
+            p_o55_f, p_u55_f, p_o65_f, p_u65_f = p_o55_g, p_u55_g, p_o65_g, p_u65_g
 
             quote = market_quotes.get((date, away, home), {})
             book_line = quote.get("book_line", np.nan)
@@ -338,11 +328,14 @@ def generate_projections():
             under_odds = quote.get("under_odds")
 
             if pd.notna(book_line):
-                b_over, b_under, _ = get_nhl_empirical_probs(pmf_final, float(book_line))
+                bk_f = float(book_line)
+                fair_post = round(MARKET_MODEL_ALPHA * fair_total_final + (1.0 - MARKET_MODEL_ALPHA) * bk_f, 3)
+                pmf_post = tilt_pmf_to_mean(base_pmf, fair_post)
+                b_over, b_under, _ = get_nhl_empirical_probs(pmf_post, bk_f)
                 decisive = b_over + b_under
                 book_over_pct = round(b_over / decisive, 4) if decisive > 0 else 0.5
                 book_under_pct = round(b_under / decisive, 4) if decisive > 0 else 0.5
-                market_edge = round(fair_total_final - float(book_line), 2)
+                market_edge = round(fair_total_final - bk_f, 2)
             else:
                 book_over_pct, book_under_pct, market_edge = np.nan, np.nan, np.nan
 
@@ -351,7 +344,7 @@ def generate_projections():
                 over_odds, under_odds, goalies_verified, within_lock_window=within_lock_window
             )
 
-            expected_score_str = f"{away} {final_away_score:.2f} - {home} {final_home_score:.2f}"
+            expected_score_str = f"{away} {active_away_score:.2f} - {home} {active_home_score:.2f}"
 
             row = {
                 "date": date,
