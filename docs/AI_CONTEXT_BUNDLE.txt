@@ -60,7 +60,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Nov 30, 4:08 PM CT*
+*Nov 30, 4:23 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (103 listed, K=245m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -2846,289 +2846,99 @@ if __name__ == "__main__":
 --- START OF FILE research_lab.py ---
 # research_lab.py
 import os
-import re
-import unicodedata
-from collections import defaultdict
-from concurrent.futures import ThreadPoolExecutor, as_completed
-from io import StringIO
 import numpy as np
 import pandas as pd
-import requests
-from scipy.optimize import brentq, minimize_scalar
 import config
-from teams import normalize_team
-
-MAX_GOALS = 15
 
 
-def _norm_name(name):
-    s = unicodedata.normalize("NFKD", str(name or ""))
-    s = "".join(ch for ch in s if not unicodedata.combining(ch))
-    s = s.lower().strip().replace(".", "").replace("'", "")
-    return re.sub(r"\s+", " ", s)
+def run_live_postmortem():
+    gd_path = os.path.join(config.DATA_DIR, "graded_predictions.csv")
+    mkt_path = os.path.join(config.DATA_DIR, "market_lines.csv")
+    df = pd.read_csv(gd_path)
+    y_col = "settlement_total_goals" if "settlement_total_goals" in df.columns else "actual_total_goals"
+    df["y"] = pd.to_numeric(df[y_col], errors="coerce")
+    df["fair_base"] = pd.to_numeric(df["fair_total"], errors="coerce")
+    df["fair_goalie"] = pd.to_numeric(df["fair_total_goalie"], errors="coerce")
+    df["fair_final"] = pd.to_numeric(df.get("fair_total_final"), errors="coerce")
+    df["a_gsax"] = pd.to_numeric(df.get("away_gsax"), errors="coerce")
+    df["h_gsax"] = pd.to_numeric(df.get("home_gsax"), errors="coerce")
+    df["sk_delta"] = pd.to_numeric(df.get("skater_delta"), errors="coerce")
+    df["bk"] = pd.to_numeric(df.get("book_line"), errors="coerce")
 
+    if os.path.exists(mkt_path):
+        mkt = pd.read_csv(mkt_path)
+        mkt["bk_m"] = pd.to_numeric(mkt["book_line"], errors="coerce")
+        df = df.merge(
+            mkt[["game_date", "away_team", "home_team", "bk_m"]].drop_duplicates(["game_date", "away_team", "home_team"]),
+            on=["game_date", "away_team", "home_team"],
+            how="left",
+        )
+        df["bk"] = df["bk"].fillna(df["bk_m"])
 
-def _df_md(df):
-    cols = list(df.columns)
-    lines = ["| " + " | ".join(cols) + " |", "|" + "|".join(["---"] * len(cols)) + "|"]
-    for _, r in df.iterrows():
-        lines.append("| " + " | ".join(str(r[c]) for c in cols) + " |")
-    return "\n".join(lines)
+    lines = ["# Live Logged Games Post-Mortem Audit", ""]
 
+    # 1. Goalie OLS across all verified logged games
+    gv = df[df["goalies_verified"].astype(str).str.lower() == "true"].dropna(subset=["y", "fair_base", "a_gsax", "h_gsax"]).copy()
+    if len(gv) >= 10:
+        x = (-(gv["a_gsax"] + gv["h_gsax"])).values
+        resid = (gv["y"] - gv["fair_base"]).values
+        xm = np.column_stack([np.ones(len(x)), x])
+        coef, _, _, _ = np.linalg.lstsq(xm, resid, rcond=None)
+        inter, slope = float(coef[0]), float(coef[1])
+        s2 = float(np.sum((resid - xm @ coef) ** 2)) / max(1, len(gv) - 2)
+        se = float(np.sqrt(max(0.0, (s2 * np.linalg.pinv(xm.T @ xm))[1, 1])))
+        rmse_0 = float(np.sqrt(np.mean(resid ** 2)))
+        rmse_04 = float(np.sqrt(np.mean((gv["y"] - gv["fair_goalie"]) ** 2)))
+        rmse_10 = float(np.sqrt(np.mean((resid - 1.0 * x) ** 2)))
+        lines += [
+            f"## 1. Live Goalie Layer ({len(gv)} Verified Games)",
+            f"- **Empirical Goalie Slope (with intercept `{inter:+.3f}`):** **`{slope:.3f} ± {se:.3f}`**",
+            f"- **RMSE (w=0.00):** {rmse_0:.4f} | **RMSE (logged fair_goalie):** {rmse_04:.4f} | **RMSE (w=1.00):** {rmse_10:.4f}",
+            "",
+        ]
 
-def _build_base_pmf(totals):
-    k = np.clip(np.asarray(totals).astype(int), 0, MAX_GOALS)
-    pmf = np.bincount(k, minlength=MAX_GOALS + 1).astype(float) + 0.5
-    return pmf / pmf.sum()
+    # 2. Skater OLS across v4.0 games
+    sv = df.dropna(subset=["y", "fair_goalie", "sk_delta"]).copy()
+    if len(sv) >= 10:
+        xs = sv["sk_delta"].values
+        rs = (sv["y"] - sv["fair_goalie"]).values
+        xm = np.column_stack([np.ones(len(xs)), xs])
+        coef, _, _, _ = np.linalg.lstsq(xm, rs, rcond=None)
+        inter_s, slope_s = float(coef[0]), float(coef[1])
+        s2 = float(np.sum((rs - xm @ coef) ** 2)) / max(1, len(sv) - 2)
+        se_s = float(np.sqrt(max(0.0, (s2 * np.linalg.pinv(xm.T @ xm))[1, 1])))
+        rmse_nog = float(np.sqrt(np.mean(rs ** 2)))
+        rmse_sk = float(np.sqrt(np.mean((sv["y"] - sv["fair_final"]) ** 2)))
+        lines += [
+            f"## 2. Live Skater Layer ({len(sv)} v4.0 Games)",
+            f"- **Empirical Skater Multiplier on `skater_delta` (`0.50x` logged):** **`{slope_s:.3f} ± {se_s:.3f}`** (intercept `{inter_s:+.3f}`)",
+            f"- **RMSE (+Goalies only):** {rmse_nog:.4f} | **RMSE (+Skaters):** {rmse_sk:.4f}",
+            "",
+        ]
 
+    # 3. Model vs Market Line Comparison & Blend
+    bm = df.dropna(subset=["y", "fair_goalie", "bk"]).copy()
+    if not bm.empty:
+        bm["model_use"] = bm["fair_final"].fillna(bm["fair_goalie"])
+        rmse_mod = float(np.sqrt(np.mean((bm["y"] - bm["model_use"]) ** 2)))
+        rmse_mkt = float(np.sqrt(np.mean((bm["y"] - bm["bk"]) ** 2)))
+        lines += [
+            f"## 3. Model vs. Market Line ({len(bm)} Games w/ Book Line)",
+            f"- **Model RMSE:** `{rmse_mod:.4f}` | **Market `book_line` RMSE:** `{rmse_mkt:.4f}`",
+            f"- **Avg Settled Total:** `{bm['y'].mean():.3f}` | **Avg Model:** `{bm['model_use'].mean():.3f}` | **Avg Book:** `{bm['bk'].mean():.3f}`",
+            "",
+            "| Model Weight (`alpha * Model + (1-alpha) * Book`) | RMSE |",
+            "|---:|---:|",
+        ]
+        for a in (1.0, 0.75, 0.50, 0.35, 0.25, 0.0):
+            blend = a * bm["model_use"] + (1.0 - a) * bm["bk"]
+            lines.append(f"| {a:.2f} | {np.sqrt(np.mean((bm['y'] - blend) ** 2)):.4f} |")
 
-def _tilt_pmf(base_pmf, target_mean):
-    g = np.arange(len(base_pmf))
-    centered = g - float(g @ base_pmf)
-
-    def mean_at(t):
-        w = base_pmf * np.exp(t * centered)
-        w /= w.sum()
-        return float(w @ g)
-
-    t = brentq(lambda x: mean_at(x) - target_mean, -3.0, 3.0)
-    w = base_pmf * np.exp(t * centered)
-    return w / w.sum()
-
-
-def _fetch_mp_skaters(year):
-    url = f"https://moneypuck.com/moneypuck/playerData/seasonSummary/{year}/regular/skaters.csv"
-    r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=25)
-    r.raise_for_status()
-    df = pd.read_csv(StringIO(r.text))
-    df = df[df["situation"] == "all"].copy()
-    df["team_norm"] = df["team"].apply(normalize_team)
-    df["name_norm"] = df["name"].apply(_norm_name)
-
-    id_col = next((c for c in df.columns if c.lower() == "playerid"), None)
-    df["pid"] = pd.to_numeric(df[id_col], errors="coerce") if id_col else np.nan
-    df["icetime_mins"] = pd.to_numeric(df["icetime"], errors="coerce").fillna(0.0) / 60.0
-    df["gp"] = pd.to_numeric(df["games_played"], errors="coerce").fillna(1.0).clip(lower=1.0)
-
-    on_tot = pd.to_numeric(df["OnIce_F_xGoals"], errors="coerce").fillna(0.0) + pd.to_numeric(df["OnIce_A_xGoals"], errors="coerce").fillna(0.0)
-    off_tot = pd.to_numeric(df["OffIce_F_xGoals"], errors="coerce").fillna(0.0) + pd.to_numeric(df["OffIce_A_xGoals"], errors="coerce").fillna(0.0)
-
-    on_hrs = (df["icetime_mins"] / 60.0).clip(lower=0.1)
-    off_hrs = ((df["gp"] * 60.0 - df["icetime_mins"]) / 60.0).clip(lower=0.5)
-    df["on_off_xg60"] = (on_tot / on_hrs) - (off_tot / off_hrs)
-    df["toi_per_game_hrs"] = (df["icetime_mins"] / df["gp"]) / 60.0
-    return df[df["icetime_mins"] >= 60.0].copy()
-
-
-def _derive_skater_k(sk_dict):
-    pairs = []
-    yrs = ["2023", "2024", "2025"]
-    for i in range(len(yrs) - 1):
-        p_df = sk_dict.get(yrs[i])
-        n_df = sk_dict.get(yrs[i + 1])
-        if p_df is None or n_df is None:
-            continue
-        m = n_df.merge(p_df, on="pid", suffixes=("_n", "_p")).dropna(subset=["pid"])
-        m = m[(m["icetime_mins_p"] >= 200.0) & (m["icetime_mins_n"] >= 200.0)]
-        for _, r in m.iterrows():
-            pairs.append((float(r["icetime_mins_p"]), float(r["on_off_xg60_p"]), float(r["icetime_mins_n"]), float(r["on_off_xg60_n"])))
-
-    mp = np.array([x[0] for x in pairs])
-    rp = np.array([x[1] for x in pairs])
-    mn = np.array([x[2] for x in pairs])
-    rn = np.array([x[3] for x in pairs])
-
-    def loss(k):
-        pred = rp * (mp / (mp + k))
-        return float(np.sum(mn * ((rn - pred) ** 2)))
-
-    res = minimize_scalar(loss, bounds=(100.0, 15000.0), method="bounded")
-    return round(float(res.x), 1) if res.success else 245.0
-
-
-def _fetch_boxscore_rosters(gid):
-    url = f"https://api-web.nhle.com/v1/gamecenter/{int(gid)}/boxscore"
-    try:
-        r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=8)
-        if r.status_code != 200:
-            return int(gid), None
-        pb = r.json().get("playerByGameStats", {})
-        out = {}
-        for side in ("awayTeam", "homeTeam"):
-            td = pb.get(side, {})
-            pids = set()
-            for grp in ("forwards", "defense"):
-                for p in td.get(grp, []):
-                    pid = p.get("playerId")
-                    if pid is not None:
-                        pids.add(int(pid))
-            out[side] = pids
-        return int(gid), out
-    except Exception:
-        return int(gid), None
-
-
-def run_validation_and_dryrun():
-    sk_dict = {yr: _fetch_mp_skaters(yr) for yr in ("2023", "2024", "2025", "2026")}
-    k_skater = _derive_skater_k(sk_dict)
-
-    # Pre-2026 map for strict out-of-sample 2026 split-half test
-    s25 = sk_dict["2025"].dropna(subset=["pid"]).drop_duplicates("pid")
-    impact_pre26 = {}
-    for _, r in s25.iterrows():
-        mins = float(r["icetime_mins"])
-        shrunk = float(r["on_off_xg60"]) * (mins / (mins + k_skater))
-        impact_pre26[int(r["pid"])] = shrunk * float(r["toi_per_game_hrs"])
-
-    hold = pd.read_csv(os.path.join(config.DATA_DIR, "holdout_predictions.csv"))
-    feat_df = pd.read_csv(os.path.join(config.DATA_DIR, "model_features.csv"))
-    base_pmf = _build_base_pmf(feat_df[(feat_df["season"] >= 2021) & (feat_df["season"] < 2026)]["sportsbook_total_goals"].dropna())
-
-    h26 = hold[hold["season"] == 2026].sort_values("game_date").copy()
-    gids = h26["gameId"].astype(int).tolist()
-
-    box_map = {}
-    with ThreadPoolExecutor(max_workers=10) as ex:
-        for gid, res in [f.result() for f in as_completed([ex.submit(_fetch_boxscore_rosters, g) for g in gids])]:
-            if res:
-                box_map[gid] = res
-
-    team_history = defaultdict(list)
-    rows = []
-    for _, g in h26.iterrows():
-        gid = int(g["gameId"])
-        rosters = box_map.get(gid)
-        if not rosters:
-            continue
-        away, home = g["away_team"], g["home_team"]
-        ad, hd = rosters["awayTeam"], rosters["homeTeam"]
-        ah, hh = team_history[away], team_history[home]
-        if len(ah) >= 6 and len(hh) >= 6:
-            def calc_delta(hist_list, dressed_set):
-                recent = hist_list[-10:]
-                counts, last_ago = defaultdict(int), {}
-                for ago, pset in enumerate(reversed(recent), start=1):
-                    for pid in pset:
-                        counts[pid] += 1
-                        if pid not in last_ago:
-                            last_ago[pid] = ago - 1
-                d = 0.0
-                for pid, cnt in counts.items():
-                    if cnt >= 4 and pid not in dressed_set:
-                        d -= impact_pre26.get(pid, 0.0) * (0.5 ** (last_ago[pid] / 15.0))
-                return d
-
-            rows.append({
-                "y": float(g["sportsbook_total_goals"]),
-                "base": float(g["model_pred"]),
-                "delta": calc_delta(ah, ad) + calc_delta(hh, hd),
-            })
-        team_history[away].append(ad)
-        team_history[home].append(hd)
-
-    edf = pd.DataFrame(rows)
-    mid = len(edf) // 2
-    tr, te = edf.iloc[:mid].copy(), edf.iloc[mid:].copy()
-
-    # Fit w strictly on first half, evaluate on unseen second half
-    r_tr = tr["y"] - tr["base"]
-    x_tr = tr["delta"].values
-    w_half1 = float(np.sum(x_tr * r_tr) / np.sum(x_tr ** 2))
-
-    y2 = te["y"].values
-    b2 = te["base"].values
-    d2 = te["delta"].values
-
-    def eval_pred(pred_arr):
-        rmse = float(np.sqrt(np.mean((y2 - pred_arr) ** 2)))
-        p55, u65 = [], []
-        for pv in pred_arr:
-            pt = _tilt_pmf(base_pmf, float(pv))
-            p55.append(float(pt[6:].sum()))
-            u65.append(float(pt[:7].sum()))
-        b55 = float(np.mean(((y2 > 5.5).astype(float) - np.array(p55)) ** 2))
-        b65 = float(np.mean(((y2 < 6.5).astype(float) - np.array(u65)) ** 2))
-        return rmse, b55, b65
-
-    lines = [
-        "# Skater Layer Split-Half Out-of-Sample Validation & Live Dry-Run", "",
-        f"- **EB Constant:** `K_skater = {k_skater}` mins | **1st-Half Fitted Weight:** `w = {w_half1:.3f}`",
-        f"- **Unseen 2nd-Half Sample:** {len(te)} games", "",
-        "| Spec on Unseen 2nd Half | RMSE | Brier O5.5 | Brier U6.5 |",
-        "|:---|---:|---:|---:|",
-    ]
-    for lbl, mult in [
-        ("No Skaters (w=0.00)", 0.0),
-        (f"1st-Half Empirical (w={w_half1:.3f})", w_half1),
-        ("Conservative Half (w=0.50)", 0.50),
-        ("Full On-Off (w=1.00)", 1.00),
-    ]:
-        rm, b5, b6 = eval_pred(b2 + mult * d2)
-        lines.append(f"| {lbl} | {rm:.4f} | {b5:.5f} | {b6:.5f} |")
-
-    # Live Sequential 2025->2026 Skater Map + ESPN Injuries Dry-Run
-    sk_rates = {}
-    for _, r in sk_dict["2025"].iterrows():
-        m = float(r["icetime_mins"])
-        sk_rates[int(r["pid"])] = float(r["on_off_xg60"]) * (m / (m + k_skater))
-
-    sk_live_by_team_name = {}
-    for _, r in sk_dict["2026"].iterrows():
-        pid = int(r["pid"]) if pd.notna(r["pid"]) else None
-        m = float(r["icetime_mins"])
-        prior = sk_rates.get(pid, 0.0) if pid else 0.0
-        blended60 = ((m * float(r["on_off_xg60"])) + (k_skater * prior)) / (m + k_skater)
-        imp_game = blended60 * float(r["toi_per_game_hrs"])
-        sk_live_by_team_name[(r["team_norm"], r["name_norm"])] = {
-            "gp": float(r["gp"]),
-            "imp": imp_game,
-            "name": r["name"],
-        }
-
-    # Team GP in 2026
-    h26_hist = feat_df[feat_df["season"] == 2026]
-    team_gp = defaultdict(int)
-    for _, r in h26_hist.iterrows():
-        team_gp[r["away_team"]] += 1
-        team_gp[r["home_team"]] += 1
-
-    r_inj = requests.get("https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries", headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
-    inj_out = defaultdict(list)
-    for t in r_inj.json().get("injuries", []):
-        tnorm = normalize_team(t.get("displayName", ""))
-        for item in t.get("injuries", []):
-            st = str(item.get("status", "")).strip().lower()
-            if st in ("out", "injured reserve", "suspension"):
-                pname = item.get("athlete", {}).get("displayName", "")
-                pnorm = _norm_name(pname)
-                info = sk_live_by_team_name.get((tnorm, pnorm))
-                if info and info["gp"] >= 3:
-                    tgp = max(info["gp"], float(team_gp.get(tnorm, 20)))
-                    missed = max(0.0, tgp - info["gp"])
-                    unpriced = (info["gp"] / tgp) * (0.5 ** (missed / 15.0))
-                    adj = -info["imp"] * unpriced
-                    inj_out[tnorm].append((info["name"], item.get("status", ""), round(adj, 3)))
-
-    proj_path = os.path.join(config.DATA_DIR, "projections.csv")
-    if os.path.exists(proj_path):
-        proj = pd.read_csv(proj_path)
-        dry_rows = []
-        for _, r in proj.head(15).iterrows():
-            a, h = r["away"], r["home"]
-            ad = sum(x[2] for x in inj_out.get(a, []))
-            hd = sum(x[2] for x in inj_out.get(h, []))
-            notes = [f"{a}:{x[0]}({x[2]:+.2f})" for x in inj_out.get(a, []) if abs(x[2]) >= 0.03] + \
-                    [f"{h}:{x[0]}({x[2]:+.2f})" for x in inj_out.get(h, []) if abs(x[2]) >= 0.03]
-            dry_rows.append({
-                "date": r["date"],
-                "matchup": f"{a} @ {h}",
-                "v3_goalie": r["fair_total_goalie"],
-                "raw_sk_delta": round(ad + hd, 3),
-                "w05_proj": round(float(r["fair_total_goalie"]) + 0.50 * (ad + hd), 2),
-                "key_absences": ", ".join(notes) if notes else "-",
-            })
-        lines += ["", "## Live ESPN Injuries Dry-Run (Out / IR / Susp Only)", ""]
-        lines.append(_df_md(pd.DataFrame(dry_rows)))
+        lines += ["", "### Breakdown by Book Line", "| Book Line | Games | Avg Actual | Avg Model | Over Hit % | Under Hit % |", "|---:|---:|---:|---:|---:|---:|"]
+        for line_val, sub in bm.groupby("bk"):
+            ov = (sub["y"] > line_val).mean() * 100.0
+            un = (sub["y"] < line_val).mean() * 100.0
+            lines.append(f"| {line_val:.1f} | {len(sub)} | {sub['y'].mean():.2f} | {sub['model_use'].mean():.2f} | {ov:.1f}% | {un:.1f}% |")
 
     os.makedirs(config.REPORTS_DIR, exist_ok=True)
     out_path = os.path.join(config.REPORTS_DIR, "research_lab.md")
@@ -3138,7 +2948,7 @@ def run_validation_and_dryrun():
 
 
 if __name__ == "__main__":
-    print(run_validation_and_dryrun())
+    print(run_live_postmortem())
 
 --- START OF FILE signals.py ---
 # signals.py
@@ -4791,7 +4601,7 @@ jobs:
 
 --- START OF FILE reports/daily_signals.md ---
 # 🏒 NHL Totals Command Center
-*Nov 30, 4:08 PM CT*
+*Nov 30, 4:23 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (103 listed, K=245m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -5002,7 +4812,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3233
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-11-30T22:08:37.266023+00:00
+### Run Time: 2026-11-30T22:23:30.536874+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (12 new rows)
 
@@ -5055,37 +4865,30 @@ jobs:
 - Error:
 
 --- START OF FILE reports/research_lab.md ---
-# Skater Layer Split-Half Out-of-Sample Validation & Live Dry-Run
+# Live Logged Games Post-Mortem Audit
 
-- **EB Constant:** `K_skater = 245.0` mins | **1st-Half Fitted Weight:** `w = 0.757`
-- **Unseen 2nd-Half Sample:** 141 games
+## 2. Live Skater Layer (43 v4.0 Games)
+- **Empirical Skater Multiplier on `skater_delta` (`0.50x` logged):** **`-1.417 ± 2.576`** (intercept `-0.458`)
+- **RMSE (+Goalies only):** 2.4211 | **RMSE (+Skaters):** 2.4344
 
-| Spec on Unseen 2nd Half | RMSE | Brier O5.5 | Brier U6.5 |
-|:---|---:|---:|---:|
-| No Skaters (w=0.00) | 2.4520 | 0.23646 | 0.24713 |
-| 1st-Half Empirical (w=0.757) | 2.4517 | 0.23062 | 0.24276 |
-| Conservative Half (w=0.50) | 2.4441 | 0.23166 | 0.24313 |
-| Full On-Off (w=1.00) | 2.4662 | 0.23048 | 0.24339 |
+## 3. Model vs. Market Line (81 Games w/ Book Line)
+- **Model RMSE:** `2.5567` | **Market `book_line` RMSE:** `2.5148`
+- **Avg Settled Total:** `6.407` | **Avg Model:** `6.411` | **Avg Book:** `6.253`
 
-## Live ESPN Injuries Dry-Run (Out / IR / Susp Only)
+| Model Weight (`alpha * Model + (1-alpha) * Book`) | RMSE |
+|---:|---:|
+| 1.00 | 2.5567 |
+| 0.75 | 2.5386 |
+| 0.50 | 2.5255 |
+| 0.35 | 2.5201 |
+| 0.25 | 2.5175 |
+| 0.00 | 2.5148 |
 
-| date | matchup | v3_goalie | raw_sk_delta | w05_proj | key_absences |
-|---|---|---|---|---|---|
-| 2026-11-24 | VGK @ EDM | 6.24 | -0.146 | 6.17 | EDM:Zach Hyman(-0.15) |
-| 2026-11-25 | WPG @ BOS | 6.64 | 0.376 | 6.83 | WPG:Dylan DeMelo(+0.12), WPG:Isak Rosen(+0.19), BOS:James Hagens(+0.06) |
-| 2026-11-25 | NYR @ BUF | 6.43 | -0.029 | 6.42 | NYR:Pavel Dorofeyev(-0.29), NYR:Oliver Bjorkstrand(+0.08), NYR:Alberts Smits(+0.13), BUF:Konsta Helenius(+0.05) |
-| 2026-11-25 | CAR @ TBL | 6.42 | -0.588 | 6.13 | CAR:Nikolaj Ehlers(-0.17), TBL:Conor Geekie(+0.19), TBL:Brandon Hagel(-0.61) |
-| 2026-11-25 | OTT @ FLA | 6.18 | 0.097 | 6.23 | OTT:Warren Foegele(+0.09) |
-| 2026-11-25 | STL @ NYI | 6.53 | -0.334 | 6.36 | STL:Connor McMichael(-0.06), NYI:Kyle Palmieri(-0.26) |
-| 2026-11-25 | CGY @ PIT | 6.88 | 0.178 | 6.97 | CGY:Martin Pospisil(+0.13), CGY:Kevin Bahl(-0.05), PIT:Bryan Rust(-0.07), PIT:Nick Robertson(+0.13), PIT:Elmer Soderblom(+0.04) |
-| 2026-11-25 | PHI @ WSH | 6.53 | -0.174 | 6.44 | WSH:Jordan Kyrou(-0.20) |
-| 2026-11-25 | NJD @ CBJ | 6.6 | 0.152 | 6.68 | NJD:Anthony Mantha(+0.06), NJD:Johnathan Kovacevic(+0.09) |
-| 2026-11-25 | VAN @ DET | 6.69 | 0.098 | 6.74 | VAN:Brendan Gallagher(+0.10) |
-| 2026-11-25 | NSH @ DAL | 6.36 | 0.221 | 6.47 | DAL:Lian Bichsel(+0.22) |
-| 2026-11-25 | UTA @ MIN | 6.49 | -0.001 | 6.49 | UTA:Michael Carcone(+0.05), UTA:Nick Schmaltz(-0.21), UTA:Nate Schmidt(+0.16), MIN:Quinn Hughes(-0.09), MIN:Olli Maatta(+0.07) |
-| 2026-11-25 | MTL @ COL | 6.75 | -1.107 | 6.2 | MTL:Josh Anderson(-0.04), MTL:Chris Kreider(-0.09), COL:Cale Makar(-0.47), COL:Nathan MacKinnon(-0.53), COL:Josh Manson(+0.04) |
-| 2026-11-25 | CHI @ SEA | 6.78 | 0.03 | 6.79 | CHI:Connor Bedard(-0.14), CHI:Wyatt Kaiser(+0.25), SEA:Jared McCann(-0.08) |
-| 2026-11-25 | SJS @ ANA | 6.84 | -0.018 | 6.83 | SJS:Jacob Trouba(+0.07), SJS:Kiefer Sherwood(+0.07), ANA:Beckett Sennecke(-0.23), ANA:A.J. Greer(+0.04) |
+### Breakdown by Book Line
+| Book Line | Games | Avg Actual | Avg Model | Over Hit % | Under Hit % |
+|---:|---:|---:|---:|---:|---:|
+| 5.5 | 20 | 6.00 | 6.29 | 55.0% | 45.0% |
+| 6.5 | 61 | 6.54 | 6.45 | 49.2% | 50.8% |
 
 --- START OF FILE reports/system_audit.md ---
 # COMPLETE v4.0 SYSTEM AUDIT
@@ -5172,7 +4975,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 7195 lines]
+# [TRUNCATED to first 4 of 7207 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -5269,8 +5072,8 @@ game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,ov
 # [TRUNCATED to first 4 of 53 lines]
 date,game_id,away,home,away_goalie,home_goalie,goalies_verified,away_gsax,home_gsax,net_goalie_delta,skater_delta,skater_notes,fair_total,fair_total_goalie,fair_total_final,book_line,over_odds,under_odds,market_edge,book_over_pct,book_under_pct,over_55_pct,under_55_pct,over_65_pct,under_65_pct,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,official_pick,call_display,pick_prob,expected_score,projection_timestamp
 2026-11-30,2026020430,OTT,NSH,Linus Ullmark (CONFIRMED),Juuse Saros (CONFIRMED),True,0.1934,0.0609,0.1,0.034,,6.5,6.4,6.43,5.5,-122.0,102.0,0.93,0.6029,0.3971,0.6143,0.3857,0.5066,0.4934,0.598,0.402,0.4894,0.5106,0.6029,0.3971,0.4945,0.5055,OVER 5.5,🔥 Over 5.5 (60%),0.6029,OTT 3.62 - NSH 2.81,2026-11-30T17:53:39.222782+00:00
-2026-11-30,2026020431,CAR,NYR,Brandon Bussi (PROJECTED),Joonas Korpisalo (CONFIRMED),True,0.013,-0.0152,0.0,0.086,NYR:Smits(+0.05),6.35,6.35,6.44,6.5,110.0,-130.0,-0.06,0.4963,0.5037,0.5897,0.4103,0.4807,0.5193,0.5897,0.4103,0.4807,0.5193,0.6045,0.3955,0.4963,0.5037,PASS,➖ Pass (6.44 vs 6.5),0.0,CAR 3.68 - NYR 2.76,2026-11-30T22:08:43.917120+00:00
-2026-11-30,2026020432,CBJ,PIT,Cam Talbot (CONFIRMED),Sergei Murashov (CONFIRMED),True,0.0496,-0.0327,0.01,0.209,"CBJ:Mateychuk(+0.10), PIT:Chinakhov(+0.04), PIT:Robertson(+0.05)",6.42,6.41,6.62,6.5,105.0,-125.0,0.12,0.527,0.473,0.6013,0.3987,0.4928,0.5072,0.5996,0.4004,0.4911,0.5089,0.6334,0.3666,0.527,0.473,PASS,➖ Pass (6.62 vs 6.5),0.0,CBJ 3.07 - PIT 3.55,2026-11-30T22:08:43.917120+00:00
+2026-11-30,2026020431,CAR,NYR,Brandon Bussi (PROJECTED),Joonas Korpisalo (CONFIRMED),True,0.013,-0.0152,0.0,0.086,NYR:Smits(+0.05),6.35,6.35,6.44,6.5,110.0,-130.0,-0.06,0.4963,0.5037,0.5897,0.4103,0.4807,0.5193,0.5897,0.4103,0.4807,0.5193,0.6045,0.3955,0.4963,0.5037,PASS,➖ Pass (6.44 vs 6.5),0.0,CAR 3.68 - NYR 2.76,2026-11-30T22:23:34.466310+00:00
+2026-11-30,2026020432,CBJ,PIT,Cam Talbot (CONFIRMED),Sergei Murashov (CONFIRMED),True,0.0496,-0.0327,0.01,0.209,"CBJ:Mateychuk(+0.10), PIT:Chinakhov(+0.04), PIT:Robertson(+0.05)",6.42,6.41,6.62,6.5,105.0,-125.0,0.12,0.527,0.473,0.6013,0.3987,0.4928,0.5072,0.5996,0.4004,0.4911,0.5089,0.6334,0.3666,0.527,0.473,PASS,➖ Pass (6.62 vs 6.5),0.0,CBJ 3.07 - PIT 3.55,2026-11-30T22:23:34.466310+00:00
 
 --- START OF FILE data/schedule.csv ---
 # [TRUNCATED to first 4 of 474 lines]
