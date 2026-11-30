@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Nov 30, 11:53 AM CT*
+*Nov 30, 12:08 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Skaters/Inj (124 listed, K=245m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -15,7 +15,7 @@
 
 ## 🎯 Today's Official Plays (Mon, Nov 30)
 ### 🔥🔥 🔥 OTT @ NSH — **OVER 5.5 (`60%`)** `-122`
-**12:00pm CT** | Model: **`6.43`** vs Book: **`5.5`** | EV: **`+9.7%`** · BE: `55.0%` · Fair Odds: `-152`
+**🔒 Started · 12:00pm CT** | Model: **`6.43`** vs Book: **`5.5`** | EV: **`+9.7%`** · BE: `55.0%` · Fair Odds: `-152`
 🟢 Ullmark / 🟢 Saros | Proj: `OTT 3.62 - NSH 2.81`
 
 ---
@@ -23,12 +23,12 @@
 ## 📋 Today's Slate (Mon, Nov 30)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **OTT @ NSH**<br>12:00pm CT | 🟢 Ullmark / 🟢 Saros | **6.43** vs 5.5<br>*(+0.93)* | 🔥🔥 🔥 **OVER 5.5 (60%)** `-122`<br>*EV +9.7%* |
 | **CAR @ NYR**<br>6:00pm CT | 🟡 Bussi / 🟢 Korpisalo<br>🏥 *+0.12* | **6.47** vs 6.5<br>*(-0.03)* | *💡 Lean · O6.5 50%* `+110` *(EV +5.3%)* |
 | **CBJ @ PIT**<br>6:00pm CT | 🟢 Talbot / 🟢 Murashov<br>🏥 *+0.18* | **6.59** vs 6.5<br>*(+0.09)* | *💡 Lean · O6.5 52%* `+105` *(EV +7.0%)* |
 | **PHI @ TOR**<br>6:30pm CT | 🟢 Vladar / 🟡 Stolarz | **6.33** vs 6.5<br>*(-0.17)* | *Pass · U6.5 52%* `-130` *(EV -7.5%)* |
 | **CHI @ WPG** 🔋<br>6:30pm CT | ⚪ Commesso / 🟡 Skinner | **6.71** vs 6.5<br>*(+0.21)* | *⏳ Pending · O6.5 54%* `+110` *(EV +13.8%)* |
-| **MTL @ UTA**<br>8:30pm CT | 🟢 Fowler / ⚪ Vejmelka<br>🏥 *-0.05* | **6.60** vs 6.5<br>*(+0.10)* | *⏳ Pending · O6.5 52%* `-112` *(EV -0.9%)* |
+| **MTL @ UTA**<br>8:30pm CT | 🟢 Fowler / 🟡 Vejmelka<br>🏥 *-0.05* | **6.55** vs 6.5<br>*(+0.05)* | *Pass · O6.5 52%* `-112` *(EV -2.5%)* |
+| **OTT @ NSH**<br>🔒 12:00pm CT | 🟢 Ullmark / 🟢 Saros | **6.43** vs 5.5<br>*(+0.93)* | 🔥🔥 🔥 **OVER 5.5 (60%)** `-122`<br>*EV +9.7%* |
 
 ---
 
