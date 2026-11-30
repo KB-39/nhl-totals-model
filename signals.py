@@ -125,8 +125,12 @@ def _get_fair_total(r):
 
 
 def _check_on_deck(r):
-    if str(r.get("goalies_verified", "")).strip().lower() == "true":
+    disp = str(r.get("call_display", ""))
+    is_early = "Early Value" in disp
+    verified = str(r.get("goalies_verified", "")).strip().lower() == "true"
+    if verified and not is_early:
         return None
+
     bk = pd.to_numeric(r.get("book_line"), errors="coerce")
     bo = pd.to_numeric(r.get("book_over_pct"), errors="coerce")
     bu = pd.to_numeric(r.get("book_under_pct"), errors="coerce")
@@ -140,15 +144,16 @@ def _check_on_deck(r):
     be_u = american_to_implied_prob(pd.to_numeric(u_odds, errors="coerce"))
     req_o = max(MIN_STRAIGHT_PROB, be_o + MIN_EV_PROB_BUFFER) if be_o is not None else MIN_STRAIGHT_PROB
     req_u = max(MIN_STRAIGHT_PROB, be_u + MIN_EV_PROB_BUFFER) if be_u is not None else MIN_STRAIGHT_PROB
+    tag = " [T-90m]" if is_early else ""
 
     if bo_f >= req_o and (fair - bk_f) >= MIN_STRAIGHT_EDGE:
         ev_pct, _, _ = _calc_ev_and_fair_odds(bo_f, o_odds)
         ev_s = f" (EV {ev_pct:+.1f}%)" if ev_pct is not None else ""
-        return f"**{r['away']} @ {r['home']}** O{bk_f:.1f} `{round(bo_f * 100)}%`{_format_odds_tag(o_odds)}{ev_s}"
+        return f"**{r['away']} @ {r['home']}** O{bk_f:.1f} `{round(bo_f * 100)}%`{_format_odds_tag(o_odds)}{ev_s}{tag}"
     if bu_f >= req_u and (bk_f - fair) >= MIN_STRAIGHT_EDGE:
         ev_pct, _, _ = _calc_ev_and_fair_odds(bu_f, u_odds)
         ev_s = f" (EV {ev_pct:+.1f}%)" if ev_pct is not None else ""
-        return f"**{r['away']} @ {r['home']}** U{bk_f:.1f} `{round(bu_f * 100)}%`{_format_odds_tag(u_odds)}{ev_s}"
+        return f"**{r['away']} @ {r['home']}** U{bk_f:.1f} `{round(bu_f * 100)}%`{_format_odds_tag(u_odds)}{ev_s}{tag}"
     return None
 
 
@@ -183,7 +188,9 @@ def _format_master_call(r, started=False):
         odds_tag = _format_odds_tag(s_odds)
         ev_pct, _, _ = _calc_ev_and_fair_odds(sp, s_odds)
         ev_tag = f" *(EV {ev_pct:+.1f}%)*" if ev_pct is not None else ""
-        if "Pending" in disp:
+        if "Early Value" in disp:
+            prefix = "⏰ Early"
+        elif "Pending" in disp:
             prefix = "⏳ Pending"
         elif (not started) and (ev_pct is not None) and (ev_pct >= LEAN_MIN_EV_PCT):
             prefix = "💡 Lean"
@@ -667,7 +674,7 @@ def generate_signals_report():
                 report.append("*No official plays active right now. Check the slate below for leans and pending goalie locks.*\n")
 
             if on_deck_items:
-                report.append("**👀 On Deck (Pending Goalies):** " + " · ".join(on_deck_items) + "\n")
+                report.append("**👀 On Deck:** " + " · ".join(on_deck_items) + "\n")
 
             report.append("---\n")
 
@@ -705,7 +712,7 @@ def generate_signals_report():
         report.extend(_build_latest_slate_drawer())
         report.extend(_build_accuracy_drawer())
 
-        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Skater Inj Adj | 🔋 Back-to-Back*\n")
+        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | ⏰ Locks at T-90m | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Skater Inj Adj | 🔋 Back-to-Back*\n")
 
         full_output = "\n".join(report)
 
