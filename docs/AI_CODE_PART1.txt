@@ -53,7 +53,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 01, 11:23 AM CT*
+*Dec 01, 11:38 AM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Inj Watch (99 listed, K=245m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -79,9 +79,9 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 |:---|:---|:---:|:---|
 | **CGY @ DET**<br>6:00pm CT | 🟢 Cooley / 🟢 Tarasov | **6.69** vs 5.5<br>*(+1.19)* | *⏰ Early · O5.5 62%* `-115` *(EV +15.2%)* |
 | **FLA @ NYI**<br>6:00pm CT | ⚪ Markstrom / 🟢 Sorokin | **6.56** vs 5.5<br>*(+1.06)* | *⏳ Pending · O5.5 60%* `-118` *(EV +10.5%)* |
-| **VAN @ WSH**<br>6:00pm CT | 🟡 Lankinen / 🟢 Thompson | **6.76** vs 6.5<br>*(+0.26)* | *Pass · O6.5 54%* `-142` *(EV -7.3%)* |
+| **VAN @ WSH**<br>6:00pm CT | 🟢 Lankinen / 🟢 Thompson | **6.76** vs 6.5<br>*(+0.26)* | *Pass · O6.5 54%* `-142` *(EV -7.3%)* |
 | **SJS @ NJD**<br>6:30pm CT | ⚪ Askarov / 🟡 Hellebuyck | **6.70** vs 6.5<br>*(+0.20)* | *⏳ Pending · O6.5 54%* `-110` *(EV +2.2%)* |
-| **COL @ BOS**<br>7:00pm CT | ⚪ Blackwood / 🟢 Swayman | **6.42** vs 5.5<br>*(+0.92)* | *⏳ Pending · O5.5 58%* `-135` *(EV +0.7%)* |
+| **COL @ BOS**<br>7:00pm CT | 🟢 Blackwood / 🟢 Swayman | **6.09** vs 5.5<br>*(+0.59)* | *Pass · O5.5 53%* `-130` *(EV -6.2%)* |
 | **BUF @ EDM**<br>7:00pm CT | 🟡 Ellis / 🟢 Levi | **6.21** vs 6.5<br>*(-0.29)* | *Pass · U6.5 54%* `-115` *(EV +0.2%)* |
 | **DAL @ SEA**<br>8:40pm CT | ⚪ Oettinger / ⚪ Daccord | **6.37** vs 5.5<br>*(+0.87)* | *⏳ Pending · O5.5 57%* `-130` *(EV +1.1%)* |
 | **MIN @ ANA**<br>9:00pm CT | ⚪ Wallstedt / ⚪ Dostal | **6.43** vs 6.5<br>*(-0.07)* | *⏳ Pending · U6.5 50%* `-110` *(EV -3.9%)* |
