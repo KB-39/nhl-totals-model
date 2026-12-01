@@ -53,7 +53,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 01, 1:23 PM CT*
+*Dec 01, 1:38 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Inj Watch (122 listed, K=245m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -83,9 +83,9 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **SJS @ NJD**<br>6:30pm CT | 🟢 Askarov / 🟡 Hellebuyck | **6.45** vs 6.5<br>*(-0.05)* | *Pass · U6.5 50%* `-110` *(EV -4.4%)* |
 | **COL @ BOS**<br>7:00pm CT | 🟢 Blackwood / 🟢 Swayman | **6.08** vs 5.5<br>*(+0.58)* | *Pass · O5.5 53%* `-130` *(EV -6.5%)* |
 | **BUF @ EDM**<br>7:00pm CT | 🟡 Ellis / 🟢 Levi | **6.20** vs 6.5<br>*(-0.30)* | *Pass · U6.5 54%* `-115` *(EV +0.5%)* |
-| **DAL @ SEA**<br>8:40pm CT | ⚪ Oettinger / 🟡 Daccord | **6.36** vs 5.5<br>*(+0.86)* | *⏳ Pending · O5.5 57%* `-130` *(EV +0.8%)* |
+| **DAL @ SEA**<br>8:40pm CT | 🟢 Oettinger / 🟡 Daccord | **6.16** vs 5.5<br>*(+0.66)* | *Pass · O5.5 54%* `-130` *(EV -4.4%)* |
 | **MIN @ ANA**<br>9:00pm CT | ⚪ Wallstedt / 🟢 Brossoit | **6.42** vs 6.5<br>*(-0.08)* | *⏳ Pending · U6.5 51%* `-110` *(EV -3.6%)* |
-| **VGK @ LAK**<br>9:00pm CT | ⚪ Hill / 🟡 Kuemper | **6.26** vs 6.5<br>*(-0.24)* | *⏳ Pending · U6.5 53%* `-130` *(EV -6.5%)* |
+| **VGK @ LAK**<br>9:00pm CT | 🟢 Hart / 🟡 Kuemper | **6.23** vs 6.5<br>*(-0.27)* | *Pass · U6.5 53%* `-130` *(EV -5.7%)* |
 
 ---
 
