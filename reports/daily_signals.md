@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 01, 2:23 PM CT*
+*Dec 01, 2:38 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Inj Watch (121 listed, K=245m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -49,18 +49,18 @@
 | 12/1 | **FLA @ NYI** | `+0.11` | FLA:Hathaway(+0.15), NYI:Duclair(+0.06), NYI:Palmieri(-0.10) |
 | 12/1 | **DAL @ SEA** | `+0.11` | DAL:Bichsel(+0.09), SEA:Catton(+0.05) |
 | 12/1 | **BUF @ EDM** | `-0.04` | BUF:Benson(-0.16), BUF:Kozak(+0.04), EDM:Dach(+0.08), EDM:Hyman(-0.06) |
-| 12/1 | **MIN @ ANA** | `+0.04` | MIN:Yurov(+0.08), ANA:McQueen(+0.06), ANA:Carlsson(-0.10) |
+| 12/1 | **MIN @ ANA** | `+0.04` | MIN:Yurov(+0.08), ANA:Carlsson(-0.10), ANA:McQueen(+0.06) |
 
 </details>
 
 <details>
-<summary>🔮 Tomorrow's Market Lookahead (Wed, Dec 2 — 3 Games · 1 Lean) — Tap to expand</summary>
+<summary>🔮 Tomorrow's Market Lookahead (Wed, Dec 2 — 3 Games · 2 Leans) — Tap to expand</summary>
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
 | **TBL @ MTL**<br>12/2 · 6:30pm CT | **6.54** vs 5.5 | 💡 Lean · O5.5 60% `-130` *(EV +5.3%)* |
 | **PIT @ STL**<br>12/2 · 7:00pm CT | **6.68** vs 6.5 | ➖ Pass · O6.5 53% `-108` *(EV +2.6%)* |
-| **WPG @ UTA**<br>12/2 · 8:30pm CT | **6.52** vs 6.5 | ➖ Pass · O6.5 51% `+102` *(EV +2.9%)* |
+| **WPG @ UTA**<br>12/2 · 8:30pm CT | **6.52** vs 6.5 | 💡 Lean · O6.5 51% `+110` *(EV +7.0%)* |
 
 </details>
 
