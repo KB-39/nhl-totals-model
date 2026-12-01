@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 01, 4:08 PM CT*
+*Dec 01, 4:23 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Inj Watch (121 listed, K=245m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -16,7 +16,7 @@
 ## 🎯 Today's Official Plays (Tue, Dec 1)
 *No official plays active right now. Check the slate below for leans and pending goalie locks.*
 
-**👀 On Deck:** **CGY @ DET** O5.5 `61%` `-115` (EV +14.9%) [T-90m] · **FLA @ NYI** O5.5 `60%` `-118` (EV +10.0%)
+**👀 On Deck:** **CGY @ DET** O5.5 `61%` `-115` (EV +14.9%) [T-90m]
 
 ---
 
@@ -24,7 +24,7 @@
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
 | **CGY @ DET**<br>6:00pm CT | 🟢 Cooley / 🟢 Tarasov | **6.68** vs 5.5<br>*(+1.18)* | *⏰ Early · O5.5 61%* `-115` *(EV +14.9%)* |
-| **FLA @ NYI**<br>6:00pm CT | ⚪ Markstrom / 🟢 Sorokin | **6.54** vs 5.5<br>*(+1.04)* | *⏳ Pending · O5.5 60%* `-118` *(EV +10.0%)* |
+| **FLA @ NYI**<br>6:00pm CT | 🟢 Markstrom / 🟢 Sorokin | **6.23** vs 5.5<br>*(+0.73)* | *Pass · O5.5 55%* `-118` *(EV +1.7%)* |
 | **VAN @ WSH**<br>6:00pm CT | 🟢 Lankinen / 🟢 Thompson | **6.75** vs 6.5<br>*(+0.25)* | *Pass · O6.5 54%* `-142` *(EV -7.5%)* |
 | **SJS @ NJD**<br>6:30pm CT | 🟢 Askarov / 🟡 Hellebuyck | **6.45** vs 6.5<br>*(-0.05)* | *Pass · U6.5 50%* `-110` *(EV -4.4%)* |
 | **COL @ BOS**<br>7:00pm CT | 🟢 Blackwood / 🟢 Swayman | **6.08** vs 5.5<br>*(+0.58)* | *Pass · O5.5 53%* `-130` *(EV -6.5%)* |
