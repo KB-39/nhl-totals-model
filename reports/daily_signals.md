@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 01, 10:38 AM CT*
+*Dec 01, 10:53 AM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Inj Watch (100 listed, K=245m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -16,16 +16,16 @@
 ## 🎯 Today's Official Plays (Tue, Dec 1)
 *No official plays active right now. Check the slate below for leans and pending goalie locks.*
 
-**👀 On Deck:** **CGY @ DET** O5.5 `63%` `-115` (EV +17.7%) · **FLA @ NYI** O5.5 `60%` `-118` (EV +10.5%)
+**👀 On Deck:** **CGY @ DET** O5.5 `62%` `-115` (EV +15.2%) [T-90m] · **FLA @ NYI** O5.5 `60%` `-118` (EV +10.5%)
 
 ---
 
 ## 📋 Today's Slate (Tue, Dec 1)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **CGY @ DET**<br>6:00pm CT | ⚪ Wolf / 🟢 Tarasov | **6.79** vs 5.5<br>*(+1.29)* | *⏳ Pending · O5.5 63%* `-115` *(EV +17.7%)* |
+| **CGY @ DET**<br>6:00pm CT | 🟢 Cooley / 🟢 Tarasov | **6.69** vs 5.5<br>*(+1.19)* | *⏰ Early · O5.5 62%* `-115` *(EV +15.2%)* |
 | **FLA @ NYI**<br>6:00pm CT | ⚪ Markstrom / 🟢 Sorokin | **6.56** vs 5.5<br>*(+1.06)* | *⏳ Pending · O5.5 60%* `-118` *(EV +10.5%)* |
-| **VAN @ WSH**<br>6:00pm CT | 🟡 Lankinen / 🟢 Thompson | **6.76** vs 6.5<br>*(+0.26)* | *Pass · O6.5 54%* `-130` *(EV -3.8%)* |
+| **VAN @ WSH**<br>6:00pm CT | 🟡 Lankinen / 🟢 Thompson | **6.76** vs 6.5<br>*(+0.26)* | *Pass · O6.5 54%* `-135` *(EV -5.3%)* |
 | **SJS @ NJD**<br>6:30pm CT | ⚪ Askarov / 🟡 Hellebuyck | **6.70** vs 6.5<br>*(+0.20)* | *⏳ Pending · O6.5 54%* `-110` *(EV +2.2%)* |
 | **COL @ BOS**<br>7:00pm CT | ⚪ Blackwood / 🟢 Swayman | **6.42** vs 5.5<br>*(+0.92)* | *⏳ Pending · O5.5 58%* `-135` *(EV +0.7%)* |
 | **BUF @ EDM**<br>7:00pm CT | 🟡 Ellis / 🟢 Levi | **6.21** vs 6.5<br>*(-0.29)* | *Pass · U6.5 54%* `-115` *(EV +0.2%)* |
@@ -57,7 +57,7 @@
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
-| **TBL @ MTL**<br>12/2 · 6:30pm CT | **6.54** vs 6.5 | 💡 Lean · O6.5 51% `+114` *(EV +9.7%)* |
+| **TBL @ MTL**<br>12/2 · 6:30pm CT | **6.54** vs 5.5 | 💡 Lean · O5.5 60% `-135` *(EV +3.6%)* |
 | **PIT @ STL**<br>12/2 · 7:00pm CT | **6.72** vs 6.5 | 💡 Lean · O6.5 54% `-108` *(EV +3.7%)* |
 | **WPG @ UTA**<br>12/2 · 8:30pm CT | **6.53** vs 6.5 | 💡 Lean · O6.5 51% `+102` *(EV +3.2%)* |
 
