@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Nov 30, 6:08 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Inj Watch (102 listed, K=245m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
+*Nov 30, 6:23 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Inj Watch (123 listed, K=245m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -27,8 +27,8 @@
 ## 📋 Today's Slate (Mon, Nov 30)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **PHI @ TOR**<br>6:30pm CT | 🟢 Vladar / 🟡 Stolarz | **6.21** vs 6.5<br>*(-0.29)* | *Pass · U6.5 54%* `-130` *(EV -5.2%)* |
-| **CHI @ WPG** 🔋<br>6:30pm CT | 🟡 Commesso / 🟡 Skinner | **6.66** vs 6.5<br>*(+0.16)* | *💡 Lean · O6.5 53%* `+110` *(EV +11.2%)* |
+| **PHI @ TOR**<br>6:30pm CT | 🟢 Vladar / 🟢 Stolarz | **6.21** vs 6.5<br>*(-0.29)* | *Pass · U6.5 54%* `-130` *(EV -5.2%)* |
+| **CHI @ WPG** 🔋<br>6:30pm CT | 🟢 Commesso / 🟢 Skinner | **6.66** vs 6.5<br>*(+0.16)* | *💡 Lean · O6.5 53%* `+110` *(EV +11.2%)* |
 | **MTL @ UTA**<br>8:30pm CT | 🟢 Fowler / 🟡 Vejmelka | **6.53** vs 6.5<br>*(+0.03)* | *Pass · O6.5 51%* `-112` *(EV -3.3%)* |
 | **OTT @ NSH**<br>🔒 12:00pm CT | 🟢 Ullmark / 🟢 Saros | **6.43** vs 5.5<br>*(+0.93)* | 🔥🔥 🔥 **OVER 5.5 (60%)** `-122`<br>*EV +9.7%* |
 | **CAR @ NYR**<br>🔒 6:00pm CT | 🟢 Bussi / 🟢 Korpisalo | **6.35** vs 6.5<br>*(-0.15)* | *Pass · U6.5 52%* `-130` *(EV -8.8%)* |
@@ -38,17 +38,16 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>🏥 Injury Watch (8 Games — Shadow Info Only) — Tap to expand</summary>
+<summary>🏥 Injury Watch (7 Games — Shadow Info Only) — Tap to expand</summary>
 
 | Date | Matchup | Shadow | Missing Impact Players |
 |:---|:---|---:|:---|
-| 11/30 | **MTL @ UTA** | `-0.51` | UTA:Sergachev(-0.31), UTA:But(+0.07), UTA:Cooley(-0.15), UTA:Schmaltz(-0.08) |
-| 12/1 | **COL @ BOS** | `-0.49` | COL:MacKinnon(-0.20), BOS:Lindholm(-0.15), BOS:Pastrnak(-0.13) |
+| 12/1 | **COL @ BOS** | `-0.47` | COL:MacKinnon(-0.20), BOS:Lindholm(-0.15), BOS:Pastrnak(-0.13) |
+| 11/30 | **MTL @ UTA** | `-0.45` | UTA:Sergachev(-0.31), UTA:But(+0.07), UTA:Cooley(-0.15), UTA:Schmaltz(-0.08), UTA:Schmidt(+0.06) |
 | 11/30 | **CBJ @ PIT** | `+0.21` | CBJ:Mateychuk(+0.10), PIT:Chinakhov(+0.04), PIT:Robertson(+0.05) |
-| 12/1 | **VAN @ WSH** | `-0.17` | VAN:Pettersson(+0.10), WSH:Chychrun(-0.16), WSH:Kyrou(-0.08) |
-| 12/1 | **DAL @ SEA** | `+0.14` | DAL:Bichsel(+0.09), SEA:Catton(+0.05) |
+| 12/1 | **VAN @ WSH** | `-0.13` | VAN:Pettersson(+0.10), VAN:Gallagher(+0.04), WSH:Chychrun(-0.16), WSH:Kyrou(-0.08) |
 | 12/1 | **FLA @ NYI** | `+0.11` | FLA:Hathaway(+0.15), NYI:Duclair(+0.06), NYI:Palmieri(-0.10) |
-| 11/30 | **CHI @ WPG** | `-0.07` | CHI:Kane(-0.09), CHI:Bedard(-0.06), WPG:Rosen(+0.07) |
+| 12/1 | **DAL @ SEA** | `+0.11` | DAL:Bichsel(+0.09), SEA:Catton(+0.05) |
 | 12/1 | **BUF @ EDM** | `-0.04` | BUF:Benson(-0.16), BUF:Kozak(+0.04), EDM:Dach(+0.08), EDM:Hyman(-0.06) |
 
 </details>
