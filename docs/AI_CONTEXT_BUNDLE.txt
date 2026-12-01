@@ -53,7 +53,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 01, 12:52 AM CT*
+*Dec 01, 4:49 AM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Inj Watch (100 listed, K=245m) · 🟢 ESPN (9 pregame lines, 9 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -4581,7 +4581,7 @@ jobs:
 
 --- START OF FILE reports/daily_signals.md ---
 # 🏒 NHL Totals Command Center
-*Dec 01, 12:52 AM CT*
+*Dec 01, 4:49 AM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Inj Watch (100 listed, K=245m) · 🟢 ESPN (9 pregame lines, 9 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -4793,7 +4793,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3169
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-01T06:52:08.956483+00:00
+### Run Time: 2026-12-01T10:49:06.678504+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (18 new rows)
 
@@ -4946,7 +4946,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 7513 lines]
+# [TRUNCATED to first 4 of 7531 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
