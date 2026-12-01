@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 01, 1:08 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Inj Watch (121 listed, K=245m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
+*Dec 01, 1:23 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Inj Watch (122 listed, K=245m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -37,7 +37,7 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>🏥 Injury Watch (8 Games — Shadow Info Only) — Tap to expand</summary>
+<summary>🏥 Injury Watch (9 Games — Shadow Info Only) — Tap to expand</summary>
 
 | Date | Matchup | Shadow | Missing Impact Players |
 |:---|:---|---:|:---|
@@ -49,6 +49,7 @@
 | 12/1 | **FLA @ NYI** | `+0.11` | FLA:Hathaway(+0.15), NYI:Duclair(+0.06), NYI:Palmieri(-0.10) |
 | 12/1 | **DAL @ SEA** | `+0.11` | DAL:Bichsel(+0.09), SEA:Catton(+0.05) |
 | 12/1 | **BUF @ EDM** | `-0.04` | BUF:Benson(-0.16), BUF:Kozak(+0.04), EDM:Dach(+0.08), EDM:Hyman(-0.06) |
+| 12/1 | **MIN @ ANA** | `+0.04` | MIN:Yurov(+0.08), ANA:McQueen(+0.06), ANA:Carlsson(-0.10) |
 
 </details>
 
