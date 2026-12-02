@@ -13,8 +13,9 @@ from forward_log import _resolve_row_pick, compute_clv_stats, compute_official_a
 from goalies import lookup_goalie_gsax, normalize_goalie_name
 from historical_backtest import _tercile_table
 from market_lines import _extract_consensus_from_espn, _implied_prob_to_american, american_to_implied_prob
+from prediction_markets import _to_kalshi_code, kalshi_taker_fee
 from project import _is_verified_starter, build_base_pmf, determine_official_call, get_nhl_empirical_probs, tilt_pmf_to_mean
-from signals import _calc_ev_and_fair_odds, _call_prefix, _safe_float
+from signals import _calc_ev_and_fair_odds, _call_prefix, _format_recap_call, _safe_float
 from skaters import get_game_skater_delta
 from teams import normalize_team
 
@@ -75,12 +76,18 @@ def test_american_odds_and_consensus_split_guard():
     assert american_to_implied_prob(None) is None
     assert _implied_prob_to_american(0.50) == 100.0
 
-    # Even 5.5 / 6.5 split produces 6.0 median with 0 matching books -> reject safely
     line, oo, uo, n = _extract_consensus_from_espn([
         {"overUnder": 5.5, "overOdds": -120, "underOdds": 100},
         {"overUnder": 6.5, "overOdds": 110, "underOdds": -130},
     ])
     assert line is None and oo is None and uo is None and n == 2
+
+
+def test_prediction_markets_helpers():
+    assert kalshi_taker_fee(0.50) == pytest.approx(0.0175, abs=1e-5)
+    assert _to_kalshi_code("TBL") == "TB"
+    assert _to_kalshi_code("LAK") == "LA"
+    assert _to_kalshi_code("WPG") == "WPG"
 
 
 def test_pmf_tilting_and_integer_line_probs():
@@ -105,7 +112,6 @@ def test_official_call_rules_and_lock_window():
     pick, _, _ = determine_official_call(6.60, np.nan, np.nan, np.nan, None, None, True)
     assert pick == "PASS"
 
-    # -130 BE is 56.52% + 4% buffer = 60.52% required -> blocks 59% play
     pick, _, _ = determine_official_call(6.40, 5.5, 0.59, 0.41, -130, 110, True)
     assert pick == "PASS"
 
@@ -122,33 +128,38 @@ def test_official_call_rules_and_lock_window():
     assert pick == "PASS"
 
 
-def test_skater_injury_delta_and_alias_matching():
+def test_skater_injury_delta_star_filter_and_alias():
     skater_map = {
-        ("COL", "nathan mackinnon"): {"name": "Nathan MacKinnon", "gp": 20.0, "imp": 0.60},
-        ("ANA", "alexander killorn"): {"name": "Alexander Killorn", "gp": 20.0, "imp": 0.20},
-        ("COL", "old ir"): {"name": "Old IR", "gp": 2.0, "imp": 0.50},
+        ("COL", "nathan mackinnon"): {"name": "Nathan MacKinnon", "gp": 20.0, "toi_pg": 22.0, "imp": 0.30},
+        ("ANA", "alexander killorn"): {"name": "Alexander Killorn", "gp": 20.0, "toi_pg": 18.0, "imp": 0.10},
+        ("COL", "role player"): {"name": "Role Player", "gp": 20.0, "toi_pg": 11.5, "imp": 0.40},
+        ("COL", "old ir"): {"name": "Old IR", "gp": 2.0, "toi_pg": 19.0, "imp": 0.50},
     }
     team_gp_map = {"COL": 20, "ANA": 20}
     injuries = {
         "COL": [
             ("Nathan MacKinnon", "nathan mackinnon", "Out"),
+            ("Role Player", "role player", "Out"),
             ("Old IR", "old ir", "Injured Reserve"),
         ],
         "ANA": [
             ("Alex Killorn", "alex killorn", "Out"),
         ],
     }
-    delta, notes = get_game_skater_delta("ANA", "COL", skater_map, team_gp_map, injuries, transfer_weight=0.50)
+    delta, notes = get_game_skater_delta("ANA", "COL", skater_map, team_gp_map, injuries, transfer_weight=1.00)
+    # Only stars >= 17.5m with gp >= 3 apply: -0.30 - 0.10 = -0.40 (Role Player 11.5m skipped)
     assert delta == pytest.approx(-0.40, abs=1e-4)
     assert "COL:MacKinnon(-0.30)" in notes
     assert "ANA:Killorn(-0.10)" in notes
+    assert "Role" not in notes
 
 
-def test_signals_nan_safety_and_call_prefix():
+def test_signals_nan_safety_recap_and_prefix():
     assert _safe_float(np.nan, 0.0) == 0.0
     assert _calc_ev_and_fair_odds(np.nan, -110) == (None, None, None)
     assert _call_prefix(0.62, True) == "🔥🔥 🔥"
     assert _call_prefix(0.62, False) == "🔥🔥 🧊"
+    assert _format_recap_call({"call_display": "➖ Pass (6.53 vs 6.5)", "trigger_prob": 0.56}, "UNDER 6.5") == "🧊 UNDER 6.5 (56%)"
 
 
 def test_tercile_table_handles_ties():
