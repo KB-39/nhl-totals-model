@@ -50,7 +50,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 02, 4:24 AM CT*
+*Dec 02, 4:43 AM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Stars/Inj (100 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (3 pregame lines, 3 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -88,20 +88,21 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (11 Lines · 11 Edges) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (12 Lines · 11 Edges) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
 | **TBL @ MTL** (12/2) | **4.5** | `72¢` | `75/77¢` | `76/77¢` | 💡 **Kalshi Bid U4.5** @23¢ *(+5.1¢)* |
-| **TBL @ MTL** (12/2) | **5.5** | `48¢` | `53/55¢` | `54/55¢` | 💡 **Kalshi Bid U5.5** @45¢ *(+7.4¢)* |
+| **TBL @ MTL** (12/2) | **5.5** | `48¢` | `54/55¢` | `54/55¢` | 💡 **Kalshi Bid U5.5** @45¢ *(+7.3¢)* |
 | **TBL @ MTL** (12/2) | **6.5** | `37¢` | `43/44¢` | `43/44¢` | 💡 **Kalshi Bid U6.5** @56¢ *(+7.2¢)* |
 | **TBL @ MTL** (12/2) | **7.5** | `18¢` | `22/24¢` | `23/24¢` | 💡 **Kalshi Bid U7.5** @76¢ *(+5.6¢)* |
+| **TBL @ MTL** (12/2) | **8.5** | `12¢` | `16/17¢` | - | 🔥 **Poly Take U8.5** @84¢ *(+3.9¢)* |
 | **PIT @ STL** (12/2) | **5.5** | `63¢` | `58/59¢` | `59/60¢` | 🔥 **Poly Take O5.5** @59¢ *(+4.3¢)* |
-| **PIT @ STL** (12/2) | **6.5** | `53¢` | `47/49¢` | `48/49¢` | 💡 **Kalshi Bid O6.5** @48¢ *(+4.7¢)* |
+| **PIT @ STL** (12/2) | **6.5** | `53¢` | `49/50¢` | `49/50¢` | 💡 **Kalshi Bid O6.5** @49¢ *(+3.9¢)* |
 | **PIT @ STL** (12/2) | **7.5** | `32¢` | `27/29¢` | `28/29¢` | 💡 **Kalshi Bid O7.5** @28¢ *(+3.6¢)* |
-| **PIT @ STL** (12/2) | **8.5** | `23¢` | `19/21¢` | - | 💡 **Poly Bid O8.5** @19¢ *(+3.8¢)* |
+| **PIT @ STL** (12/2) | **8.5** | `23¢` | `19/23¢` | - | 💡 **Poly Bid O8.5** @19¢ *(+3.9¢)* |
 | **WPG @ UTA** (12/2) | **5.5** | `56¢` | `58/60¢` | `58/59¢` | 💡 **Poly Bid U5.5** @40¢ *(+4.4¢)* |
-| **WPG @ UTA** (12/2) | **6.5** | `44¢` | `46/47¢` | `47/48¢` | 💡 **Kalshi Bid U6.5** @52¢ *(+3.5¢)* |
+| **WPG @ UTA** (12/2) | **6.5** | `44¢` | `46/47¢` | `46/47¢` | ➖ Fair |
 | **WPG @ UTA** (12/2) | **7.5** | `24¢` | `26/28¢` | `26/28¢` | 💡 **Poly Bid U7.5** @72¢ *(+3.6¢)* |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid; Kalshi Take includes `0.07*P*(1-P)` taker fee.*
@@ -4898,7 +4899,7 @@ jobs:
 
 --- START OF FILE reports/daily_signals.md ---
 # 🏒 NHL Totals Command Center
-*Dec 02, 4:24 AM CT*
+*Dec 02, 4:43 AM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Stars/Inj (100 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (3 pregame lines, 3 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -4936,20 +4937,21 @@ jobs:
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (11 Lines · 11 Edges) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (12 Lines · 11 Edges) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
 | **TBL @ MTL** (12/2) | **4.5** | `72¢` | `75/77¢` | `76/77¢` | 💡 **Kalshi Bid U4.5** @23¢ *(+5.1¢)* |
-| **TBL @ MTL** (12/2) | **5.5** | `48¢` | `53/55¢` | `54/55¢` | 💡 **Kalshi Bid U5.5** @45¢ *(+7.4¢)* |
+| **TBL @ MTL** (12/2) | **5.5** | `48¢` | `54/55¢` | `54/55¢` | 💡 **Kalshi Bid U5.5** @45¢ *(+7.3¢)* |
 | **TBL @ MTL** (12/2) | **6.5** | `37¢` | `43/44¢` | `43/44¢` | 💡 **Kalshi Bid U6.5** @56¢ *(+7.2¢)* |
 | **TBL @ MTL** (12/2) | **7.5** | `18¢` | `22/24¢` | `23/24¢` | 💡 **Kalshi Bid U7.5** @76¢ *(+5.6¢)* |
+| **TBL @ MTL** (12/2) | **8.5** | `12¢` | `16/17¢` | - | 🔥 **Poly Take U8.5** @84¢ *(+3.9¢)* |
 | **PIT @ STL** (12/2) | **5.5** | `63¢` | `58/59¢` | `59/60¢` | 🔥 **Poly Take O5.5** @59¢ *(+4.3¢)* |
-| **PIT @ STL** (12/2) | **6.5** | `53¢` | `47/49¢` | `48/49¢` | 💡 **Kalshi Bid O6.5** @48¢ *(+4.7¢)* |
+| **PIT @ STL** (12/2) | **6.5** | `53¢` | `49/50¢` | `49/50¢` | 💡 **Kalshi Bid O6.5** @49¢ *(+3.9¢)* |
 | **PIT @ STL** (12/2) | **7.5** | `32¢` | `27/29¢` | `28/29¢` | 💡 **Kalshi Bid O7.5** @28¢ *(+3.6¢)* |
-| **PIT @ STL** (12/2) | **8.5** | `23¢` | `19/21¢` | - | 💡 **Poly Bid O8.5** @19¢ *(+3.8¢)* |
+| **PIT @ STL** (12/2) | **8.5** | `23¢` | `19/23¢` | - | 💡 **Poly Bid O8.5** @19¢ *(+3.9¢)* |
 | **WPG @ UTA** (12/2) | **5.5** | `56¢` | `58/60¢` | `58/59¢` | 💡 **Poly Bid U5.5** @40¢ *(+4.4¢)* |
-| **WPG @ UTA** (12/2) | **6.5** | `44¢` | `46/47¢` | `47/48¢` | 💡 **Kalshi Bid U6.5** @52¢ *(+3.5¢)* |
+| **WPG @ UTA** (12/2) | **6.5** | `44¢` | `46/47¢` | `46/47¢` | ➖ Fair |
 | **WPG @ UTA** (12/2) | **7.5** | `24¢` | `26/28¢` | `26/28¢` | 💡 **Poly Bid U7.5** @72¢ *(+3.6¢)* |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid; Kalshi Take includes `0.07*P*(1-P)` taker fee.*
@@ -5018,7 +5020,7 @@ jobs:
 --- START OF FILE reports/forward_scorecard.md ---
 # Official Action Scorecard
 
-*Updated: 2026-12-02T10:23:22.577664+00:00*
+*Updated: 2026-12-02T10:43:50.108004+00:00*
 
 - **Total Games Graded in Database:** 205
 
@@ -5119,7 +5121,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3230
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-02T10:24:19.510958+00:00
+### Run Time: 2026-12-02T10:43:51.262763+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (6 new rows)
 
@@ -5275,7 +5277,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 8443 lines]
+# [TRUNCATED to first 4 of 8449 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
