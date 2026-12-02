@@ -1,14 +1,58 @@
-# Goalies w=1.00 + Market Blend & Vig Sweep (43 Games w/ Book & Vig)
+# Prediction Markets NHL Probe (Polymarket & Kalshi)
 
-| Spec | Plays | W-L-P | Win % | Units | ROI % | Brier vs Book |
-|:---|---:|:---|---:|---:|---:|---:|
-| Old w=0.40 · a=1.00 · buf=3% | 9 | 4-5-0 | 44.4% | -1.09u | -12.1% | 0.26430 |
-| Goalies w=1.00 · a=1.00 · buf=3% | 7 | 3-4-0 | 42.9% | -0.94u | -13.4% | 0.26083 |
-| Goalies w=1.00 · a=1.00 · buf=4% | 6 | 3-3-0 | 50.0% | +0.06u | +1.0% | 0.26083 |
-| Goalies w=1.00 · a=1.00 · buf=5% | 4 | 2-2-0 | 50.0% | +0.24u | +6.0% | 0.26083 |
-| Goalies w=1.00 · a=0.85 · buf=3% | 4 | 2-2-0 | 50.0% | +0.24u | +6.0% | 0.25816 |
-| Goalies w=1.00 · a=0.85 · buf=4% | 3 | 2-1-0 | 66.7% | +1.24u | +41.3% | 0.25816 |
-| Goalies w=1.00 · a=0.85 · buf=5% | 3 | 2-1-0 | 66.7% | +1.24u | +41.3% | 0.25816 |
-| Goalies w=1.00 · a=0.75 · buf=3% | 2 | 1-1-0 | 50.0% | +0.14u | +7.0% | 0.25648 |
-| Goalies w=1.00 · a=0.75 · buf=4% | 2 | 1-1-0 | 50.0% | +0.14u | +7.0% | 0.25648 |
-| Goalies w=1.00 · a=0.75 · buf=5% | 1 | 1-0-0 | 100.0% | +1.14u | +114.0% | 0.25648 |
+## 1. Polymarket Active NHL Events
+- **Events Found:** 85
+  - **Lightning vs. Canadiens** (15 markets, 8 total-like)
+    - `Lightning vs. Canadiens: O/U 4.5` | prices=`["0.76", "0.24"]` | liq=`16432.4589`
+    - `Lightning vs. Canadiens: O/U 5.5` | prices=`["0.54", "0.46"]` | liq=`34831.4332`
+    - `Lightning vs. Canadiens: O/U 6.5` | prices=`["0.435", "0.565"]` | liq=`33444.2663`
+    - `Lightning vs. Canadiens: O/U 7.5` | prices=`["0.23", "0.77"]` | liq=`12394.972`
+  - **Penguins vs. Blues** (15 markets, 8 total-like)
+    - `Penguins vs. Blues: O/U 4.5` | prices=`["0.81", "0.19"]` | liq=`12322.2588`
+    - `Penguins vs. Blues: O/U 5.5` | prices=`["0.585", "0.415"]` | liq=`35028.0788`
+    - `Penguins vs. Blues: O/U 6.5` | prices=`["0.48", "0.52"]` | liq=`42165.3037`
+    - `Penguins vs. Blues: O/U 7.5` | prices=`["0.28", "0.72"]` | liq=`31450.6852`
+  - **Jets vs. Utah** (15 markets, 8 total-like)
+    - `Jets vs. Utah: O/U 4.5` | prices=`["0.8", "0.2"]` | liq=`14666.0324`
+    - `Jets vs. Utah: O/U 5.5` | prices=`["0.59", "0.41"]` | liq=`37844.5871`
+    - `Jets vs. Utah: O/U 6.5` | prices=`["0.465", "0.535"]` | liq=`45476.2313`
+    - `Jets vs. Utah: O/U 7.5` | prices=`["0.27", "0.73"]` | liq=`28256.1277`
+  - **Panthers vs. Maple Leafs** (5 markets, 4 total-like)
+    - `Panthers vs. Maple Leafs: O/U 4.5` | prices=`["0.78", "0.22"]` | liq=`7603.0686`
+    - `Panthers vs. Maple Leafs: O/U 5.5` | prices=`["0.55", "0.45"]` | liq=`7504.4379`
+    - `Panthers vs. Maple Leafs: O/U 6.5` | prices=`["0.445", "0.555"]` | liq=`8942.3832`
+    - `Panthers vs. Maple Leafs: O/U 7.5` | prices=`["0.24", "0.76"]` | liq=`7926.3191`
+  - **Islanders vs. Flyers** (5 markets, 4 total-like)
+    - `Islanders vs. Flyers: O/U 4.5` | prices=`["0.76", "0.24"]` | liq=`8045.2313`
+    - `Islanders vs. Flyers: O/U 5.5` | prices=`["0.53", "0.47"]` | liq=`7168.2277`
+    - `Islanders vs. Flyers: O/U 6.5` | prices=`["0.42", "0.58"]` | liq=`7958.8204`
+    - `Islanders vs. Flyers: O/U 7.5` | prices=`["0.22", "0.78"]` | liq=`6519.3291`
+  - **Devils vs. Senators** (5 markets, 4 total-like)
+    - `Devils vs. Senators: O/U 4.5` | prices=`["0.79", "0.21"]` | liq=`2510.3462`
+    - `Devils vs. Senators: O/U 5.5` | prices=`["0.56", "0.44"]` | liq=`2491.0794`
+    - `Devils vs. Senators: O/U 6.5` | prices=`["0.445", "0.555"]` | liq=`4997.4655`
+    - `Devils vs. Senators: O/U 7.5` | prices=`["0.24", "0.76"]` | liq=`2970.2366`
+  - **Sharks vs. Rangers** (5 markets, 4 total-like)
+    - `Sharks vs. Rangers: O/U 4.5` | prices=`["0.8", "0.2"]` | liq=`7895.7622`
+    - `Sharks vs. Rangers: O/U 5.5` | prices=`["0.565", "0.435"]` | liq=`7525.4585`
+    - `Sharks vs. Rangers: O/U 6.5` | prices=`["0.45", "0.55"]` | liq=`10822.318`
+    - `Sharks vs. Rangers: O/U 7.5` | prices=`["0.25", "0.75"]` | liq=`8608.1013`
+  - **Blue Jackets vs. Hurricanes** (5 markets, 4 total-like)
+    - `Blue Jackets vs. Hurricanes: O/U 4.5` | prices=`["0.785", "0.215"]` | liq=`8122.3582`
+    - `Blue Jackets vs. Hurricanes: O/U 5.5` | prices=`["0.565", "0.435"]` | liq=`7681.9046`
+    - `Blue Jackets vs. Hurricanes: O/U 6.5` | prices=`["0.455", "0.545"]` | liq=`8072.7399`
+    - `Blue Jackets vs. Hurricanes: O/U 7.5` | prices=`["0.25", "0.75"]` | liq=`7858.6306`
+
+## 2. Kalshi Public API NHL Markets
+- **Series `KXNHLGAME`:** 50 open markets
+  - `KXNHLGAME-26DEC08SEASJ-SJ` | San Jose wins | yes_bid=`None` yes_ask=`None` vol=`None`
+  - `KXNHLGAME-26DEC08SEASJ-SEA` | Seattle wins | yes_bid=`None` yes_ask=`None` vol=`None`
+  - `KXNHLGAME-26DEC08EDMMIN-MIN` | Minnesota wins | yes_bid=`None` yes_ask=`None` vol=`None`
+  - `KXNHLGAME-26DEC08EDMMIN-EDM` | Edmonton wins | yes_bid=`None` yes_ask=`None` vol=`None`
+  - `KXNHLGAME-26DEC08NSHCGY-NSH` | Nashville wins | yes_bid=`None` yes_ask=`None` vol=`None`
+- **Series `KXNHLTOTAL`:** 50 open markets
+  - `KXNHLTOTAL-26DEC04SEAANA-9` | Full Game: Over 8.5 goals scored | yes_bid=`None` yes_ask=`None` vol=`None`
+  - `KXNHLTOTAL-26DEC04SEAANA-8` | Full Game: Over 7.5 goals scored | yes_bid=`None` yes_ask=`None` vol=`None`
+  - `KXNHLTOTAL-26DEC04SEAANA-7` | Full Game: Over 6.5 goals scored | yes_bid=`None` yes_ask=`None` vol=`None`
+  - `KXNHLTOTAL-26DEC04SEAANA-6` | Full Game: Over 5.5 goals scored | yes_bid=`None` yes_ask=`None` vol=`None`
+  - `KXNHLTOTAL-26DEC04SEAANA-5` | Full Game: Over 4.5 goals scored | yes_bid=`None` yes_ask=`None` vol=`None`
