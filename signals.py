@@ -18,6 +18,8 @@ from forward_log import (
     _resolve_row_pick,
 )
 from market_lines import american_to_implied_prob
+from prediction_markets import fetch_prediction_market_books, kalshi_taker_fee
+from project import MARKET_MODEL_ALPHA, build_base_pmf, get_nhl_empirical_probs, tilt_pmf_to_mean
 
 MIN_STRAIGHT_EDGE = 0.30
 MIN_STRAIGHT_PROB = 0.555
@@ -229,7 +231,12 @@ def _read_feed_status():
                     txt = f.read().strip()
                 if txt:
                     txt = re.sub(r"\s*\[\d+\s+(?:unmatched|unmapped)\]", "", txt)
-                    txt = txt.replace("Live MoneyPuck Synced", "Goalies").replace("Skaters & ESPN Injuries", "Inj Watch").replace("ESPN Market Lines", "ESPN")
+                    txt = (
+                        txt.replace("Live MoneyPuck Synced", "Goalies")
+                        .replace("Star Skaters & ESPN", "Stars/Inj")
+                        .replace("Cached Skaters & Live ESPN", "Cached Stars/ESPN")
+                        .replace("ESPN Market Lines", "ESPN")
+                    )
                     parts.append(txt)
             except Exception:
                 pass
@@ -291,22 +298,123 @@ def _build_hud_table():
     return lines
 
 
+def _build_prediction_markets_drawer(df_all, today, tomorrow, now_utc):
+    try:
+        feat_path = os.path.join(config.DATA_DIR, "model_features.csv")
+        if not os.path.exists(feat_path):
+            return []
+        df_feat = pd.read_csv(feat_path, usecols=["season", "sportsbook_total_goals"])
+        totals = df_feat[df_feat["season"] >= 2021]["sportsbook_total_goals"].dropna()
+        if totals.empty:
+            return []
+        base_pmf = build_base_pmf(totals)
+
+        scope = df_all[df_all["date"].isin([today, tomorrow])].copy()
+        scope = scope[~scope["start_time_utc"].apply(lambda s: _is_game_started(s, now_utc))]
+        if scope.empty:
+            return []
+
+        sched_keys = [(str(r["date"]), str(r["away"]), str(r["home"])) for _, r in scope.iterrows()]
+        books = fetch_prediction_market_books(sched_keys)
+        if not books:
+            return []
+
+        rows_md = []
+        edge_count = 0
+
+        for _, r in scope.sort_values(["date", "start_time_utc"]).iterrows():
+            key = (str(r["date"]), str(r["away"]), str(r["home"]))
+            b = books.get(key)
+            if not b:
+                continue
+
+            fair = _get_fair_total(r)
+            pmf_m = tilt_pmf_to_mean(base_pmf, fair)
+            d_short = _format_short_md(r["date"])
+            match_lbl = f"**{r['away']} @ {r['home']}** ({d_short})"
+
+            poly_map = b.get("poly", {})
+            kalshi_map = b.get("kalshi", {})
+            all_lines = sorted(set(poly_map.keys()) | set(kalshi_map.keys()))
+
+            for lv in all_lines:
+                m_over, _, _ = get_nhl_empirical_probs(pmf_m, lv)
+                p_info = poly_map.get(lv)
+                k_info = kalshi_map.get(lv)
+
+                mids = [x["mid"] for x in (p_info, k_info) if x]
+                mkt_mid = float(np.mean(mids)) if mids else m_over
+                blend_over = MARKET_MODEL_ALPHA * m_over + (1.0 - MARKET_MODEL_ALPHA) * mkt_mid
+                blend_under = 1.0 - blend_over
+
+                best_edge, best_txt = -99.0, "➖ Fair"
+                for ex_name, info in (("Poly", p_info), ("Kalshi", k_info)):
+                    if not info:
+                        continue
+                    o_bid, o_ask = info["bid"], info["ask"]
+                    u_bid, u_ask = round(1.0 - o_ask, 3), round(1.0 - o_bid, 3)
+
+                    for side_lbl, p_est, s_bid, s_ask in (
+                        ("O", blend_over, o_bid, o_ask),
+                        ("U", blend_under, u_bid, u_ask),
+                    ):
+                        fee = kalshi_taker_fee(s_ask) if ex_name == "Kalshi" else 0.0
+                        take_edge = p_est - (s_ask + fee)
+                        make_edge = p_est - s_bid
+                        if take_edge >= 0.025 and take_edge > best_edge:
+                            best_edge = take_edge
+                            best_txt = f"🔥 **{ex_name} Take {side_lbl}{lv:.1f}** @{round(s_ask*100)}¢ *({take_edge*100:+.1f}¢)*"
+                        elif make_edge >= 0.035 and make_edge > best_edge:
+                            best_edge = make_edge
+                            best_txt = f"💡 **{ex_name} Bid {side_lbl}{lv:.1f}** @{round(s_bid*100)}¢ *({make_edge*100:+.1f}¢)*"
+
+                if lv not in (5.5, 6.5) and best_edge < 0.035:
+                    continue
+                if best_edge >= 0.025:
+                    edge_count += 1
+
+                p_str = f"`{round(p_info['bid']*100)}/{round(p_info['ask']*100)}¢`" if p_info else "-"
+                k_str = f"`{round(k_info['bid']*100)}/{round(k_info['ask']*100)}¢`" if k_info else "-"
+                rows_md.append(
+                    f"| {match_lbl} | **{lv:.1f}** | `{round(blend_over*100)}¢` | {p_str} | {k_str} | {best_txt} |"
+                )
+
+        if not rows_md:
+            return []
+
+        e_word = "Edge" if edge_count == 1 else "Edges"
+        return [
+            "<details>",
+            f"<summary>💎 Prediction Markets: Polymarket & Kalshi ({len(rows_md)} Lines · {edge_count} {e_word}) — Tap to expand</summary>",
+            "",
+            "| Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |",
+            "|:---|:---:|:---:|:---:|:---:|:---|",
+        ] + rows_md + [
+            "",
+            "*Note: Fair O blends 85% Model + 15% Exchange Mid; Kalshi Take includes `0.07*P*(1-P)` taker fee.*",
+            "</details>",
+            "",
+        ]
+    except Exception:
+        return []
+
+
 def _build_injury_drawer(df_all, today, tomorrow):
     sub = df_all[df_all["date"].isin([today, tomorrow])].copy()
     if sub.empty or "skater_delta" not in sub.columns:
         return []
     sub["abs_inj"] = pd.to_numeric(sub["skater_delta"], errors="coerce").abs().fillna(0.0)
     sub["notes_clean"] = sub.get("skater_notes", pd.Series("", index=sub.index)).astype(str).replace({"nan": "", "None": ""}).str.strip()
-    impacted = sub[(sub["abs_inj"] >= 0.04) & (sub["notes_clean"] != "")].sort_values("abs_inj", ascending=False)
+    impacted = sub[(sub["abs_inj"] >= 0.03) & (sub["notes_clean"] != "")].sort_values("abs_inj", ascending=False)
     if impacted.empty:
         return []
 
     g_word = "Game" if len(impacted) == 1 else "Games"
     lines = [
         "<details>",
-        f"<summary>🏥 Injury Watch ({len(impacted)} {g_word} — Shadow Info Only) — Tap to expand</summary>",
+        f"<summary>🏥 Star Injury Impacts ({len(impacted)} {g_word} — TOI>=17.5m, Active 1.00x) — Tap to expand</summary>",
         "",
-        "| Date | Matchup | Shadow | Missing Impact Players |",
+        "| Date | Matchup | Adj | Missing Star Skaters |",
         "|:---|:---|---:|:---|",
     ]
     for _, r in impacted.iterrows():
@@ -330,6 +438,8 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
 
     for _, r in df_tom.sort_values("start_time_utc").iterrows():
         fair = _get_fair_total(r)
+        sk_d = pd.to_numeric(r.get("skater_delta"), errors="coerce")
+        inj_note = f"<br>*(🏥{float(sk_d):+.2f})*" if pd.notna(sk_d) and abs(float(sk_d)) >= 0.04 else ""
         tm = _format_ct_time(r.get("start_time_utc", ""))
 
         bk = pd.to_numeric(r.get("book_line"), errors="coerce")
@@ -338,7 +448,7 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
 
         if pd.notna(bk) and pd.notna(bo) and pd.notna(bu):
             bk_f, bo_f, bu_f = float(bk), float(bo), float(bu)
-            fb_str = f"**{fair:.2f}** vs {bk_f:.1f}"
+            fb_str = f"**{fair:.2f}** vs {bk_f:.1f}{inj_note}"
 
             o_odds = r.get("over_odds")
             u_odds = r.get("under_odds")
@@ -369,7 +479,7 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
         else:
             o55 = _safe_float(r.get("over_55_final_pct"), _safe_float(r.get("over_55_pct"), 0.5))
             u65 = _safe_float(r.get("under_65_final_pct"), _safe_float(r.get("under_65_pct"), 0.5))
-            fb_str = f"**{fair:.2f}** vs -"
+            fb_str = f"**{fair:.2f}** vs -{inj_note}"
             if o55 >= 0.555:
                 lean_count += 1
                 lean = f"{_call_prefix(o55, True)} O5.5 ({round(o55 * 100)}%)"
@@ -395,7 +505,8 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
 
 def _format_recap_call(r, pick):
     disp = str(r.get("call_display", "")).strip()
-    if disp and disp.lower() not in ("nan", "none", "pass", ""):
+    dl = disp.lower()
+    if disp and not any(w in dl for w in ("nan", "none", "pass", "pending", "early")):
         return disp
     prob = _pick_probability(r, pick)
     icon = "🔥" if "OVER" in pick else ("🧊" if "UNDER" in pick else "🎯")
@@ -522,7 +633,7 @@ def _build_accuracy_drawer():
                 o_cells = _bold_min([c["base_brier_o55"], c["goalie_brier_o55"], c["final_brier_o55"]], "{:.5f}")
                 u_cells = _bold_min([c["base_brier_u65"], c["goalie_brier_u65"], c["final_brier_u65"]], "{:.5f}")
                 lines += [
-                    "| Metric | Base xG | + Goalies | + Skaters (Shadow) |",
+                    "| Metric | Base xG | + Goalies | + Skaters (Final) |",
                     "|:---|---:|---:|---:|",
                     f"| RMSE | {r_cells[0]} | {r_cells[1]} | {r_cells[2]} |",
                     f"| MAE | {m_cells[0]} | {m_cells[1]} | {m_cells[2]} |",
@@ -647,6 +758,8 @@ def generate_signals_report():
                     g_a = _compact_goalie(best["away_goalie"])
                     g_h = _compact_goalie(best["home_goalie"])
                     sc = f" | Proj: `{best['expected_score']}`" if pd.notna(best.get("expected_score")) else ""
+                    sk_n = str(best.get("skater_notes", "")).strip()
+                    inj_str = f" | 🏥 `{sk_n}`" if sk_n and sk_n.lower() != "nan" else ""
                     b2b = " 🔋" if (str(best["away"]) in b2b_teams or str(best["home"]) in b2b_teams) else ""
 
                     ev_pct, be_pct, fair_odds = _calc_ev_and_fair_odds(prob, odds_val)
@@ -664,7 +777,7 @@ def generate_signals_report():
                     report.append(
                         f"### {_call_prefix(prob, is_over)} {best['away']} @ {best['home']}{b2b} — {label}\n"
                         f"**{lock_tag}{tm}** | Model: **`{fair:.2f}`** vs Book: **`{bk}`**{ev_line}\n"
-                        f"{g_a} / {g_h}{sc}\n"
+                        f"{g_a} / {g_h}{sc}{inj_str}\n"
                     )
             else:
                 report.append("*No official plays active right now. Check the slate below for leans and pending goalie locks.*\n")
@@ -685,6 +798,9 @@ def generate_signals_report():
                 match_str = f"**{r['away']} @ {r['home']}**{b2b}<br>{tm_lbl}"
 
                 g_str = f"{_compact_goalie(r['away_goalie'])} / {_compact_goalie(r['home_goalie'])}"
+                sk_d = pd.to_numeric(r.get("skater_delta"), errors="coerce")
+                if pd.notna(sk_d) and abs(float(sk_d)) >= 0.04:
+                    g_str += f"<br>🏥 *{float(sk_d):+.2f}*"
 
                 fair_val = _get_fair_total(r)
                 bk_val = pd.to_numeric(r.get("book_line"), errors="coerce")
@@ -700,12 +816,13 @@ def generate_signals_report():
             report.append("\n---\n")
 
         report.append("## 📂 Deep Dives (Tap to Expand)")
+        report.extend(_build_prediction_markets_drawer(df_all, today, tomorrow, now_utc))
         report.extend(_build_injury_drawer(df_all, today, tomorrow))
         report.extend(_build_tomorrow_lookahead(df_all, tomorrow))
         report.extend(_build_latest_slate_drawer())
         report.extend(_build_accuracy_drawer())
 
-        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | ⏰ Locks at T-90m | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🔋 Back-to-Back*\n")
+        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | ⏰ Locks at T-90m | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Star Inj | 🔋 Back-to-Back*\n")
 
         full_output = "\n".join(report)
 
