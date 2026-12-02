@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 01, 9:08 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Inj Watch (122 listed, K=245m) · 🟢 ESPN (4 pregame lines, 4 w/ vig)*
+*Dec 01, 9:23 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Inj Watch (122 listed, K=245m) · 🟢 ESPN (3 pregame lines, 3 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
