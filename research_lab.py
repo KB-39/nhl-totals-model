@@ -1,16 +1,15 @@
 # research_lab.py
 import os
-import json
 import requests
 import config
 
 
-def probe_prediction_markets():
-    lines = ["# Prediction Markets NHL Probe (Polymarket & Kalshi)", ""]
+def probe_tonight_books():
+    lines = ["# Tonight's Live Prediction Market Order Books (Dec 2, 2026)", ""]
     headers = {"User-Agent": "Mozilla/5.0"}
 
-    # 1. Polymarket Gamma API (NHL events & total markets)
-    lines.append("## 1. Polymarket Active NHL Events")
+    # 1. Polymarket real bestBid / bestAsk for tonight's 3 NHL games
+    lines.append("## 1. Polymarket Exact Bid / Ask Spreads")
     try:
         r = requests.get(
             "https://gamma-api.polymarket.com/events?closed=false&limit=100&tag_slug=nhl",
@@ -18,56 +17,50 @@ def probe_prediction_markets():
             timeout=15,
         )
         r.raise_for_status()
-        events = r.json()
-        lines.append(f"- **Events Found:** {len(events)}")
-        shown = 0
-        for ev in events:
+        for ev in r.json():
             title = ev.get("title", "")
-            mkts = ev.get("markets", [])
-            tot_mkts = [m for m in mkts if any(k in str(m.get("question", "")).lower() for k in ("o/u", "total", "over", "5.5", "6.5"))]
-            if tot_mkts or any(t in title.upper() for t in ("TBL", "MTL", "PIT", "STL", "WPG", "UTA", "LIGHTNING", "CANADIENS", "PENGUINS", "BLUES", "JETS", "MAMMOTH")):
-                lines.append(f"  - **{title}** ({len(mkts)} markets, {len(tot_mkts)} total-like)")
-                for m in tot_mkts[:4]:
-                    q = m.get("question", "")
-                    op = m.get("outcomePrices", "")
-                    liq = m.get("liquidity", "")
-                    lines.append(f"    - `{q}` | prices=`{op}` | liq=`{liq}`")
-                shown += 1
-            if shown >= 8:
-                break
+            if not any(t in title for t in ("Lightning", "Penguins", "Jets")):
+                continue
+            lines.append(f"\n### {title}")
+            lines.append("| Market | Mid (Over) | Bid / Ask | Spread | Liquidity |")
+            lines.append("|:---|---:|:---:|---:|---:|")
+            for m in ev.get("markets", []):
+                q = str(m.get("question", ""))
+                if not any(k in q for k in ("O/U 4.5", "O/U 5.5", "O/U 6.5", "O/U 7.5")):
+                    continue
+                op = m.get("outcomePrices", [])
+                mid = op[0] if isinstance(op, list) and op else str(op)
+                bid = m.get("bestBid", "-")
+                ask = m.get("bestAsk", "-")
+                spr = m.get("spread", "-")
+                liq = round(float(m.get("liquidityNum", m.get("liquidity", 0)) or 0), 0)
+                lines.append(f"| {q} | {mid} | `{bid}` / `{ask}` | {spr} | ${liq:,.0f} |")
     except Exception as e:
         lines.append(f"- **Polymarket Error:** `{e}`")
 
-    # 2. Kalshi Public API (NHL / Hockey open markets)
-    lines.append("\n## 2. Kalshi Public API NHL Markets")
+    # 2. Kalshi KXNHLTOTAL filtered for Dec 2 (26DEC02) with *_dollars fields
+    lines.append("\n## 2. Kalshi `KXNHLTOTAL` Tonight (`26DEC02`)")
     try:
-        found = []
-        for s_ticker in ("KXNHLGAME", "KXNHLTOTAL", "NHL"):
-            rk = requests.get(
-                f"https://api.elections.kalshi.com/trade-api/v2/markets?status=open&series_ticker={s_ticker}&limit=50",
-                headers=headers,
-                timeout=12,
-            )
-            if rk.status_code == 200:
-                mk = rk.json().get("markets", [])
-                if mk:
-                    found.extend(mk)
-                    lines.append(f"- **Series `{s_ticker}`:** {len(mk)} open markets")
-                    for m in mk[:5]:
-                        lines.append(
-                            f"  - `{m.get('ticker')}` | {m.get('title')} | yes_bid=`{m.get('yes_bid')}` yes_ask=`{m.get('yes_ask')}` vol=`{m.get('volume')}`"
-                        )
-        if not found:
-            re_resp = requests.get(
-                "https://api.elections.kalshi.com/trade-api/v2/events?status=open&limit=200",
-                headers=headers,
-                timeout=15,
-            )
-            if re_resp.status_code == 200:
-                evs = [e for e in re_resp.json().get("events", []) if "nhl" in str(e.get("title", "")).lower() or "nhl" in str(e.get("series_ticker", "")).lower()]
-                lines.append(f"- **Open Events matching 'NHL':** {len(evs)}")
-                for e in evs[:10]:
-                    lines.append(f"  - `{e.get('series_ticker')}` | `{e.get('event_ticker')}` | {e.get('title')}")
+        rk = requests.get(
+            "https://api.elections.kalshi.com/trade-api/v2/markets?status=open&series_ticker=KXNHLTOTAL&limit=200",
+            headers=headers,
+            timeout=15,
+        )
+        rk.raise_for_status()
+        mkts = rk.json().get("markets", [])
+        tonight = [m for m in mkts if "26DEC02" in str(m.get("ticker", ""))]
+        lines.append(f"- **Total Open `KXNHLTOTAL`:** {len(mkts)} | **Tonight (`26DEC02`):** {len(tonight)}")
+        if mkts:
+            sample_keys = [k for k in mkts[0].keys() if any(w in k for w in ("bid", "ask", "price", "vol", "liq"))]
+            lines.append(f"- **Kalshi Price/Vol Keys:** `{sample_keys}`")
+        if tonight:
+            lines.append("\n| Ticker | Title | Yes Bid / Ask | Vol |")
+            lines.append("|:---|:---|:---:|---:|")
+            for m in tonight:
+                yb = m.get("yes_bid_dollars", m.get("yes_bid", "-"))
+                ya = m.get("yes_ask_dollars", m.get("yes_ask", "-"))
+                vol = m.get("volume_fp", m.get("volume", "-"))
+                lines.append(f"| `{m.get('ticker')}` | {m.get('title')} | `{yb}` / `{ya}` | {vol} |")
     except Exception as e:
         lines.append(f"- **Kalshi Error:** `{e}`")
 
@@ -79,4 +72,4 @@ def probe_prediction_markets():
 
 
 if __name__ == "__main__":
-    print(probe_prediction_markets())
+    print(probe_tonight_books())
