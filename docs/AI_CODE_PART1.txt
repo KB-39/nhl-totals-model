@@ -50,8 +50,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 02, 4:23 AM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Stars/Inj (125 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (3 pregame lines, 3 w/ vig)*
+*Dec 02, 4:24 AM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Stars/Inj (100 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (3 pregame lines, 3 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -88,7 +88,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (10 Lines · 8 Edges) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (11 Lines · 11 Edges) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
@@ -98,10 +98,11 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **TBL @ MTL** (12/2) | **7.5** | `18¢` | `22/24¢` | `23/24¢` | 💡 **Kalshi Bid U7.5** @76¢ *(+5.6¢)* |
 | **PIT @ STL** (12/2) | **5.5** | `63¢` | `58/59¢` | `59/60¢` | 🔥 **Poly Take O5.5** @59¢ *(+4.3¢)* |
 | **PIT @ STL** (12/2) | **6.5** | `53¢` | `47/49¢` | `48/49¢` | 💡 **Kalshi Bid O6.5** @48¢ *(+4.7¢)* |
-| **PIT @ STL** (12/2) | **7.5** | `32¢` | `27/29¢` | `27/29¢` | 💡 **Kalshi Bid O7.5** @27¢ *(+4.5¢)* |
+| **PIT @ STL** (12/2) | **7.5** | `32¢` | `27/29¢` | `28/29¢` | 💡 **Kalshi Bid O7.5** @28¢ *(+3.6¢)* |
 | **PIT @ STL** (12/2) | **8.5** | `23¢` | `19/21¢` | - | 💡 **Poly Bid O8.5** @19¢ *(+3.8¢)* |
-| **WPG @ UTA** (12/2) | **5.5** | `57¢` | `58/60¢` | `58/59¢` | ➖ Fair |
-| **WPG @ UTA** (12/2) | **6.5** | `46¢` | `46/47¢` | `47/48¢` | ➖ Fair |
+| **WPG @ UTA** (12/2) | **5.5** | `56¢` | `58/60¢` | `58/59¢` | 💡 **Poly Bid U5.5** @40¢ *(+4.4¢)* |
+| **WPG @ UTA** (12/2) | **6.5** | `44¢` | `46/47¢` | `47/48¢` | 💡 **Kalshi Bid U6.5** @52¢ *(+3.5¢)* |
+| **WPG @ UTA** (12/2) | **7.5** | `24¢` | `26/28¢` | `26/28¢` | 💡 **Poly Bid U7.5** @72¢ *(+3.6¢)* |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid; Kalshi Take includes `0.07*P*(1-P)` taker fee.*
 </details>
@@ -113,7 +114,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 |:---|:---|---:|:---|
 | 12/2 | **TBL @ MTL** | `-0.90` | TBL:Cernak(+0.06), TBL:Kucherov(-0.55), TBL:Hagel(-0.39) |
 | 12/1 | **COL @ BOS** | `-0.62` | COL:Necas(-0.14), COL:MacKinnon(-0.20), BOS:Lindholm(-0.15), BOS:Pastrnak(-0.12) |
-| 12/2 | **WPG @ UTA** | `-0.30` | WPG:DeMelo(+0.04), UTA:Sergachev(-0.42), UTA:Schmidt(+0.06) |
+| 12/2 | **WPG @ UTA** | `-0.40` | UTA:Sergachev(-0.42) |
 | 12/1 | **VAN @ WSH** | `-0.28` | VAN:Buium(+0.12), VAN:Pettersson(-0.16), WSH:Chychrun(-0.16), WSH:Kyrou(-0.08) |
 | 12/1 | **VGK @ LAK** | `-0.23` | VGK:Stone(-0.19) |
 | 12/1 | **DAL @ SEA** | `+0.14` | DAL:Bichsel(+0.09), SEA:Catton(+0.05) |
@@ -130,7 +131,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 |:---|:---:|:---|
 | **TBL @ MTL**<br>12/2 · 6:30pm CT | **5.64** vs 5.5<br>*(🏥-0.90)* | 💡 Lean · U5.5 54% `+105` *(EV +10.6%)* |
 | **PIT @ STL**<br>12/2 · 7:00pm CT | **6.67** vs 6.5 | 💡 Lean · O6.5 53% `-105` *(EV +3.7%)* |
-| **WPG @ UTA**<br>12/2 · 8:30pm CT | **6.22** vs 6.5<br>*(🏥-0.30)* | ➖ Pass · U6.5 53% `-130` *(EV -5.4%)* |
+| **WPG @ UTA**<br>12/2 · 8:30pm CT | **6.12** vs 6.5<br>*(🏥-0.40)* | ➖ Pass · U6.5 55% `-130` *(EV -2.8%)* |
 
 </details>
 
