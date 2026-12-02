@@ -1,20 +1,21 @@
 # skaters.py
-import json
 import os
 from io import StringIO
 import numpy as np
 import pandas as pd
 import requests
-from scipy.optimize import minimize_scalar
 import config
 from goalies import candidate_names, normalize_goalie_name
 from teams import normalize_team
 
 SKATER_SOURCE_PATH = os.path.join(config.DATA_DIR, "skater_source.txt")
-SKATER_K_PATH = os.path.join(config.DATA_DIR, "skater_k.json")
 SKATER_MISSES_PATH = os.path.join(config.DATA_DIR, "skater_misses.csv")
-SEASON_YEARS = ["2023", "2024", "2025", "2026"]
-SKATER_TRANSFER_WEIGHT = 0.50
+SEASON_YEARS = ["2025", "2026"]
+
+# Backtested Star-Only specification (333-game 2026 RMSE 2.3175 -> 2.2987; recent 110g 2.5196 -> 2.4988)
+STAR_STABILIZATION_MINS = 1500.0
+MIN_STAR_TOI_PG = 17.5
+SKATER_TRANSFER_WEIGHT = 1.00
 DEFINITE_OUT_STATUSES = {"out", "injured reserve", "suspension"}
 REQUIRED_SKATER_COLS = [
     "name", "team", "icetime", "games_played",
@@ -37,6 +38,7 @@ def _parse_mp_skaters_csv(csv_text):
     df["name_norm"] = df["name"].apply(normalize_goalie_name)
     df["icetime_mins"] = pd.to_numeric(df["icetime"], errors="coerce").fillna(0.0) / 60.0
     df["gp"] = pd.to_numeric(df["games_played"], errors="coerce").fillna(1.0).clip(lower=1.0)
+    df["toi_pg"] = df["icetime_mins"] / df["gp"]
 
     on_tot = (
         pd.to_numeric(df["OnIce_F_xGoals"], errors="coerce").fillna(0.0)
@@ -50,9 +52,9 @@ def _parse_mp_skaters_csv(csv_text):
     on_hrs = (df["icetime_mins"] / 60.0).clip(lower=0.1)
     off_hrs = ((df["gp"] * 60.0 - df["icetime_mins"]) / 60.0).clip(lower=0.5)
     df["on_off_xg60"] = (on_tot / on_hrs) - (off_tot / off_hrs)
-    df["toi_per_game_hrs"] = (df["icetime_mins"] / df["gp"]) / 60.0
+    df["toi_per_game_hrs"] = df["toi_pg"] / 60.0
 
-    keep = ["pid", "name", "name_norm", "team_norm", "gp", "icetime_mins", "on_off_xg60", "toi_per_game_hrs"]
+    keep = ["pid", "name", "name_norm", "team_norm", "gp", "icetime_mins", "toi_pg", "on_off_xg60", "toi_per_game_hrs"]
     return df[df["icetime_mins"] >= 60.0][keep].reset_index(drop=True)
 
 
@@ -72,7 +74,6 @@ def _fetch_mp_skaters_season(year):
         except requests.RequestException:
             continue
 
-        # Parse outside network except so KeyError schema changes fail loudly instead of freezing cache
         parsed = _parse_mp_skaters_csv(resp.text)
         if not parsed.empty:
             parsed.to_csv(cache_file, index=False)
@@ -83,62 +84,12 @@ def _fetch_mp_skaters_season(year):
             cached = pd.read_csv(cache_file)
             if not cached.empty:
                 cached["name_norm"] = cached["name_norm"].apply(normalize_goalie_name)
+                if "toi_pg" not in cached.columns:
+                    cached["toi_pg"] = cached["icetime_mins"] / cached["gp"].clip(lower=1.0)
                 return cached, False
         except Exception:
             pass
     return None, False
-
-
-def _derive_skater_eb_k(sk_dict):
-    pairs = []
-    hist_years = ["2023", "2024", "2025"]
-    for i in range(len(hist_years) - 1):
-        p_df = sk_dict.get(hist_years[i])
-        n_df = sk_dict.get(hist_years[i + 1])
-        if p_df is None or n_df is None or p_df.empty or n_df.empty:
-            continue
-        m = n_df.merge(p_df, on="pid", suffixes=("_n", "_p")).dropna(subset=["pid"])
-        m = m[(m["icetime_mins_p"] >= 200.0) & (m["icetime_mins_n"] >= 200.0)]
-        for _, r in m.iterrows():
-            pairs.append((
-                float(r["icetime_mins_p"]),
-                float(r["on_off_xg60_p"]),
-                float(r["icetime_mins_n"]),
-                float(r["on_off_xg60_n"]),
-            ))
-
-    if len(pairs) < 50:
-        return None
-
-    mp = np.array([x[0] for x in pairs])
-    rp = np.array([x[1] for x in pairs])
-    mn = np.array([x[2] for x in pairs])
-    rn = np.array([x[3] for x in pairs])
-
-    def loss(k):
-        pred = rp * (mp / (mp + k))
-        return float(np.sum(mn * ((rn - pred) ** 2)))
-
-    res = minimize_scalar(loss, bounds=(100.0, 15000.0), method="bounded")
-    return round(float(res.x), 1) if res.success else None
-
-
-def _load_or_save_skater_k(derived_k):
-    if derived_k is not None:
-        try:
-            with open(SKATER_K_PATH, "w", encoding="utf-8") as f:
-                json.dump({"k_mins": derived_k, "updated_at_utc": config.get_utc_timestamp()}, f)
-        except Exception:
-            pass
-        return derived_k
-
-    if os.path.exists(SKATER_K_PATH):
-        try:
-            with open(SKATER_K_PATH, "r", encoding="utf-8") as f:
-                return float(json.load(f)["k_mins"])
-        except Exception:
-            pass
-    return None
 
 
 def fetch_and_build_skater_data():
@@ -161,15 +112,7 @@ def fetch_and_build_skater_data():
             pass
         return {}, {}
 
-    k_skater = _load_or_save_skater_k(_derive_skater_eb_k(sk_dict))
-    if k_skater is None:
-        try:
-            with open(SKATER_SOURCE_PATH, "w", encoding="utf-8") as f:
-                f.write("🔴 Skaters K-Derivation Failed & No Pinned K (Adj=0.00)")
-        except Exception:
-            pass
-        return {}, {}
-
+    k_skater = STAR_STABILIZATION_MINS
     prior_by_pid = {}
     if "2025" in sk_dict:
         for _, r in sk_dict["2025"].iterrows():
@@ -188,6 +131,7 @@ def fetch_and_build_skater_data():
             skater_map[(r["team_norm"], r["name_norm"])] = {
                 "name": str(r["name"]),
                 "gp": float(r["gp"]),
+                "toi_pg": float(r["toi_pg"]),
                 "imp": float(imp_game),
             }
 
@@ -233,11 +177,11 @@ def fetch_and_build_skater_data():
 
     live_26 = live_flags.get("2026", False)
     if inj_ok and skater_map:
-        prefix = "🟢 Skaters & ESPN Injuries" if live_26 else "🟡 Cached Skaters & Live ESPN Injuries"
+        prefix = "🟢 Star Skaters & ESPN" if live_26 else "🟡 Cached Skaters & Live ESPN"
         miss_tag = f" [{len(misses)} unmapped]" if misses else ""
-        msg = f"{prefix} ({total_listed} listed, K={round(k_skater)}m){miss_tag}"
+        msg = f"{prefix} ({total_listed} listed, TOI>={MIN_STAR_TOI_PG}m, K={round(k_skater)}m){miss_tag}"
     elif skater_map:
-        msg = f"🟡 Skaters Only (ESPN Injuries Unavailable, K={round(k_skater)}m)"
+        msg = f"🟡 Star Skaters Only (ESPN Unavailable, K={round(k_skater)}m)"
     else:
         msg = "🟡 Skater Layer Unavailable (Adj=0.00)"
 
@@ -267,13 +211,15 @@ def get_game_skater_delta(away, home, skater_map, team_gp_map, injuries_by_team,
                     break
             if not info or info["gp"] < 3:
                 continue
+            if float(info.get("toi_pg", 20.0)) < MIN_STAR_TOI_PG:
+                continue
             tgp = max(info["gp"], t_gp_hist)
             missed = max(0.0, tgp - info["gp"])
             unpriced = (info["gp"] / tgp) * (0.5 ** (missed / 15.0))
             raw_adj = -info["imp"] * unpriced
             total_raw_delta += raw_adj
             weighted_adj = raw_adj * transfer_weight
-            if abs(weighted_adj) >= 0.04:
+            if abs(weighted_adj) >= 0.03:
                 last_name = info["name"].split()[-1]
                 notes.append(f"{team}:{last_name}({weighted_adj:+.2f})")
 
