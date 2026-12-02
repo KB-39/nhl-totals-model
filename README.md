@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 02, 3:08 PM CT*
+*Dec 02, 3:23 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Stars/Inj (122 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -35,7 +35,7 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (51 Lines · 43 Edges) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (50 Lines · 42 Edges) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
@@ -55,19 +55,18 @@
 | **NJD @ OTT** (12/3) | **6.5** | `47¢` | `44/45¢` | `44/46¢` | ➖ Fair |
 | **COL @ DET** (12/3) | **5.5** | `53¢` | `53/55¢` | `53/55¢` | ➖ Fair |
 | **COL @ DET** (12/3) | **6.5** | `42¢` | `43/44¢` | `43/44¢` | ➖ Fair |
-| **COL @ DET** (12/3) | **7.5** | `22¢` | `22/26¢` | `22/25¢` | 💡 **Poly Bid U7.5** @74¢ *(+3.5¢)* |
-| **SJS @ NYR** (12/3) | **4.5** | `82¢` | `81/82¢` | `78/80¢` | 💡 **Kalshi Bid O4.5** @78¢ *(+4.4¢)* |
+| **SJS @ NYR** (12/3) | **4.5** | `82¢` | `81/82¢` | `78/81¢` | 💡 **Kalshi Bid O4.5** @78¢ *(+4.5¢)* |
 | **SJS @ NYR** (12/3) | **5.5** | `62¢` | `56/58¢` | `56/57¢` | 💡 **Kalshi Bid O5.5** @56¢ *(+5.5¢)* |
 | **SJS @ NYR** (12/3) | **6.5** | `51¢` | `45/47¢` | `45/47¢` | 💡 **Kalshi Bid O6.5** @45¢ *(+5.8¢)* |
-| **SJS @ NYR** (12/3) | **7.5** | `30¢` | `24/26¢` | `23/27¢` | 💡 **Kalshi Bid O7.5** @23¢ *(+6.7¢)* |
+| **SJS @ NYR** (12/3) | **7.5** | `30¢` | `23/27¢` | `23/27¢` | 💡 **Kalshi Bid O7.5** @23¢ *(+6.7¢)* |
 | **CBJ @ CAR** (12/3) | **4.5** | `83¢` | `80/81¢` | `78/81¢` | 💡 **Kalshi Bid O4.5** @78¢ *(+4.5¢)* |
 | **CBJ @ CAR** (12/3) | **5.5** | `62¢` | `56/57¢` | `56/58¢` | 💡 **Kalshi Bid O5.5** @56¢ *(+5.8¢)* |
 | **CBJ @ CAR** (12/3) | **6.5** | `51¢` | `45/46¢` | `45/46¢` | 💡 **Kalshi Bid O6.5** @45¢ *(+6.1¢)* |
 | **CBJ @ CAR** (12/3) | **7.5** | `30¢` | `26/28¢` | `25/28¢` | 💡 **Kalshi Bid O7.5** @25¢ *(+5.2¢)* |
-| **NYI @ PHI** (12/3) | **4.5** | `81¢` | `75/78¢` | `75/78¢` | 💡 **Kalshi Bid O4.5** @75¢ *(+6.4¢)* |
+| **NYI @ PHI** (12/3) | **4.5** | `81¢` | `75/79¢` | `75/78¢` | 💡 **Poly Bid O4.5** @75¢ *(+6.5¢)* |
 | **NYI @ PHI** (12/3) | **5.5** | `60¢` | `53/54¢` | `53/54¢` | 💡 **Kalshi Bid O5.5** @53¢ *(+7.4¢)* |
 | **NYI @ PHI** (12/3) | **6.5** | `50¢` | `42/44¢` | `42/44¢` | 💡 **Kalshi Bid O6.5** @42¢ *(+7.7¢)* |
-| **NYI @ PHI** (12/3) | **7.5** | `29¢` | `23/24¢` | `21/24¢` | 💡 **Kalshi Bid O7.5** @21¢ *(+7.7¢)* |
+| **NYI @ PHI** (12/3) | **7.5** | `29¢` | `22/27¢` | `21/25¢` | 💡 **Kalshi Bid O7.5** @21¢ *(+7.8¢)* |
 | **CHI @ NSH** (12/3) | **4.5** | `82¢` | `76/79¢` | `76/79¢` | 💡 **Kalshi Bid O4.5** @76¢ *(+5.8¢)* |
 | **CHI @ NSH** (12/3) | **5.5** | `61¢` | `54/56¢` | `54/56¢` | 💡 **Kalshi Bid O5.5** @54¢ *(+7.0¢)* |
 | **CHI @ NSH** (12/3) | **6.5** | `50¢` | `43/45¢` | `43/45¢` | 💡 **Kalshi Bid O6.5** @43¢ *(+7.2¢)* |
