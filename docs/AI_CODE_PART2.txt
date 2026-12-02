@@ -500,12 +500,24 @@ def generate_projections():
             p_o55_g, p_u55_g, _ = get_nhl_empirical_probs(pmf_goalie, 5.5)
             p_o65_g, p_u65_g, _ = get_nhl_empirical_probs(pmf_goalie, 6.5)
 
-            # Skater injuries logged for shadow monitoring only (active weight = 0.00)
+            # Backtested Star-Only Skater Injury Layer (TOI >= 17.5m, K=1500m, w=1.00)
             skater_delta, skater_notes = get_game_skater_delta(
                 away, home, skater_map, team_gp_map, injuries_by_team
             )
-            fair_total_final = fair_total_goalie
-            p_o55_f, p_u55_f, p_o65_f, p_u65_f = p_o55_g, p_u55_g, p_o65_g, p_u65_g
+            fair_total_final = round(max(2.5, fair_total_goalie + skater_delta), 2)
+
+            if abs(skater_delta) > 0:
+                g_sum = active_away_score + active_home_score
+                final_a_share = (active_away_score / g_sum) if g_sum > 0 else 0.5
+                final_away_score = max(0.5, fair_total_final * final_a_share)
+                final_home_score = max(0.5, fair_total_final - final_away_score)
+            else:
+                final_away_score = active_away_score
+                final_home_score = active_home_score
+
+            pmf_final = tilt_pmf_to_mean(base_pmf, fair_total_final)
+            p_o55_f, p_u55_f, _ = get_nhl_empirical_probs(pmf_final, 5.5)
+            p_o65_f, p_u65_f, _ = get_nhl_empirical_probs(pmf_final, 6.5)
 
             quote = market_quotes.get((date, away, home), {})
             book_line = quote.get("book_line", np.nan)
@@ -529,7 +541,7 @@ def generate_projections():
                 over_odds, under_odds, goalies_verified, within_lock_window=within_lock_window
             )
 
-            expected_score_str = f"{away} {active_away_score:.2f} - {home} {active_home_score:.2f}"
+            expected_score_str = f"{away} {final_away_score:.2f} - {home} {final_home_score:.2f}"
 
             row = {
                 "date": date,
@@ -610,6 +622,8 @@ from forward_log import (
     _resolve_row_pick,
 )
 from market_lines import american_to_implied_prob
+from prediction_markets import fetch_prediction_market_books, kalshi_taker_fee
+from project import MARKET_MODEL_ALPHA, build_base_pmf, get_nhl_empirical_probs, tilt_pmf_to_mean
 
 MIN_STRAIGHT_EDGE = 0.30
 MIN_STRAIGHT_PROB = 0.555
@@ -821,7 +835,12 @@ def _read_feed_status():
                     txt = f.read().strip()
                 if txt:
                     txt = re.sub(r"\s*\[\d+\s+(?:unmatched|unmapped)\]", "", txt)
-                    txt = txt.replace("Live MoneyPuck Synced", "Goalies").replace("Skaters & ESPN Injuries", "Inj Watch").replace("ESPN Market Lines", "ESPN")
+                    txt = (
+                        txt.replace("Live MoneyPuck Synced", "Goalies")
+                        .replace("Star Skaters & ESPN", "Stars/Inj")
+                        .replace("Cached Skaters & Live ESPN", "Cached Stars/ESPN")
+                        .replace("ESPN Market Lines", "ESPN")
+                    )
                     parts.append(txt)
             except Exception:
                 pass
@@ -883,22 +902,123 @@ def _build_hud_table():
     return lines
 
 
+def _build_prediction_markets_drawer(df_all, today, tomorrow, now_utc):
+    try:
+        feat_path = os.path.join(config.DATA_DIR, "model_features.csv")
+        if not os.path.exists(feat_path):
+            return []
+        df_feat = pd.read_csv(feat_path, usecols=["season", "sportsbook_total_goals"])
+        totals = df_feat[df_feat["season"] >= 2021]["sportsbook_total_goals"].dropna()
+        if totals.empty:
+            return []
+        base_pmf = build_base_pmf(totals)
+
+        scope = df_all[df_all["date"].isin([today, tomorrow])].copy()
+        scope = scope[~scope["start_time_utc"].apply(lambda s: _is_game_started(s, now_utc))]
+        if scope.empty:
+            return []
+
+        sched_keys = [(str(r["date"]), str(r["away"]), str(r["home"])) for _, r in scope.iterrows()]
+        books = fetch_prediction_market_books(sched_keys)
+        if not books:
+            return []
+
+        rows_md = []
+        edge_count = 0
+
+        for _, r in scope.sort_values(["date", "start_time_utc"]).iterrows():
+            key = (str(r["date"]), str(r["away"]), str(r["home"]))
+            b = books.get(key)
+            if not b:
+                continue
+
+            fair = _get_fair_total(r)
+            pmf_m = tilt_pmf_to_mean(base_pmf, fair)
+            d_short = _format_short_md(r["date"])
+            match_lbl = f"**{r['away']} @ {r['home']}** ({d_short})"
+
+            poly_map = b.get("poly", {})
+            kalshi_map = b.get("kalshi", {})
+            all_lines = sorted(set(poly_map.keys()) | set(kalshi_map.keys()))
+
+            for lv in all_lines:
+                m_over, _, _ = get_nhl_empirical_probs(pmf_m, lv)
+                p_info = poly_map.get(lv)
+                k_info = kalshi_map.get(lv)
+
+                mids = [x["mid"] for x in (p_info, k_info) if x]
+                mkt_mid = float(np.mean(mids)) if mids else m_over
+                blend_over = MARKET_MODEL_ALPHA * m_over + (1.0 - MARKET_MODEL_ALPHA) * mkt_mid
+                blend_under = 1.0 - blend_over
+
+                best_edge, best_txt = -99.0, "➖ Fair"
+                for ex_name, info in (("Poly", p_info), ("Kalshi", k_info)):
+                    if not info:
+                        continue
+                    o_bid, o_ask = info["bid"], info["ask"]
+                    u_bid, u_ask = round(1.0 - o_ask, 3), round(1.0 - o_bid, 3)
+
+                    for side_lbl, p_est, s_bid, s_ask in (
+                        ("O", blend_over, o_bid, o_ask),
+                        ("U", blend_under, u_bid, u_ask),
+                    ):
+                        fee = kalshi_taker_fee(s_ask) if ex_name == "Kalshi" else 0.0
+                        take_edge = p_est - (s_ask + fee)
+                        make_edge = p_est - s_bid
+                        if take_edge >= 0.025 and take_edge > best_edge:
+                            best_edge = take_edge
+                            best_txt = f"🔥 **{ex_name} Take {side_lbl}{lv:.1f}** @{round(s_ask*100)}¢ *({take_edge*100:+.1f}¢)*"
+                        elif make_edge >= 0.035 and make_edge > best_edge:
+                            best_edge = make_edge
+                            best_txt = f"💡 **{ex_name} Bid {side_lbl}{lv:.1f}** @{round(s_bid*100)}¢ *({make_edge*100:+.1f}¢)*"
+
+                if lv not in (5.5, 6.5) and best_edge < 0.035:
+                    continue
+                if best_edge >= 0.025:
+                    edge_count += 1
+
+                p_str = f"`{round(p_info['bid']*100)}/{round(p_info['ask']*100)}¢`" if p_info else "-"
+                k_str = f"`{round(k_info['bid']*100)}/{round(k_info['ask']*100)}¢`" if k_info else "-"
+                rows_md.append(
+                    f"| {match_lbl} | **{lv:.1f}** | `{round(blend_over*100)}¢` | {p_str} | {k_str} | {best_txt} |"
+                )
+
+        if not rows_md:
+            return []
+
+        e_word = "Edge" if edge_count == 1 else "Edges"
+        return [
+            "<details>",
+            f"<summary>💎 Prediction Markets: Polymarket & Kalshi ({len(rows_md)} Lines · {edge_count} {e_word}) — Tap to expand</summary>",
+            "",
+            "| Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |",
+            "|:---|:---:|:---:|:---:|:---:|:---|",
+        ] + rows_md + [
+            "",
+            "*Note: Fair O blends 85% Model + 15% Exchange Mid; Kalshi Take includes `0.07*P*(1-P)` taker fee.*",
+            "</details>",
+            "",
+        ]
+    except Exception:
+        return []
+
+
 def _build_injury_drawer(df_all, today, tomorrow):
     sub = df_all[df_all["date"].isin([today, tomorrow])].copy()
     if sub.empty or "skater_delta" not in sub.columns:
         return []
     sub["abs_inj"] = pd.to_numeric(sub["skater_delta"], errors="coerce").abs().fillna(0.0)
     sub["notes_clean"] = sub.get("skater_notes", pd.Series("", index=sub.index)).astype(str).replace({"nan": "", "None": ""}).str.strip()
-    impacted = sub[(sub["abs_inj"] >= 0.04) & (sub["notes_clean"] != "")].sort_values("abs_inj", ascending=False)
+    impacted = sub[(sub["abs_inj"] >= 0.03) & (sub["notes_clean"] != "")].sort_values("abs_inj", ascending=False)
     if impacted.empty:
         return []
 
     g_word = "Game" if len(impacted) == 1 else "Games"
     lines = [
         "<details>",
-        f"<summary>🏥 Injury Watch ({len(impacted)} {g_word} — Shadow Info Only) — Tap to expand</summary>",
+        f"<summary>🏥 Star Injury Impacts ({len(impacted)} {g_word} — TOI>=17.5m, Active 1.00x) — Tap to expand</summary>",
         "",
-        "| Date | Matchup | Shadow | Missing Impact Players |",
+        "| Date | Matchup | Adj | Missing Star Skaters |",
         "|:---|:---|---:|:---|",
     ]
     for _, r in impacted.iterrows():
@@ -922,6 +1042,8 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
 
     for _, r in df_tom.sort_values("start_time_utc").iterrows():
         fair = _get_fair_total(r)
+        sk_d = pd.to_numeric(r.get("skater_delta"), errors="coerce")
+        inj_note = f"<br>*(🏥{float(sk_d):+.2f})*" if pd.notna(sk_d) and abs(float(sk_d)) >= 0.04 else ""
         tm = _format_ct_time(r.get("start_time_utc", ""))
 
         bk = pd.to_numeric(r.get("book_line"), errors="coerce")
@@ -930,7 +1052,7 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
 
         if pd.notna(bk) and pd.notna(bo) and pd.notna(bu):
             bk_f, bo_f, bu_f = float(bk), float(bo), float(bu)
-            fb_str = f"**{fair:.2f}** vs {bk_f:.1f}"
+            fb_str = f"**{fair:.2f}** vs {bk_f:.1f}{inj_note}"
 
             o_odds = r.get("over_odds")
             u_odds = r.get("under_odds")
@@ -961,7 +1083,7 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
         else:
             o55 = _safe_float(r.get("over_55_final_pct"), _safe_float(r.get("over_55_pct"), 0.5))
             u65 = _safe_float(r.get("under_65_final_pct"), _safe_float(r.get("under_65_pct"), 0.5))
-            fb_str = f"**{fair:.2f}** vs -"
+            fb_str = f"**{fair:.2f}** vs -{inj_note}"
             if o55 >= 0.555:
                 lean_count += 1
                 lean = f"{_call_prefix(o55, True)} O5.5 ({round(o55 * 100)}%)"
@@ -987,7 +1109,8 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
 
 def _format_recap_call(r, pick):
     disp = str(r.get("call_display", "")).strip()
-    if disp and disp.lower() not in ("nan", "none", "pass", ""):
+    dl = disp.lower()
+    if disp and not any(w in dl for w in ("nan", "none", "pass", "pending", "early")):
         return disp
     prob = _pick_probability(r, pick)
     icon = "🔥" if "OVER" in pick else ("🧊" if "UNDER" in pick else "🎯")
@@ -1114,7 +1237,7 @@ def _build_accuracy_drawer():
                 o_cells = _bold_min([c["base_brier_o55"], c["goalie_brier_o55"], c["final_brier_o55"]], "{:.5f}")
                 u_cells = _bold_min([c["base_brier_u65"], c["goalie_brier_u65"], c["final_brier_u65"]], "{:.5f}")
                 lines += [
-                    "| Metric | Base xG | + Goalies | + Skaters (Shadow) |",
+                    "| Metric | Base xG | + Goalies | + Skaters (Final) |",
                     "|:---|---:|---:|---:|",
                     f"| RMSE | {r_cells[0]} | {r_cells[1]} | {r_cells[2]} |",
                     f"| MAE | {m_cells[0]} | {m_cells[1]} | {m_cells[2]} |",
@@ -1239,6 +1362,8 @@ def generate_signals_report():
                     g_a = _compact_goalie(best["away_goalie"])
                     g_h = _compact_goalie(best["home_goalie"])
                     sc = f" | Proj: `{best['expected_score']}`" if pd.notna(best.get("expected_score")) else ""
+                    sk_n = str(best.get("skater_notes", "")).strip()
+                    inj_str = f" | 🏥 `{sk_n}`" if sk_n and sk_n.lower() != "nan" else ""
                     b2b = " 🔋" if (str(best["away"]) in b2b_teams or str(best["home"]) in b2b_teams) else ""
 
                     ev_pct, be_pct, fair_odds = _calc_ev_and_fair_odds(prob, odds_val)
@@ -1256,7 +1381,7 @@ def generate_signals_report():
                     report.append(
                         f"### {_call_prefix(prob, is_over)} {best['away']} @ {best['home']}{b2b} — {label}\n"
                         f"**{lock_tag}{tm}** | Model: **`{fair:.2f}`** vs Book: **`{bk}`**{ev_line}\n"
-                        f"{g_a} / {g_h}{sc}\n"
+                        f"{g_a} / {g_h}{sc}{inj_str}\n"
                     )
             else:
                 report.append("*No official plays active right now. Check the slate below for leans and pending goalie locks.*\n")
@@ -1277,6 +1402,9 @@ def generate_signals_report():
                 match_str = f"**{r['away']} @ {r['home']}**{b2b}<br>{tm_lbl}"
 
                 g_str = f"{_compact_goalie(r['away_goalie'])} / {_compact_goalie(r['home_goalie'])}"
+                sk_d = pd.to_numeric(r.get("skater_delta"), errors="coerce")
+                if pd.notna(sk_d) and abs(float(sk_d)) >= 0.04:
+                    g_str += f"<br>🏥 *{float(sk_d):+.2f}*"
 
                 fair_val = _get_fair_total(r)
                 bk_val = pd.to_numeric(r.get("book_line"), errors="coerce")
@@ -1292,12 +1420,13 @@ def generate_signals_report():
             report.append("\n---\n")
 
         report.append("## 📂 Deep Dives (Tap to Expand)")
+        report.extend(_build_prediction_markets_drawer(df_all, today, tomorrow, now_utc))
         report.extend(_build_injury_drawer(df_all, today, tomorrow))
         report.extend(_build_tomorrow_lookahead(df_all, tomorrow))
         report.extend(_build_latest_slate_drawer())
         report.extend(_build_accuracy_drawer())
 
-        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | ⏰ Locks at T-90m | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🔋 Back-to-Back*\n")
+        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | ⏰ Locks at T-90m | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Star Inj | 🔋 Back-to-Back*\n")
 
         full_output = "\n".join(report)
 
@@ -1320,22 +1449,23 @@ if __name__ == "__main__":
 
 --- START OF FILE skaters.py ---
 # skaters.py
-import json
 import os
 from io import StringIO
 import numpy as np
 import pandas as pd
 import requests
-from scipy.optimize import minimize_scalar
 import config
 from goalies import candidate_names, normalize_goalie_name
 from teams import normalize_team
 
 SKATER_SOURCE_PATH = os.path.join(config.DATA_DIR, "skater_source.txt")
-SKATER_K_PATH = os.path.join(config.DATA_DIR, "skater_k.json")
 SKATER_MISSES_PATH = os.path.join(config.DATA_DIR, "skater_misses.csv")
-SEASON_YEARS = ["2023", "2024", "2025", "2026"]
-SKATER_TRANSFER_WEIGHT = 0.50
+SEASON_YEARS = ["2025", "2026"]
+
+# Backtested Star-Only specification (333-game 2026 RMSE 2.3175 -> 2.2987; recent 110g 2.5196 -> 2.4988)
+STAR_STABILIZATION_MINS = 1500.0
+MIN_STAR_TOI_PG = 17.5
+SKATER_TRANSFER_WEIGHT = 1.00
 DEFINITE_OUT_STATUSES = {"out", "injured reserve", "suspension"}
 REQUIRED_SKATER_COLS = [
     "name", "team", "icetime", "games_played",
@@ -1358,6 +1488,7 @@ def _parse_mp_skaters_csv(csv_text):
     df["name_norm"] = df["name"].apply(normalize_goalie_name)
     df["icetime_mins"] = pd.to_numeric(df["icetime"], errors="coerce").fillna(0.0) / 60.0
     df["gp"] = pd.to_numeric(df["games_played"], errors="coerce").fillna(1.0).clip(lower=1.0)
+    df["toi_pg"] = df["icetime_mins"] / df["gp"]
 
     on_tot = (
         pd.to_numeric(df["OnIce_F_xGoals"], errors="coerce").fillna(0.0)
@@ -1371,9 +1502,9 @@ def _parse_mp_skaters_csv(csv_text):
     on_hrs = (df["icetime_mins"] / 60.0).clip(lower=0.1)
     off_hrs = ((df["gp"] * 60.0 - df["icetime_mins"]) / 60.0).clip(lower=0.5)
     df["on_off_xg60"] = (on_tot / on_hrs) - (off_tot / off_hrs)
-    df["toi_per_game_hrs"] = (df["icetime_mins"] / df["gp"]) / 60.0
+    df["toi_per_game_hrs"] = df["toi_pg"] / 60.0
 
-    keep = ["pid", "name", "name_norm", "team_norm", "gp", "icetime_mins", "on_off_xg60", "toi_per_game_hrs"]
+    keep = ["pid", "name", "name_norm", "team_norm", "gp", "icetime_mins", "toi_pg", "on_off_xg60", "toi_per_game_hrs"]
     return df[df["icetime_mins"] >= 60.0][keep].reset_index(drop=True)
 
 
@@ -1393,7 +1524,6 @@ def _fetch_mp_skaters_season(year):
         except requests.RequestException:
             continue
 
-        # Parse outside network except so KeyError schema changes fail loudly instead of freezing cache
         parsed = _parse_mp_skaters_csv(resp.text)
         if not parsed.empty:
             parsed.to_csv(cache_file, index=False)
@@ -1404,62 +1534,12 @@ def _fetch_mp_skaters_season(year):
             cached = pd.read_csv(cache_file)
             if not cached.empty:
                 cached["name_norm"] = cached["name_norm"].apply(normalize_goalie_name)
+                if "toi_pg" not in cached.columns:
+                    cached["toi_pg"] = cached["icetime_mins"] / cached["gp"].clip(lower=1.0)
                 return cached, False
         except Exception:
             pass
     return None, False
-
-
-def _derive_skater_eb_k(sk_dict):
-    pairs = []
-    hist_years = ["2023", "2024", "2025"]
-    for i in range(len(hist_years) - 1):
-        p_df = sk_dict.get(hist_years[i])
-        n_df = sk_dict.get(hist_years[i + 1])
-        if p_df is None or n_df is None or p_df.empty or n_df.empty:
-            continue
-        m = n_df.merge(p_df, on="pid", suffixes=("_n", "_p")).dropna(subset=["pid"])
-        m = m[(m["icetime_mins_p"] >= 200.0) & (m["icetime_mins_n"] >= 200.0)]
-        for _, r in m.iterrows():
-            pairs.append((
-                float(r["icetime_mins_p"]),
-                float(r["on_off_xg60_p"]),
-                float(r["icetime_mins_n"]),
-                float(r["on_off_xg60_n"]),
-            ))
-
-    if len(pairs) < 50:
-        return None
-
-    mp = np.array([x[0] for x in pairs])
-    rp = np.array([x[1] for x in pairs])
-    mn = np.array([x[2] for x in pairs])
-    rn = np.array([x[3] for x in pairs])
-
-    def loss(k):
-        pred = rp * (mp / (mp + k))
-        return float(np.sum(mn * ((rn - pred) ** 2)))
-
-    res = minimize_scalar(loss, bounds=(100.0, 15000.0), method="bounded")
-    return round(float(res.x), 1) if res.success else None
-
-
-def _load_or_save_skater_k(derived_k):
-    if derived_k is not None:
-        try:
-            with open(SKATER_K_PATH, "w", encoding="utf-8") as f:
-                json.dump({"k_mins": derived_k, "updated_at_utc": config.get_utc_timestamp()}, f)
-        except Exception:
-            pass
-        return derived_k
-
-    if os.path.exists(SKATER_K_PATH):
-        try:
-            with open(SKATER_K_PATH, "r", encoding="utf-8") as f:
-                return float(json.load(f)["k_mins"])
-        except Exception:
-            pass
-    return None
 
 
 def fetch_and_build_skater_data():
@@ -1482,15 +1562,7 @@ def fetch_and_build_skater_data():
             pass
         return {}, {}
 
-    k_skater = _load_or_save_skater_k(_derive_skater_eb_k(sk_dict))
-    if k_skater is None:
-        try:
-            with open(SKATER_SOURCE_PATH, "w", encoding="utf-8") as f:
-                f.write("🔴 Skaters K-Derivation Failed & No Pinned K (Adj=0.00)")
-        except Exception:
-            pass
-        return {}, {}
-
+    k_skater = STAR_STABILIZATION_MINS
     prior_by_pid = {}
     if "2025" in sk_dict:
         for _, r in sk_dict["2025"].iterrows():
@@ -1509,6 +1581,7 @@ def fetch_and_build_skater_data():
             skater_map[(r["team_norm"], r["name_norm"])] = {
                 "name": str(r["name"]),
                 "gp": float(r["gp"]),
+                "toi_pg": float(r["toi_pg"]),
                 "imp": float(imp_game),
             }
 
@@ -1554,11 +1627,11 @@ def fetch_and_build_skater_data():
 
     live_26 = live_flags.get("2026", False)
     if inj_ok and skater_map:
-        prefix = "🟢 Skaters & ESPN Injuries" if live_26 else "🟡 Cached Skaters & Live ESPN Injuries"
+        prefix = "🟢 Star Skaters & ESPN" if live_26 else "🟡 Cached Skaters & Live ESPN"
         miss_tag = f" [{len(misses)} unmapped]" if misses else ""
-        msg = f"{prefix} ({total_listed} listed, K={round(k_skater)}m){miss_tag}"
+        msg = f"{prefix} ({total_listed} listed, TOI>={MIN_STAR_TOI_PG}m, K={round(k_skater)}m){miss_tag}"
     elif skater_map:
-        msg = f"🟡 Skaters Only (ESPN Injuries Unavailable, K={round(k_skater)}m)"
+        msg = f"🟡 Star Skaters Only (ESPN Unavailable, K={round(k_skater)}m)"
     else:
         msg = "🟡 Skater Layer Unavailable (Adj=0.00)"
 
@@ -1588,13 +1661,15 @@ def get_game_skater_delta(away, home, skater_map, team_gp_map, injuries_by_team,
                     break
             if not info or info["gp"] < 3:
                 continue
+            if float(info.get("toi_pg", 20.0)) < MIN_STAR_TOI_PG:
+                continue
             tgp = max(info["gp"], t_gp_hist)
             missed = max(0.0, tgp - info["gp"])
             unpriced = (info["gp"] / tgp) * (0.5 ** (missed / 15.0))
             raw_adj = -info["imp"] * unpriced
             total_raw_delta += raw_adj
             weighted_adj = raw_adj * transfer_weight
-            if abs(weighted_adj) >= 0.04:
+            if abs(weighted_adj) >= 0.03:
                 last_name = info["name"].split()[-1]
                 notes.append(f"{team}:{last_name}({weighted_adj:+.2f})")
 
@@ -1722,8 +1797,9 @@ from forward_log import _resolve_row_pick, compute_clv_stats, compute_official_a
 from goalies import lookup_goalie_gsax, normalize_goalie_name
 from historical_backtest import _tercile_table
 from market_lines import _extract_consensus_from_espn, _implied_prob_to_american, american_to_implied_prob
+from prediction_markets import _to_kalshi_code, kalshi_taker_fee
 from project import _is_verified_starter, build_base_pmf, determine_official_call, get_nhl_empirical_probs, tilt_pmf_to_mean
-from signals import _calc_ev_and_fair_odds, _call_prefix, _safe_float
+from signals import _calc_ev_and_fair_odds, _call_prefix, _format_recap_call, _safe_float
 from skaters import get_game_skater_delta
 from teams import normalize_team
 
@@ -1784,12 +1860,18 @@ def test_american_odds_and_consensus_split_guard():
     assert american_to_implied_prob(None) is None
     assert _implied_prob_to_american(0.50) == 100.0
 
-    # Even 5.5 / 6.5 split produces 6.0 median with 0 matching books -> reject safely
     line, oo, uo, n = _extract_consensus_from_espn([
         {"overUnder": 5.5, "overOdds": -120, "underOdds": 100},
         {"overUnder": 6.5, "overOdds": 110, "underOdds": -130},
     ])
     assert line is None and oo is None and uo is None and n == 2
+
+
+def test_prediction_markets_helpers():
+    assert kalshi_taker_fee(0.50) == pytest.approx(0.0175, abs=1e-5)
+    assert _to_kalshi_code("TBL") == "TB"
+    assert _to_kalshi_code("LAK") == "LA"
+    assert _to_kalshi_code("WPG") == "WPG"
 
 
 def test_pmf_tilting_and_integer_line_probs():
@@ -1814,7 +1896,6 @@ def test_official_call_rules_and_lock_window():
     pick, _, _ = determine_official_call(6.60, np.nan, np.nan, np.nan, None, None, True)
     assert pick == "PASS"
 
-    # -130 BE is 56.52% + 4% buffer = 60.52% required -> blocks 59% play
     pick, _, _ = determine_official_call(6.40, 5.5, 0.59, 0.41, -130, 110, True)
     assert pick == "PASS"
 
@@ -1831,33 +1912,38 @@ def test_official_call_rules_and_lock_window():
     assert pick == "PASS"
 
 
-def test_skater_injury_delta_and_alias_matching():
+def test_skater_injury_delta_star_filter_and_alias():
     skater_map = {
-        ("COL", "nathan mackinnon"): {"name": "Nathan MacKinnon", "gp": 20.0, "imp": 0.60},
-        ("ANA", "alexander killorn"): {"name": "Alexander Killorn", "gp": 20.0, "imp": 0.20},
-        ("COL", "old ir"): {"name": "Old IR", "gp": 2.0, "imp": 0.50},
+        ("COL", "nathan mackinnon"): {"name": "Nathan MacKinnon", "gp": 20.0, "toi_pg": 22.0, "imp": 0.30},
+        ("ANA", "alexander killorn"): {"name": "Alexander Killorn", "gp": 20.0, "toi_pg": 18.0, "imp": 0.10},
+        ("COL", "role player"): {"name": "Role Player", "gp": 20.0, "toi_pg": 11.5, "imp": 0.40},
+        ("COL", "old ir"): {"name": "Old IR", "gp": 2.0, "toi_pg": 19.0, "imp": 0.50},
     }
     team_gp_map = {"COL": 20, "ANA": 20}
     injuries = {
         "COL": [
             ("Nathan MacKinnon", "nathan mackinnon", "Out"),
+            ("Role Player", "role player", "Out"),
             ("Old IR", "old ir", "Injured Reserve"),
         ],
         "ANA": [
             ("Alex Killorn", "alex killorn", "Out"),
         ],
     }
-    delta, notes = get_game_skater_delta("ANA", "COL", skater_map, team_gp_map, injuries, transfer_weight=0.50)
+    delta, notes = get_game_skater_delta("ANA", "COL", skater_map, team_gp_map, injuries, transfer_weight=1.00)
+    # Only stars >= 17.5m with gp >= 3 apply: -0.30 - 0.10 = -0.40 (Role Player 11.5m skipped)
     assert delta == pytest.approx(-0.40, abs=1e-4)
     assert "COL:MacKinnon(-0.30)" in notes
     assert "ANA:Killorn(-0.10)" in notes
+    assert "Role" not in notes
 
 
-def test_signals_nan_safety_and_call_prefix():
+def test_signals_nan_safety_recap_and_prefix():
     assert _safe_float(np.nan, 0.0) == 0.0
     assert _calc_ev_and_fair_odds(np.nan, -110) == (None, None, None)
     assert _call_prefix(0.62, True) == "🔥🔥 🔥"
     assert _call_prefix(0.62, False) == "🔥🔥 🧊"
+    assert _format_recap_call({"call_display": "➖ Pass (6.53 vs 6.5)", "trigger_prob": 0.56}, "UNDER 6.5") == "🧊 UNDER 6.5 (56%)"
 
 
 def test_tercile_table_handles_ties():
