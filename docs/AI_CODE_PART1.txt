@@ -53,8 +53,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 01, 9:38 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Inj Watch (99 listed, K=245m) · 🟢 ESPN (3 pregame lines, 3 w/ vig)*
+*Dec 01, 9:53 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Inj Watch (123 listed, K=245m) · 🟢 ESPN (3 pregame lines, 3 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -96,10 +96,10 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | Date | Matchup | Shadow | Missing Impact Players |
 |:---|:---|---:|:---|
 | 12/1 | **COL @ BOS** | `-0.62` | COL:Necas(-0.14), COL:MacKinnon(-0.20), BOS:Lindholm(-0.15), BOS:Pastrnak(-0.12) |
-| 12/2 | **TBL @ MTL** | `-0.30` | TBL:Cernak(+0.06), TBL:Hedman(+0.04), TBL:Kucherov(-0.35), TBL:Hagel(-0.29), TBL:Holmberg(+0.18), TBL:Geekie(+0.07) |
+| 12/2 | **TBL @ MTL** | `-0.34` | TBL:Cernak(+0.06), TBL:Hedman(+0.04), TBL:Kucherov(-0.35), TBL:Hagel(-0.29), TBL:Holmberg(+0.18), TBL:Geekie(+0.07) |
 | 12/1 | **VAN @ WSH** | `-0.28` | VAN:Buium(+0.12), VAN:Pettersson(-0.16), WSH:Chychrun(-0.16), WSH:Kyrou(-0.08) |
-| 12/2 | **WPG @ UTA** | `-0.27` | WPG:Rosen(+0.07), UTA:Sergachev(-0.29), UTA:Schmaltz(-0.07) |
 | 12/1 | **VGK @ LAK** | `-0.23` | VGK:Stone(-0.19) |
+| 12/2 | **WPG @ UTA** | `-0.17` | WPG:DeMelo(+0.04), WPG:Rosen(+0.07), UTA:Sergachev(-0.29), UTA:Schmaltz(-0.07), UTA:Schmidt(+0.06) |
 | 12/1 | **DAL @ SEA** | `+0.14` | DAL:Bichsel(+0.09), SEA:Catton(+0.05) |
 | 12/2 | **PIT @ STL** | `+0.12` | PIT:Robertson(+0.05), STL:Carlo(+0.05) |
 | 12/1 | **BUF @ EDM** | `-0.12` | BUF:Benson(-0.16), BUF:Kozak(+0.04), EDM:Hyman(-0.06) |
