@@ -126,6 +126,119 @@ def _get_fair_total(r):
     return 0.0
 
 
+def _load_base_pmf():
+    try:
+        feat_path = os.path.join(config.DATA_DIR, "model_features.csv")
+        if not os.path.exists(feat_path):
+            return None
+        df_feat = pd.read_csv(feat_path, usecols=["season", "sportsbook_total_goals"])
+        totals = df_feat[df_feat["season"] >= 2021]["sportsbook_total_goals"].dropna()
+        return build_base_pmf(totals) if not totals.empty else None
+    except Exception:
+        return None
+
+
+def _format_exchange_quote_for_line(books_for_game, line_val, is_over_side=True, espn_odds=None, only_if_beats=False):
+    if not books_for_game or pd.isna(line_val):
+        return ""
+    lv = float(line_val)
+    p_info = books_for_game.get("poly", {}).get(lv)
+    k_info = books_for_game.get("kalshi", {}).get(lv)
+    if not p_info and not k_info:
+        return ""
+
+    espn_be = american_to_implied_prob(pd.to_numeric(espn_odds, errors="coerce"))
+    parts = []
+    beats_espn = False
+
+    for lbl, info in (("Poly", p_info), ("Kalshi", k_info)):
+        if not info:
+            continue
+        bid = info["bid"] if is_over_side else round(1.0 - info["ask"], 3)
+        ask = info["ask"] if is_over_side else round(1.0 - info["bid"], 3)
+        parts.append(f"{lbl} `{round(bid * 100)}/{round(ask * 100)}¢`")
+        if espn_be is not None:
+            if (espn_be - bid) >= 0.015 or (espn_be - ask) >= 0.015:
+                beats_espn = True
+
+    if only_if_beats and not beats_espn:
+        return ""
+    return " · ".join(parts)
+
+
+def _compute_exchange_opportunities(df_scope, books, base_pmf):
+    if df_scope.empty or not books or base_pmf is None:
+        return [], []
+
+    drawer_rows = []
+    today_top_spots = []
+    edge_count = 0
+
+    for _, r in df_scope.sort_values(["date", "start_time_utc"]).iterrows():
+        key = (str(r["date"]), str(r["away"]), str(r["home"]))
+        b = books.get(key)
+        if not b:
+            continue
+
+        fair = _get_fair_total(r)
+        pmf_m = tilt_pmf_to_mean(base_pmf, fair)
+        d_short = _format_short_md(r["date"])
+        match_lbl = f"**{r['away']} @ {r['home']}** ({d_short})"
+
+        poly_map = b.get("poly", {})
+        kalshi_map = b.get("kalshi", {})
+        all_lines = sorted(set(poly_map.keys()) | set(kalshi_map.keys()))
+
+        for lv in all_lines:
+            m_over, _, _ = get_nhl_empirical_probs(pmf_m, lv)
+            p_info = poly_map.get(lv)
+            k_info = kalshi_map.get(lv)
+
+            mids = [x["mid"] for x in (p_info, k_info) if x]
+            mkt_mid = float(np.mean(mids)) if mids else m_over
+            blend_over = MARKET_MODEL_ALPHA * m_over + (1.0 - MARKET_MODEL_ALPHA) * mkt_mid
+            blend_under = 1.0 - blend_over
+
+            best_edge, best_txt, best_short = -99.0, "➖ Fair", ""
+            for ex_name, info in (("Poly", p_info), ("Kalshi", k_info)):
+                if not info:
+                    continue
+                o_bid, o_ask = info["bid"], info["ask"]
+                u_bid, u_ask = round(1.0 - o_ask, 3), round(1.0 - o_bid, 3)
+
+                for side_lbl, p_est, s_bid, s_ask in (
+                    ("O", blend_over, o_bid, o_ask),
+                    ("U", blend_under, u_bid, u_ask),
+                ):
+                    fee = kalshi_taker_fee(s_ask) if ex_name == "Kalshi" else 0.0
+                    take_edge = p_est - (s_ask + fee)
+                    make_edge = p_est - s_bid
+                    if take_edge >= 0.025 and take_edge > best_edge:
+                        best_edge = take_edge
+                        best_txt = f"🔥 **{ex_name} Take {side_lbl}{lv:.1f}** @{round(s_ask*100)}¢ *({take_edge*100:+.1f}¢)*"
+                        best_short = f"**{r['away']} @ {r['home']}** {ex_name} Take {side_lbl}{lv:.1f} `{round(s_ask*100)}¢` *({take_edge*100:+.1f}¢)*"
+                    elif make_edge >= 0.035 and make_edge > best_edge:
+                        best_edge = make_edge
+                        best_txt = f"💡 **{ex_name} Bid {side_lbl}{lv:.1f}** @{round(s_bid*100)}¢ *({make_edge*100:+.1f}¢)*"
+                        best_short = f"**{r['away']} @ {r['home']}** {ex_name} Bid {side_lbl}{lv:.1f} `{round(s_bid*100)}¢` *({make_edge*100:+.1f}¢)*"
+
+            if lv not in (5.5, 6.5) and best_edge < 0.035:
+                continue
+            if best_edge >= 0.025:
+                edge_count += 1
+                if r.get("_is_today", False) and best_short:
+                    today_top_spots.append((best_edge, best_short))
+
+            p_str = f"`{round(p_info['bid']*100)}/{round(p_info['ask']*100)}¢`" if p_info else "-"
+            k_str = f"`{round(k_info['bid']*100)}/{round(k_info['ask']*100)}¢`" if k_info else "-"
+            drawer_rows.append(
+                f"| {match_lbl} | **{lv:.1f}** | `{round(blend_over*100)}¢` | {p_str} | {k_str} | {best_txt} |"
+            )
+
+    today_top_spots.sort(key=lambda x: x[0], reverse=True)
+    return drawer_rows, [x[1] for x in today_top_spots[:4]], edge_count
+
+
 def _check_on_deck(r):
     disp = str(r.get("call_display", ""))
     is_early = "Early Value" in disp
@@ -159,31 +272,37 @@ def _check_on_deck(r):
     return None
 
 
-def _format_master_call(r, started=False):
+def _format_master_call(r, started=False, books_for_game=None):
     pick = str(r.get("official_pick", "PASS")).strip().upper()
     prob = _safe_float(r.get("pick_prob"), fallback=0.0)
     disp = str(r.get("call_display", "Pass"))
     if disp.lower() in ("", "nan", "none"):
         disp = "Pass"
 
+    bk = pd.to_numeric(r.get("book_line"), errors="coerce")
+
     if pick.startswith("OVER "):
         odds_val = r.get("over_odds")
         ev_pct, _, _ = _calc_ev_and_fair_odds(prob, odds_val)
         ev_str = f"<br>*EV {ev_pct:+.1f}%*" if ev_pct is not None else ""
-        return f"{_call_prefix(prob, True)} **{pick} ({round(prob * 100)}%)**{_format_odds_tag(odds_val)}{ev_str}"
+        ex_note = _format_exchange_quote_for_line(books_for_game, bk, True, odds_val, only_if_beats=True)
+        ex_str = f"<br>🏦 {ex_note}" if ex_note else ""
+        return f"{_call_prefix(prob, True)} **{pick} ({round(prob * 100)}%)**{_format_odds_tag(odds_val)}{ev_str}{ex_str}"
 
     if pick.startswith("UNDER "):
         odds_val = r.get("under_odds")
         ev_pct, _, _ = _calc_ev_and_fair_odds(prob, odds_val)
         ev_str = f"<br>*EV {ev_pct:+.1f}%*" if ev_pct is not None else ""
-        return f"{_call_prefix(prob, False)} **{pick} ({round(prob * 100)}%)**{_format_odds_tag(odds_val)}{ev_str}"
+        ex_note = _format_exchange_quote_for_line(books_for_game, bk, False, odds_val, only_if_beats=True)
+        ex_str = f"<br>🏦 {ex_note}" if ex_note else ""
+        return f"{_call_prefix(prob, False)} **{pick} ({round(prob * 100)}%)**{_format_odds_tag(odds_val)}{ev_str}{ex_str}"
 
-    bk = pd.to_numeric(r.get("book_line"), errors="coerce")
     bo = pd.to_numeric(r.get("book_over_pct"), errors="coerce")
     bu = pd.to_numeric(r.get("book_under_pct"), errors="coerce")
 
     if pd.notna(bk) and pd.notna(bo) and pd.notna(bu):
-        if float(bo) >= float(bu):
+        is_over = float(bo) >= float(bu)
+        if is_over:
             side, sp, s_odds = "O", float(bo), r.get("over_odds")
         else:
             side, sp, s_odds = "U", float(bu), r.get("under_odds")
@@ -198,7 +317,12 @@ def _format_master_call(r, started=False):
             prefix = "💡 Lean"
         else:
             prefix = "Pass"
-        return f"*{prefix} · {side}{float(bk):.1f} {round(sp * 100)}%*{odds_tag}{ev_tag}"
+        ex_str = ""
+        if not started:
+            ex_note = _format_exchange_quote_for_line(books_for_game, bk, is_over, s_odds, only_if_beats=True)
+            if ex_note:
+                ex_str = f"<br>🏦 {ex_note}"
+        return f"*{prefix} · {side}{float(bk):.1f} {round(sp * 100)}%*{odds_tag}{ev_tag}{ex_str}"
 
     if "Pending" in disp:
         return f"*{disp}*"
@@ -296,107 +420,6 @@ def _build_hud_table():
 
     lines.append("")
     return lines
-
-
-def _build_prediction_markets_drawer(df_all, today, tomorrow, now_utc):
-    try:
-        feat_path = os.path.join(config.DATA_DIR, "model_features.csv")
-        if not os.path.exists(feat_path):
-            return []
-        df_feat = pd.read_csv(feat_path, usecols=["season", "sportsbook_total_goals"])
-        totals = df_feat[df_feat["season"] >= 2021]["sportsbook_total_goals"].dropna()
-        if totals.empty:
-            return []
-        base_pmf = build_base_pmf(totals)
-
-        scope = df_all[df_all["date"].isin([today, tomorrow])].copy()
-        scope = scope[~scope["start_time_utc"].apply(lambda s: _is_game_started(s, now_utc))]
-        if scope.empty:
-            return []
-
-        sched_keys = [(str(r["date"]), str(r["away"]), str(r["home"])) for _, r in scope.iterrows()]
-        books = fetch_prediction_market_books(sched_keys)
-        if not books:
-            return []
-
-        rows_md = []
-        edge_count = 0
-
-        for _, r in scope.sort_values(["date", "start_time_utc"]).iterrows():
-            key = (str(r["date"]), str(r["away"]), str(r["home"]))
-            b = books.get(key)
-            if not b:
-                continue
-
-            fair = _get_fair_total(r)
-            pmf_m = tilt_pmf_to_mean(base_pmf, fair)
-            d_short = _format_short_md(r["date"])
-            match_lbl = f"**{r['away']} @ {r['home']}** ({d_short})"
-
-            poly_map = b.get("poly", {})
-            kalshi_map = b.get("kalshi", {})
-            all_lines = sorted(set(poly_map.keys()) | set(kalshi_map.keys()))
-
-            for lv in all_lines:
-                m_over, _, _ = get_nhl_empirical_probs(pmf_m, lv)
-                p_info = poly_map.get(lv)
-                k_info = kalshi_map.get(lv)
-
-                mids = [x["mid"] for x in (p_info, k_info) if x]
-                mkt_mid = float(np.mean(mids)) if mids else m_over
-                blend_over = MARKET_MODEL_ALPHA * m_over + (1.0 - MARKET_MODEL_ALPHA) * mkt_mid
-                blend_under = 1.0 - blend_over
-
-                best_edge, best_txt = -99.0, "➖ Fair"
-                for ex_name, info in (("Poly", p_info), ("Kalshi", k_info)):
-                    if not info:
-                        continue
-                    o_bid, o_ask = info["bid"], info["ask"]
-                    u_bid, u_ask = round(1.0 - o_ask, 3), round(1.0 - o_bid, 3)
-
-                    for side_lbl, p_est, s_bid, s_ask in (
-                        ("O", blend_over, o_bid, o_ask),
-                        ("U", blend_under, u_bid, u_ask),
-                    ):
-                        fee = kalshi_taker_fee(s_ask) if ex_name == "Kalshi" else 0.0
-                        take_edge = p_est - (s_ask + fee)
-                        make_edge = p_est - s_bid
-                        if take_edge >= 0.025 and take_edge > best_edge:
-                            best_edge = take_edge
-                            best_txt = f"🔥 **{ex_name} Take {side_lbl}{lv:.1f}** @{round(s_ask*100)}¢ *({take_edge*100:+.1f}¢)*"
-                        elif make_edge >= 0.035 and make_edge > best_edge:
-                            best_edge = make_edge
-                            best_txt = f"💡 **{ex_name} Bid {side_lbl}{lv:.1f}** @{round(s_bid*100)}¢ *({make_edge*100:+.1f}¢)*"
-
-                if lv not in (5.5, 6.5) and best_edge < 0.035:
-                    continue
-                if best_edge >= 0.025:
-                    edge_count += 1
-
-                p_str = f"`{round(p_info['bid']*100)}/{round(p_info['ask']*100)}¢`" if p_info else "-"
-                k_str = f"`{round(k_info['bid']*100)}/{round(k_info['ask']*100)}¢`" if k_info else "-"
-                rows_md.append(
-                    f"| {match_lbl} | **{lv:.1f}** | `{round(blend_over*100)}¢` | {p_str} | {k_str} | {best_txt} |"
-                )
-
-        if not rows_md:
-            return []
-
-        e_word = "Edge" if edge_count == 1 else "Edges"
-        return [
-            "<details>",
-            f"<summary>💎 Prediction Markets: Polymarket & Kalshi ({len(rows_md)} Lines · {edge_count} {e_word}) — Tap to expand</summary>",
-            "",
-            "| Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |",
-            "|:---|:---:|:---:|:---:|:---:|:---|",
-        ] + rows_md + [
-            "",
-            "*Note: Fair O blends 85% Model + 15% Exchange Mid; Kalshi Take includes `0.07*P*(1-P)` taker fee.*",
-            "</details>",
-            "",
-        ]
-    except Exception:
-        return []
 
 
 def _build_injury_drawer(df_all, today, tomorrow):
@@ -684,6 +707,21 @@ def generate_signals_report():
         feed_status = _read_feed_status()
         triggered_map = _load_triggered_today_map(today)
 
+        # Fetch Polymarket & Kalshi order books once for all upcoming today/tomorrow games
+        base_pmf = _load_base_pmf()
+        scope_df = df_all[df_all["date"].isin([today, tomorrow])].copy()
+        scope_df = scope_df[~scope_df["start_time_utc"].apply(lambda s: _is_game_started(s, now_utc))].copy()
+        scope_df["_is_today"] = scope_df["date"] == today
+        books = {}
+        if not scope_df.empty:
+            try:
+                sched_keys = [(str(r["date"]), str(r["away"]), str(r["home"])) for _, r in scope_df.iterrows()]
+                books = fetch_prediction_market_books(sched_keys)
+            except Exception:
+                books = {}
+
+        drawer_rows, today_ex_spots, ex_edge_count = _compute_exchange_opportunities(scope_df, books, base_pmf)
+
         b2b_teams = _get_b2b_teams(today)
         df = df_all[df_all["date"] == today].copy()
 
@@ -774,16 +812,23 @@ def generate_signals_report():
                         ev_bits.append(f"Fair Odds: `{fair_odds:+d}`")
                     ev_line = (" | " + " · ".join(ev_bits)) if ev_bits else ""
 
+                    b_game = books.get((str(best["date"]), str(best["away"]), str(best["home"])))
+                    ex_note = _format_exchange_quote_for_line(b_game, bk, is_over, odds_val, only_if_beats=False)
+                    ex_line = f"\n🏦 **Exchange:** {ex_note}" if ex_note else ""
+
                     report.append(
                         f"### {_call_prefix(prob, is_over)} {best['away']} @ {best['home']}{b2b} — {label}\n"
-                        f"**{lock_tag}{tm}** | Model: **`{fair:.2f}`** vs Book: **`{bk}`**{ev_line}\n"
-                        f"{g_a} / {g_h}{sc}{inj_str}\n"
+                        f"**{lock_tag}{tm}** | Model: **`{fair:.2f}`** vs ESPN: **`{bk}`**{ev_line}\n"
+                        f"{g_a} / {g_h}{sc}{inj_str}{ex_line}\n"
                     )
             else:
                 report.append("*No official plays active right now. Check the slate below for leans and pending goalie locks.*\n")
 
             if on_deck_items:
                 report.append("**👀 On Deck:** " + " · ".join(on_deck_items) + "\n")
+
+            if today_ex_spots:
+                report.append("**💎 Best Exchange Spots (Poly / Kalshi):**\n" + "\n".join(f"- {s}" for s in today_ex_spots) + "\n")
 
             report.append("---\n")
 
@@ -810,19 +855,33 @@ def generate_signals_report():
                 else:
                     fb_str = f"**{fair_val:.2f}** vs -"
 
-                call_str = _format_master_call(r, started=bool(r["_started"]))
+                b_game = books.get((str(r["date"]), str(r["away"]), str(r["home"])))
+                call_str = _format_master_call(r, started=bool(r["_started"]), books_for_game=b_game)
                 report.append(f"| {match_str} | {g_str} | {fb_str} | {call_str} |")
 
             report.append("\n---\n")
 
         report.append("## 📂 Deep Dives (Tap to Expand)")
-        report.extend(_build_prediction_markets_drawer(df_all, today, tomorrow, now_utc))
+        if drawer_rows:
+            e_word = "Edge" if ex_edge_count == 1 else "Edges"
+            report += [
+                "<details>",
+                f"<summary>💎 Prediction Markets: Polymarket & Kalshi ({len(drawer_rows)} Lines · {ex_edge_count} {e_word}) — Tap to expand</summary>",
+                "",
+                "| Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |",
+                "|:---|:---:|:---:|:---:|:---:|:---|",
+            ] + drawer_rows + [
+                "",
+                "*Note: Fair O blends 85% Model + 15% Exchange Mid; Kalshi Take includes `0.07*P*(1-P)` taker fee.*",
+                "</details>",
+                "",
+            ]
         report.extend(_build_injury_drawer(df_all, today, tomorrow))
         report.extend(_build_tomorrow_lookahead(df_all, tomorrow))
         report.extend(_build_latest_slate_drawer())
         report.extend(_build_accuracy_drawer())
 
-        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | ⏰ Locks at T-90m | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Star Inj | 🔋 Back-to-Back*\n")
+        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | 🏦 Better Exchange Price | ⏰ Locks at T-90m | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Star Inj | 🔋 Back-to-Back*\n")
 
         full_output = "\n".join(report)
 
