@@ -6,6 +6,7 @@ import requests
 import config
 from teams import normalize_team
 
+ALLOWED_TOTAL_LINES = (4.5, 5.5, 6.5, 7.5)
 KALSHI_CODE_MAP = {
     "LAK": "LA",
     "NJD": "NJ",
@@ -66,6 +67,8 @@ def _fetch_polymarket_nhl():
                 if not lm:
                     continue
                 line_val = float(lm.group(1))
+                if line_val not in ALLOWED_TOTAL_LINES:
+                    continue
                 bid = pd.to_numeric(mkt.get("bestBid"), errors="coerce")
                 ask = pd.to_numeric(mkt.get("bestAsk"), errors="coerce")
                 liq = float(pd.to_numeric(mkt.get("liquidityNum", mkt.get("liquidity")), errors="coerce") or 0.0)
@@ -116,7 +119,6 @@ def _fetch_kalshi_nhl(scheduled_games):
 
         for mkt in resp.json().get("markets", []):
             ticker = str(mkt.get("ticker", ""))
-            # Format: KXNHLTOTAL-26DEC02TBMTL-6
             parts = ticker.split("-")
             if len(parts) != 3:
                 continue
@@ -132,7 +134,7 @@ def _fetch_kalshi_nhl(scheduled_games):
                 line_val = int(line_code) - 0.5
             except Exception:
                 continue
-            if line_val not in (4.5, 5.5, 6.5, 7.5):
+            if line_val not in ALLOWED_TOTAL_LINES:
                 continue
 
             yb = pd.to_numeric(mkt.get("yes_bid_dollars"), errors="coerce")
