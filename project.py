@@ -315,12 +315,24 @@ def generate_projections():
             p_o55_g, p_u55_g, _ = get_nhl_empirical_probs(pmf_goalie, 5.5)
             p_o65_g, p_u65_g, _ = get_nhl_empirical_probs(pmf_goalie, 6.5)
 
-            # Skater injuries logged for shadow monitoring only (active weight = 0.00)
+            # Backtested Star-Only Skater Injury Layer (TOI >= 17.5m, K=1500m, w=1.00)
             skater_delta, skater_notes = get_game_skater_delta(
                 away, home, skater_map, team_gp_map, injuries_by_team
             )
-            fair_total_final = fair_total_goalie
-            p_o55_f, p_u55_f, p_o65_f, p_u65_f = p_o55_g, p_u55_g, p_o65_g, p_u65_g
+            fair_total_final = round(max(2.5, fair_total_goalie + skater_delta), 2)
+
+            if abs(skater_delta) > 0:
+                g_sum = active_away_score + active_home_score
+                final_a_share = (active_away_score / g_sum) if g_sum > 0 else 0.5
+                final_away_score = max(0.5, fair_total_final * final_a_share)
+                final_home_score = max(0.5, fair_total_final - final_away_score)
+            else:
+                final_away_score = active_away_score
+                final_home_score = active_home_score
+
+            pmf_final = tilt_pmf_to_mean(base_pmf, fair_total_final)
+            p_o55_f, p_u55_f, _ = get_nhl_empirical_probs(pmf_final, 5.5)
+            p_o65_f, p_u65_f, _ = get_nhl_empirical_probs(pmf_final, 6.5)
 
             quote = market_quotes.get((date, away, home), {})
             book_line = quote.get("book_line", np.nan)
@@ -344,7 +356,7 @@ def generate_projections():
                 over_odds, under_odds, goalies_verified, within_lock_window=within_lock_window
             )
 
-            expected_score_str = f"{away} {active_away_score:.2f} - {home} {active_home_score:.2f}"
+            expected_score_str = f"{away} {final_away_score:.2f} - {home} {final_home_score:.2f}"
 
             row = {
                 "date": date,
