@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 02, 7:23 PM CT*
+*Dec 02, 7:38 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Stars/Inj (121 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (13 pregame lines, 13 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -32,13 +32,13 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (44 Lines · 36 Edges) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (45 Lines · 37 Edges) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
 | **WPG @ UTA** (12/2) | **5.5** | `56¢` | `59/60¢` | `58/59¢` | 🔥 **Poly Take U5.5** @41¢ *(+3.1¢)* |
 | **WPG @ UTA** (12/2) | **6.5** | `45¢` | `46/47¢` | `45/46¢` | ➖ Fair |
-| **FLA @ TOR** (12/3) | **4.5** | `82¢` | `78/81¢` | `79/81¢` | 💡 **Poly Bid O4.5** @78¢ *(+3.6¢)* |
+| **FLA @ TOR** (12/3) | **4.5** | `82¢` | `78/81¢` | `79/80¢` | 💡 **Poly Bid O4.5** @78¢ *(+3.6¢)* |
 | **FLA @ TOR** (12/3) | **5.5** | `61¢` | `58/59¢` | `57/59¢` | 💡 **Kalshi Bid O5.5** @57¢ *(+3.7¢)* |
 | **FLA @ TOR** (12/3) | **6.5** | `50¢` | `47/48¢` | `47/48¢` | ➖ Fair |
 | **FLA @ TOR** (12/3) | **7.5** | `29¢` | `26/28¢` | `25/27¢` | 💡 **Kalshi Bid O7.5** @25¢ *(+3.8¢)* |
@@ -63,13 +63,14 @@
 | **CHI @ NSH** (12/3) | **5.5** | `61¢` | `54/56¢` | `54/55¢` | 💡 **Kalshi Bid O5.5** @54¢ *(+7.0¢)* |
 | **CHI @ NSH** (12/3) | **6.5** | `50¢` | `43/45¢` | `43/45¢` | 💡 **Kalshi Bid O6.5** @43¢ *(+7.2¢)* |
 | **CHI @ NSH** (12/3) | **7.5** | `29¢` | `24/25¢` | `23/25¢` | 💡 **Kalshi Bid O7.5** @23¢ *(+6.3¢)* |
-| **BUF @ CGY** (12/3) | **4.5** | `83¢` | `77/80¢` | `79/81¢` | 💡 **Kalshi Bid O4.5** @79¢ *(+4.2¢)* |
+| **BUF @ CGY** (12/3) | **4.5** | `83¢` | `77/80¢` | `78/80¢` | 💡 **Kalshi Bid O4.5** @78¢ *(+5.1¢)* |
 | **BUF @ CGY** (12/3) | **5.5** | `63¢` | `57/58¢` | `57/58¢` | 💡 **Kalshi Bid O5.5** @57¢ *(+6.1¢)* |
 | **BUF @ CGY** (12/3) | **6.5** | `52¢` | `46/47¢` | `46/47¢` | 💡 **Kalshi Bid O6.5** @46¢ *(+6.5¢)* |
 | **BUF @ CGY** (12/3) | **7.5** | `31¢` | `25/27¢` | `25/27¢` | 💡 **Kalshi Bid O7.5** @25¢ *(+6.2¢)* |
+| **WSH @ EDM** (12/3) | **4.5** | `79¢` | `80/82¢` | `81/83¢` | 💡 **Kalshi Bid U4.5** @17¢ *(+4.0¢)* |
 | **WSH @ EDM** (12/3) | **5.5** | `57¢` | `61/63¢` | `62/63¢` | 💡 **Kalshi Bid U5.5** @37¢ *(+6.0¢)* |
 | **WSH @ EDM** (12/3) | **6.5** | `46¢` | `51/52¢` | `51/52¢` | 💡 **Kalshi Bid U6.5** @48¢ *(+5.9¢)* |
-| **WSH @ EDM** (12/3) | **7.5** | `26¢` | `30/32¢` | `30/31¢` | 💡 **Kalshi Bid U7.5** @69¢ *(+5.3¢)* |
+| **WSH @ EDM** (12/3) | **7.5** | `26¢` | `30/32¢` | `29/31¢` | 💡 **Kalshi Bid U7.5** @69¢ *(+5.3¢)* |
 | **DAL @ SEA** (12/3) | **4.5** | `80¢` | `75/77¢` | `75/78¢` | 💡 **Kalshi Bid O4.5** @75¢ *(+5.1¢)* |
 | **DAL @ SEA** (12/3) | **5.5** | `58¢` | `53/55¢` | `53/54¢` | 💡 **Kalshi Bid O5.5** @53¢ *(+5.5¢)* |
 | **DAL @ SEA** (12/3) | **6.5** | `48¢` | `42/44¢` | `42/44¢` | 💡 **Kalshi Bid O6.5** @42¢ *(+5.6¢)* |
@@ -78,7 +79,7 @@
 | **UTA @ VGK** (12/3) | **5.5** | `57¢` | `59/62¢` | `59/61¢` | 💡 **Poly Bid U5.5** @38¢ *(+5.4¢)* |
 | **UTA @ VGK** (12/3) | **6.5** | `46¢` | `48/51¢` | `48/50¢` | 💡 **Poly Bid U6.5** @49¢ *(+5.4¢)* |
 | **UTA @ VGK** (12/3) | **7.5** | `25¢` | `28/30¢` | `27/30¢` | 💡 **Kalshi Bid U7.5** @70¢ *(+4.7¢)* |
-| **MIN @ LAK** (12/3) | **5.5** | `54¢` | `53/54¢` | `53/55¢` | ➖ Fair |
+| **MIN @ LAK** (12/3) | **5.5** | `54¢` | `53/54¢` | `53/54¢` | ➖ Fair |
 | **MIN @ LAK** (12/3) | **6.5** | `43¢` | `43/44¢` | `43/44¢` | ➖ Fair |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid; Kalshi Take includes `0.07*P*(1-P)` taker fee.*
@@ -102,11 +103,11 @@
 </details>
 
 <details>
-<summary>🔮 Tomorrow's Market Lookahead (Thu, Dec 3 — 12 Games · 7 Leans) — Tap to expand</summary>
+<summary>🔮 Tomorrow's Market Lookahead (Thu, Dec 3 — 12 Games · 6 Leans) — Tap to expand</summary>
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
-| **FLA @ TOR**<br>12/3 · 6:00pm CT | **6.48** vs 6.5 | 💡 Lean · O6.5 50% `+105` *(EV +3.3%)* |
+| **FLA @ TOR**<br>12/3 · 6:00pm CT | **6.48** vs 6.5 | ➖ Pass · O6.5 50% `+102` *(EV +1.7%)* |
 | **NJD @ OTT**<br>12/3 · 6:00pm CT | **6.28** vs 6.5 | ➖ Pass · U6.5 53% `-130` *(EV -7.0%)* |
 | **COL @ DET**<br>12/3 · 6:00pm CT | **6.00** vs 5.5<br>*(🏥-0.44)* | ➖ Pass · O5.5 52% `-130` *(EV -8.7%)* |
 | **SJS @ NYR**<br>12/3 · 6:00pm CT | **6.56** vs 6.5 | 💡 Lean · O6.5 52% `+114` *(EV +10.3%)* |
