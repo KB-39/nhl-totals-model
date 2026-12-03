@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 02, 7:53 PM CT*
+*Dec 02, 8:08 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Stars/Inj (121 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (13 pregame lines, 13 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -16,15 +16,12 @@
 ## 🎯 Today's Official Plays (Wed, Dec 2)
 *No official plays active right now. Check the slate below for leans and pending goalie locks.*
 
-**💎 Best Exchange Spots (Poly / Kalshi):**
-- **WPG @ UTA** Kalshi Bid U5.5 `40¢` *(+4.0¢)*
-
 ---
 
 ## 📋 Today's Slate (Wed, Dec 2)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **WPG @ UTA**<br>8:30pm CT | 🟡 Skinner / 🟡 Vejmelka<br>🏥 *-0.30* | **6.14** vs 6.5<br>*(-0.36)* | *Pass · U6.5 55%* `-130` *(EV -3.3%)*<br>🏦 Poly `53/54¢` · Kalshi `54/55¢` |
+| **WPG @ UTA**<br>8:30pm CT | 🟡 Skinner / 🟡 Vejmelka<br>🏥 *-0.30* | **6.14** vs 6.5<br>*(-0.36)* | *Pass · U6.5 55%* `-135` *(EV -4.9%)*<br>🏦 Poly `54/55¢` · Kalshi `54/55¢` |
 | **TBL @ MTL**<br>🔒 6:30pm CT | 🟡 Vasilevskiy / 🟢 Fowler<br>🏥 *-0.82* | **5.36** vs 5.5<br>*(-0.14)* | *Pass · U5.5 58%* `+100` *(EV +16.7%)* |
 | **PIT @ STL**<br>🔒 7:00pm CT | 🟢 Silovs / 🟢 Hofer | **6.66** vs 6.5<br>*(+0.16)* | *Pass · O6.5 53%* `-108` *(EV +2.0%)* |
 
@@ -32,46 +29,45 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (44 Lines · 36 Edges) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (43 Lines · 34 Edges) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **WPG @ UTA** (12/2) | **5.5** | `56¢` | `59/60¢` | `59/60¢` | 💡 **Kalshi Bid U5.5** @40¢ *(+4.0¢)* |
-| **WPG @ UTA** (12/2) | **6.5** | `45¢` | `46/47¢` | `45/46¢` | ➖ Fair |
-| **FLA @ TOR** (12/3) | **4.5** | `82¢` | `78/81¢` | `79/80¢` | 💡 **Poly Bid O4.5** @78¢ *(+3.6¢)* |
+| **WPG @ UTA** (12/2) | **5.5** | `56¢` | `57/58¢` | `56/58¢` | ➖ Fair |
+| **WPG @ UTA** (12/2) | **6.5** | `45¢` | `45/46¢` | `45/46¢` | ➖ Fair |
+| **FLA @ TOR** (12/3) | **4.5** | `82¢` | `78/81¢` | `78/81¢` | 💡 **Poly Bid O4.5** @78¢ *(+3.6¢)* |
 | **FLA @ TOR** (12/3) | **5.5** | `61¢` | `58/59¢` | `57/59¢` | 💡 **Kalshi Bid O5.5** @57¢ *(+3.7¢)* |
 | **FLA @ TOR** (12/3) | **6.5** | `50¢` | `47/48¢` | `47/48¢` | ➖ Fair |
-| **NJD @ OTT** (12/3) | **5.5** | `57¢` | `55/56¢` | `55/56¢` | ➖ Fair |
-| **NJD @ OTT** (12/3) | **6.5** | `47¢` | `44/45¢` | `44/45¢` | ➖ Fair |
+| **NJD @ OTT** (12/3) | **5.5** | `57¢` | `54/55¢` | `54/55¢` | ➖ Fair |
+| **NJD @ OTT** (12/3) | **6.5** | `46¢` | `43/45¢` | `43/45¢` | ➖ Fair |
 | **COL @ DET** (12/3) | **5.5** | `53¢` | `53/54¢` | `53/55¢` | ➖ Fair |
 | **COL @ DET** (12/3) | **6.5** | `42¢` | `43/44¢` | `42/44¢` | ➖ Fair |
-| **COL @ DET** (12/3) | **7.5** | `22¢` | `23/26¢` | `22/24¢` | 💡 **Poly Bid U7.5** @74¢ *(+3.5¢)* |
 | **SJS @ NYR** (12/3) | **4.5** | `82¢` | `81/82¢` | `77/81¢` | 💡 **Kalshi Bid O4.5** @77¢ *(+5.4¢)* |
 | **SJS @ NYR** (12/3) | **5.5** | `61¢` | `56/57¢` | `56/57¢` | 💡 **Kalshi Bid O5.5** @56¢ *(+5.5¢)* |
-| **SJS @ NYR** (12/3) | **6.5** | `51¢` | `45/47¢` | `45/47¢` | 💡 **Kalshi Bid O6.5** @45¢ *(+5.8¢)* |
+| **SJS @ NYR** (12/3) | **6.5** | `51¢` | `45/47¢` | `46/47¢` | 💡 **Kalshi Bid O6.5** @46¢ *(+4.9¢)* |
 | **SJS @ NYR** (12/3) | **7.5** | `30¢` | `25/28¢` | `25/27¢` | 💡 **Poly Bid O7.5** @25¢ *(+4.8¢)* |
-| **CBJ @ CAR** (12/3) | **4.5** | `83¢` | `80/81¢` | `79/80¢` | 💡 **Kalshi Bid O4.5** @79¢ *(+3.5¢)* |
+| **CBJ @ CAR** (12/3) | **4.5** | `83¢` | `80/81¢` | `78/81¢` | 💡 **Kalshi Bid O4.5** @78¢ *(+4.5¢)* |
 | **CBJ @ CAR** (12/3) | **5.5** | `62¢` | `57/58¢` | `57/58¢` | 💡 **Kalshi Bid O5.5** @57¢ *(+4.9¢)* |
-| **CBJ @ CAR** (12/3) | **6.5** | `51¢` | `46/47¢` | `45/46¢` | 💡 **Kalshi Bid O6.5** @45¢ *(+6.1¢)* |
+| **CBJ @ CAR** (12/3) | **6.5** | `51¢` | `46/47¢` | `46/47¢` | 💡 **Kalshi Bid O6.5** @46¢ *(+5.2¢)* |
 | **CBJ @ CAR** (12/3) | **7.5** | `30¢` | `25/28¢` | `25/27¢` | 💡 **Poly Bid O7.5** @25¢ *(+5.1¢)* |
-| **NYI @ PHI** (12/3) | **4.5** | `81¢` | `74/78¢` | `75/78¢` | 💡 **Kalshi Bid O4.5** @75¢ *(+6.4¢)* |
+| **NYI @ PHI** (12/3) | **4.5** | `81¢` | `75/77¢` | `75/78¢` | 💡 **Kalshi Bid O4.5** @75¢ *(+6.4¢)* |
 | **NYI @ PHI** (12/3) | **5.5** | `60¢` | `53/54¢` | `53/54¢` | 💡 **Kalshi Bid O5.5** @53¢ *(+7.4¢)* |
 | **NYI @ PHI** (12/3) | **6.5** | `50¢` | `42/44¢` | `42/44¢` | 💡 **Kalshi Bid O6.5** @42¢ *(+7.7¢)* |
 | **NYI @ PHI** (12/3) | **7.5** | `29¢` | `23/26¢` | `22/24¢` | 🔥 **Kalshi Take O7.5** @24¢ *(+3.5¢)* |
 | **CHI @ NSH** (12/3) | **4.5** | `82¢` | `75/78¢` | `76/79¢` | 💡 **Kalshi Bid O4.5** @76¢ *(+5.8¢)* |
-| **CHI @ NSH** (12/3) | **5.5** | `61¢` | `54/56¢` | `54/55¢` | 💡 **Kalshi Bid O5.5** @54¢ *(+7.0¢)* |
-| **CHI @ NSH** (12/3) | **6.5** | `50¢` | `43/45¢` | `43/45¢` | 💡 **Kalshi Bid O6.5** @43¢ *(+7.2¢)* |
-| **CHI @ NSH** (12/3) | **7.5** | `29¢` | `23/25¢` | `22/25¢` | 💡 **Kalshi Bid O7.5** @22¢ *(+7.2¢)* |
+| **CHI @ NSH** (12/3) | **5.5** | `61¢` | `54/56¢` | `55/56¢` | 💡 **Kalshi Bid O5.5** @55¢ *(+6.0¢)* |
+| **CHI @ NSH** (12/3) | **6.5** | `50¢` | `43/44¢` | `43/44¢` | 💡 **Kalshi Bid O6.5** @43¢ *(+7.2¢)* |
+| **CHI @ NSH** (12/3) | **7.5** | `29¢` | `24/26¢` | `23/25¢` | 💡 **Kalshi Bid O7.5** @23¢ *(+6.3¢)* |
 | **BUF @ CGY** (12/3) | **4.5** | `83¢` | `77/80¢` | `78/80¢` | 💡 **Kalshi Bid O4.5** @78¢ *(+5.1¢)* |
 | **BUF @ CGY** (12/3) | **5.5** | `63¢` | `57/58¢` | `57/58¢` | 💡 **Kalshi Bid O5.5** @57¢ *(+6.1¢)* |
 | **BUF @ CGY** (12/3) | **6.5** | `52¢` | `46/47¢` | `46/47¢` | 💡 **Kalshi Bid O6.5** @46¢ *(+6.5¢)* |
 | **BUF @ CGY** (12/3) | **7.5** | `31¢` | `25/27¢` | `25/27¢` | 💡 **Kalshi Bid O7.5** @25¢ *(+6.2¢)* |
-| **WSH @ EDM** (12/3) | **4.5** | `79¢` | `80/83¢` | `80/84¢` | 💡 **Kalshi Bid U4.5** @16¢ *(+5.0¢)* |
+| **WSH @ EDM** (12/3) | **4.5** | `79¢` | `78/82¢` | `80/83¢` | 💡 **Kalshi Bid U4.5** @17¢ *(+4.1¢)* |
 | **WSH @ EDM** (12/3) | **5.5** | `57¢` | `61/63¢` | `62/63¢` | 💡 **Kalshi Bid U5.5** @37¢ *(+6.0¢)* |
 | **WSH @ EDM** (12/3) | **6.5** | `46¢` | `51/52¢` | `51/52¢` | 💡 **Kalshi Bid U6.5** @48¢ *(+5.9¢)* |
 | **WSH @ EDM** (12/3) | **7.5** | `26¢` | `30/32¢` | `29/31¢` | 💡 **Kalshi Bid U7.5** @69¢ *(+5.3¢)* |
 | **DAL @ SEA** (12/3) | **4.5** | `80¢` | `75/77¢` | `75/78¢` | 💡 **Kalshi Bid O4.5** @75¢ *(+5.1¢)* |
-| **DAL @ SEA** (12/3) | **5.5** | `58¢` | `53/55¢` | `53/54¢` | 💡 **Kalshi Bid O5.5** @53¢ *(+5.5¢)* |
+| **DAL @ SEA** (12/3) | **5.5** | `58¢` | `53/55¢` | `53/55¢` | 💡 **Kalshi Bid O5.5** @53¢ *(+5.5¢)* |
 | **DAL @ SEA** (12/3) | **6.5** | `48¢` | `42/44¢` | `42/44¢` | 💡 **Kalshi Bid O6.5** @42¢ *(+5.6¢)* |
 | **DAL @ SEA** (12/3) | **7.5** | `27¢` | `22/25¢` | `23/25¢` | 💡 **Poly Bid O7.5** @22¢ *(+5.0¢)* |
 | **UTA @ VGK** (12/3) | **4.5** | `79¢` | `80/83¢` | `80/83¢` | 💡 **Poly Bid U4.5** @17¢ *(+4.1¢)* |
