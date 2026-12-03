@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 03, 10:53 AM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Stars/Inj (123 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (16 pregame lines, 16 w/ vig)*
+*Dec 03, 11:08 AM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Stars/Inj (98 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (16 pregame lines, 16 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -32,7 +32,7 @@
 | **COL @ DET**<br>6:00pm CT | 🟡 Blackwood / 🟢 Tarasov<br>🏥 *-0.44* | **5.89** vs 5.5<br>*(+0.39)* | *💡 Lean · U5.5 50%* `+114` *(EV +7.1%)*<br>🏦 Poly `45/46¢` |
 | **SJS @ NYR**<br>6:00pm CT | 🟢 Nedeljkovic / 🟢 Garand | **6.57** vs 6.5<br>*(+0.07)* | *💡 Lean · O6.5 52%* `+102` *(EV +4.4%)*<br>🏦 Poly `48/49¢` |
 | **CBJ @ CAR**<br>6:00pm CT | 🟢 Greaves / 🟡 Kochetkov<br>🏥 *+0.07* | **6.35** vs 5.5<br>*(+0.85)* | *Pass · O5.5 57%* `-135` *(EV -1.1%)* |
-| **NYI @ PHI**<br>6:30pm CT | 🟡 Sorokin / 🟢 Woll | **6.15** vs 5.5<br>*(+0.65)* | *Pass · O5.5 54%* `-130` *(EV -4.7%)*<br>🏦 Poly `54/55¢` |
+| **NYI @ PHI**<br>6:30pm CT | 🟢 Sorokin / 🟢 Woll | **6.15** vs 5.5<br>*(+0.65)* | *Pass · O5.5 54%* `-130` *(EV -4.7%)*<br>🏦 Poly `54/55¢` |
 | **CHI @ NSH**<br>7:00pm CT | ⚪ Knight / 🟢 Saros<br>🏥 *-0.18* | **6.55** vs 5.5<br>*(+1.05)* | *⏳ Pending · O5.5 60%* `-135` *(EV +3.9%)*<br>🏦 Poly `55/56¢` · Kalshi `55/56¢` |
 | **BUF @ CGY**<br>7:00pm CT | ⚪ Lyon / 🟢 Wolf<br>🏥 *+0.07* | **6.67** vs 6.5<br>*(+0.17)* | *⏳ Pending · O6.5 53%* `+105` *(EV +8.9%)*<br>🏦 Poly `46/47¢` · Kalshi `46/47¢` |
 | **WSH @ EDM**<br>7:00pm CT | ⚪ Thompson / ⚪ Levi<br>🏥 *-0.20* | **6.18** vs 6.5<br>*(-0.32)* | *⏳ Pending · U6.5 54%* `-110` *(EV +3.2%)*<br>🏦 Poly `48/49¢` · Kalshi `48/49¢` |
@@ -44,16 +44,15 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (47 Lines · 28 Edges) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (46 Lines · 27 Edges) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
 | **FLA @ TOR** (12/3) | **5.5** | `61¢` | `58/59¢` | - | ➖ Fair |
 | **FLA @ TOR** (12/3) | **6.5** | `50¢` | `48/49¢` | - | ➖ Fair |
-| **NJD @ OTT** (12/3) | **4.5** | `74¢` | `76/78¢` | - | 💡 **Poly Bid U4.5** @22¢ *(+4.0¢)* |
 | **NJD @ OTT** (12/3) | **5.5** | `50¢` | `52/53¢` | - | ➖ Fair |
 | **NJD @ OTT** (12/3) | **6.5** | `39¢` | `43/44¢` | - | 🔥 **Poly Take U6.5** @57¢ *(+3.8¢)* |
-| **NJD @ OTT** (12/3) | **7.5** | `20¢` | `24/25¢` | `23/24¢` | 🔥 **Poly Take U7.5** @76¢ *(+3.8¢)* |
+| **NJD @ OTT** (12/3) | **7.5** | `20¢` | `22/24¢` | `22/23¢` | 💡 **Poly Bid U7.5** @76¢ *(+4.0¢)* |
 | **COL @ DET** (12/3) | **5.5** | `52¢` | `54/55¢` | - | ➖ Fair |
 | **COL @ DET** (12/3) | **6.5** | `41¢` | `43/44¢` | - | ➖ Fair |
 | **SJS @ NYR** (12/3) | **5.5** | `62¢` | `59/60¢` | - | ➖ Fair |
@@ -83,7 +82,7 @@
 | **UTA @ VGK** (12/3) | **7.5** | `26¢` | `28/29¢` | `28/30¢` | 💡 **Kalshi Bid U7.5** @70¢ *(+3.9¢)* |
 | **MIN @ LAK** (12/3) | **5.5** | `54¢` | `53/54¢` | `53/54¢` | ➖ Fair |
 | **MIN @ LAK** (12/3) | **6.5** | `43¢` | `42/43¢` | `42/43¢` | ➖ Fair |
-| **SJS @ NYI** (12/4) | **4.5** | `84¢` | `79/81¢` | `79/82¢` | 💡 **Kalshi Bid O4.5** @79¢ *(+5.0¢)* |
+| **SJS @ NYI** (12/4) | **4.5** | `84¢` | `79/81¢` | `79/81¢` | 💡 **Kalshi Bid O4.5** @79¢ *(+5.0¢)* |
 | **SJS @ NYI** (12/4) | **5.5** | `64¢` | `58/60¢` | `58/59¢` | 💡 **Kalshi Bid O5.5** @58¢ *(+6.3¢)* |
 | **SJS @ NYI** (12/4) | **6.5** | `54¢` | `46/48¢` | `45/48¢` | 💡 **Kalshi Bid O6.5** @45¢ *(+8.7¢)* |
 | **SJS @ NYI** (12/4) | **7.5** | `32¢` | `26/29¢` | `25/28¢` | 💡 **Kalshi Bid O7.5** @25¢ *(+7.5¢)* |
@@ -122,7 +121,7 @@
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
-| **SJS @ NYI**<br>12/4 · 6:00pm CT | **6.75** vs 6.5 | 💡 Lean · O6.5 54% `+102` *(EV +9.6%)* |
+| **SJS @ NYI**<br>12/4 · 6:00pm CT | **6.75** vs 6.5 | 💡 Lean · O6.5 54% `+105` *(EV +11.2%)* |
 | **CHI @ STL**<br>12/4 · 7:00pm CT | **6.47** vs 6.5<br>*(🏥-0.18)* | 💡 Lean · O6.5 50% `+110` *(EV +5.4%)* |
 | **BUF @ VAN**<br>12/4 · 8:00pm CT | **6.44** vs 6.5<br>*(🏥-0.12)* | ➖ Pass · U6.5 50% `-105` *(EV -2.0%)* |
 | **SEA @ ANA**<br>12/4 · 9:00pm CT | **6.55** vs 6.5<br>*(🏥-0.14)* | ➖ Pass · O6.5 51% `-122` *(EV -6.5%)* |
