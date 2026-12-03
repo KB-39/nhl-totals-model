@@ -50,8 +50,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 02, 9:52 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Stars/Inj (97 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
+*Dec 02, 9:53 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Stars/Inj (121 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -89,7 +89,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **FLA @ TOR** (12/3) | **6.5** | `50¢` | `47/48¢` | - | ➖ Fair |
 | **NJD @ OTT** (12/3) | **5.5** | `57¢` | `54/55¢` | `54/55¢` | ➖ Fair |
 | **NJD @ OTT** (12/3) | **6.5** | `46¢` | `43/45¢` | `43/45¢` | ➖ Fair |
-| **COL @ DET** (12/3) | **5.5** | `53¢` | `53/54¢` | `54/55¢` | ➖ Fair |
+| **COL @ DET** (12/3) | **5.5** | `53¢` | `53/54¢` | `53/55¢` | ➖ Fair |
 | **COL @ DET** (12/3) | **6.5** | `42¢` | `43/44¢` | `42/44¢` | ➖ Fair |
 | **SJS @ NYR** (12/3) | **5.5** | `61¢` | `56/57¢` | - | 🔥 **Poly Take O5.5** @57¢ *(+4.5¢)* |
 | **SJS @ NYR** (12/3) | **6.5** | `51¢` | `45/47¢` | - | 🔥 **Poly Take O6.5** @47¢ *(+3.8¢)* |
@@ -147,7 +147,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
 | **FLA @ TOR**<br>12/3 · 6:00pm CT | **6.48** vs 6.5 | ➖ Pass · O6.5 50% `+102` *(EV +1.7%)* |
-| **NJD @ OTT**<br>12/3 · 6:00pm CT | **6.28** vs 6.5 | ➖ Pass · U6.5 53% `-130` *(EV -7.0%)* |
+| **NJD @ OTT**<br>12/3 · 6:00pm CT | **6.28** vs 5.5 | ➖ Pass · O5.5 56% `-135` *(EV -2.9%)* |
 | **COL @ DET**<br>12/3 · 6:00pm CT | **6.00** vs 5.5<br>*(🏥-0.44)* | ➖ Pass · O5.5 52% `-130` *(EV -8.7%)* |
 | **SJS @ NYR**<br>12/3 · 6:00pm CT | **6.56** vs 6.5 | 💡 Lean · O6.5 52% `+114` *(EV +10.3%)* |
 | **CBJ @ CAR**<br>12/3 · 6:00pm CT | **6.58** vs 6.5<br>*(🏥+0.07)* | 💡 Lean · O6.5 52% `+114` *(EV +10.9%)* |
