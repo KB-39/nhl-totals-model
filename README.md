@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 03, 11:53 AM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Stars/Inj (125 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (16 pregame lines, 16 w/ vig)*
+*Dec 03, 12:08 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Stars/Inj (100 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (16 pregame lines, 16 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -68,7 +68,7 @@
 | **BUF @ CGY** (12/3) | **4.5** | `83¢` | `79/80¢` | `79/80¢` | 💡 **Kalshi Bid O4.5** @79¢ *(+4.2¢)* |
 | **BUF @ CGY** (12/3) | **5.5** | `63¢` | `57/58¢` | `56/57¢` | 💡 **Kalshi Bid O5.5** @56¢ *(+7.0¢)* |
 | **BUF @ CGY** (12/3) | **6.5** | `52¢` | `46/47¢` | `46/47¢` | 💡 **Kalshi Bid O6.5** @46¢ *(+6.5¢)* |
-| **BUF @ CGY** (12/3) | **7.5** | `31¢` | `25/27¢` | `26/27¢` | 💡 **Kalshi Bid O7.5** @26¢ *(+5.3¢)* |
+| **BUF @ CGY** (12/3) | **7.5** | `31¢` | `26/27¢` | `26/27¢` | 💡 **Kalshi Bid O7.5** @26¢ *(+5.3¢)* |
 | **WSH @ EDM** (12/3) | **4.5** | `79¢` | `82/84¢` | `82/84¢` | 💡 **Kalshi Bid U4.5** @16¢ *(+4.8¢)* |
 | **WSH @ EDM** (12/3) | **5.5** | `57¢` | `61/62¢` | `62/63¢` | 💡 **Kalshi Bid U5.5** @37¢ *(+6.0¢)* |
 | **WSH @ EDM** (12/3) | **6.5** | `46¢` | `51/52¢` | `51/52¢` | 💡 **Kalshi Bid U6.5** @48¢ *(+5.9¢)* |
@@ -82,7 +82,7 @@
 | **UTA @ VGK** (12/3) | **7.5** | `26¢` | `28/29¢` | `28/30¢` | 💡 **Kalshi Bid U7.5** @70¢ *(+3.9¢)* |
 | **MIN @ LAK** (12/3) | **5.5** | `54¢` | `53/54¢` | `53/54¢` | ➖ Fair |
 | **MIN @ LAK** (12/3) | **6.5** | `43¢` | `42/43¢` | `42/43¢` | ➖ Fair |
-| **SJS @ NYI** (12/4) | **4.5** | `84¢` | `79/81¢` | `78/80¢` | 💡 **Kalshi Bid O4.5** @78¢ *(+5.9¢)* |
+| **SJS @ NYI** (12/4) | **4.5** | `84¢` | `78/81¢` | `78/80¢` | 💡 **Kalshi Bid O4.5** @78¢ *(+5.8¢)* |
 | **SJS @ NYI** (12/4) | **5.5** | `64¢` | `58/60¢` | `57/59¢` | 💡 **Kalshi Bid O5.5** @57¢ *(+7.3¢)* |
 | **SJS @ NYI** (12/4) | **6.5** | `54¢` | `46/48¢` | `46/48¢` | 💡 **Kalshi Bid O6.5** @46¢ *(+7.7¢)* |
 | **SJS @ NYI** (12/4) | **7.5** | `32¢` | `25/28¢` | `24/28¢` | 💡 **Kalshi Bid O7.5** @24¢ *(+8.3¢)* |
