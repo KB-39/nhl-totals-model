@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 03, 1:08 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Stars/Inj (124 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (16 pregame lines, 16 w/ vig)*
+*Dec 03, 1:23 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Stars/Inj (98 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (16 pregame lines, 16 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -21,7 +21,7 @@
 **💎 Best Exchange Spots (Poly / Kalshi):**
 - **WSH @ EDM** Kalshi Bid U5.5 `37¢` *(+9.5¢)*
 - **WSH @ EDM** Kalshi Bid U6.5 `48¢` *(+9.5¢)*
-- **WSH @ EDM** Kalshi Bid U7.5 `69¢` *(+8.1¢)*
+- **WSH @ EDM** Poly Take U7.5 `70¢` *(+7.2¢)*
 - **BUF @ CGY** Kalshi Bid O5.5 `56¢` *(+7.0¢)*
 
 ---
@@ -34,19 +34,19 @@
 | **COL @ DET**<br>6:00pm CT | 🟢 Wedgewood / 🟢 Tarasov<br>🏥 *-0.44* | **5.91** vs 5.5<br>*(+0.41)* | *Pass · O5.5 50%* `-130` *(EV -11.1%)*<br>🏦 Poly `53/54¢` |
 | **SJS @ NYR**<br>6:00pm CT | 🟢 Nedeljkovic / 🟢 Garand | **6.57** vs 6.5<br>*(+0.07)* | *💡 Lean · O6.5 52%* `+102` *(EV +4.4%)*<br>🏦 Poly `47/48¢` |
 | **CBJ @ CAR**<br>6:00pm CT | 🟢 Greaves / 🟡 Kochetkov<br>🏥 *+0.07* | **6.35** vs 5.5<br>*(+0.85)* | *Pass · O5.5 57%* `-135` *(EV -1.1%)*<br>🏦 Poly `55/56¢` |
-| **NYI @ PHI**<br>6:30pm CT | 🟢 Sorokin / 🟢 Woll | **6.15** vs 5.5<br>*(+0.65)* | *Pass · O5.5 54%* `-130` *(EV -4.7%)*<br>🏦 Poly `54/55¢` |
+| **NYI @ PHI**<br>6:30pm CT | 🟢 Sorokin / 🟢 Woll | **6.15** vs 5.5<br>*(+0.65)* | *Pass · O5.5 54%* `-130` *(EV -4.7%)*<br>🏦 Poly `53/54¢` |
 | **CHI @ NSH**<br>7:00pm CT | 🟡 Knight / 🟢 Saros<br>🏥 *-0.18* | **6.42** vs 5.5<br>*(+0.92)* | *Pass · O5.5 58%* `-135` *(EV +0.6%)*<br>🏦 Poly `55/56¢` · Kalshi `54/55¢` |
 | **BUF @ CGY**<br>7:00pm CT | 🟡 Luukkonen / 🟢 Wolf<br>🏥 *+0.07* | **6.67** vs 6.5<br>*(+0.17)* | *💡 Lean · O6.5 53%* `+100` *(EV +6.2%)*<br>🏦 Poly `47/48¢` · Kalshi `46/47¢` |
 | **WSH @ EDM**<br>7:00pm CT | 🟢 Thompson / 🟢 Levi<br>🏥 *-0.20* | **5.95** vs 6.5<br>*(-0.55)* | *⏰ Early · U6.5 57%* `-112` *(EV +8.8%)*<br>🏦 Poly `49/50¢` · Kalshi `48/49¢` |
 | **DAL @ SEA**<br>9:00pm CT | ⚪ Oettinger / 🟡 Kokko | **6.37** vs 5.5<br>*(+0.87)* | *⏳ Pending · O5.5 57%* `-135` *(EV -0.6%)*<br>🏦 Poly `54/55¢` · Kalshi `54/55¢` |
 | **UTA @ VGK** 🔋<br>9:00pm CT | ⚪ Cossa / ⚪ Hill<br>🏥 *-0.32* | **6.24** vs 6.5<br>*(-0.26)* | *⏳ Pending · U6.5 53%* `-112` *(EV +0.6%)*<br>🏦 Poly `50/51¢` · Kalshi `50/51¢` |
-| **MIN @ LAK**<br>9:00pm CT | ⚪ Wallstedt / ⚪ Kuemper<br>🏥 *-0.09* | **6.07** vs 5.5<br>*(+0.57)* | *⏳ Pending · O5.5 53%* `-130` *(EV -6.8%)*<br>🏦 Poly `53/54¢` · Kalshi `54/55¢` |
+| **MIN @ LAK**<br>9:00pm CT | 🟢 Wallstedt / ⚪ Kuemper | **6.17** vs 5.5<br>*(+0.67)* | *⏳ Pending · O5.5 54%* `-135` *(EV -5.7%)*<br>🏦 Poly `54/55¢` · Kalshi `54/55¢` |
 
 ---
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (44 Lines · 26 Edges) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (44 Lines · 27 Edges) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
@@ -61,8 +61,8 @@
 | **CBJ @ CAR** (12/3) | **4.5** | `80¢` | `76/79¢` | - | 💡 **Poly Bid O4.5** @76¢ *(+4.1¢)* |
 | **CBJ @ CAR** (12/3) | **5.5** | `58¢` | `55/56¢` | - | ➖ Fair |
 | **CBJ @ CAR** (12/3) | **6.5** | `48¢` | `44/45¢` | - | 🔥 **Poly Take O6.5** @45¢ *(+2.5¢)* |
-| **NYI @ PHI** (12/3) | **5.5** | `55¢` | `54/55¢` | - | ➖ Fair |
-| **NYI @ PHI** (12/3) | **6.5** | `44¢` | `42/43¢` | - | ➖ Fair |
+| **NYI @ PHI** (12/3) | **5.5** | `55¢` | `53/54¢` | - | ➖ Fair |
+| **NYI @ PHI** (12/3) | **6.5** | `44¢` | `41/42¢` | - | ➖ Fair |
 | **CHI @ NSH** (12/3) | **4.5** | `81¢` | `76/78¢` | `76/78¢` | 💡 **Kalshi Bid O4.5** @76¢ *(+4.7¢)* |
 | **CHI @ NSH** (12/3) | **5.5** | `59¢` | `55/56¢` | `54/55¢` | 💡 **Kalshi Bid O5.5** @54¢ *(+5.3¢)* |
 | **CHI @ NSH** (12/3) | **6.5** | `48¢` | `43/44¢` | `43/44¢` | 💡 **Kalshi Bid O6.5** @43¢ *(+5.4¢)* |
@@ -70,18 +70,18 @@
 | **BUF @ CGY** (12/3) | **4.5** | `83¢` | `79/80¢` | `79/80¢` | 💡 **Kalshi Bid O4.5** @79¢ *(+4.2¢)* |
 | **BUF @ CGY** (12/3) | **5.5** | `63¢` | `57/58¢` | `56/57¢` | 💡 **Kalshi Bid O5.5** @56¢ *(+7.0¢)* |
 | **BUF @ CGY** (12/3) | **6.5** | `53¢` | `47/48¢` | `46/47¢` | 💡 **Kalshi Bid O6.5** @46¢ *(+6.6¢)* |
-| **BUF @ CGY** (12/3) | **7.5** | `31¢` | `26/27¢` | `26/28¢` | 💡 **Kalshi Bid O7.5** @26¢ *(+5.4¢)* |
+| **BUF @ CGY** (12/3) | **7.5** | `31¢` | `26/27¢` | `26/27¢` | 💡 **Kalshi Bid O7.5** @26¢ *(+5.3¢)* |
 | **WSH @ EDM** (12/3) | **4.5** | `77¢` | `82/84¢` | `82/83¢` | 💡 **Kalshi Bid U4.5** @17¢ *(+6.3¢)* |
 | **WSH @ EDM** (12/3) | **5.5** | `54¢` | `61/62¢` | `62/63¢` | 💡 **Kalshi Bid U5.5** @37¢ *(+9.5¢)* |
 | **WSH @ EDM** (12/3) | **6.5** | `43¢` | `50/51¢` | `51/52¢` | 💡 **Kalshi Bid U6.5** @48¢ *(+9.5¢)* |
-| **WSH @ EDM** (12/3) | **7.5** | `23¢` | `30/31¢` | `30/31¢` | 💡 **Kalshi Bid U7.5** @69¢ *(+8.1¢)* |
+| **WSH @ EDM** (12/3) | **7.5** | `23¢` | `30/31¢` | `29/30¢` | 🔥 **Poly Take U7.5** @70¢ *(+7.2¢)* |
 | **DAL @ SEA** (12/3) | **5.5** | `59¢` | `54/55¢` | `54/55¢` | 💡 **Kalshi Bid O5.5** @54¢ *(+4.6¢)* |
 | **DAL @ SEA** (12/3) | **6.5** | `48¢` | `43/44¢` | `43/44¢` | 💡 **Kalshi Bid O6.5** @43¢ *(+4.7¢)* |
 | **DAL @ SEA** (12/3) | **7.5** | `27¢` | `23/24¢` | `23/24¢` | 💡 **Kalshi Bid O7.5** @23¢ *(+4.0¢)* |
-| **UTA @ VGK** (12/3) | **5.5** | `58¢` | `60/61¢` | `60/61¢` | ➖ Fair |
+| **UTA @ VGK** (12/3) | **5.5** | `58¢` | `60/61¢` | `60/62¢` | 💡 **Kalshi Bid U5.5** @38¢ *(+4.4¢)* |
 | **UTA @ VGK** (12/3) | **6.5** | `47¢` | `49/50¢` | `49/50¢` | ➖ Fair |
-| **MIN @ LAK** (12/3) | **5.5** | `54¢` | `53/54¢` | `54/55¢` | ➖ Fair |
-| **MIN @ LAK** (12/3) | **6.5** | `43¢` | `42/43¢` | `42/43¢` | ➖ Fair |
+| **MIN @ LAK** (12/3) | **5.5** | `56¢` | `54/55¢` | `54/55¢` | ➖ Fair |
+| **MIN @ LAK** (12/3) | **6.5** | `45¢` | `42/43¢` | `42/43¢` | ➖ Fair |
 | **SJS @ NYI** (12/4) | **4.5** | `84¢` | `78/81¢` | `78/80¢` | 💡 **Kalshi Bid O4.5** @78¢ *(+5.8¢)* |
 | **SJS @ NYI** (12/4) | **5.5** | `64¢` | `58/60¢` | `57/59¢` | 💡 **Kalshi Bid O5.5** @57¢ *(+7.3¢)* |
 | **SJS @ NYI** (12/4) | **6.5** | `54¢` | `46/48¢` | `46/48¢` | 💡 **Kalshi Bid O6.5** @46¢ *(+7.7¢)* |
@@ -99,17 +99,16 @@
 </details>
 
 <details>
-<summary>🏥 Star Injury Impacts (10 Games — TOI>=17.5m, Active 1.00x) — Tap to expand</summary>
+<summary>🏥 Star Injury Impacts (9 Games — TOI>=17.5m, Active 1.00x) — Tap to expand</summary>
 
 | Date | Matchup | Adj | Missing Star Skaters |
 |:---|:---|---:|:---|
 | 12/3 | **COL @ DET** | `-0.44` | COL:Necas(-0.19), COL:MacKinnon(-0.25) |
 | 12/3 | **UTA @ VGK** | `-0.32` | UTA:Schmidt(+0.05), UTA:Sergachev(-0.39) |
 | 12/3 | **WSH @ EDM** | `-0.20` | WSH:Chychrun(-0.20) |
-| 12/3 | **CHI @ NSH** | `-0.18` | CHI:Kane(-0.10), CHI:Bedard(-0.08) |
 | 12/4 | **CHI @ STL** | `-0.18` | CHI:Kane(-0.10), CHI:Bedard(-0.08) |
+| 12/3 | **CHI @ NSH** | `-0.18` | CHI:Kane(-0.10), CHI:Bedard(-0.08) |
 | 12/4 | **SEA @ ANA** | `-0.14` | ANA:Carlsson(-0.14) |
-| 12/3 | **MIN @ LAK** | `-0.09` | MIN:Hughes(-0.10), MIN:Maatta(+0.03) |
 | 12/3 | **CBJ @ CAR** | `+0.07` | CBJ:Mateychuk(+0.07) |
 | 12/3 | **BUF @ CGY** | `+0.07` | BUF:Ostlund(+0.10) |
 | 12/4 | **BUF @ VAN** | `-0.04` | BUF:Ostlund(+0.10), VAN:Buium(+0.08), VAN:Pettersson(-0.19) |
