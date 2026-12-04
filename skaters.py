@@ -23,6 +23,18 @@ REQUIRED_SKATER_COLS = [
 ]
 
 
+def _normalize_pos_group(pos_val):
+    if isinstance(pos_val, dict):
+        p = str(pos_val.get("abbreviation") or pos_val.get("name") or "").strip().upper()
+    else:
+        p = str(pos_val or "").strip().upper()
+    if p in ("D", "DEFENSE", "DEFENSEMAN", "LD", "RD"):
+        return "D"
+    if p in ("F", "C", "L", "R", "LW", "RW", "CENTER", "LEFT WING", "RIGHT WING", "FORWARD"):
+        return "F"
+    return ""
+
+
 def _parse_mp_skaters_csv(csv_text):
     df = pd.read_csv(StringIO(csv_text))
     missing = [c for c in REQUIRED_SKATER_COLS if c not in df.columns]
@@ -33,7 +45,9 @@ def _parse_mp_skaters_csv(csv_text):
         df = df[df["situation"].astype(str).str.lower() == "all"].copy()
 
     id_col = next((c for c in df.columns if c.lower() == "playerid"), None)
+    pos_col = next((c for c in df.columns if c.lower() == "position"), None)
     df["pid"] = pd.to_numeric(df[id_col], errors="coerce") if id_col else np.nan
+    df["pos_group"] = df[pos_col].apply(_normalize_pos_group) if pos_col else ""
     df["team_norm"] = df["team"].apply(normalize_team)
     df["name_norm"] = df["name"].apply(normalize_goalie_name)
     df["icetime_mins"] = pd.to_numeric(df["icetime"], errors="coerce").fillna(0.0) / 60.0
@@ -54,7 +68,10 @@ def _parse_mp_skaters_csv(csv_text):
     df["on_off_xg60"] = (on_tot / on_hrs) - (off_tot / off_hrs)
     df["toi_per_game_hrs"] = df["toi_pg"] / 60.0
 
-    keep = ["pid", "name", "name_norm", "team_norm", "gp", "icetime_mins", "toi_pg", "on_off_xg60", "toi_per_game_hrs"]
+    keep = [
+        "pid", "name", "name_norm", "team_norm", "pos_group",
+        "gp", "icetime_mins", "toi_pg", "on_off_xg60", "toi_per_game_hrs"
+    ]
     return df[df["icetime_mins"] >= 60.0][keep].reset_index(drop=True)
 
 
@@ -84,12 +101,32 @@ def _fetch_mp_skaters_season(year):
             cached = pd.read_csv(cache_file)
             if not cached.empty:
                 cached["name_norm"] = cached["name_norm"].apply(normalize_goalie_name)
+                if "pos_group" not in cached.columns:
+                    cached["pos_group"] = ""
+                else:
+                    cached["pos_group"] = cached["pos_group"].fillna("").astype(str)
                 if "toi_pg" not in cached.columns:
                     cached["toi_pg"] = cached["icetime_mins"] / cached["gp"].clip(lower=1.0)
                 return cached, False
         except Exception:
             pass
     return None, False
+
+
+def _pick_skater_entry(val, pos_group=""):
+    if isinstance(val, dict):
+        return val
+    if not isinstance(val, list) or not val:
+        return None
+    if len(val) == 1:
+        return val[0]
+    if pos_group:
+        pos_matches = [c for c in val if c.get("pos_group") == pos_group]
+        if len(pos_matches) == 1:
+            return pos_matches[0]
+        if pos_matches:
+            val = pos_matches
+    return max(val, key=lambda c: (float(c.get("toi_pg", 0.0)), float(c.get("gp", 0.0))))
 
 
 def fetch_and_build_skater_data():
@@ -125,15 +162,23 @@ def fetch_and_build_skater_data():
     if df_2026 is not None and not df_2026.empty:
         for _, r in df_2026.iterrows():
             m = float(r["icetime_mins"])
-            prior = prior_by_pid.get(int(r["pid"]), 0.0) if pd.notna(r["pid"]) else 0.0
+            pid_val = int(r["pid"]) if pd.notna(r["pid"]) else None
+            prior = prior_by_pid.get(pid_val, 0.0) if pid_val is not None else 0.0
             blended60 = ((m * float(r["on_off_xg60"])) + (k_skater * prior)) / (m + k_skater)
             imp_game = blended60 * float(r["toi_per_game_hrs"])
-            skater_map[(r["team_norm"], r["name_norm"])] = {
+            entry = {
+                "pid": pid_val,
                 "name": str(r["name"]),
+                "pos_group": str(r.get("pos_group", "") or ""),
                 "gp": float(r["gp"]),
                 "toi_pg": float(r["toi_pg"]),
                 "imp": float(imp_game),
             }
+            key = (r["team_norm"], r["name_norm"])
+            existing = skater_map.setdefault(key, [])
+            if pid_val is not None:
+                existing[:] = [e for e in existing if e.get("pid") != pid_val]
+            existing.append(entry)
 
     injuries_by_team = {}
     misses = []
@@ -153,11 +198,13 @@ def fetch_and_build_skater_data():
                     total_listed += 1
                     st = str(item.get("status", "")).strip().lower()
                     if st in DEFINITE_OUT_STATUSES:
-                        pname = item.get("athlete", {}).get("displayName", "")
+                        athlete = item.get("athlete", {})
+                        pname = athlete.get("displayName", "")
                         if pname:
                             pnorm = normalize_goalie_name(pname)
+                            pos_group = _normalize_pos_group(athlete.get("position"))
                             injuries_by_team.setdefault(tnorm, []).append(
-                                (pname, pnorm, item.get("status", ""))
+                                (pname, pnorm, item.get("status", ""), pos_group)
                             )
                             if skater_map:
                                 matched = any((tnorm, c) in skater_map for c in candidate_names(pname))
@@ -203,10 +250,12 @@ def get_game_skater_delta(away, home, skater_map, team_gp_map, injuries_by_team,
 
     for team in (away, home):
         t_gp_hist = float(team_gp_map.get(team, 0))
-        for raw_name, _, _ in injuries_by_team.get(team, []):
+        for inj_item in injuries_by_team.get(team, []):
+            raw_name = inj_item[0]
+            pos_group = inj_item[3] if len(inj_item) >= 4 else ""
             info = None
             for cand in candidate_names(raw_name):
-                info = skater_map.get((team, cand))
+                info = _pick_skater_entry(skater_map.get((team, cand)), pos_group=pos_group)
                 if info:
                     break
             if not info or info["gp"] < 3:
