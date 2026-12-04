@@ -5,15 +5,17 @@ import pandas as pd
 import pytest
 
 import config
+import exchange_log
 import features
 import forward_log
 from archive import append_csv
 from dailyfaceoff import _parse_status
+from exchange_log import compute_exchange_stats
 from forward_log import _resolve_row_pick, compute_clv_stats, compute_official_action_stats, grade_pick_outcome
 from goalies import lookup_goalie_gsax, normalize_goalie_name
 from historical_backtest import _tercile_table
 from market_lines import _extract_consensus_from_espn, _implied_prob_to_american, american_to_implied_prob
-from prediction_markets import _to_kalshi_code, kalshi_taker_fee
+from prediction_markets import _to_kalshi_code, kalshi_taker_fee, select_best_exchange_play
 from project import _is_verified_starter, build_base_pmf, determine_official_call, get_nhl_empirical_probs, tilt_pmf_to_mean
 from signals import _calc_ev_and_fair_odds, _call_prefix, _format_recap_call, _safe_float
 from skaters import get_game_skater_delta
@@ -83,11 +85,65 @@ def test_american_odds_and_consensus_split_guard():
     assert line is None and oo is None and uo is None and n == 2
 
 
-def test_prediction_markets_helpers():
+def test_prediction_markets_helpers_and_selector():
     assert kalshi_taker_fee(0.50) == pytest.approx(0.0175, abs=1e-5)
     assert _to_kalshi_code("TBL") == "TB"
     assert _to_kalshi_code("LAK") == "LA"
     assert _to_kalshi_code("WPG") == "WPG"
+
+    model_probs = {4.5: 0.68, 5.5: 0.42, 6.5: 0.31, 7.5: 0.15}
+    books = {
+        "poly": {
+            # Spread 0.05 > 0.03 -> rejected; liq 1000 < 2500 -> rejected; 5.5 valid +9.6c edge
+            4.5: {"bid": 0.72, "ask": 0.77, "mid": 0.745, "liq": 5000.0},
+            5.5: {"bid": 0.53, "ask": 0.54, "mid": 0.535, "liq": 15000.0},
+            6.5: {"bid": 0.41, "ask": 0.42, "mid": 0.415, "liq": 1000.0},
+        },
+        "kalshi": {
+            5.5: {"bid": 0.53, "ask": 0.54, "mid": 0.535, "vol": 200.0},
+        },
+    }
+    best = select_best_exchange_play(model_probs, books, market_alpha=0.85, min_take_edge=0.04)
+    assert best is not None
+    assert best["ex_venue"] == "Poly"
+    assert best["ex_pick"] == "UNDER 5.5"
+    assert best["ex_price"] == pytest.approx(0.47, abs=1e-4)
+    assert best["ex_edge"] >= 0.09
+
+
+def test_exchange_log_and_risk1u_grading(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "DATA_DIR", str(tmp_path))
+    monkeypatch.setattr(exchange_log, "EX_LOG_PATH", str(tmp_path / "exchange_log.csv"))
+
+    sched = pd.DataFrame([{
+        "game_id": "2026020888",
+        "game_date": "2026-12-02",
+        "start_time_utc": "2026-12-03T00:30:00Z",
+        "away_team": "TBL",
+        "home_team": "MTL",
+        "status": "FUT",
+    }])
+    sched.to_csv(tmp_path / "schedule.csv", index=False)
+
+    t1 = datetime(2026, 12, 2, 23, 30, tzinfo=timezone.utc)
+    proj1 = pd.DataFrame([{
+        "date": "2026-12-02", "game_id": "2026020888", "away": "TBL", "home": "MTL",
+        "fair_total_final": 5.36, "goalies_verified": True,
+        "ex_venue": "Poly", "ex_pick": "UNDER 5.5", "ex_line": 5.5,
+        "ex_price": 0.47, "ex_fee": 0.0, "ex_eff_cost": 0.47,
+        "ex_fair_prob": 0.569, "ex_edge": 0.099,
+        "projection_timestamp": t1.isoformat(),
+    }])
+    proj1.to_csv(tmp_path / "projections.csv", index=False)
+    assert exchange_log.log_exchange_plays(now=t1)["logged"] == 1
+
+    # Risk 1u at 0.47 on win (3 goals < 5.5) earns (1 - 0.47)/0.47 = +1.1277u -> +1.13u
+    df_g = pd.DataFrame([
+        {"trigger_pick": "UNDER 5.5", "trigger_eff_cost": 0.47, "settlement_total_goals": 3.0},
+        {"trigger_pick": "OVER 6.5", "trigger_eff_cost": 0.50, "settlement_total_goals": 5.0},
+    ])
+    st = compute_exchange_stats(df_g)
+    assert st["w"] == 1 and st["l"] == 1 and st["units"] == pytest.approx(0.13, abs=0.01)
 
 
 def test_pmf_tilting_and_integer_line_probs():
@@ -147,7 +203,6 @@ def test_skater_injury_delta_star_filter_and_alias():
         ],
     }
     delta, notes = get_game_skater_delta("ANA", "COL", skater_map, team_gp_map, injuries, transfer_weight=1.00)
-    # Only stars >= 17.5m with gp >= 3 apply: -0.30 - 0.10 = -0.40 (Role Player 11.5m skipped)
     assert delta == pytest.approx(-0.40, abs=1e-4)
     assert "COL:MacKinnon(-0.30)" in notes
     assert "ANA:Killorn(-0.10)" in notes
