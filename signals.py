@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 import config
+from exchange_log import EX_GRADED_PATH, EX_LOG_PATH, compute_exchange_stats
 from forward_log import (
     LOG_PATH,
     V2_START_DATE,
@@ -168,7 +169,7 @@ def _format_exchange_quote_for_line(books_for_game, line_val, is_over_side=True,
 
 def _compute_exchange_opportunities(df_scope, books, base_pmf):
     if df_scope.empty or not books or base_pmf is None:
-        return [], []
+        return [], [], 0
 
     drawer_rows = []
     today_top_spots = []
@@ -384,6 +385,23 @@ def _load_triggered_today_map(today_str):
     return tmap
 
 
+def _load_triggered_exchange_today_map(today_str):
+    tmap = {}
+    if not os.path.exists(EX_LOG_PATH):
+        return tmap
+    try:
+        log_df = pd.read_csv(EX_LOG_PATH, dtype=str, keep_default_na=False)
+        sub = log_df[log_df["game_date"] == today_str]
+        for _, r in sub.iterrows():
+            if str(r.get("was_triggered", "")).strip().lower() == "true":
+                tp = str(r.get("trigger_pick", "")).strip().upper()
+                if tp.startswith(("OVER ", "UNDER ")):
+                    tmap[str(r["game_id"])] = r.to_dict()
+    except Exception:
+        pass
+    return tmap
+
+
 def _fmt_record(w, l, p):
     return f"{w}-{l}" + (f"-{p}" if p > 0 else "")
 
@@ -403,20 +421,31 @@ def _build_hud_table():
     t1_rec = _fmt_record(stats["t1_w"], stats["t1_l"], stats["t1_p"])
     pct_str = f"{stats['pct']}%" if (stats["w"] + stats["l"]) > 0 else "—"
     unit_str = f"**{stats['units']:+.2f}u**" if stats["priced_n"] > 0 else "**—**"
-    play_word = "Play" if stats["total"] == 1 else "Plays"
+
+    ex_m = pd.DataFrame()
+    if os.path.exists(EX_GRADED_PATH):
+        try:
+            ex_m = pd.read_csv(EX_GRADED_PATH)
+        except Exception:
+            ex_m = pd.DataFrame()
+    ex_stats = compute_exchange_stats(ex_m)
+    ex_rec = _fmt_record(ex_stats["w"], ex_stats["l"], ex_stats["p"])
+    ex_pct = f"{ex_stats['pct']}%" if (ex_stats["w"] + ex_stats["l"]) > 0 else "—"
+    ex_units = f"**{ex_stats['units']:+.2f}u**" if ex_stats["total"] > 0 else "**—**"
 
     lines = [
-        f"## 🏆 Official Record (Since {V2_START_DATE} — {stats['total']} {play_word})",
-        "| Record | Win % | Units | 🔥🔥 Tier 1 (60%+) |",
-        "|:---:|:---:|:---:|:---:|",
-        f"| **{rec}** | **{pct_str}** | {unit_str} | **{t1_rec}** |",
+        f"## 🏆 Official Records (Since {V2_START_DATE})",
+        "| Track | Record | Win % | Units | Tier 1 (60%+) |",
+        "|:---|:---:|:---:|:---:|:---:|",
+        f"| **Sportsbook (ESPN)** | **{rec}** | **{pct_str}** | {unit_str} | **{t1_rec}** |",
+        f"| **Exchange (Poly/Kalshi)** | **{ex_rec}** | **{ex_pct}** | {ex_units} | — |",
     ]
 
     clv = compute_clv_stats(m, min_date=V2_START_DATE)
     if clv:
         prob_txt = f" · Prob CLV: **{clv['avg_prob_clv_pct']:+.2f}%**" if clv["avg_prob_clv_pct"] is not None else ""
         p_word = "play" if clv["n"] == 1 else "plays"
-        lines.append(f"\n*CLV ({clv['n']} {p_word}): Line CLV **{clv['avg_line_clv']:+.3f}**{prob_txt}*")
+        lines.append(f"\n*ESPN CLV ({clv['n']} {p_word}): Line CLV **{clv['avg_line_clv']:+.3f}**{prob_txt}*")
 
     lines.append("")
     return lines
@@ -589,15 +618,15 @@ def _build_latest_slate_drawer():
         if action_recap.empty:
             lines = [
                 "<details>",
-                f"<summary>📅 Latest Slate ({latest_date}): <em>0 Official Plays (Disciplined Passes Only)</em></summary>",
-                "", "*All games on this slate were disciplined market passes.*",
+                f"<summary>📅 Latest Slate ({latest_date}): <em>0 ESPN Official Plays (Disciplined Passes Only)</em></summary>",
+                "", "*All games on this slate were disciplined sportsbook passes.*",
             ]
             past_actions = pool[(pool["resolved_pick"] != "PASS") & (pool["game_date"].astype(str) < latest_date)]
             if not past_actions.empty:
                 prev_dt = str(past_actions["game_date"].max())
                 prev_rows = past_actions[past_actions["game_date"].astype(str) == prev_dt]
                 _, _, _, prev_bullets = _format_recap_bullets(prev_rows, y_col)
-                lines += ["", f"**Most Recent Graded Action ({prev_dt}):**"] + prev_bullets
+                lines += ["", f"**Most Recent Graded Sportsbook Action ({prev_dt}):**"] + prev_bullets
             lines += ["", "</details>", ""]
             return lines
 
@@ -706,8 +735,8 @@ def generate_signals_report():
         now_ct = config.format_ct_timestamp(now=now_utc)
         feed_status = _read_feed_status()
         triggered_map = _load_triggered_today_map(today)
+        ex_triggered_map = _load_triggered_exchange_today_map(today)
 
-        # Fetch Polymarket & Kalshi order books once for all upcoming today/tomorrow games
         base_pmf = _load_base_pmf()
         scope_df = df_all[df_all["date"].isin([today, tomorrow])].copy()
         scope_df = scope_df[~scope_df["start_time_utc"].apply(lambda s: _is_game_started(s, now_utc))].copy()
@@ -758,6 +787,10 @@ def generate_signals_report():
             triggered_mask = df["game_id"].astype(str).isin(triggered_map.keys())
             official_mask = cur_official_mask | triggered_mask
             official_plays = df[official_mask].copy()
+
+            cur_ex_mask = df.get("ex_pick", pd.Series("", index=df.index)).astype(str).str.upper().str.startswith(("OVER ", "UNDER "))
+            trig_ex_mask = df["game_id"].astype(str).isin(ex_triggered_map.keys())
+            ex_plays = df[cur_ex_mask | trig_ex_mask].copy()
 
             on_deck_items = []
             for _, r in df[~df["_started"] & ~official_mask].iterrows():
@@ -822,10 +855,41 @@ def generate_signals_report():
                         f"{g_a} / {g_h}{sc}{inj_str}{ex_line}\n"
                     )
             else:
-                report.append("*No official plays active right now. Check the slate below for leans and pending goalie locks.*\n")
+                report.append("*No ESPN official plays active right now.*\n")
+
+            if not ex_plays.empty:
+                report.append("### 💎 Official Exchange Plays (Poly / Kalshi · T-90m Take)")
+                for _, exr in ex_plays.iterrows():
+                    gid = str(exr["game_id"])
+                    cur_ep = str(exr.get("ex_pick", "")).upper()
+                    t_ex = ex_triggered_map.get(gid)
+                    if t_ex and not cur_ep.startswith(("OVER ", "UNDER ")):
+                        e_pick = str(t_ex["trigger_pick"]).upper()
+                        e_venue = str(t_ex["trigger_venue"])
+                        e_cost = _safe_float(t_ex.get("trigger_eff_cost"), 0.5)
+                        e_fair_p = _safe_float(t_ex.get("trigger_fair_prob"), 0.5)
+                        e_edge = _safe_float(t_ex.get("trigger_edge"), 0.0)
+                    else:
+                        e_pick = cur_ep
+                        e_venue = str(exr.get("ex_venue", ""))
+                        e_cost = _safe_float(exr.get("ex_eff_cost"), 0.5)
+                        e_fair_p = _safe_float(exr.get("ex_fair_prob"), 0.5)
+                        e_edge = _safe_float(exr.get("ex_edge"), 0.0)
+
+                    tm = _format_ct_time(exr.get("start_time_utc", ""))
+                    lock_tag = "🔒 Started · " if exr["_started"] else ""
+                    fair = _get_fair_total(exr)
+                    g_a = _compact_goalie(exr["away_goalie"])
+                    g_h = _compact_goalie(exr["home_goalie"])
+                    sk_n = str(exr.get("skater_notes", "")).strip()
+                    inj_str = f" | 🏥 `{sk_n}`" if sk_n and sk_n.lower() != "nan" else ""
+                    report.append(
+                        f"- **{exr['away']} @ {exr['home']}** ({lock_tag}{tm}) — **{e_venue} Take {e_pick}** @ **`{round(e_cost * 100)}¢`** *(Fair `{round(e_fair_p * 100)}¢` · {e_edge * 100:+.1f}¢ Edge)* | Model `{fair:.2f}` | {g_a} / {g_h}{inj_str}"
+                    )
+                report.append("")
 
             if on_deck_items:
-                report.append("**👀 On Deck:** " + " · ".join(on_deck_items) + "\n")
+                report.append("**👀 On Deck (ESPN):** " + " · ".join(on_deck_items) + "\n")
 
             if today_ex_spots:
                 report.append("**💎 Best Exchange Spots (Poly / Kalshi):**\n" + "\n".join(f"- {s}" for s in today_ex_spots) + "\n")
