@@ -18,54 +18,40 @@ I am continuing an NHL pregame TOTAL GOALS prediction project (`KB-39/nhl-totals
 Confirm you understand, list the current model state briefly, and wait for my next instruction.
 
 --- START OF FILE docs/STATE.md ---
-# NHL TOTALS MODEL - STATE (v4.2 — Updated Dec 2, 2026)
+# NHL TOTALS MODEL - STATE (v4.2 Dual-Track — Updated Dec 3, 2026)
 
-- **PURPOSE:** Automated pregame NHL total-goals prediction, market-calibrated EV engine, & Polymarket/Kalshi order-book scanner.
+- **PURPOSE:** Automated pregame NHL total-goals prediction, market-calibrated ESPN edge engine, & Polymarket/Kalshi Taker execution tracker.
 - **DATA SOURCES (All Free):**
-  - NHL API (`nhl_api.py`): Schedule & UTC start times.
-  - MoneyPuck (`dataset.py`, `goalies.py`, `skaters.py`): Game-by-game team stats (`all_teams.csv`), multi-season goalies (`2022–2026 goalies.csv`), and multi-season skaters (`2025–2026 skaters.csv`).
-  - Daily Faceoff (`dailyfaceoff.py`): Live starting goalie confirmations (`CONFIRMED` / `PROJECTED` / `UNKNOWN`, with scratch clearing).
-  - ESPN Public API (`market_lines.py`, `skaters.py`): Pregame Over/Under median across available ESPN books (`MIN_CONSENSUS_BOOKS=1`, line-matched vig, rejects split empty-match medians), and active NHL injuries.
-  - Polymarket & Kalshi Public APIs (`prediction_markets.py`): Live bid/ask order books on `4.5 / 5.5 / 6.5 / 7.5` totals (`gamma-api.polymarket.com` + `KXNHLTOTAL` on Kalshi).
+  - NHL API (`nhl_api.py`), MoneyPuck (`dataset.py`, `goalies.py`, `skaters.py`), Daily Faceoff (`dailyfaceoff.py`), ESPN Public API (`market_lines.py`, `skaters.py`), Polymarket & Kalshi Public APIs (`prediction_markets.py`).
 
-### MODEL ARCHITECTURE (v4.2 Champion)
-- **Target:** `sportsbook_total_goals` (`actual_total_goals + 1.0` when `away_goals == home_goals` for shootout winner).
-- **Features (12 Dimensions, `features.py` & `dataset.py`):** 5v5 Score-Venue Flurry-Adjusted xGF/xGA (`halflife=15`), Special Teams `All - 5v5` (`halflife=15`), 5v5 High-Danger xGF/xGA (`halflife=25`), all `shift(1)`.
-- **Core Regression (`model.py`, `project.py`):** Joint 12-feature `Ridge(alpha=10.0)` trained on `2021+`:
-  - **Walk-Forward Result (`3,008` games, `2024–2026`):** Model RMSE **`2.3047`** (`+0.56%`, 95% CI **`[+0.26%, +0.85%]`**, `PASSED: True`).
-- **Goalie Layer (`goalies.py`, `project.py`):** Sequential Empirical Bayes across `2022–2026` MoneyPuck (`EB K = 9189.3m`, pinned in `data/goalie_k.json`) at **`1.00x`** transfer weight (`75`-game live validation: `RMSE 2.6919 -> 2.6598`).
-- **Star-Only Skater Injury Layer (`skaters.py`, `project.py`):**
-  - Strictly filters to star skaters (`toi_pg >= 17.5` mins/game, `gp >= 3`, `STAR_STABILIZATION_MINS = 1500.0`, **`1.00x`** transfer weight), removing bottom-6 noise.
-  - **2026 NHL Boxscore Backtest:** Full 333-game RMSE `2.3175 -> 2.2987` (`slope 1.578 ± 0.658`); recent 110-game RMSE `2.5196 -> 2.4988` (beat both `No Skaters` and `All Skaters K=245`).
-- **Market-Prior Calibration, Decision Rules & Exchange Scanner (`project.py`, `prediction_markets.py`, `signals.py`):**
-  - Straight probabilities tilted onto `0.85 * fair_total_final + 0.15 * book_line` (`43`-game Brier `0.26083 -> 0.25816`), `T-90m` official lock window, `>= 0.30` edge, `>= max(0.555, break_even + 0.04)`.
-  - `💎 Prediction Markets` drawer compares `85/15` Model/Market Fair % against live Polymarket & Kalshi `bid/ask` across `4.5 / 5.5 / 6.5 / 7.5` (including Kalshi `0.07*P*(1-P)` taker fee).
-
-### TESTED & REJECTED (Do NOT Re-Test)
-1. `away_b2b` / `home_b2b`, `3-in-4` schedule density, & rest mismatch (`+0.51%` < `+0.56%`).
-2. Team-level rolling `GSAx` in Ridge, unscaled `RidgeCV(100)`, `StandardScaler+RidgeCV(1467.8)`, 5v5 pace, bivariate splits, unpriced `ALT OVER 5.5`.
-3. Per-60 `5on5`/`5on4`/`4on5`, Discipline/PP×PK, parity, finishing, rebounds, Negative Binomial PMF, Two-Stage `Reg+OT + P(SO)`.
-4. `GOALIE_TRANSFER_WEIGHT = 0.40` (double-shrunk `K=9189m`).
-5. Unfiltered All-Skater ESPN Injury Layer (`K=245m`, role-player noise hurt live RMSE `2.4344` vs `2.4211` and recent `2.5284` vs `2.5196`).
+### MODEL ARCHITECTURE (v4.2 Dual-Track)
+- **Core Regression (`model.py`, `project.py`):** Joint 12-feature `Ridge(alpha=10.0)` trained on `2021+` `sportsbook_total_goals` (`3,008`-game walk-forward RMSE **`2.3047`**, `+0.56%`, 95% CI `[+0.26%, +0.85%]`).
+- **Goalies (`goalies.py`, `project.py`):** Sequential Empirical Bayes (`2022–2026`, pinned `K = 9189.3m`) at **`1.00x`** transfer weight (verified across 75+ live games).
+- **Star-Only Skaters (`skaters.py`, `project.py`):** `TOI >= 17.5m/gp`, `gp >= 3`, `K = 1500.0m`, **`1.00x`** transfer weight (`333`-game 2026 RMSE `2.3175 -> 2.2987`; recent `110`-game `2.5196 -> 2.4988`).
+- **Dual Decision & Logging Tracks (`project.py`, `forward_log.py`, `exchange_log.py`):**
+  - **Sportsbook (ESPN):** `85/15` Market Blend, `T-90m` lock, `goalies_verified`, `>= 0.30` edge, `>= max(55.5%, BE + 4%)`, graded in `predictions_log.csv` / `graded_predictions.csv`.
+  - **Exchange (Poly / Kalshi):** `85/15` Blend vs exchange mid, `T-90m` lock, `goalies_verified`, spread `<= 3c`, Poly liquidity `>= $2,500`, cost in `[0.20, 0.85]`, **max 1 best line per game** with `Take Edge >= +4.0c` (after Kalshi `0.07*P*(1-P)` taker fee), logged in `exchange_log.csv` and graded on `Risk-1u` units (`(1 - cost)/cost` on win, `-1.00u` on loss).
+- **Automation (`cron-job.org`):** `phase7_project.yml` every 15m (`10:08 AM–9:53 PM CT`) + `phase2_pipeline.yml` daily at `10:02 AM CT`, serialized under `data-writers`.
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 03, 8:23 PM CT*
+*Dec 03, 8:36 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Stars/Inj (120 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
-## 🏆 Official Record (Since 2026-11-24 — 9 Plays)
-| Record | Win % | Units | 🔥🔥 Tier 1 (60%+) |
-|:---:|:---:|:---:|:---:|
-| **3-6** | **33.3%** | **-3.09u** | **0-5** |
+## 🏆 Official Records (Since 2026-11-24)
+| Track | Record | Win % | Units | Tier 1 (60%+) |
+|:---|:---:|:---:|:---:|:---:|
+| **Sportsbook (ESPN)** | **3-6** | **33.3%** | **-3.09u** | **0-5** |
+| **Exchange (Poly/Kalshi)** | **0-0** | **—** | **—** | — |
 
-*CLV (9 plays): Line CLV **+0.000** · Prob CLV: **-0.21%***
+*ESPN CLV (9 plays): Line CLV **+0.000** · Prob CLV: **-0.21%***
 
 ---
 
 ## 🎯 Today's Official Plays (Thu, Dec 3)
-### ✅ 🧊 WSH @ EDM — **UNDER 6.5 (`57%`)** `-110`
+### ✅ 🧊 WSH @ EDM — **UNDER 6.5 (`57%`)** `-110` *(Locked pre-drop; later snapshot shifted to Pass)*
 **🔒 Started · 7:00pm CT** | Model: **`5.95`** vs ESPN: **`6.5`** | EV: **`+9.8%`** · BE: `52.4%` · Fair Odds: `-135`
 🟢 Thompson / 🟢 Levi | Proj: `WSH 2.96 - EDM 2.99` | 🏥 `WSH:Chychrun(-0.20)`
 
@@ -74,9 +60,9 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 ## 📋 Today's Slate (Thu, Dec 3)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **DAL @ SEA**<br>9:00pm CT | 🟢 DeSmith / 🟡 Kokko | **6.26** vs 6.5<br>*(-0.24)* | *Pass · U6.5 53%* `-135` *(EV -8.0%)*<br>🏦 Poly `54/55¢` |
-| **UTA @ VGK** 🔋<br>9:00pm CT | ⚪ Cossa / 🟢 Hill<br>🏥 *-0.32* | **6.24** vs 6.5<br>*(-0.26)* | *⏳ Pending · U6.5 53%* `-112` *(EV +0.6%)*<br>🏦 Poly `51/52¢` |
-| **MIN @ LAK**<br>9:00pm CT | 🟢 Wallstedt / 🟡 Kuemper | **6.05** vs 5.5<br>*(+0.55)* | *Pass · O5.5 52%* `-135` *(EV -8.8%)*<br>🏦 Poly `53/54¢` |
+| **DAL @ SEA**<br>9:00pm CT | 🟢 DeSmith / 🟢 Kokko | **6.26** vs 6.5<br>*(-0.24)* | *Pass · U6.5 53%* `-135` *(EV -8.0%)*<br>🏦 Poly `54/55¢` |
+| **UTA @ VGK** 🔋<br>9:00pm CT | 🟢 Cossa / 🟢 Hill<br>🏥 *-0.32* | **6.27** vs 6.5<br>*(-0.23)* | *Pass · U6.5 53%* `-112` *(EV -0.2%)*<br>🏦 Poly `51/52¢` |
+| **MIN @ LAK**<br>9:00pm CT | 🟢 Wallstedt / 🟢 Kuemper | **6.05** vs 5.5<br>*(+0.55)* | *Pass · O5.5 52%* `-135` *(EV -8.8%)*<br>🏦 Poly `54/55¢` |
 | **FLA @ TOR**<br>🔒 6:00pm CT | 🟢 Markstrom / 🟢 Bobrovsky | **6.48** vs 6.5<br>*(-0.02)* | *Pass · O6.5 50%* `-105` *(EV -1.7%)* |
 | **NJD @ OTT**<br>🔒 6:00pm CT | 🟢 Hellebuyck / 🟢 Ullmark | **5.80** vs 5.5<br>*(+0.30)* | *Pass · U5.5 51%* `-105` *(EV +0.5%)* |
 | **COL @ DET**<br>🔒 6:00pm CT | 🟢 Wedgewood / 🟢 Tarasov<br>🏥 *-0.44* | **5.91** vs 5.5<br>*(+0.41)* | *Pass · O5.5 50%* `-130` *(EV -11.1%)* |
@@ -85,7 +71,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **NYI @ PHI**<br>🔒 6:30pm CT | 🟢 Sorokin / 🟢 Woll | **6.15** vs 5.5<br>*(+0.65)* | *Pass · O5.5 54%* `-125` *(EV -3.0%)* |
 | **CHI @ NSH**<br>🔒 7:00pm CT | 🟢 Knight / 🟢 Saros<br>🏥 *-0.18* | **6.42** vs 5.5<br>*(+0.92)* | *Pass · O5.5 58%* `-135` *(EV +0.6%)* |
 | **BUF @ CGY**<br>🔒 7:00pm CT | 🟢 Luukkonen / 🟢 Wolf<br>🏥 *+0.07* | **6.67** vs 6.5<br>*(+0.17)* | *Pass · O6.5 53%* `+100` *(EV +6.2%)* |
-| **WSH @ EDM**<br>🔒 7:00pm CT | 🟢 Thompson / 🟢 Levi<br>🏥 *-0.20* | **5.95** vs 6.5<br>*(-0.55)* | ✅ 🧊 **UNDER 6.5 (57%)** `-110`<br>*EV +9.8%* |
+| **WSH @ EDM**<br>🔒 7:00pm CT | 🟢 Thompson / 🟢 Levi<br>🏥 *-0.20* | **5.95** vs 6.5<br>*(-0.55)* | *⏰ Early · U6.5 57%* `-110` *(EV +9.8%)* |
 
 ---
 
@@ -99,12 +85,12 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **DAL @ SEA** (12/3) | **6.5** | `46¢` | `45/46¢` | - | ➖ Fair |
 | **UTA @ VGK** (12/3) | **5.5** | `58¢` | `60/61¢` | - | ➖ Fair |
 | **UTA @ VGK** (12/3) | **6.5** | `47¢` | `48/49¢` | - | ➖ Fair |
-| **MIN @ LAK** (12/3) | **5.5** | `54¢` | `53/54¢` | - | ➖ Fair |
+| **MIN @ LAK** (12/3) | **5.5** | `54¢` | `54/55¢` | - | ➖ Fair |
 | **MIN @ LAK** (12/3) | **6.5** | `43¢` | `41/42¢` | - | ➖ Fair |
-| **SJS @ NYI** (12/4) | **4.5** | `84¢` | `79/82¢` | `79/82¢` | 💡 **Poly Bid O4.5** @79¢ *(+5.0¢)* |
-| **SJS @ NYI** (12/4) | **5.5** | `65¢` | `59/62¢` | `59/62¢` | 💡 **Kalshi Bid O5.5** @59¢ *(+5.6¢)* |
-| **SJS @ NYI** (12/4) | **6.5** | `54¢` | `48/51¢` | `49/51¢` | 💡 **Kalshi Bid O6.5** @49¢ *(+5.1¢)* |
-| **SJS @ NYI** (12/4) | **7.5** | `33¢` | `28/31¢` | `27/31¢` | 💡 **Kalshi Bid O7.5** @27¢ *(+5.8¢)* |
+| **SJS @ NYI** (12/4) | **4.5** | `84¢` | `79/82¢` | - | 💡 **Poly Bid O4.5** @79¢ *(+5.0¢)* |
+| **SJS @ NYI** (12/4) | **5.5** | `65¢` | `59/62¢` | - | 🔥 **Poly Take O5.5** @62¢ *(+2.6¢)* |
+| **SJS @ NYI** (12/4) | **6.5** | `54¢` | `48/51¢` | - | 🔥 **Poly Take O6.5** @51¢ *(+3.1¢)* |
+| **SJS @ NYI** (12/4) | **7.5** | `33¢` | `28/31¢` | - | 💡 **Poly Bid O7.5** @28¢ *(+4.8¢)* |
 | **CHI @ STL** (12/4) | **4.5** | `81¢` | `77/79¢` | `78/79¢` | 💡 **Poly Bid O4.5** @77¢ *(+4.3¢)* |
 | **CHI @ STL** (12/4) | **5.5** | `60¢` | `55/57¢` | `56/57¢` | 💡 **Kalshi Bid O5.5** @56¢ *(+4.2¢)* |
 | **CHI @ STL** (12/4) | **6.5** | `49¢` | `44/46¢` | `44/46¢` | 💡 **Kalshi Bid O6.5** @44¢ *(+5.4¢)* |
@@ -147,11 +133,11 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 </details>
 
 <details>
-<summary>📅 Latest Slate (2026-12-02): <em>0 Official Plays (Disciplined Passes Only)</em></summary>
+<summary>📅 Latest Slate (2026-12-02): <em>0 ESPN Official Plays (Disciplined Passes Only)</em></summary>
 
-*All games on this slate were disciplined market passes.*
+*All games on this slate were disciplined sportsbook passes.*
 
-**Most Recent Graded Action (2026-12-01):**
+**Most Recent Graded Sportsbook Action (2026-12-01):**
 - **CGY @ DET** | Model: 6.68 (Book: 5.5) | Final: **4** | 🔥 Over 5.5 (61%) `-115` ❌ `-1.00u`
 
 </details>
@@ -674,6 +660,204 @@ def build_historical_dataset():
 
 if __name__ == "__main__":
     print(build_historical_dataset())
+
+--- START OF FILE exchange_log.py ---
+# exchange_log.py
+# Separate forward logger & Risk-1u grader for Polymarket / Kalshi official Take plays.
+import os
+from datetime import datetime, timezone, timedelta
+import numpy as np
+import pandas as pd
+import config
+from forward_log import grade_pick_outcome
+
+EX_LOG_PATH = os.path.join(config.DATA_DIR, "exchange_log.csv")
+EX_GRADED_PATH = os.path.join(config.DATA_DIR, "graded_exchange.csv")
+EX_FIELDS = [
+    "game_id", "game_date", "away_team", "home_team", "start_time_utc",
+    "logged_at_utc", "fair_total_final", "goalies_verified",
+    "ex_venue", "ex_pick", "ex_line", "ex_price", "ex_fee",
+    "ex_eff_cost", "ex_fair_prob", "ex_edge",
+    "was_triggered", "trigger_venue", "trigger_pick", "trigger_eff_cost",
+    "trigger_fair_prob", "trigger_edge"
+]
+MAX_PROJECTION_AGE_HOURS = 4
+
+
+def _is_ex_pick(val):
+    p = str(val or "").strip().upper()
+    return p.startswith(("OVER ", "UNDER "))
+
+
+def log_exchange_plays(now=None):
+    try:
+        now = now or datetime.now(timezone.utc)
+        today = config.get_nhl_date(now=now)
+
+        proj_path = os.path.join(config.DATA_DIR, "projections.csv")
+        sched_path = os.path.join(config.DATA_DIR, "schedule.csv")
+        if not os.path.exists(proj_path) or not os.path.exists(sched_path):
+            return {"status": "YELLOW", "logged": 0, "updated": 0, "error": "missing projections or schedule"}
+
+        proj = pd.read_csv(proj_path, dtype={"game_id": str})
+        if "ex_pick" not in proj.columns:
+            return {"status": "YELLOW", "logged": 0, "updated": 0, "error": "no ex_pick column yet"}
+
+        sched = pd.read_csv(sched_path, dtype={"game_id": str})
+        merged = proj.merge(sched[["game_id", "start_time_utc"]].drop_duplicates("game_id"), on="game_id", how="left")
+
+        candidates = {}
+        for _, r in merged.iterrows():
+            if str(r["date"]) != today:
+                continue
+            start = pd.to_datetime(r["start_time_utc"], utc=True, errors="coerce")
+            if pd.isna(start) or now >= start:
+                continue
+            made_at = pd.to_datetime(r["projection_timestamp"], utc=True, errors="coerce")
+            if pd.isna(made_at) or (now - made_at) > timedelta(hours=MAX_PROJECTION_AGE_HOURS):
+                continue
+
+            epick = str(r.get("ex_pick", "")).strip().upper()
+            if not _is_ex_pick(epick):
+                continue
+
+            gid = str(r["game_id"])
+            row_dict = {k: ("" if pd.isna(r.get(k, "")) else str(r.get(k, ""))) for k in EX_FIELDS}
+            row_dict["game_id"] = gid
+            row_dict["game_date"] = str(r["date"])
+            row_dict["away_team"] = str(r["away"])
+            row_dict["home_team"] = str(r["home"])
+            row_dict["start_time_utc"] = str(r["start_time_utc"])
+            row_dict["logged_at_utc"] = now.isoformat()
+            row_dict["was_triggered"] = "True"
+            row_dict["trigger_venue"] = row_dict["ex_venue"]
+            row_dict["trigger_pick"] = epick
+            row_dict["trigger_eff_cost"] = row_dict["ex_eff_cost"]
+            row_dict["trigger_fair_prob"] = row_dict["ex_fair_prob"]
+            row_dict["trigger_edge"] = row_dict["ex_edge"]
+            candidates[gid] = row_dict
+
+        os.makedirs(config.DATA_DIR, exist_ok=True)
+        if os.path.exists(EX_LOG_PATH):
+            existing_df = pd.read_csv(EX_LOG_PATH, dtype=str, keep_default_na=False)
+        else:
+            existing_df = pd.DataFrame(columns=EX_FIELDS)
+
+        existing_map = {str(gid): idx for idx, gid in enumerate(existing_df["game_id"])}
+        added, updated = 0, 0
+        new_rows = []
+
+        for gid, new_row in candidates.items():
+            if gid not in existing_map:
+                new_rows.append(new_row)
+                added += 1
+            else:
+                idx = existing_map[gid]
+                old_row = existing_df.loc[idx].to_dict()
+                old_start = pd.to_datetime(old_row.get("start_time_utc"), utc=True, errors="coerce")
+                if pd.notna(old_start) and now < old_start:
+                    # Keep original trigger entry price/pick once locked inside T-90m
+                    if str(old_row.get("was_triggered", "")).strip().lower() == "true":
+                        for tf in ("trigger_venue", "trigger_pick", "trigger_eff_cost", "trigger_fair_prob", "trigger_edge"):
+                            if str(old_row.get(tf, "")).strip():
+                                new_row[tf] = old_row[tf]
+                    for k, v in new_row.items():
+                        existing_df.at[idx, k] = v
+                    updated += 1
+
+        if added > 0 or updated > 0:
+            if new_rows:
+                existing_df = pd.concat([existing_df, pd.DataFrame(new_rows, columns=EX_FIELDS)], ignore_index=True)
+            existing_df[EX_FIELDS].to_csv(EX_LOG_PATH, index=False)
+
+        return {"status": "GREEN", "logged": added, "updated": updated, "error": ""}
+    except Exception as e:
+        return {"status": "RED", "logged": 0, "updated": 0, "error": str(e)}
+
+
+def compute_exchange_stats(df):
+    if df.empty or "settlement_total_goals" not in df.columns:
+        return {"w": 0, "l": 0, "p": 0, "pct": 0.0, "total": 0, "units": 0.0, "roi": 0.0}
+
+    w, l, p, units_sum = 0, 0, 0, 0.0
+    for _, r in df.iterrows():
+        pick = str(r.get("trigger_pick") or r.get("ex_pick") or "").strip().upper()
+        y = pd.to_numeric(r.get("settlement_total_goals"), errors="coerce")
+        cost = pd.to_numeric(r.get("trigger_eff_cost") or r.get("ex_eff_cost"), errors="coerce")
+        if not _is_ex_pick(pick) or pd.isna(y) or pd.isna(cost) or float(cost) <= 0.0 or float(cost) >= 1.0:
+            continue
+
+        res = grade_pick_outcome(pick, float(y))
+        c = float(cost)
+        if res == "W":
+            w += 1
+            units_sum += (1.0 - c) / c
+        elif res == "L":
+            l += 1
+            units_sum -= 1.0
+        elif res == "P":
+            p += 1
+
+    n_dec = w + l
+    pct = round(w / n_dec * 100, 1) if n_dec > 0 else 0.0
+    roi = round(units_sum / n_dec * 100, 1) if n_dec > 0 else 0.0
+    return {
+        "w": w, "l": l, "p": p, "pct": pct, "total": (w + l + p),
+        "units": round(units_sum, 2), "roi": roi
+    }
+
+
+def score_exchange():
+    try:
+        os.makedirs(config.REPORTS_DIR, exist_ok=True)
+        out_path = os.path.join(config.REPORTS_DIR, "exchange_scorecard.md")
+
+        if not os.path.exists(EX_LOG_PATH):
+            with open(out_path, "w") as f:
+                f.write("# Exchange Scorecard\n\nNo exchange plays logged yet.\n")
+            return {"status": "YELLOW", "scored": 0, "error": "no exchange log yet"}
+
+        log = pd.read_csv(EX_LOG_PATH)
+        hist = pd.read_csv(os.path.join(config.DATA_DIR, "historical_games.csv"))
+        log["game_id"] = pd.to_numeric(log["game_id"], errors="coerce")
+        hist["gameId"] = pd.to_numeric(hist["gameId"], errors="coerce")
+        log = log.dropna(subset=["game_id"]).copy()
+        hist = hist.dropna(subset=["gameId"]).copy()
+        log["game_id"] = log["game_id"].astype(int)
+        hist["gameId"] = hist["gameId"].astype(int)
+
+        hist_cols = ["gameId", "away_goals", "home_goals", "actual_total_goals"]
+        if "sportsbook_total_goals" in hist.columns:
+            hist_cols.append("sportsbook_total_goals")
+
+        m = log.merge(hist[hist_cols], left_on="game_id", right_on="gameId", how="inner").sort_values(["game_date", "start_time_utc"])
+        if "sportsbook_total_goals" in m.columns:
+            m["settlement_total_goals"] = m["sportsbook_total_goals"]
+        else:
+            m["settlement_total_goals"] = m["actual_total_goals"]
+
+        if not m.empty:
+            m.to_csv(EX_GRADED_PATH, index=False)
+
+        st = compute_exchange_stats(m)
+        rec = f"{st['w']}-{st['l']}" + (f"-{st['p']}" if st["p"] else "")
+        lines = [
+            "# Prediction Market Exchange Scorecard (Risk-1u)", "",
+            f"*Updated: {config.get_utc_timestamp()}*", "",
+            f"- **Exchange Record:** **{rec} ({st['pct']}%)** across {st['total']} plays",
+            f"- **Net Units (Risk 1u):** **`{st['units']:+.2f}u` ({st['roi']:+.1f}% ROI)**",
+            "",
+        ]
+        with open(out_path, "w") as f:
+            f.write("\n".join(lines))
+        return {"status": "GREEN", "scored": len(m), "error": ""}
+    except Exception as e:
+        return {"status": "RED", "scored": 0, "error": str(e)}
+
+
+if __name__ == "__main__":
+    print(log_exchange_plays())
+    print(score_exchange())
 
 --- START OF FILE export_handoff.py ---
 # export_handoff.py
@@ -2442,6 +2626,7 @@ def fetch_schedule():
 # prediction_markets.py
 import re
 from datetime import datetime
+import numpy as np
 import pandas as pd
 import requests
 import config
@@ -2610,6 +2795,73 @@ def fetch_prediction_market_books(scheduled_games):
             combined[key] = {"poly": p_lines, "kalshi": k_lines}
     return combined
 
+
+def select_best_exchange_play(
+    model_over_probs, books_for_game, market_alpha=0.85,
+    min_take_edge=0.04, max_spread=0.03, min_poly_liq=2500.0
+):
+    """
+    Selects at most ONE highest-edge fillable Taker ('Take') play across
+    4.5/5.5/6.5/7.5 on Polymarket or Kalshi:
+    - Requires spread <= 3c, Poly liquidity >= $2,500, and contract cost in [0.20, 0.85].
+    - Subtracts Kalshi taker fee 0.07*P*(1-P) before testing edge >= 4.0c.
+    """
+    if not books_for_game or not model_over_probs:
+        return None
+
+    poly_map = books_for_game.get("poly", {})
+    kalshi_map = books_for_game.get("kalshi", {})
+    best = None
+
+    for lv in sorted(set(poly_map.keys()) | set(kalshi_map.keys())):
+        if lv not in model_over_probs:
+            continue
+        m_over = float(model_over_probs[lv])
+        p_info = poly_map.get(lv)
+        k_info = kalshi_map.get(lv)
+
+        mids = [x["mid"] for x in (p_info, k_info) if x]
+        if not mids:
+            continue
+        mkt_mid = float(np.mean(mids))
+        blend_over = market_alpha * m_over + (1.0 - market_alpha) * mkt_mid
+        blend_under = 1.0 - blend_over
+
+        for venue, info in (("Poly", p_info), ("Kalshi", k_info)):
+            if not info:
+                continue
+            spread = round(float(info["ask"]) - float(info["bid"]), 4)
+            if spread > (max_spread + 1e-6):
+                continue
+            if venue == "Poly" and float(info.get("liq", 0.0)) < min_poly_liq:
+                continue
+
+            o_ask = float(info["ask"])
+            u_ask = round(1.0 - float(info["bid"]), 4)
+
+            for side_lbl, p_est, ask_price in (
+                ("OVER", blend_over, o_ask),
+                ("UNDER", blend_under, u_ask),
+            ):
+                if ask_price < 0.20 or ask_price > 0.85:
+                    continue
+                fee = round(kalshi_taker_fee(ask_price), 4) if venue == "Kalshi" else 0.0
+                eff_cost = round(ask_price + fee, 4)
+                edge = round(p_est - eff_cost, 4)
+                if edge >= min_take_edge:
+                    if best is None or edge > best["ex_edge"]:
+                        best = {
+                            "ex_venue": venue,
+                            "ex_pick": f"{side_lbl} {lv:.1f}",
+                            "ex_line": float(lv),
+                            "ex_price": round(ask_price, 4),
+                            "ex_fee": fee,
+                            "ex_eff_cost": eff_cost,
+                            "ex_fair_prob": round(p_est, 4),
+                            "ex_edge": edge,
+                        }
+    return best
+
 --- START OF FILE project.py ---
 # project.py
 import os
@@ -2626,6 +2878,7 @@ from goalies import (
     write_goalie_misses,
 )
 from market_lines import american_to_implied_prob, fetch_market_quotes
+from prediction_markets import ALLOWED_TOTAL_LINES, fetch_prediction_market_books, select_best_exchange_play
 from skaters import fetch_and_build_skater_data, get_game_skater_delta
 
 MAX_GOALS = 15
@@ -2635,6 +2888,7 @@ MARKET_MODEL_ALPHA = 0.85
 MIN_STRAIGHT_EDGE = 0.30
 MIN_STRAIGHT_PROB = 0.555
 MIN_EV_PROB_BUFFER = 0.04
+MIN_EXCHANGE_TAKE_EDGE = 0.04
 PRE_DROP_LOCK_MINS = 90.0
 
 
@@ -2734,7 +2988,7 @@ def generate_projections():
         if os.path.exists(out_path):
             try:
                 prev_df = pd.read_csv(out_path, dtype={"game_id": str})
-                if "fair_total_final" in prev_df.columns:
+                if "fair_total_final" in prev_df.columns and "ex_pick" in prev_df.columns:
                     for _, pr in prev_df.iterrows():
                         prev_proj_map[str(pr["game_id"])] = pr.to_dict()
             except Exception:
@@ -2796,6 +3050,13 @@ def generate_projections():
         target_games = sched[sched["game_date"] >= today]
 
         market_quotes = fetch_market_quotes(target_games["game_date"].unique())
+
+        upcoming_keys = []
+        for _, g in target_games.iterrows():
+            st = pd.to_datetime(g.get("start_time_utc"), utc=True, errors="coerce")
+            if pd.isna(st) or now_utc < st:
+                upcoming_keys.append((str(g["game_date"]), str(g["away_team"]), str(g["home_team"])))
+        exchange_books = fetch_prediction_market_books(upcoming_keys) if upcoming_keys else {}
 
         unique_teams = np.unique(sched[["away_team", "home_team"]].values)
         team_states = {}
@@ -2928,7 +3189,6 @@ def generate_projections():
             p_o55_g, p_u55_g, _ = get_nhl_empirical_probs(pmf_goalie, 5.5)
             p_o65_g, p_u65_g, _ = get_nhl_empirical_probs(pmf_goalie, 6.5)
 
-            # Backtested Star-Only Skater Injury Layer (TOI >= 17.5m, K=1500m, w=1.00)
             skater_delta, skater_notes = get_game_skater_delta(
                 away, home, skater_map, team_gp_map, injuries_by_team
             )
@@ -2969,6 +3229,17 @@ def generate_projections():
                 over_odds, under_odds, goalies_verified, within_lock_window=within_lock_window
             )
 
+            # Evaluate Polymarket / Kalshi Official Exchange Take Play (strict T-90m + verified goalies)
+            ex_best = None
+            if goalies_verified and within_lock_window:
+                m_probs = {lv: get_nhl_empirical_probs(pmf_final, lv)[0] for lv in ALLOWED_TOTAL_LINES}
+                ex_best = select_best_exchange_play(
+                    m_probs,
+                    exchange_books.get((date, away, home)),
+                    market_alpha=MARKET_MODEL_ALPHA,
+                    min_take_edge=MIN_EXCHANGE_TAKE_EDGE,
+                )
+
             expected_score_str = f"{away} {final_away_score:.2f} - {home} {final_home_score:.2f}"
 
             row = {
@@ -3008,6 +3279,14 @@ def generate_projections():
                 "official_pick": official_pick,
                 "call_display": call_display,
                 "pick_prob": pick_prob,
+                "ex_venue": ex_best["ex_venue"] if ex_best else "",
+                "ex_pick": ex_best["ex_pick"] if ex_best else "",
+                "ex_line": ex_best["ex_line"] if ex_best else np.nan,
+                "ex_price": ex_best["ex_price"] if ex_best else np.nan,
+                "ex_fee": ex_best["ex_fee"] if ex_best else np.nan,
+                "ex_eff_cost": ex_best["ex_eff_cost"] if ex_best else np.nan,
+                "ex_fair_prob": ex_best["ex_fair_prob"] if ex_best else np.nan,
+                "ex_edge": ex_best["ex_edge"] if ex_best else np.nan,
                 "expected_score": expected_score_str,
                 "projection_timestamp": pred_timestamp
             }
@@ -3196,6 +3475,7 @@ from datetime import datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 import config
+from exchange_log import EX_GRADED_PATH, EX_LOG_PATH, compute_exchange_stats
 from forward_log import (
     LOG_PATH,
     V2_START_DATE,
@@ -3359,7 +3639,7 @@ def _format_exchange_quote_for_line(books_for_game, line_val, is_over_side=True,
 
 def _compute_exchange_opportunities(df_scope, books, base_pmf):
     if df_scope.empty or not books or base_pmf is None:
-        return [], []
+        return [], [], 0
 
     drawer_rows = []
     today_top_spots = []
@@ -3575,6 +3855,23 @@ def _load_triggered_today_map(today_str):
     return tmap
 
 
+def _load_triggered_exchange_today_map(today_str):
+    tmap = {}
+    if not os.path.exists(EX_LOG_PATH):
+        return tmap
+    try:
+        log_df = pd.read_csv(EX_LOG_PATH, dtype=str, keep_default_na=False)
+        sub = log_df[log_df["game_date"] == today_str]
+        for _, r in sub.iterrows():
+            if str(r.get("was_triggered", "")).strip().lower() == "true":
+                tp = str(r.get("trigger_pick", "")).strip().upper()
+                if tp.startswith(("OVER ", "UNDER ")):
+                    tmap[str(r["game_id"])] = r.to_dict()
+    except Exception:
+        pass
+    return tmap
+
+
 def _fmt_record(w, l, p):
     return f"{w}-{l}" + (f"-{p}" if p > 0 else "")
 
@@ -3594,20 +3891,31 @@ def _build_hud_table():
     t1_rec = _fmt_record(stats["t1_w"], stats["t1_l"], stats["t1_p"])
     pct_str = f"{stats['pct']}%" if (stats["w"] + stats["l"]) > 0 else "—"
     unit_str = f"**{stats['units']:+.2f}u**" if stats["priced_n"] > 0 else "**—**"
-    play_word = "Play" if stats["total"] == 1 else "Plays"
+
+    ex_m = pd.DataFrame()
+    if os.path.exists(EX_GRADED_PATH):
+        try:
+            ex_m = pd.read_csv(EX_GRADED_PATH)
+        except Exception:
+            ex_m = pd.DataFrame()
+    ex_stats = compute_exchange_stats(ex_m)
+    ex_rec = _fmt_record(ex_stats["w"], ex_stats["l"], ex_stats["p"])
+    ex_pct = f"{ex_stats['pct']}%" if (ex_stats["w"] + ex_stats["l"]) > 0 else "—"
+    ex_units = f"**{ex_stats['units']:+.2f}u**" if ex_stats["total"] > 0 else "**—**"
 
     lines = [
-        f"## 🏆 Official Record (Since {V2_START_DATE} — {stats['total']} {play_word})",
-        "| Record | Win % | Units | 🔥🔥 Tier 1 (60%+) |",
-        "|:---:|:---:|:---:|:---:|",
-        f"| **{rec}** | **{pct_str}** | {unit_str} | **{t1_rec}** |",
+        f"## 🏆 Official Records (Since {V2_START_DATE})",
+        "| Track | Record | Win % | Units | Tier 1 (60%+) |",
+        "|:---|:---:|:---:|:---:|:---:|",
+        f"| **Sportsbook (ESPN)** | **{rec}** | **{pct_str}** | {unit_str} | **{t1_rec}** |",
+        f"| **Exchange (Poly/Kalshi)** | **{ex_rec}** | **{ex_pct}** | {ex_units} | — |",
     ]
 
     clv = compute_clv_stats(m, min_date=V2_START_DATE)
     if clv:
         prob_txt = f" · Prob CLV: **{clv['avg_prob_clv_pct']:+.2f}%**" if clv["avg_prob_clv_pct"] is not None else ""
         p_word = "play" if clv["n"] == 1 else "plays"
-        lines.append(f"\n*CLV ({clv['n']} {p_word}): Line CLV **{clv['avg_line_clv']:+.3f}**{prob_txt}*")
+        lines.append(f"\n*ESPN CLV ({clv['n']} {p_word}): Line CLV **{clv['avg_line_clv']:+.3f}**{prob_txt}*")
 
     lines.append("")
     return lines
@@ -3780,15 +4088,15 @@ def _build_latest_slate_drawer():
         if action_recap.empty:
             lines = [
                 "<details>",
-                f"<summary>📅 Latest Slate ({latest_date}): <em>0 Official Plays (Disciplined Passes Only)</em></summary>",
-                "", "*All games on this slate were disciplined market passes.*",
+                f"<summary>📅 Latest Slate ({latest_date}): <em>0 ESPN Official Plays (Disciplined Passes Only)</em></summary>",
+                "", "*All games on this slate were disciplined sportsbook passes.*",
             ]
             past_actions = pool[(pool["resolved_pick"] != "PASS") & (pool["game_date"].astype(str) < latest_date)]
             if not past_actions.empty:
                 prev_dt = str(past_actions["game_date"].max())
                 prev_rows = past_actions[past_actions["game_date"].astype(str) == prev_dt]
                 _, _, _, prev_bullets = _format_recap_bullets(prev_rows, y_col)
-                lines += ["", f"**Most Recent Graded Action ({prev_dt}):**"] + prev_bullets
+                lines += ["", f"**Most Recent Graded Sportsbook Action ({prev_dt}):**"] + prev_bullets
             lines += ["", "</details>", ""]
             return lines
 
@@ -3897,8 +4205,8 @@ def generate_signals_report():
         now_ct = config.format_ct_timestamp(now=now_utc)
         feed_status = _read_feed_status()
         triggered_map = _load_triggered_today_map(today)
+        ex_triggered_map = _load_triggered_exchange_today_map(today)
 
-        # Fetch Polymarket & Kalshi order books once for all upcoming today/tomorrow games
         base_pmf = _load_base_pmf()
         scope_df = df_all[df_all["date"].isin([today, tomorrow])].copy()
         scope_df = scope_df[~scope_df["start_time_utc"].apply(lambda s: _is_game_started(s, now_utc))].copy()
@@ -3949,6 +4257,10 @@ def generate_signals_report():
             triggered_mask = df["game_id"].astype(str).isin(triggered_map.keys())
             official_mask = cur_official_mask | triggered_mask
             official_plays = df[official_mask].copy()
+
+            cur_ex_mask = df.get("ex_pick", pd.Series("", index=df.index)).astype(str).str.upper().str.startswith(("OVER ", "UNDER "))
+            trig_ex_mask = df["game_id"].astype(str).isin(ex_triggered_map.keys())
+            ex_plays = df[cur_ex_mask | trig_ex_mask].copy()
 
             on_deck_items = []
             for _, r in df[~df["_started"] & ~official_mask].iterrows():
@@ -4013,10 +4325,41 @@ def generate_signals_report():
                         f"{g_a} / {g_h}{sc}{inj_str}{ex_line}\n"
                     )
             else:
-                report.append("*No official plays active right now. Check the slate below for leans and pending goalie locks.*\n")
+                report.append("*No ESPN official plays active right now.*\n")
+
+            if not ex_plays.empty:
+                report.append("### 💎 Official Exchange Plays (Poly / Kalshi · T-90m Take)")
+                for _, exr in ex_plays.iterrows():
+                    gid = str(exr["game_id"])
+                    cur_ep = str(exr.get("ex_pick", "")).upper()
+                    t_ex = ex_triggered_map.get(gid)
+                    if t_ex and not cur_ep.startswith(("OVER ", "UNDER ")):
+                        e_pick = str(t_ex["trigger_pick"]).upper()
+                        e_venue = str(t_ex["trigger_venue"])
+                        e_cost = _safe_float(t_ex.get("trigger_eff_cost"), 0.5)
+                        e_fair_p = _safe_float(t_ex.get("trigger_fair_prob"), 0.5)
+                        e_edge = _safe_float(t_ex.get("trigger_edge"), 0.0)
+                    else:
+                        e_pick = cur_ep
+                        e_venue = str(exr.get("ex_venue", ""))
+                        e_cost = _safe_float(exr.get("ex_eff_cost"), 0.5)
+                        e_fair_p = _safe_float(exr.get("ex_fair_prob"), 0.5)
+                        e_edge = _safe_float(exr.get("ex_edge"), 0.0)
+
+                    tm = _format_ct_time(exr.get("start_time_utc", ""))
+                    lock_tag = "🔒 Started · " if exr["_started"] else ""
+                    fair = _get_fair_total(exr)
+                    g_a = _compact_goalie(exr["away_goalie"])
+                    g_h = _compact_goalie(exr["home_goalie"])
+                    sk_n = str(exr.get("skater_notes", "")).strip()
+                    inj_str = f" | 🏥 `{sk_n}`" if sk_n and sk_n.lower() != "nan" else ""
+                    report.append(
+                        f"- **{exr['away']} @ {exr['home']}** ({lock_tag}{tm}) — **{e_venue} Take {e_pick}** @ **`{round(e_cost * 100)}¢`** *(Fair `{round(e_fair_p * 100)}¢` · {e_edge * 100:+.1f}¢ Edge)* | Model `{fair:.2f}` | {g_a} / {g_h}{inj_str}"
+                    )
+                report.append("")
 
             if on_deck_items:
-                report.append("**👀 On Deck:** " + " · ".join(on_deck_items) + "\n")
+                report.append("**👀 On Deck (ESPN):** " + " · ".join(on_deck_items) + "\n")
 
             if today_ex_spots:
                 report.append("**💎 Best Exchange Spots (Poly / Kalshi):**\n" + "\n".join(f"- {s}" for s in today_ex_spots) + "\n")
@@ -4435,15 +4778,17 @@ import pandas as pd
 import pytest
 
 import config
+import exchange_log
 import features
 import forward_log
 from archive import append_csv
 from dailyfaceoff import _parse_status
+from exchange_log import compute_exchange_stats
 from forward_log import _resolve_row_pick, compute_clv_stats, compute_official_action_stats, grade_pick_outcome
 from goalies import lookup_goalie_gsax, normalize_goalie_name
 from historical_backtest import _tercile_table
 from market_lines import _extract_consensus_from_espn, _implied_prob_to_american, american_to_implied_prob
-from prediction_markets import _to_kalshi_code, kalshi_taker_fee
+from prediction_markets import _to_kalshi_code, kalshi_taker_fee, select_best_exchange_play
 from project import _is_verified_starter, build_base_pmf, determine_official_call, get_nhl_empirical_probs, tilt_pmf_to_mean
 from signals import _calc_ev_and_fair_odds, _call_prefix, _format_recap_call, _safe_float
 from skaters import get_game_skater_delta
@@ -4513,11 +4858,65 @@ def test_american_odds_and_consensus_split_guard():
     assert line is None and oo is None and uo is None and n == 2
 
 
-def test_prediction_markets_helpers():
+def test_prediction_markets_helpers_and_selector():
     assert kalshi_taker_fee(0.50) == pytest.approx(0.0175, abs=1e-5)
     assert _to_kalshi_code("TBL") == "TB"
     assert _to_kalshi_code("LAK") == "LA"
     assert _to_kalshi_code("WPG") == "WPG"
+
+    model_probs = {4.5: 0.68, 5.5: 0.42, 6.5: 0.31, 7.5: 0.15}
+    books = {
+        "poly": {
+            # Spread 0.05 > 0.03 -> rejected; liq 1000 < 2500 -> rejected; 5.5 valid +9.6c edge
+            4.5: {"bid": 0.72, "ask": 0.77, "mid": 0.745, "liq": 5000.0},
+            5.5: {"bid": 0.53, "ask": 0.54, "mid": 0.535, "liq": 15000.0},
+            6.5: {"bid": 0.41, "ask": 0.42, "mid": 0.415, "liq": 1000.0},
+        },
+        "kalshi": {
+            5.5: {"bid": 0.53, "ask": 0.54, "mid": 0.535, "vol": 200.0},
+        },
+    }
+    best = select_best_exchange_play(model_probs, books, market_alpha=0.85, min_take_edge=0.04)
+    assert best is not None
+    assert best["ex_venue"] == "Poly"
+    assert best["ex_pick"] == "UNDER 5.5"
+    assert best["ex_price"] == pytest.approx(0.47, abs=1e-4)
+    assert best["ex_edge"] >= 0.09
+
+
+def test_exchange_log_and_risk1u_grading(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "DATA_DIR", str(tmp_path))
+    monkeypatch.setattr(exchange_log, "EX_LOG_PATH", str(tmp_path / "exchange_log.csv"))
+
+    sched = pd.DataFrame([{
+        "game_id": "2026020888",
+        "game_date": "2026-12-02",
+        "start_time_utc": "2026-12-03T00:30:00Z",
+        "away_team": "TBL",
+        "home_team": "MTL",
+        "status": "FUT",
+    }])
+    sched.to_csv(tmp_path / "schedule.csv", index=False)
+
+    t1 = datetime(2026, 12, 2, 23, 30, tzinfo=timezone.utc)
+    proj1 = pd.DataFrame([{
+        "date": "2026-12-02", "game_id": "2026020888", "away": "TBL", "home": "MTL",
+        "fair_total_final": 5.36, "goalies_verified": True,
+        "ex_venue": "Poly", "ex_pick": "UNDER 5.5", "ex_line": 5.5,
+        "ex_price": 0.47, "ex_fee": 0.0, "ex_eff_cost": 0.47,
+        "ex_fair_prob": 0.569, "ex_edge": 0.099,
+        "projection_timestamp": t1.isoformat(),
+    }])
+    proj1.to_csv(tmp_path / "projections.csv", index=False)
+    assert exchange_log.log_exchange_plays(now=t1)["logged"] == 1
+
+    # Risk 1u at 0.47 on win (3 goals < 5.5) earns (1 - 0.47)/0.47 = +1.1277u -> +1.13u
+    df_g = pd.DataFrame([
+        {"trigger_pick": "UNDER 5.5", "trigger_eff_cost": 0.47, "settlement_total_goals": 3.0},
+        {"trigger_pick": "OVER 6.5", "trigger_eff_cost": 0.50, "settlement_total_goals": 5.0},
+    ])
+    st = compute_exchange_stats(df_g)
+    assert st["w"] == 1 and st["l"] == 1 and st["units"] == pytest.approx(0.13, abs=0.01)
 
 
 def test_pmf_tilting_and_integer_line_probs():
@@ -4577,7 +4976,6 @@ def test_skater_injury_delta_star_filter_and_alias():
         ],
     }
     delta, notes = get_game_skater_delta("ANA", "COL", skater_map, team_gp_map, injuries, transfer_weight=1.00)
-    # Only stars >= 17.5m with gp >= 3 apply: -0.30 - 0.10 = -0.40 (Role Player 11.5m skipped)
     assert delta == pytest.approx(-0.40, abs=1e-4)
     assert "COL:MacKinnon(-0.30)" in notes
     assert "ANA:Killorn(-0.10)" in notes
@@ -4847,6 +5245,9 @@ jobs:
       - name: Score forward predictions
         run: python -c "import sys, forward_log; r = forward_log.score(); print(r); sys.exit(0 if r.get('status') in ('GREEN', 'YELLOW') else 1)"
 
+      - name: Score exchange predictions
+        run: python -c "import sys, exchange_log; r = exchange_log.score_exchange(); print(r); sys.exit(0 if r.get('status') in ('GREEN', 'YELLOW') else 1)"
+
       - name: Fetch Schedule & Generate Fresh Today Projections
         run: |
           python main.py
@@ -4873,7 +5274,7 @@ name: Daily Projection Engine
 on:
   schedule:
     - cron: '11 16,18,20 * * *'
-    - cron: '08,22,38,52 22,23,0,1,2,3 * * *'
+    - cron: '7,17,27,37,47,57 22,23,0,1,2,3 * * *'
     - cron: '14 4 * * *'
   workflow_dispatch:
 
@@ -4904,11 +5305,14 @@ jobs:
         run: |
           python -c "import sys, project; r = project.generate_projections(); print(r); open('reports/projections.md', 'w').write('# Pure Projection Engine\n- Status: %s\n- Games Projected: %s\n- Error: %s\n' % (r.get('status'), r.get('games_projected'), r.get('error'))); sys.exit(0 if r.get('status') in ('GREEN', 'YELLOW') else 1)"
 
-      - name: Generate Clean Signals Report
-        run: python -c "import sys, signals; r = signals.generate_signals_report(); print(r); sys.exit(0 if r.get('status') in ('GREEN', 'YELLOW') else 1)"
-
       - name: Log pregame predictions
         run: python -c "import sys, forward_log; r = forward_log.log_predictions(); print(r); sys.exit(0 if r.get('status') in ('GREEN', 'YELLOW') else 1)"
+
+      - name: Log exchange predictions
+        run: python -c "import sys, exchange_log; r = exchange_log.log_exchange_plays(); print(r); sys.exit(0 if r.get('status') in ('GREEN', 'YELLOW') else 1)"
+
+      - name: Generate Clean Signals Report
+        run: python -c "import sys, signals; r = signals.generate_signals_report(); print(r); sys.exit(0 if r.get('status') in ('GREEN', 'YELLOW') else 1)"
 
       - name: Build Condensed AI Handoff Bundle
         run: python export_handoff.py
@@ -4971,24 +5375,25 @@ jobs:
           git push
 
 --- START OF FILE reports/daily_signals.md ---
-# [TRUNCATED to first 120 of 130 lines]
+# [TRUNCATED to first 120 of 131 lines]
 # 🏒 NHL Totals Command Center
-*Dec 03, 8:23 PM CT*
+*Dec 03, 8:36 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Stars/Inj (120 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
-## 🏆 Official Record (Since 2026-11-24 — 9 Plays)
-| Record | Win % | Units | 🔥🔥 Tier 1 (60%+) |
-|:---:|:---:|:---:|:---:|
-| **3-6** | **33.3%** | **-3.09u** | **0-5** |
+## 🏆 Official Records (Since 2026-11-24)
+| Track | Record | Win % | Units | Tier 1 (60%+) |
+|:---|:---:|:---:|:---:|:---:|
+| **Sportsbook (ESPN)** | **3-6** | **33.3%** | **-3.09u** | **0-5** |
+| **Exchange (Poly/Kalshi)** | **0-0** | **—** | **—** | — |
 
-*CLV (9 plays): Line CLV **+0.000** · Prob CLV: **-0.21%***
+*ESPN CLV (9 plays): Line CLV **+0.000** · Prob CLV: **-0.21%***
 
 ---
 
 ## 🎯 Today's Official Plays (Thu, Dec 3)
-### ✅ 🧊 WSH @ EDM — **UNDER 6.5 (`57%`)** `-110`
+### ✅ 🧊 WSH @ EDM — **UNDER 6.5 (`57%`)** `-110` *(Locked pre-drop; later snapshot shifted to Pass)*
 **🔒 Started · 7:00pm CT** | Model: **`5.95`** vs ESPN: **`6.5`** | EV: **`+9.8%`** · BE: `52.4%` · Fair Odds: `-135`
 🟢 Thompson / 🟢 Levi | Proj: `WSH 2.96 - EDM 2.99` | 🏥 `WSH:Chychrun(-0.20)`
 
@@ -4997,9 +5402,9 @@ jobs:
 ## 📋 Today's Slate (Thu, Dec 3)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **DAL @ SEA**<br>9:00pm CT | 🟢 DeSmith / 🟡 Kokko | **6.26** vs 6.5<br>*(-0.24)* | *Pass · U6.5 53%* `-135` *(EV -8.0%)*<br>🏦 Poly `54/55¢` |
-| **UTA @ VGK** 🔋<br>9:00pm CT | ⚪ Cossa / 🟢 Hill<br>🏥 *-0.32* | **6.24** vs 6.5<br>*(-0.26)* | *⏳ Pending · U6.5 53%* `-112` *(EV +0.6%)*<br>🏦 Poly `51/52¢` |
-| **MIN @ LAK**<br>9:00pm CT | 🟢 Wallstedt / 🟡 Kuemper | **6.05** vs 5.5<br>*(+0.55)* | *Pass · O5.5 52%* `-135` *(EV -8.8%)*<br>🏦 Poly `53/54¢` |
+| **DAL @ SEA**<br>9:00pm CT | 🟢 DeSmith / 🟢 Kokko | **6.26** vs 6.5<br>*(-0.24)* | *Pass · U6.5 53%* `-135` *(EV -8.0%)*<br>🏦 Poly `54/55¢` |
+| **UTA @ VGK** 🔋<br>9:00pm CT | 🟢 Cossa / 🟢 Hill<br>🏥 *-0.32* | **6.27** vs 6.5<br>*(-0.23)* | *Pass · U6.5 53%* `-112` *(EV -0.2%)*<br>🏦 Poly `51/52¢` |
+| **MIN @ LAK**<br>9:00pm CT | 🟢 Wallstedt / 🟢 Kuemper | **6.05** vs 5.5<br>*(+0.55)* | *Pass · O5.5 52%* `-135` *(EV -8.8%)*<br>🏦 Poly `54/55¢` |
 | **FLA @ TOR**<br>🔒 6:00pm CT | 🟢 Markstrom / 🟢 Bobrovsky | **6.48** vs 6.5<br>*(-0.02)* | *Pass · O6.5 50%* `-105` *(EV -1.7%)* |
 | **NJD @ OTT**<br>🔒 6:00pm CT | 🟢 Hellebuyck / 🟢 Ullmark | **5.80** vs 5.5<br>*(+0.30)* | *Pass · U5.5 51%* `-105` *(EV +0.5%)* |
 | **COL @ DET**<br>🔒 6:00pm CT | 🟢 Wedgewood / 🟢 Tarasov<br>🏥 *-0.44* | **5.91** vs 5.5<br>*(+0.41)* | *Pass · O5.5 50%* `-130` *(EV -11.1%)* |
@@ -5008,7 +5413,7 @@ jobs:
 | **NYI @ PHI**<br>🔒 6:30pm CT | 🟢 Sorokin / 🟢 Woll | **6.15** vs 5.5<br>*(+0.65)* | *Pass · O5.5 54%* `-125` *(EV -3.0%)* |
 | **CHI @ NSH**<br>🔒 7:00pm CT | 🟢 Knight / 🟢 Saros<br>🏥 *-0.18* | **6.42** vs 5.5<br>*(+0.92)* | *Pass · O5.5 58%* `-135` *(EV +0.6%)* |
 | **BUF @ CGY**<br>🔒 7:00pm CT | 🟢 Luukkonen / 🟢 Wolf<br>🏥 *+0.07* | **6.67** vs 6.5<br>*(+0.17)* | *Pass · O6.5 53%* `+100` *(EV +6.2%)* |
-| **WSH @ EDM**<br>🔒 7:00pm CT | 🟢 Thompson / 🟢 Levi<br>🏥 *-0.20* | **5.95** vs 6.5<br>*(-0.55)* | ✅ 🧊 **UNDER 6.5 (57%)** `-110`<br>*EV +9.8%* |
+| **WSH @ EDM**<br>🔒 7:00pm CT | 🟢 Thompson / 🟢 Levi<br>🏥 *-0.20* | **5.95** vs 6.5<br>*(-0.55)* | *⏰ Early · U6.5 57%* `-110` *(EV +9.8%)* |
 
 ---
 
@@ -5022,12 +5427,12 @@ jobs:
 | **DAL @ SEA** (12/3) | **6.5** | `46¢` | `45/46¢` | - | ➖ Fair |
 | **UTA @ VGK** (12/3) | **5.5** | `58¢` | `60/61¢` | - | ➖ Fair |
 | **UTA @ VGK** (12/3) | **6.5** | `47¢` | `48/49¢` | - | ➖ Fair |
-| **MIN @ LAK** (12/3) | **5.5** | `54¢` | `53/54¢` | - | ➖ Fair |
+| **MIN @ LAK** (12/3) | **5.5** | `54¢` | `54/55¢` | - | ➖ Fair |
 | **MIN @ LAK** (12/3) | **6.5** | `43¢` | `41/42¢` | - | ➖ Fair |
-| **SJS @ NYI** (12/4) | **4.5** | `84¢` | `79/82¢` | `79/82¢` | 💡 **Poly Bid O4.5** @79¢ *(+5.0¢)* |
-| **SJS @ NYI** (12/4) | **5.5** | `65¢` | `59/62¢` | `59/62¢` | 💡 **Kalshi Bid O5.5** @59¢ *(+5.6¢)* |
-| **SJS @ NYI** (12/4) | **6.5** | `54¢` | `48/51¢` | `49/51¢` | 💡 **Kalshi Bid O6.5** @49¢ *(+5.1¢)* |
-| **SJS @ NYI** (12/4) | **7.5** | `33¢` | `28/31¢` | `27/31¢` | 💡 **Kalshi Bid O7.5** @27¢ *(+5.8¢)* |
+| **SJS @ NYI** (12/4) | **4.5** | `84¢` | `79/82¢` | - | 💡 **Poly Bid O4.5** @79¢ *(+5.0¢)* |
+| **SJS @ NYI** (12/4) | **5.5** | `65¢` | `59/62¢` | - | 🔥 **Poly Take O5.5** @62¢ *(+2.6¢)* |
+| **SJS @ NYI** (12/4) | **6.5** | `54¢` | `48/51¢` | - | 🔥 **Poly Take O6.5** @51¢ *(+3.1¢)* |
+| **SJS @ NYI** (12/4) | **7.5** | `33¢` | `28/31¢` | - | 💡 **Poly Bid O7.5** @28¢ *(+4.8¢)* |
 | **CHI @ STL** (12/4) | **4.5** | `81¢` | `77/79¢` | `78/79¢` | 💡 **Poly Bid O4.5** @77¢ *(+4.3¢)* |
 | **CHI @ STL** (12/4) | **5.5** | `60¢` | `55/57¢` | `56/57¢` | 💡 **Kalshi Bid O5.5** @56¢ *(+4.2¢)* |
 | **CHI @ STL** (12/4) | **6.5** | `49¢` | `44/46¢` | `44/46¢` | 💡 **Kalshi Bid O6.5** @44¢ *(+5.4¢)* |
@@ -5070,11 +5475,11 @@ jobs:
 </details>
 
 <details>
-<summary>📅 Latest Slate (2026-12-02): <em>0 Official Plays (Disciplined Passes Only)</em></summary>
+<summary>📅 Latest Slate (2026-12-02): <em>0 ESPN Official Plays (Disciplined Passes Only)</em></summary>
 
-*All games on this slate were disciplined market passes.*
+*All games on this slate were disciplined sportsbook passes.*
 
-**Most Recent Graded Action (2026-12-01):**
+**Most Recent Graded Sportsbook Action (2026-12-01):**
 - **CGY @ DET** | Model: 6.68 (Book: 5.5) | Final: **4** | 🔥 Over 5.5 (61%) `-115` ❌ `-1.00u`
 
 </details>
@@ -5091,7 +5496,6 @@ jobs:
 | Brier (U6.5) | 0.25668 | 0.25527 | **0.25480** |
 
 **All Graded Pregame Logs w/ Goalies (122 Games)**
-| Metric | Base xG | + Goalies | Goalie Edge |
 
 --- START OF FILE reports/forward_scorecard.md ---
 # Official Action Scorecard
@@ -5197,7 +5601,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3332
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-04T02:23:31.649323+00:00
+### Run Time: 2026-12-04T02:36:39.930258+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (24 new rows)
 
@@ -5353,7 +5757,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 9811 lines]
+# [TRUNCATED to first 4 of 9835 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -5448,10 +5852,10 @@ game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,ov
 
 --- START OF FILE data/projections.csv ---
 # [TRUNCATED to first 4 of 52 lines]
-date,game_id,away,home,away_goalie,home_goalie,goalies_verified,away_gsax,home_gsax,net_goalie_delta,skater_delta,skater_notes,fair_total,fair_total_goalie,fair_total_final,book_line,over_odds,under_odds,market_edge,book_over_pct,book_under_pct,over_55_pct,under_55_pct,over_65_pct,under_65_pct,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,official_pick,call_display,pick_prob,expected_score,projection_timestamp
-2026-12-03,2026020448,FLA,TOR,Jacob Markstrom (CONFIRMED),Sergei Bobrovsky (CONFIRMED),True,0.0062,-0.0017,0.0,0.0,,6.48,6.48,6.48,6.5,-105.0,-115.0,-0.02,0.5036,0.4964,0.6108,0.3892,0.5031,0.4969,0.6108,0.3892,0.5031,0.4969,0.6108,0.3892,0.5031,0.4969,PASS,➖ Pass (6.48 vs 6.5),0.0,FLA 3.51 - TOR 2.97,2026-12-03T23:53:30.797140+00:00
-2026-12-03,2026020449,NJD,OTT,Connor Hellebuyck (CONFIRMED),Linus Ullmark (CONFIRMED),True,0.2893,0.1911,0.48,0.0,,6.28,5.8,5.8,5.5,-115.0,-105.0,0.3,0.4854,0.5146,0.5777,0.4223,0.4685,0.5315,0.4936,0.5064,0.384,0.616,0.4936,0.5064,0.384,0.616,PASS,➖ Pass (5.80 vs 5.5),0.0,NJD 2.95 - OTT 2.85,2026-12-03T23:53:30.797140+00:00
-2026-12-03,2026020450,COL,DET,Scott Wedgewood (CONFIRMED),Daniil Tarasov (CONFIRMED),True,0.0789,0.0119,0.09,-0.444,"COL:Necas(-0.19), COL:MacKinnon(-0.25)",6.44,6.35,5.91,5.5,-130.0,110.0,0.41,0.5024,0.4976,0.6043,0.3957,0.4962,0.5038,0.5895,0.4105,0.4807,0.5193,0.5133,0.4867,0.4034,0.5966,PASS,➖ Pass (5.91 vs 5.5),0.0,COL 3.42 - DET 2.49,2026-12-03T23:53:30.797140+00:00
+date,game_id,away,home,away_goalie,home_goalie,goalies_verified,away_gsax,home_gsax,net_goalie_delta,skater_delta,skater_notes,fair_total,fair_total_goalie,fair_total_final,book_line,over_odds,under_odds,market_edge,book_over_pct,book_under_pct,over_55_pct,under_55_pct,over_65_pct,under_65_pct,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,official_pick,call_display,pick_prob,ex_venue,ex_pick,ex_line,ex_price,ex_fee,ex_eff_cost,ex_fair_prob,ex_edge,expected_score,projection_timestamp
+2026-12-03,2026020448,FLA,TOR,Jacob Markstrom (CONFIRMED),Sergei Bobrovsky (CONFIRMED),True,0.0062,-0.0017,0.0,0.0,,6.48,6.48,6.48,6.5,-105.0,-115.0,-0.02,0.5036,0.4964,0.6108,0.3892,0.5031,0.4969,0.6108,0.3892,0.5031,0.4969,0.6108,0.3892,0.5031,0.4969,PASS,➖ Pass (6.48 vs 6.5),0.0,,,,,,,,,FLA 3.51 - TOR 2.97,2026-12-04T02:36:44.083276+00:00
+2026-12-03,2026020449,NJD,OTT,Connor Hellebuyck (CONFIRMED),Linus Ullmark (CONFIRMED),True,0.2893,0.1911,0.48,0.0,,6.28,5.8,5.8,5.5,-115.0,-105.0,0.3,0.4854,0.5146,0.5777,0.4223,0.4685,0.5315,0.4936,0.5064,0.384,0.616,0.4936,0.5064,0.384,0.616,PASS,➖ Pass (5.80 vs 5.5),0.0,,,,,,,,,NJD 2.95 - OTT 2.85,2026-12-04T02:36:44.083276+00:00
+2026-12-03,2026020450,COL,DET,Scott Wedgewood (CONFIRMED),Daniil Tarasov (CONFIRMED),True,0.0789,0.0119,0.09,-0.444,"COL:Necas(-0.19), COL:MacKinnon(-0.25)",6.44,6.35,5.91,5.5,-130.0,110.0,0.41,0.5024,0.4976,0.6043,0.3957,0.4962,0.5038,0.5895,0.4105,0.4807,0.5193,0.5133,0.4867,0.4034,0.5966,PASS,➖ Pass (5.91 vs 5.5),0.0,,,,,,,,,COL 3.42 - DET 2.49,2026-12-04T02:36:44.083276+00:00
 
 --- START OF FILE data/schedule.csv ---
 # [TRUNCATED to first 4 of 491 lines]

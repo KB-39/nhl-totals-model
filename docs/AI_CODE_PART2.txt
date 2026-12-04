@@ -198,6 +198,7 @@ from goalies import (
     write_goalie_misses,
 )
 from market_lines import american_to_implied_prob, fetch_market_quotes
+from prediction_markets import ALLOWED_TOTAL_LINES, fetch_prediction_market_books, select_best_exchange_play
 from skaters import fetch_and_build_skater_data, get_game_skater_delta
 
 MAX_GOALS = 15
@@ -207,6 +208,7 @@ MARKET_MODEL_ALPHA = 0.85
 MIN_STRAIGHT_EDGE = 0.30
 MIN_STRAIGHT_PROB = 0.555
 MIN_EV_PROB_BUFFER = 0.04
+MIN_EXCHANGE_TAKE_EDGE = 0.04
 PRE_DROP_LOCK_MINS = 90.0
 
 
@@ -306,7 +308,7 @@ def generate_projections():
         if os.path.exists(out_path):
             try:
                 prev_df = pd.read_csv(out_path, dtype={"game_id": str})
-                if "fair_total_final" in prev_df.columns:
+                if "fair_total_final" in prev_df.columns and "ex_pick" in prev_df.columns:
                     for _, pr in prev_df.iterrows():
                         prev_proj_map[str(pr["game_id"])] = pr.to_dict()
             except Exception:
@@ -368,6 +370,13 @@ def generate_projections():
         target_games = sched[sched["game_date"] >= today]
 
         market_quotes = fetch_market_quotes(target_games["game_date"].unique())
+
+        upcoming_keys = []
+        for _, g in target_games.iterrows():
+            st = pd.to_datetime(g.get("start_time_utc"), utc=True, errors="coerce")
+            if pd.isna(st) or now_utc < st:
+                upcoming_keys.append((str(g["game_date"]), str(g["away_team"]), str(g["home_team"])))
+        exchange_books = fetch_prediction_market_books(upcoming_keys) if upcoming_keys else {}
 
         unique_teams = np.unique(sched[["away_team", "home_team"]].values)
         team_states = {}
@@ -500,7 +509,6 @@ def generate_projections():
             p_o55_g, p_u55_g, _ = get_nhl_empirical_probs(pmf_goalie, 5.5)
             p_o65_g, p_u65_g, _ = get_nhl_empirical_probs(pmf_goalie, 6.5)
 
-            # Backtested Star-Only Skater Injury Layer (TOI >= 17.5m, K=1500m, w=1.00)
             skater_delta, skater_notes = get_game_skater_delta(
                 away, home, skater_map, team_gp_map, injuries_by_team
             )
@@ -541,6 +549,17 @@ def generate_projections():
                 over_odds, under_odds, goalies_verified, within_lock_window=within_lock_window
             )
 
+            # Evaluate Polymarket / Kalshi Official Exchange Take Play (strict T-90m + verified goalies)
+            ex_best = None
+            if goalies_verified and within_lock_window:
+                m_probs = {lv: get_nhl_empirical_probs(pmf_final, lv)[0] for lv in ALLOWED_TOTAL_LINES}
+                ex_best = select_best_exchange_play(
+                    m_probs,
+                    exchange_books.get((date, away, home)),
+                    market_alpha=MARKET_MODEL_ALPHA,
+                    min_take_edge=MIN_EXCHANGE_TAKE_EDGE,
+                )
+
             expected_score_str = f"{away} {final_away_score:.2f} - {home} {final_home_score:.2f}"
 
             row = {
@@ -580,6 +599,14 @@ def generate_projections():
                 "official_pick": official_pick,
                 "call_display": call_display,
                 "pick_prob": pick_prob,
+                "ex_venue": ex_best["ex_venue"] if ex_best else "",
+                "ex_pick": ex_best["ex_pick"] if ex_best else "",
+                "ex_line": ex_best["ex_line"] if ex_best else np.nan,
+                "ex_price": ex_best["ex_price"] if ex_best else np.nan,
+                "ex_fee": ex_best["ex_fee"] if ex_best else np.nan,
+                "ex_eff_cost": ex_best["ex_eff_cost"] if ex_best else np.nan,
+                "ex_fair_prob": ex_best["ex_fair_prob"] if ex_best else np.nan,
+                "ex_edge": ex_best["ex_edge"] if ex_best else np.nan,
                 "expected_score": expected_score_str,
                 "projection_timestamp": pred_timestamp
             }
@@ -609,6 +636,7 @@ from datetime import datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 import config
+from exchange_log import EX_GRADED_PATH, EX_LOG_PATH, compute_exchange_stats
 from forward_log import (
     LOG_PATH,
     V2_START_DATE,
@@ -772,7 +800,7 @@ def _format_exchange_quote_for_line(books_for_game, line_val, is_over_side=True,
 
 def _compute_exchange_opportunities(df_scope, books, base_pmf):
     if df_scope.empty or not books or base_pmf is None:
-        return [], []
+        return [], [], 0
 
     drawer_rows = []
     today_top_spots = []
@@ -988,6 +1016,23 @@ def _load_triggered_today_map(today_str):
     return tmap
 
 
+def _load_triggered_exchange_today_map(today_str):
+    tmap = {}
+    if not os.path.exists(EX_LOG_PATH):
+        return tmap
+    try:
+        log_df = pd.read_csv(EX_LOG_PATH, dtype=str, keep_default_na=False)
+        sub = log_df[log_df["game_date"] == today_str]
+        for _, r in sub.iterrows():
+            if str(r.get("was_triggered", "")).strip().lower() == "true":
+                tp = str(r.get("trigger_pick", "")).strip().upper()
+                if tp.startswith(("OVER ", "UNDER ")):
+                    tmap[str(r["game_id"])] = r.to_dict()
+    except Exception:
+        pass
+    return tmap
+
+
 def _fmt_record(w, l, p):
     return f"{w}-{l}" + (f"-{p}" if p > 0 else "")
 
@@ -1007,20 +1052,31 @@ def _build_hud_table():
     t1_rec = _fmt_record(stats["t1_w"], stats["t1_l"], stats["t1_p"])
     pct_str = f"{stats['pct']}%" if (stats["w"] + stats["l"]) > 0 else "—"
     unit_str = f"**{stats['units']:+.2f}u**" if stats["priced_n"] > 0 else "**—**"
-    play_word = "Play" if stats["total"] == 1 else "Plays"
+
+    ex_m = pd.DataFrame()
+    if os.path.exists(EX_GRADED_PATH):
+        try:
+            ex_m = pd.read_csv(EX_GRADED_PATH)
+        except Exception:
+            ex_m = pd.DataFrame()
+    ex_stats = compute_exchange_stats(ex_m)
+    ex_rec = _fmt_record(ex_stats["w"], ex_stats["l"], ex_stats["p"])
+    ex_pct = f"{ex_stats['pct']}%" if (ex_stats["w"] + ex_stats["l"]) > 0 else "—"
+    ex_units = f"**{ex_stats['units']:+.2f}u**" if ex_stats["total"] > 0 else "**—**"
 
     lines = [
-        f"## 🏆 Official Record (Since {V2_START_DATE} — {stats['total']} {play_word})",
-        "| Record | Win % | Units | 🔥🔥 Tier 1 (60%+) |",
-        "|:---:|:---:|:---:|:---:|",
-        f"| **{rec}** | **{pct_str}** | {unit_str} | **{t1_rec}** |",
+        f"## 🏆 Official Records (Since {V2_START_DATE})",
+        "| Track | Record | Win % | Units | Tier 1 (60%+) |",
+        "|:---|:---:|:---:|:---:|:---:|",
+        f"| **Sportsbook (ESPN)** | **{rec}** | **{pct_str}** | {unit_str} | **{t1_rec}** |",
+        f"| **Exchange (Poly/Kalshi)** | **{ex_rec}** | **{ex_pct}** | {ex_units} | — |",
     ]
 
     clv = compute_clv_stats(m, min_date=V2_START_DATE)
     if clv:
         prob_txt = f" · Prob CLV: **{clv['avg_prob_clv_pct']:+.2f}%**" if clv["avg_prob_clv_pct"] is not None else ""
         p_word = "play" if clv["n"] == 1 else "plays"
-        lines.append(f"\n*CLV ({clv['n']} {p_word}): Line CLV **{clv['avg_line_clv']:+.3f}**{prob_txt}*")
+        lines.append(f"\n*ESPN CLV ({clv['n']} {p_word}): Line CLV **{clv['avg_line_clv']:+.3f}**{prob_txt}*")
 
     lines.append("")
     return lines
@@ -1193,15 +1249,15 @@ def _build_latest_slate_drawer():
         if action_recap.empty:
             lines = [
                 "<details>",
-                f"<summary>📅 Latest Slate ({latest_date}): <em>0 Official Plays (Disciplined Passes Only)</em></summary>",
-                "", "*All games on this slate were disciplined market passes.*",
+                f"<summary>📅 Latest Slate ({latest_date}): <em>0 ESPN Official Plays (Disciplined Passes Only)</em></summary>",
+                "", "*All games on this slate were disciplined sportsbook passes.*",
             ]
             past_actions = pool[(pool["resolved_pick"] != "PASS") & (pool["game_date"].astype(str) < latest_date)]
             if not past_actions.empty:
                 prev_dt = str(past_actions["game_date"].max())
                 prev_rows = past_actions[past_actions["game_date"].astype(str) == prev_dt]
                 _, _, _, prev_bullets = _format_recap_bullets(prev_rows, y_col)
-                lines += ["", f"**Most Recent Graded Action ({prev_dt}):**"] + prev_bullets
+                lines += ["", f"**Most Recent Graded Sportsbook Action ({prev_dt}):**"] + prev_bullets
             lines += ["", "</details>", ""]
             return lines
 
@@ -1310,8 +1366,8 @@ def generate_signals_report():
         now_ct = config.format_ct_timestamp(now=now_utc)
         feed_status = _read_feed_status()
         triggered_map = _load_triggered_today_map(today)
+        ex_triggered_map = _load_triggered_exchange_today_map(today)
 
-        # Fetch Polymarket & Kalshi order books once for all upcoming today/tomorrow games
         base_pmf = _load_base_pmf()
         scope_df = df_all[df_all["date"].isin([today, tomorrow])].copy()
         scope_df = scope_df[~scope_df["start_time_utc"].apply(lambda s: _is_game_started(s, now_utc))].copy()
@@ -1362,6 +1418,10 @@ def generate_signals_report():
             triggered_mask = df["game_id"].astype(str).isin(triggered_map.keys())
             official_mask = cur_official_mask | triggered_mask
             official_plays = df[official_mask].copy()
+
+            cur_ex_mask = df.get("ex_pick", pd.Series("", index=df.index)).astype(str).str.upper().str.startswith(("OVER ", "UNDER "))
+            trig_ex_mask = df["game_id"].astype(str).isin(ex_triggered_map.keys())
+            ex_plays = df[cur_ex_mask | trig_ex_mask].copy()
 
             on_deck_items = []
             for _, r in df[~df["_started"] & ~official_mask].iterrows():
@@ -1426,10 +1486,41 @@ def generate_signals_report():
                         f"{g_a} / {g_h}{sc}{inj_str}{ex_line}\n"
                     )
             else:
-                report.append("*No official plays active right now. Check the slate below for leans and pending goalie locks.*\n")
+                report.append("*No ESPN official plays active right now.*\n")
+
+            if not ex_plays.empty:
+                report.append("### 💎 Official Exchange Plays (Poly / Kalshi · T-90m Take)")
+                for _, exr in ex_plays.iterrows():
+                    gid = str(exr["game_id"])
+                    cur_ep = str(exr.get("ex_pick", "")).upper()
+                    t_ex = ex_triggered_map.get(gid)
+                    if t_ex and not cur_ep.startswith(("OVER ", "UNDER ")):
+                        e_pick = str(t_ex["trigger_pick"]).upper()
+                        e_venue = str(t_ex["trigger_venue"])
+                        e_cost = _safe_float(t_ex.get("trigger_eff_cost"), 0.5)
+                        e_fair_p = _safe_float(t_ex.get("trigger_fair_prob"), 0.5)
+                        e_edge = _safe_float(t_ex.get("trigger_edge"), 0.0)
+                    else:
+                        e_pick = cur_ep
+                        e_venue = str(exr.get("ex_venue", ""))
+                        e_cost = _safe_float(exr.get("ex_eff_cost"), 0.5)
+                        e_fair_p = _safe_float(exr.get("ex_fair_prob"), 0.5)
+                        e_edge = _safe_float(exr.get("ex_edge"), 0.0)
+
+                    tm = _format_ct_time(exr.get("start_time_utc", ""))
+                    lock_tag = "🔒 Started · " if exr["_started"] else ""
+                    fair = _get_fair_total(exr)
+                    g_a = _compact_goalie(exr["away_goalie"])
+                    g_h = _compact_goalie(exr["home_goalie"])
+                    sk_n = str(exr.get("skater_notes", "")).strip()
+                    inj_str = f" | 🏥 `{sk_n}`" if sk_n and sk_n.lower() != "nan" else ""
+                    report.append(
+                        f"- **{exr['away']} @ {exr['home']}** ({lock_tag}{tm}) — **{e_venue} Take {e_pick}** @ **`{round(e_cost * 100)}¢`** *(Fair `{round(e_fair_p * 100)}¢` · {e_edge * 100:+.1f}¢ Edge)* | Model `{fair:.2f}` | {g_a} / {g_h}{inj_str}"
+                    )
+                report.append("")
 
             if on_deck_items:
-                report.append("**👀 On Deck:** " + " · ".join(on_deck_items) + "\n")
+                report.append("**👀 On Deck (ESPN):** " + " · ".join(on_deck_items) + "\n")
 
             if today_ex_spots:
                 report.append("**💎 Best Exchange Spots (Poly / Kalshi):**\n" + "\n".join(f"- {s}" for s in today_ex_spots) + "\n")
@@ -1848,15 +1939,17 @@ import pandas as pd
 import pytest
 
 import config
+import exchange_log
 import features
 import forward_log
 from archive import append_csv
 from dailyfaceoff import _parse_status
+from exchange_log import compute_exchange_stats
 from forward_log import _resolve_row_pick, compute_clv_stats, compute_official_action_stats, grade_pick_outcome
 from goalies import lookup_goalie_gsax, normalize_goalie_name
 from historical_backtest import _tercile_table
 from market_lines import _extract_consensus_from_espn, _implied_prob_to_american, american_to_implied_prob
-from prediction_markets import _to_kalshi_code, kalshi_taker_fee
+from prediction_markets import _to_kalshi_code, kalshi_taker_fee, select_best_exchange_play
 from project import _is_verified_starter, build_base_pmf, determine_official_call, get_nhl_empirical_probs, tilt_pmf_to_mean
 from signals import _calc_ev_and_fair_odds, _call_prefix, _format_recap_call, _safe_float
 from skaters import get_game_skater_delta
@@ -1926,11 +2019,65 @@ def test_american_odds_and_consensus_split_guard():
     assert line is None and oo is None and uo is None and n == 2
 
 
-def test_prediction_markets_helpers():
+def test_prediction_markets_helpers_and_selector():
     assert kalshi_taker_fee(0.50) == pytest.approx(0.0175, abs=1e-5)
     assert _to_kalshi_code("TBL") == "TB"
     assert _to_kalshi_code("LAK") == "LA"
     assert _to_kalshi_code("WPG") == "WPG"
+
+    model_probs = {4.5: 0.68, 5.5: 0.42, 6.5: 0.31, 7.5: 0.15}
+    books = {
+        "poly": {
+            # Spread 0.05 > 0.03 -> rejected; liq 1000 < 2500 -> rejected; 5.5 valid +9.6c edge
+            4.5: {"bid": 0.72, "ask": 0.77, "mid": 0.745, "liq": 5000.0},
+            5.5: {"bid": 0.53, "ask": 0.54, "mid": 0.535, "liq": 15000.0},
+            6.5: {"bid": 0.41, "ask": 0.42, "mid": 0.415, "liq": 1000.0},
+        },
+        "kalshi": {
+            5.5: {"bid": 0.53, "ask": 0.54, "mid": 0.535, "vol": 200.0},
+        },
+    }
+    best = select_best_exchange_play(model_probs, books, market_alpha=0.85, min_take_edge=0.04)
+    assert best is not None
+    assert best["ex_venue"] == "Poly"
+    assert best["ex_pick"] == "UNDER 5.5"
+    assert best["ex_price"] == pytest.approx(0.47, abs=1e-4)
+    assert best["ex_edge"] >= 0.09
+
+
+def test_exchange_log_and_risk1u_grading(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "DATA_DIR", str(tmp_path))
+    monkeypatch.setattr(exchange_log, "EX_LOG_PATH", str(tmp_path / "exchange_log.csv"))
+
+    sched = pd.DataFrame([{
+        "game_id": "2026020888",
+        "game_date": "2026-12-02",
+        "start_time_utc": "2026-12-03T00:30:00Z",
+        "away_team": "TBL",
+        "home_team": "MTL",
+        "status": "FUT",
+    }])
+    sched.to_csv(tmp_path / "schedule.csv", index=False)
+
+    t1 = datetime(2026, 12, 2, 23, 30, tzinfo=timezone.utc)
+    proj1 = pd.DataFrame([{
+        "date": "2026-12-02", "game_id": "2026020888", "away": "TBL", "home": "MTL",
+        "fair_total_final": 5.36, "goalies_verified": True,
+        "ex_venue": "Poly", "ex_pick": "UNDER 5.5", "ex_line": 5.5,
+        "ex_price": 0.47, "ex_fee": 0.0, "ex_eff_cost": 0.47,
+        "ex_fair_prob": 0.569, "ex_edge": 0.099,
+        "projection_timestamp": t1.isoformat(),
+    }])
+    proj1.to_csv(tmp_path / "projections.csv", index=False)
+    assert exchange_log.log_exchange_plays(now=t1)["logged"] == 1
+
+    # Risk 1u at 0.47 on win (3 goals < 5.5) earns (1 - 0.47)/0.47 = +1.1277u -> +1.13u
+    df_g = pd.DataFrame([
+        {"trigger_pick": "UNDER 5.5", "trigger_eff_cost": 0.47, "settlement_total_goals": 3.0},
+        {"trigger_pick": "OVER 6.5", "trigger_eff_cost": 0.50, "settlement_total_goals": 5.0},
+    ])
+    st = compute_exchange_stats(df_g)
+    assert st["w"] == 1 and st["l"] == 1 and st["units"] == pytest.approx(0.13, abs=0.01)
 
 
 def test_pmf_tilting_and_integer_line_probs():
@@ -1990,7 +2137,6 @@ def test_skater_injury_delta_star_filter_and_alias():
         ],
     }
     delta, notes = get_game_skater_delta("ANA", "COL", skater_map, team_gp_map, injuries, transfer_weight=1.00)
-    # Only stars >= 17.5m with gp >= 3 apply: -0.30 - 0.10 = -0.40 (Role Player 11.5m skipped)
     assert delta == pytest.approx(-0.40, abs=1e-4)
     assert "COL:MacKinnon(-0.30)" in notes
     assert "ANA:Killorn(-0.10)" in notes
@@ -2260,6 +2406,9 @@ jobs:
       - name: Score forward predictions
         run: python -c "import sys, forward_log; r = forward_log.score(); print(r); sys.exit(0 if r.get('status') in ('GREEN', 'YELLOW') else 1)"
 
+      - name: Score exchange predictions
+        run: python -c "import sys, exchange_log; r = exchange_log.score_exchange(); print(r); sys.exit(0 if r.get('status') in ('GREEN', 'YELLOW') else 1)"
+
       - name: Fetch Schedule & Generate Fresh Today Projections
         run: |
           python main.py
@@ -2286,7 +2435,7 @@ name: Daily Projection Engine
 on:
   schedule:
     - cron: '11 16,18,20 * * *'
-    - cron: '08,22,38,52 22,23,0,1,2,3 * * *'
+    - cron: '7,17,27,37,47,57 22,23,0,1,2,3 * * *'
     - cron: '14 4 * * *'
   workflow_dispatch:
 
@@ -2317,11 +2466,14 @@ jobs:
         run: |
           python -c "import sys, project; r = project.generate_projections(); print(r); open('reports/projections.md', 'w').write('# Pure Projection Engine\n- Status: %s\n- Games Projected: %s\n- Error: %s\n' % (r.get('status'), r.get('games_projected'), r.get('error'))); sys.exit(0 if r.get('status') in ('GREEN', 'YELLOW') else 1)"
 
-      - name: Generate Clean Signals Report
-        run: python -c "import sys, signals; r = signals.generate_signals_report(); print(r); sys.exit(0 if r.get('status') in ('GREEN', 'YELLOW') else 1)"
-
       - name: Log pregame predictions
         run: python -c "import sys, forward_log; r = forward_log.log_predictions(); print(r); sys.exit(0 if r.get('status') in ('GREEN', 'YELLOW') else 1)"
+
+      - name: Log exchange predictions
+        run: python -c "import sys, exchange_log; r = exchange_log.log_exchange_plays(); print(r); sys.exit(0 if r.get('status') in ('GREEN', 'YELLOW') else 1)"
+
+      - name: Generate Clean Signals Report
+        run: python -c "import sys, signals; r = signals.generate_signals_report(); print(r); sys.exit(0 if r.get('status') in ('GREEN', 'YELLOW') else 1)"
 
       - name: Build Condensed AI Handoff Bundle
         run: python export_handoff.py
