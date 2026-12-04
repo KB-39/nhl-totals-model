@@ -209,6 +209,26 @@ def test_skater_injury_delta_star_filter_and_alias():
     assert "Role" not in notes
 
 
+def test_skater_same_name_position_disambiguation():
+    skater_map = {
+        ("VAN", "elias pettersson"): [
+            {"pid": 8480012, "name": "Elias Pettersson", "pos_group": "F", "gp": 24.0, "toi_pg": 20.7, "imp": 0.19},
+            {"pid": 8483678, "name": "Elias Pettersson", "pos_group": "D", "gp": 24.0, "toi_pg": 17.8, "imp": -0.14},
+        ],
+    }
+    team_gp_map = {"BUF": 24, "VAN": 24}
+
+    inj_fwd = {"VAN": [("Elias Pettersson", "elias pettersson", "Injured Reserve", "F")]}
+    d_fwd, notes_fwd = get_game_skater_delta("BUF", "VAN", skater_map, team_gp_map, inj_fwd, transfer_weight=1.00)
+    assert d_fwd == pytest.approx(-0.19, abs=1e-4)
+    assert "VAN:Pettersson(-0.19)" in notes_fwd
+
+    inj_def = {"VAN": [("Elias Pettersson", "elias pettersson", "Out", "D")]}
+    d_def, notes_def = get_game_skater_delta("BUF", "VAN", skater_map, team_gp_map, inj_def, transfer_weight=1.00)
+    assert d_def == pytest.approx(0.14, abs=1e-4)
+    assert "VAN:Pettersson(+0.14)" in notes_def
+
+
 def test_signals_nan_safety_recap_and_prefix():
     assert _safe_float(np.nan, 0.0) == 0.0
     assert _calc_ev_and_fair_odds(np.nan, -110) == (None, None, None)
