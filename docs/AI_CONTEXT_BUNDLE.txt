@@ -35,7 +35,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 03, 9:21 PM CT*
+*Dec 03, 9:23 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Stars/Inj (121 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (4 pregame lines, 4 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -88,9 +88,9 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **SJS @ NYI** (12/4 ⏳) | **5.5** | `65¢` | `59/62¢` | `60/62¢` | ⏳ **Poly Take O5.5** @62¢ *(+2.6¢)* |
-| **SJS @ NYI** (12/4 ⏳) | **6.5** | `54¢` | `48/50¢` | `49/50¢` | ⏳ **Poly Take O6.5** @50¢ *(+4.0¢)* |
-| **SJS @ NYI** (12/4 ⏳) | **7.5** | `33¢` | `28/30¢` | `28/31¢` | ⏳ **Poly Take O7.5** @30¢ *(+2.8¢)* |
+| **SJS @ NYI** (12/4 ⏳) | **5.5** | `65¢` | `59/62¢` | `61/63¢` | ⏳ **Poly Take O5.5** @62¢ *(+2.7¢)* |
+| **SJS @ NYI** (12/4 ⏳) | **6.5** | `54¢` | `48/50¢` | `50/51¢` | ⏳ **Poly Take O6.5** @50¢ *(+4.1¢)* |
+| **SJS @ NYI** (12/4 ⏳) | **7.5** | `33¢` | `28/30¢` | `29/32¢` | ⏳ **Poly Take O7.5** @30¢ *(+2.9¢)* |
 | **CHI @ STL** (12/4 ⏳) | **5.5** | `60¢` | `55/57¢` | `56/57¢` | ⏳ **Poly Take O5.5** @57¢ *(+3.2¢)* |
 | **CHI @ STL** (12/4 ⏳) | **6.5** | `49¢` | `44/46¢` | `44/46¢` | ⏳ **Poly Take O6.5** @46¢ *(+3.4¢)* |
 | **BUF @ VAN** (12/4 ⏳) | **5.5** | `62¢` | `61/63¢` | `61/63¢` | ➖ Fair |
@@ -109,8 +109,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | 12/3 | **COL @ DET** | `-0.44` | COL:Necas(-0.19), COL:MacKinnon(-0.25) |
 | 12/3 | **UTA @ VGK** | `-0.32` | UTA:Schmidt(+0.05), UTA:Sergachev(-0.39) |
 | 12/3 | **WSH @ EDM** | `-0.20` | WSH:Chychrun(-0.20) |
-| 12/4 | **CHI @ STL** | `-0.18` | CHI:Kane(-0.10), CHI:Bedard(-0.08) |
 | 12/3 | **CHI @ NSH** | `-0.18` | CHI:Kane(-0.10), CHI:Bedard(-0.08) |
+| 12/4 | **CHI @ STL** | `-0.18` | CHI:Kane(-0.10), CHI:Bedard(-0.08) |
 | 12/4 | **SEA @ ANA** | `-0.14` | ANA:Carlsson(-0.14) |
 | 12/3 | **CBJ @ CAR** | `+0.07` | CBJ:Mateychuk(+0.07) |
 | 12/3 | **BUF @ CGY** | `+0.07` | BUF:Ostlund(+0.10) |
@@ -5567,7 +5567,7 @@ jobs:
 --- START OF FILE reports/daily_signals.md ---
 # [TRUNCATED to first 120 of 129 lines]
 # 🏒 NHL Totals Command Center
-*Dec 03, 9:21 PM CT*
+*Dec 03, 9:23 PM CT*
 *🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Stars/Inj (121 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (4 pregame lines, 4 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -5620,9 +5620,9 @@ jobs:
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **SJS @ NYI** (12/4 ⏳) | **5.5** | `65¢` | `59/62¢` | `60/62¢` | ⏳ **Poly Take O5.5** @62¢ *(+2.6¢)* |
-| **SJS @ NYI** (12/4 ⏳) | **6.5** | `54¢` | `48/50¢` | `49/50¢` | ⏳ **Poly Take O6.5** @50¢ *(+4.0¢)* |
-| **SJS @ NYI** (12/4 ⏳) | **7.5** | `33¢` | `28/30¢` | `28/31¢` | ⏳ **Poly Take O7.5** @30¢ *(+2.8¢)* |
+| **SJS @ NYI** (12/4 ⏳) | **5.5** | `65¢` | `59/62¢` | `61/63¢` | ⏳ **Poly Take O5.5** @62¢ *(+2.7¢)* |
+| **SJS @ NYI** (12/4 ⏳) | **6.5** | `54¢` | `48/50¢` | `50/51¢` | ⏳ **Poly Take O6.5** @50¢ *(+4.1¢)* |
+| **SJS @ NYI** (12/4 ⏳) | **7.5** | `33¢` | `28/30¢` | `29/32¢` | ⏳ **Poly Take O7.5** @30¢ *(+2.9¢)* |
 | **CHI @ STL** (12/4 ⏳) | **5.5** | `60¢` | `55/57¢` | `56/57¢` | ⏳ **Poly Take O5.5** @57¢ *(+3.2¢)* |
 | **CHI @ STL** (12/4 ⏳) | **6.5** | `49¢` | `44/46¢` | `44/46¢` | ⏳ **Poly Take O6.5** @46¢ *(+3.4¢)* |
 | **BUF @ VAN** (12/4 ⏳) | **5.5** | `62¢` | `61/63¢` | `61/63¢` | ➖ Fair |
@@ -5641,8 +5641,8 @@ jobs:
 | 12/3 | **COL @ DET** | `-0.44` | COL:Necas(-0.19), COL:MacKinnon(-0.25) |
 | 12/3 | **UTA @ VGK** | `-0.32` | UTA:Schmidt(+0.05), UTA:Sergachev(-0.39) |
 | 12/3 | **WSH @ EDM** | `-0.20` | WSH:Chychrun(-0.20) |
-| 12/4 | **CHI @ STL** | `-0.18` | CHI:Kane(-0.10), CHI:Bedard(-0.08) |
 | 12/3 | **CHI @ NSH** | `-0.18` | CHI:Kane(-0.10), CHI:Bedard(-0.08) |
+| 12/4 | **CHI @ STL** | `-0.18` | CHI:Kane(-0.10), CHI:Bedard(-0.08) |
 | 12/4 | **SEA @ ANA** | `-0.14` | ANA:Carlsson(-0.14) |
 | 12/3 | **CBJ @ CAR** | `+0.07` | CBJ:Mateychuk(+0.07) |
 | 12/3 | **BUF @ CGY** | `+0.07` | BUF:Ostlund(+0.10) |
@@ -5791,7 +5791,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3332
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-04T03:21:30.583136+00:00
+### Run Time: 2026-12-04T03:23:30.508077+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (24 new rows)
 
@@ -5947,7 +5947,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 9931 lines]
+# [TRUNCATED to first 4 of 9955 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
