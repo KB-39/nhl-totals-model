@@ -1,6 +1,7 @@
 # prediction_markets.py
 import re
 from datetime import datetime
+import numpy as np
 import pandas as pd
 import requests
 import config
@@ -168,3 +169,70 @@ def fetch_prediction_market_books(scheduled_games):
         if p_lines or k_lines:
             combined[key] = {"poly": p_lines, "kalshi": k_lines}
     return combined
+
+
+def select_best_exchange_play(
+    model_over_probs, books_for_game, market_alpha=0.85,
+    min_take_edge=0.04, max_spread=0.03, min_poly_liq=2500.0
+):
+    """
+    Selects at most ONE highest-edge fillable Taker ('Take') play across
+    4.5/5.5/6.5/7.5 on Polymarket or Kalshi:
+    - Requires spread <= 3c, Poly liquidity >= $2,500, and contract cost in [0.20, 0.85].
+    - Subtracts Kalshi taker fee 0.07*P*(1-P) before testing edge >= 4.0c.
+    """
+    if not books_for_game or not model_over_probs:
+        return None
+
+    poly_map = books_for_game.get("poly", {})
+    kalshi_map = books_for_game.get("kalshi", {})
+    best = None
+
+    for lv in sorted(set(poly_map.keys()) | set(kalshi_map.keys())):
+        if lv not in model_over_probs:
+            continue
+        m_over = float(model_over_probs[lv])
+        p_info = poly_map.get(lv)
+        k_info = kalshi_map.get(lv)
+
+        mids = [x["mid"] for x in (p_info, k_info) if x]
+        if not mids:
+            continue
+        mkt_mid = float(np.mean(mids))
+        blend_over = market_alpha * m_over + (1.0 - market_alpha) * mkt_mid
+        blend_under = 1.0 - blend_over
+
+        for venue, info in (("Poly", p_info), ("Kalshi", k_info)):
+            if not info:
+                continue
+            spread = round(float(info["ask"]) - float(info["bid"]), 4)
+            if spread > (max_spread + 1e-6):
+                continue
+            if venue == "Poly" and float(info.get("liq", 0.0)) < min_poly_liq:
+                continue
+
+            o_ask = float(info["ask"])
+            u_ask = round(1.0 - float(info["bid"]), 4)
+
+            for side_lbl, p_est, ask_price in (
+                ("OVER", blend_over, o_ask),
+                ("UNDER", blend_under, u_ask),
+            ):
+                if ask_price < 0.20 or ask_price > 0.85:
+                    continue
+                fee = round(kalshi_taker_fee(ask_price), 4) if venue == "Kalshi" else 0.0
+                eff_cost = round(ask_price + fee, 4)
+                edge = round(p_est - eff_cost, 4)
+                if edge >= min_take_edge:
+                    if best is None or edge > best["ex_edge"]:
+                        best = {
+                            "ex_venue": venue,
+                            "ex_pick": f"{side_lbl} {lv:.1f}",
+                            "ex_line": float(lv),
+                            "ex_price": round(ask_price, 4),
+                            "ex_fee": fee,
+                            "ex_eff_cost": eff_cost,
+                            "ex_fair_prob": round(p_est, 4),
+                            "ex_edge": edge,
+                        }
+    return best
