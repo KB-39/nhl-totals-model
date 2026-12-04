@@ -13,6 +13,7 @@ from goalies import (
     write_goalie_misses,
 )
 from market_lines import american_to_implied_prob, fetch_market_quotes
+from prediction_markets import ALLOWED_TOTAL_LINES, fetch_prediction_market_books, select_best_exchange_play
 from skaters import fetch_and_build_skater_data, get_game_skater_delta
 
 MAX_GOALS = 15
@@ -22,6 +23,7 @@ MARKET_MODEL_ALPHA = 0.85
 MIN_STRAIGHT_EDGE = 0.30
 MIN_STRAIGHT_PROB = 0.555
 MIN_EV_PROB_BUFFER = 0.04
+MIN_EXCHANGE_TAKE_EDGE = 0.04
 PRE_DROP_LOCK_MINS = 90.0
 
 
@@ -121,7 +123,7 @@ def generate_projections():
         if os.path.exists(out_path):
             try:
                 prev_df = pd.read_csv(out_path, dtype={"game_id": str})
-                if "fair_total_final" in prev_df.columns:
+                if "fair_total_final" in prev_df.columns and "ex_pick" in prev_df.columns:
                     for _, pr in prev_df.iterrows():
                         prev_proj_map[str(pr["game_id"])] = pr.to_dict()
             except Exception:
@@ -183,6 +185,13 @@ def generate_projections():
         target_games = sched[sched["game_date"] >= today]
 
         market_quotes = fetch_market_quotes(target_games["game_date"].unique())
+
+        upcoming_keys = []
+        for _, g in target_games.iterrows():
+            st = pd.to_datetime(g.get("start_time_utc"), utc=True, errors="coerce")
+            if pd.isna(st) or now_utc < st:
+                upcoming_keys.append((str(g["game_date"]), str(g["away_team"]), str(g["home_team"])))
+        exchange_books = fetch_prediction_market_books(upcoming_keys) if upcoming_keys else {}
 
         unique_teams = np.unique(sched[["away_team", "home_team"]].values)
         team_states = {}
@@ -315,7 +324,6 @@ def generate_projections():
             p_o55_g, p_u55_g, _ = get_nhl_empirical_probs(pmf_goalie, 5.5)
             p_o65_g, p_u65_g, _ = get_nhl_empirical_probs(pmf_goalie, 6.5)
 
-            # Backtested Star-Only Skater Injury Layer (TOI >= 17.5m, K=1500m, w=1.00)
             skater_delta, skater_notes = get_game_skater_delta(
                 away, home, skater_map, team_gp_map, injuries_by_team
             )
@@ -356,6 +364,17 @@ def generate_projections():
                 over_odds, under_odds, goalies_verified, within_lock_window=within_lock_window
             )
 
+            # Evaluate Polymarket / Kalshi Official Exchange Take Play (strict T-90m + verified goalies)
+            ex_best = None
+            if goalies_verified and within_lock_window:
+                m_probs = {lv: get_nhl_empirical_probs(pmf_final, lv)[0] for lv in ALLOWED_TOTAL_LINES}
+                ex_best = select_best_exchange_play(
+                    m_probs,
+                    exchange_books.get((date, away, home)),
+                    market_alpha=MARKET_MODEL_ALPHA,
+                    min_take_edge=MIN_EXCHANGE_TAKE_EDGE,
+                )
+
             expected_score_str = f"{away} {final_away_score:.2f} - {home} {final_home_score:.2f}"
 
             row = {
@@ -395,6 +414,14 @@ def generate_projections():
                 "official_pick": official_pick,
                 "call_display": call_display,
                 "pick_prob": pick_prob,
+                "ex_venue": ex_best["ex_venue"] if ex_best else "",
+                "ex_pick": ex_best["ex_pick"] if ex_best else "",
+                "ex_line": ex_best["ex_line"] if ex_best else np.nan,
+                "ex_price": ex_best["ex_price"] if ex_best else np.nan,
+                "ex_fee": ex_best["ex_fee"] if ex_best else np.nan,
+                "ex_eff_cost": ex_best["ex_eff_cost"] if ex_best else np.nan,
+                "ex_fair_prob": ex_best["ex_fair_prob"] if ex_best else np.nan,
+                "ex_edge": ex_best["ex_edge"] if ex_best else np.nan,
                 "expected_score": expected_score_str,
                 "projection_timestamp": pred_timestamp
             }
