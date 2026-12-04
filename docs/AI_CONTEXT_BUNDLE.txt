@@ -35,66 +35,70 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 03, 9:08 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Stars/Inj (120 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (4 pregame lines, 4 w/ vig)*
+*Dec 03, 9:21 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Stars/Inj (121 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (4 pregame lines, 4 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
 ## 🏆 Official Records (Since 2026-11-24)
-| Track | Record | Win % | Units | Tier 1 (60%+) |
-|:---|:---:|:---:|:---:|:---:|
-| **Sportsbook (ESPN)** | **3-6** | **33.3%** | **-3.09u** | **0-5** |
-| **Exchange (Poly/Kalshi)** | **0-0** | **—** | **—** | — |
+| Track | Record | Units (ROI) | Tier 1 (60%+) |
+|:---|:---:|:---:|:---:|
+| **Sportsbook (ESPN)** | **3-6** *(33.3%)* | **-3.09u** *(-34.3%)* | **0-5** |
+| **Exchange (Poly/Kalshi)** | **0-0** *(—)* | **—** | — |
 
 *ESPN CLV (9 plays): Line CLV **+0.000** · Prob CLV: **-0.21%***
 
 ---
 
 ## 🎯 Today's Official Plays (Thu, Dec 3)
-### ✅ 🧊 WSH @ EDM — **UNDER 6.5 (`57%`)** `-110` *(Locked pre-drop; later snapshot shifted to Pass)*
+### ✅ 🧊 WSH @ EDM — **UNDER 6.5 (`57%`)** `-110` *(Locked pre-drop)*
 **🔒 Started · 7:00pm CT** | Model: **`5.95`** vs ESPN: **`6.5`** | EV: **`+9.8%`** · BE: `52.4%` · Fair Odds: `-135`
 🟢 Thompson / 🟢 Levi | Proj: `WSH 2.96 - EDM 2.99` | 🏥 `WSH:Chychrun(-0.20)`
 
 ---
 
-## 📋 Today's Slate (Thu, Dec 3)
+## 📋 Active Slate (Thu, Dec 3)
+*All 12 scheduled games have started — expand Started Games below to review.*
+
+<details>
+<summary>🔒 Started Games (12 Games) — Tap to expand</summary>
+
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **FLA @ TOR**<br>🔒 6:00pm CT | 🟢 Markstrom / 🟢 Bobrovsky | **6.48** vs 6.5<br>*(-0.02)* | *Pass · O6.5 50%* `-105` *(EV -1.7%)* |
-| **NJD @ OTT**<br>🔒 6:00pm CT | 🟢 Hellebuyck / 🟢 Ullmark | **5.80** vs 5.5<br>*(+0.30)* | *Pass · U5.5 51%* `-105` *(EV +0.5%)* |
-| **COL @ DET**<br>🔒 6:00pm CT | 🟢 Wedgewood / 🟢 Tarasov<br>🏥 *-0.44* | **5.91** vs 5.5<br>*(+0.41)* | *Pass · O5.5 50%* `-130` *(EV -11.1%)* |
-| **SJS @ NYR**<br>🔒 6:00pm CT | 🟢 Nedeljkovic / 🟢 Garand | **6.57** vs 6.5<br>*(+0.07)* | *Pass · O6.5 52%* `+102` *(EV +4.4%)* |
-| **CBJ @ CAR**<br>🔒 6:00pm CT | 🟢 Greaves / 🟢 Kochetkov<br>🏥 *+0.07* | **6.35** vs 5.5<br>*(+0.85)* | *Pass · O5.5 57%* `-135` *(EV -1.1%)* |
-| **NYI @ PHI**<br>🔒 6:30pm CT | 🟢 Sorokin / 🟢 Woll | **6.15** vs 5.5<br>*(+0.65)* | *Pass · O5.5 54%* `-125` *(EV -3.0%)* |
-| **CHI @ NSH**<br>🔒 7:00pm CT | 🟢 Knight / 🟢 Saros<br>🏥 *-0.18* | **6.42** vs 5.5<br>*(+0.92)* | *Pass · O5.5 58%* `-135` *(EV +0.6%)* |
-| **BUF @ CGY**<br>🔒 7:00pm CT | 🟢 Luukkonen / 🟢 Wolf<br>🏥 *+0.07* | **6.67** vs 6.5<br>*(+0.17)* | *Pass · O6.5 53%* `+100` *(EV +6.2%)* |
-| **WSH @ EDM**<br>🔒 7:00pm CT | 🟢 Thompson / 🟢 Levi<br>🏥 *-0.20* | **5.95** vs 6.5<br>*(-0.55)* | *⏰ Early · U6.5 57%* `-110` *(EV +9.8%)* |
-| **DAL @ SEA**<br>🔒 9:00pm CT | 🟢 DeSmith / 🟢 Kokko | **6.26** vs 6.5<br>*(-0.24)* | *Pass · U6.5 53%* `-135` *(EV -8.0%)* |
-| **UTA @ VGK** 🔋<br>🔒 9:00pm CT | 🟢 Cossa / 🟢 Hill<br>🏥 *-0.32* | **6.27** vs 6.5<br>*(-0.23)* | *Pass · U6.5 53%* `-112` *(EV -0.2%)* |
-| **MIN @ LAK**<br>🔒 9:00pm CT | 🟢 Wallstedt / 🟢 Kuemper | **6.05** vs 5.5<br>*(+0.55)* | *Pass · O5.5 52%* `-135` *(EV -8.8%)* |
+| **FLA @ TOR**<br>🔒 6:00pm CT | 🟢 Markstrom / 🟢 Bobrovsky | **6.48** vs 6.5<br>*(-0.02)* | *Pass · O6.5 50%* `-105` |
+| **NJD @ OTT**<br>🔒 6:00pm CT | 🟢 Hellebuyck / 🟢 Ullmark | **5.80** vs 5.5<br>*(+0.30)* | *Pass · U5.5 51%* `-105` |
+| **COL @ DET**<br>🔒 6:00pm CT | 🟢 Wedgewood / 🟢 Tarasov<br>🏥 *-0.44* | **5.91** vs 5.5<br>*(+0.41)* | *Pass · O5.5 50%* `-130` |
+| **SJS @ NYR**<br>🔒 6:00pm CT | 🟢 Nedeljkovic / 🟢 Garand | **6.57** vs 6.5<br>*(+0.07)* | *Pass · O6.5 52%* `+102` |
+| **CBJ @ CAR**<br>🔒 6:00pm CT | 🟢 Greaves / 🟢 Kochetkov<br>🏥 *+0.07* | **6.35** vs 5.5<br>*(+0.85)* | *Pass · O5.5 57%* `-135` |
+| **NYI @ PHI**<br>🔒 6:30pm CT | 🟢 Sorokin / 🟢 Woll | **6.15** vs 5.5<br>*(+0.65)* | *Pass · O5.5 54%* `-125` |
+| **CHI @ NSH**<br>🔒 7:00pm CT | 🟢 Knight / 🟢 Saros<br>🏥 *-0.18* | **6.42** vs 5.5<br>*(+0.92)* | *Pass · O5.5 58%* `-135` |
+| **BUF @ CGY**<br>🔒 7:00pm CT | 🟢 Luukkonen / 🟢 Wolf<br>🏥 *+0.07* | **6.67** vs 6.5<br>*(+0.17)* | *Pass · O6.5 53%* `+100` |
+| **WSH @ EDM**<br>🔒 7:00pm CT | 🟢 Thompson / 🟢 Levi<br>🏥 *-0.20* | **5.95** vs 6.5<br>*(-0.55)* | ✅ 🧊 **UNDER 6.5 (57%)** `-110` |
+| **DAL @ SEA**<br>🔒 9:00pm CT | 🟢 DeSmith / 🟢 Kokko | **6.26** vs 6.5<br>*(-0.24)* | *Pass · U6.5 53%* `-135` |
+| **UTA @ VGK** 🔋<br>🔒 9:00pm CT | 🟢 Cossa / 🟢 Hill<br>🏥 *-0.32* | **6.27** vs 6.5<br>*(-0.23)* | *Pass · U6.5 53%* `-112` |
+| **MIN @ LAK**<br>🔒 9:00pm CT | 🟢 Wallstedt / 🟢 Kuemper | **6.05** vs 5.5<br>*(+0.55)* | *Pass · O5.5 52%* `-135` |
+
+</details>
 
 ---
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (12 Lines · 8 Edges) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (9 Lines · 0 Verified Edges · 5 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **SJS @ NYI** (12/4) | **4.5** | `84¢` | `79/82¢` | `79/82¢` | 💡 **Poly Bid O4.5** @79¢ *(+5.0¢)* |
-| **SJS @ NYI** (12/4) | **5.5** | `65¢` | `59/62¢` | `59/62¢` | 💡 **Kalshi Bid O5.5** @59¢ *(+5.6¢)* |
-| **SJS @ NYI** (12/4) | **6.5** | `54¢` | `48/51¢` | `49/50¢` | 💡 **Kalshi Bid O6.5** @49¢ *(+5.1¢)* |
-| **SJS @ NYI** (12/4) | **7.5** | `33¢` | `27/31¢` | `29/31¢` | 💡 **Poly Bid O7.5** @27¢ *(+5.8¢)* |
-| **CHI @ STL** (12/4) | **4.5** | `81¢` | `77/79¢` | `78/79¢` | 💡 **Poly Bid O4.5** @77¢ *(+4.3¢)* |
-| **CHI @ STL** (12/4) | **5.5** | `60¢` | `55/57¢` | `56/57¢` | 💡 **Kalshi Bid O5.5** @56¢ *(+4.2¢)* |
-| **CHI @ STL** (12/4) | **6.5** | `49¢` | `44/46¢` | `44/46¢` | 💡 **Kalshi Bid O6.5** @44¢ *(+5.4¢)* |
-| **CHI @ STL** (12/4) | **7.5** | `28¢` | `24/26¢` | `24/26¢` | 💡 **Poly Bid O7.5** @24¢ *(+4.5¢)* |
-| **BUF @ VAN** (12/4) | **5.5** | `62¢` | `61/63¢` | `61/63¢` | ➖ Fair |
-| **BUF @ VAN** (12/4) | **6.5** | `51¢` | `50/52¢` | `50/52¢` | ➖ Fair |
-| **SEA @ ANA** (12/4) | **5.5** | `62¢` | `63/65¢` | `63/65¢` | ➖ Fair |
-| **SEA @ ANA** (12/4) | **6.5** | `52¢` | `52/54¢` | `52/53¢` | ➖ Fair |
+| **SJS @ NYI** (12/4 ⏳) | **5.5** | `65¢` | `59/62¢` | `60/62¢` | ⏳ **Poly Take O5.5** @62¢ *(+2.6¢)* |
+| **SJS @ NYI** (12/4 ⏳) | **6.5** | `54¢` | `48/50¢` | `49/50¢` | ⏳ **Poly Take O6.5** @50¢ *(+4.0¢)* |
+| **SJS @ NYI** (12/4 ⏳) | **7.5** | `33¢` | `28/30¢` | `28/31¢` | ⏳ **Poly Take O7.5** @30¢ *(+2.8¢)* |
+| **CHI @ STL** (12/4 ⏳) | **5.5** | `60¢` | `55/57¢` | `56/57¢` | ⏳ **Poly Take O5.5** @57¢ *(+3.2¢)* |
+| **CHI @ STL** (12/4 ⏳) | **6.5** | `49¢` | `44/46¢` | `44/46¢` | ⏳ **Poly Take O6.5** @46¢ *(+3.4¢)* |
+| **BUF @ VAN** (12/4 ⏳) | **5.5** | `62¢` | `61/63¢` | `61/63¢` | ➖ Fair |
+| **BUF @ VAN** (12/4 ⏳) | **6.5** | `51¢` | `50/52¢` | `50/52¢` | ➖ Fair |
+| **SEA @ ANA** (12/4 ⏳) | **5.5** | `62¢` | `63/65¢` | `63/65¢` | ➖ Fair |
+| **SEA @ ANA** (12/4 ⏳) | **6.5** | `52¢` | `52/54¢` | `52/53¢` | ➖ Fair |
 
-*Note: Fair O blends 85% Model + 15% Exchange Mid; Kalshi Take includes `0.07*P*(1-P)` taker fee.*
+*Note: Fair O blends 85% Model + 15% Exchange Mid; filters require spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ⏳ = unverified goalies.*
 </details>
 
 <details>
@@ -127,9 +131,9 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 </details>
 
 <details>
-<summary>📅 Latest Slate (2026-12-02): <em>0 ESPN Official Plays (Disciplined Passes Only)</em></summary>
+<summary>📅 Latest Slate (2026-12-02): <em>0 Official Plays (Disciplined Passes Only)</em></summary>
 
-*All games on this slate were disciplined sportsbook passes.*
+*All games on this slate were disciplined passes.*
 
 **Most Recent Graded Sportsbook Action (2026-12-01):**
 - **CGY @ DET** | Model: 6.68 (Book: 5.5) | Final: **4** | 🔥 Over 5.5 (61%) `-115` ❌ `-1.00u`
@@ -158,7 +162,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 </details>
 
 ---
-*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | 🏦 Better Exchange Price | ⏰ Locks at T-90m | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Star Inj | 🔋 Back-to-Back*
+*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over / Take | 🧊 Under | 💎 Exchange Play | ⚖️ Maker Bid | 💡 +3%+ EV Lean | 🏦 +EV Exchange Beat | ⏰ Locks at T-90m | ⏳ Pending | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Star Inj | 🔋 Back-to-Back*
 
 --- START OF FILE requirements.txt ---
 requests==2.31.0
@@ -3490,6 +3494,10 @@ MIN_STRAIGHT_EDGE = 0.30
 MIN_STRAIGHT_PROB = 0.555
 MIN_EV_PROB_BUFFER = 0.04
 LEAN_MIN_EV_PCT = 3.0
+EX_MAX_SPREAD = 0.03
+EX_MIN_POLY_LIQ = 2500.0
+EX_MIN_COST = 0.20
+EX_MAX_COST = 0.85
 
 
 def _safe_float(val, fallback=0.0):
@@ -3603,7 +3611,10 @@ def _load_base_pmf():
         return None
 
 
-def _format_exchange_quote_for_line(books_for_game, line_val, is_over_side=True, espn_odds=None, only_if_beats=False):
+def _format_exchange_quote_for_line(
+    books_for_game, line_val, is_over_side=True, espn_odds=None,
+    only_if_beats=False, model_side_prob=None
+):
     if not books_for_game or pd.isna(line_val):
         return ""
     lv = float(line_val)
@@ -3613,31 +3624,48 @@ def _format_exchange_quote_for_line(books_for_game, line_val, is_over_side=True,
         return ""
 
     espn_be = american_to_implied_prob(pd.to_numeric(espn_odds, errors="coerce"))
+    m_prob = pd.to_numeric(model_side_prob, errors="coerce")
+    side_tag = f"{'O' if is_over_side else 'U'}{lv:.1f}"
     parts = []
     beats_espn = False
 
     for lbl, info in (("Poly", p_info), ("Kalshi", k_info)):
         if not info:
             continue
+        spread = round(float(info["ask"]) - float(info["bid"]), 4)
+        if spread > (EX_MAX_SPREAD + 1e-6):
+            continue
+        if lbl == "Poly" and float(info.get("liq", 0.0)) < EX_MIN_POLY_LIQ:
+            continue
+
         bid = info["bid"] if is_over_side else round(1.0 - info["ask"], 3)
         ask = info["ask"] if is_over_side else round(1.0 - info["bid"], 3)
+        if ask < EX_MIN_COST or ask > EX_MAX_COST:
+            continue
+
+        fee = kalshi_taker_fee(ask) if lbl == "Kalshi" else 0.0
+        eff_ask = ask + fee
         parts.append(f"{lbl} `{round(bid * 100)}/{round(ask * 100)}¢`")
-        if espn_be is not None:
-            if (espn_be - bid) >= 0.015 or (espn_be - ask) >= 0.015:
+
+        if espn_be is not None and (espn_be - eff_ask) >= 0.015:
+            if pd.isna(m_prob) or (float(m_prob) - eff_ask) >= 0.015:
                 beats_espn = True
 
+    if not parts:
+        return ""
     if only_if_beats and not beats_espn:
         return ""
-    return " · ".join(parts)
+    return f"{side_tag} " + " · ".join(parts)
 
 
 def _compute_exchange_opportunities(df_scope, books, base_pmf):
     if df_scope.empty or not books or base_pmf is None:
-        return [], [], 0
+        return [], [], 0, 0
 
     drawer_rows = []
     today_top_spots = []
-    edge_count = 0
+    verified_edge_count = 0
+    watch_count = 0
 
     for _, r in df_scope.sort_values(["date", "start_time_utc"]).iterrows():
         key = (str(r["date"]), str(r["away"]), str(r["home"]))
@@ -3648,7 +3676,9 @@ def _compute_exchange_opportunities(df_scope, books, base_pmf):
         fair = _get_fair_total(r)
         pmf_m = tilt_pmf_to_mean(base_pmf, fair)
         d_short = _format_short_md(r["date"])
-        match_lbl = f"**{r['away']} @ {r['home']}** ({d_short})"
+        is_verified = str(r.get("goalies_verified", "")).strip().lower() == "true"
+        g_flag = "" if is_verified else " ⏳"
+        match_lbl = f"**{r['away']} @ {r['home']}** ({d_short}{g_flag})"
 
         poly_map = b.get("poly", {})
         kalshi_map = b.get("kalshi", {})
@@ -3664,10 +3694,18 @@ def _compute_exchange_opportunities(df_scope, books, base_pmf):
             blend_over = MARKET_MODEL_ALPHA * m_over + (1.0 - MARKET_MODEL_ALPHA) * mkt_mid
             blend_under = 1.0 - blend_over
 
-            best_edge, best_txt, best_short = -99.0, "➖ Fair", ""
+            best_take_edge, best_take_txt, best_take_short = -99.0, "", ""
+            best_bid_edge, best_bid_txt, best_bid_short = -99.0, "", ""
+
             for ex_name, info in (("Poly", p_info), ("Kalshi", k_info)):
                 if not info:
                     continue
+                spread = round(float(info["ask"]) - float(info["bid"]), 4)
+                if spread > (EX_MAX_SPREAD + 1e-6):
+                    continue
+                if ex_name == "Poly" and float(info.get("liq", 0.0)) < EX_MIN_POLY_LIQ:
+                    continue
+
                 o_bid, o_ask = info["bid"], info["ask"]
                 u_bid, u_ask = round(1.0 - o_ask, 3), round(1.0 - o_bid, 3)
 
@@ -3675,33 +3713,49 @@ def _compute_exchange_opportunities(df_scope, books, base_pmf):
                     ("O", blend_over, o_bid, o_ask),
                     ("U", blend_under, u_bid, u_ask),
                 ):
-                    fee = kalshi_taker_fee(s_ask) if ex_name == "Kalshi" else 0.0
-                    take_edge = p_est - (s_ask + fee)
-                    make_edge = p_est - s_bid
-                    if take_edge >= 0.025 and take_edge > best_edge:
-                        best_edge = take_edge
-                        best_txt = f"🔥 **{ex_name} Take {side_lbl}{lv:.1f}** @{round(s_ask*100)}¢ *({take_edge*100:+.1f}¢)*"
-                        best_short = f"**{r['away']} @ {r['home']}** {ex_name} Take {side_lbl}{lv:.1f} `{round(s_ask*100)}¢` *({take_edge*100:+.1f}¢)*"
-                    elif make_edge >= 0.035 and make_edge > best_edge:
-                        best_edge = make_edge
-                        best_txt = f"💡 **{ex_name} Bid {side_lbl}{lv:.1f}** @{round(s_bid*100)}¢ *({make_edge*100:+.1f}¢)*"
-                        best_short = f"**{r['away']} @ {r['home']}** {ex_name} Bid {side_lbl}{lv:.1f} `{round(s_bid*100)}¢` *({make_edge*100:+.1f}¢)*"
+                    if EX_MIN_COST <= s_ask <= EX_MAX_COST:
+                        fee = kalshi_taker_fee(s_ask) if ex_name == "Kalshi" else 0.0
+                        take_edge = p_est - (s_ask + fee)
+                        if take_edge >= 0.025 and take_edge > best_take_edge:
+                            best_take_edge = take_edge
+                            icon = "🔥" if (is_verified and take_edge >= 0.04) else ("⚡" if is_verified else "⏳")
+                            best_take_txt = f"{icon} **{ex_name} Take {side_lbl}{lv:.1f}** @{round(s_ask*100)}¢ *({take_edge*100:+.1f}¢)*"
+                            best_take_short = f"**{r['away']} @ {r['home']}** {ex_name} Take {side_lbl}{lv:.1f} `{round(s_ask*100)}¢` *({take_edge*100:+.1f}¢)*"
 
-            if lv not in (5.5, 6.5) and best_edge < 0.035:
-                continue
-            if best_edge >= 0.025:
-                edge_count += 1
-                if r.get("_is_today", False) and best_short:
-                    today_top_spots.append((best_edge, best_short))
+                    if EX_MIN_COST <= s_bid <= EX_MAX_COST:
+                        make_edge = p_est - s_bid
+                        if make_edge >= 0.035 and make_edge > best_bid_edge:
+                            best_bid_edge = make_edge
+                            icon = "⚖️" if is_verified else "⏳"
+                            best_bid_txt = f"{icon} **{ex_name} Bid {side_lbl}{lv:.1f}** @{round(s_bid*100)}¢ *({make_edge*100:+.1f}¢)*"
+                            best_bid_short = f"**{r['away']} @ {r['home']}** {ex_name} Bid {side_lbl}{lv:.1f} `{round(s_bid*100)}¢` *({make_edge*100:+.1f}¢)*"
+
+            if best_take_txt:
+                edge_val, status_txt, short_txt, is_take = best_take_edge, best_take_txt, best_take_short, True
+            elif best_bid_txt:
+                edge_val, status_txt, short_txt, is_take = best_bid_edge, best_bid_txt, best_bid_short, False
+            else:
+                edge_val, status_txt, short_txt, is_take = -99.0, "➖ Fair", "", False
+
+            if lv not in (5.5, 6.5):
+                if not (is_take or (is_verified and edge_val >= 0.04)):
+                    continue
+
+            if is_verified and (is_take or edge_val >= 0.035):
+                verified_edge_count += 1
+                if r.get("_is_today", False) and short_txt:
+                    today_top_spots.append((1 if is_take else 0, edge_val, short_txt))
+            elif (not is_verified) and (is_take or edge_val >= 0.035):
+                watch_count += 1
 
             p_str = f"`{round(p_info['bid']*100)}/{round(p_info['ask']*100)}¢`" if p_info else "-"
             k_str = f"`{round(k_info['bid']*100)}/{round(k_info['ask']*100)}¢`" if k_info else "-"
             drawer_rows.append(
-                f"| {match_lbl} | **{lv:.1f}** | `{round(blend_over*100)}¢` | {p_str} | {k_str} | {best_txt} |"
+                f"| {match_lbl} | **{lv:.1f}** | `{round(blend_over*100)}¢` | {p_str} | {k_str} | {status_txt} |"
             )
 
-    today_top_spots.sort(key=lambda x: x[0], reverse=True)
-    return drawer_rows, [x[1] for x in today_top_spots[:4]], edge_count
+    today_top_spots.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    return drawer_rows, [x[2] for x in today_top_spots[:4]], verified_edge_count, watch_count
 
 
 def _check_on_deck(r):
@@ -3737,7 +3791,7 @@ def _check_on_deck(r):
     return None
 
 
-def _format_master_call(r, started=False, books_for_game=None):
+def _format_master_call(r, started=False, books_for_game=None, triggered_rec=None, ex_triggered_rec=None):
     pick = str(r.get("official_pick", "PASS")).strip().upper()
     prob = _safe_float(r.get("pick_prob"), fallback=0.0)
     disp = str(r.get("call_display", "Pass"))
@@ -3745,53 +3799,78 @@ def _format_master_call(r, started=False, books_for_game=None):
         disp = "Pass"
 
     bk = pd.to_numeric(r.get("book_line"), errors="coerce")
+    call_lines = []
 
-    if pick.startswith("OVER "):
-        odds_val = r.get("over_odds")
+    if pick.startswith(("OVER ", "UNDER ")):
+        is_over = pick.startswith("OVER ")
+        odds_val = r.get("over_odds") if is_over else r.get("under_odds")
         ev_pct, _, _ = _calc_ev_and_fair_odds(prob, odds_val)
-        ev_str = f"<br>*EV {ev_pct:+.1f}%*" if ev_pct is not None else ""
-        ex_note = _format_exchange_quote_for_line(books_for_game, bk, True, odds_val, only_if_beats=True)
+        ev_str = f"<br>*EV {ev_pct:+.1f}%*" if (not started and ev_pct is not None) else ""
+        ex_note = "" if started else _format_exchange_quote_for_line(
+            books_for_game, bk, is_over, odds_val, only_if_beats=True, model_side_prob=prob
+        )
         ex_str = f"<br>🏦 {ex_note}" if ex_note else ""
-        return f"{_call_prefix(prob, True)} **{pick} ({round(prob * 100)}%)**{_format_odds_tag(odds_val)}{ev_str}{ex_str}"
+        call_lines.append(
+            f"{_call_prefix(prob, is_over)} **{pick} ({round(prob * 100)}%)**{_format_odds_tag(odds_val)}{ev_str}{ex_str}"
+        )
+    elif triggered_rec:
+        tpick = str(triggered_rec.get("trigger_pick", "")).strip().upper()
+        tprob = _safe_float(triggered_rec.get("trigger_prob"), 0.55)
+        is_over = tpick.startswith("OVER ")
+        t_odds = triggered_rec.get("trigger_over_odds") if is_over else triggered_rec.get("trigger_under_odds")
+        if pd.isna(pd.to_numeric(t_odds, errors="coerce")):
+            t_odds = r.get("over_odds") if is_over else r.get("under_odds")
+        call_lines.append(f"{_call_prefix(tprob, is_over)} **{tpick} ({round(tprob * 100)}%)**{_format_odds_tag(t_odds)}")
+    else:
+        bo = pd.to_numeric(r.get("book_over_pct"), errors="coerce")
+        bu = pd.to_numeric(r.get("book_under_pct"), errors="coerce")
 
-    if pick.startswith("UNDER "):
-        odds_val = r.get("under_odds")
-        ev_pct, _, _ = _calc_ev_and_fair_odds(prob, odds_val)
-        ev_str = f"<br>*EV {ev_pct:+.1f}%*" if ev_pct is not None else ""
-        ex_note = _format_exchange_quote_for_line(books_for_game, bk, False, odds_val, only_if_beats=True)
-        ex_str = f"<br>🏦 {ex_note}" if ex_note else ""
-        return f"{_call_prefix(prob, False)} **{pick} ({round(prob * 100)}%)**{_format_odds_tag(odds_val)}{ev_str}{ex_str}"
-
-    bo = pd.to_numeric(r.get("book_over_pct"), errors="coerce")
-    bu = pd.to_numeric(r.get("book_under_pct"), errors="coerce")
-
-    if pd.notna(bk) and pd.notna(bo) and pd.notna(bu):
-        is_over = float(bo) >= float(bu)
-        if is_over:
-            side, sp, s_odds = "O", float(bo), r.get("over_odds")
-        else:
-            side, sp, s_odds = "U", float(bu), r.get("under_odds")
-        odds_tag = _format_odds_tag(s_odds)
-        ev_pct, _, _ = _calc_ev_and_fair_odds(sp, s_odds)
-        ev_tag = f" *(EV {ev_pct:+.1f}%)*" if ev_pct is not None else ""
-        if "Early Value" in disp:
-            prefix = "⏰ Early"
+        if pd.notna(bk) and pd.notna(bo) and pd.notna(bu):
+            is_over = float(bo) >= float(bu)
+            side, sp, s_odds = ("O", float(bo), r.get("over_odds")) if is_over else ("U", float(bu), r.get("under_odds"))
+            odds_tag = _format_odds_tag(s_odds)
+            ev_pct, _, _ = _calc_ev_and_fair_odds(sp, s_odds)
+            show_ev = (not started) and (ev_pct is not None) and (ev_pct >= -3.0 or sp >= 0.55)
+            ev_tag = f" *(EV {ev_pct:+.1f}%)*" if show_ev else ""
+            if started:
+                prefix = "Pass"
+            elif "Early Value" in disp:
+                prefix = "⏰ Early"
+            elif "Pending" in disp:
+                prefix = "⏳ Pending"
+            elif (ev_pct is not None) and (ev_pct >= LEAN_MIN_EV_PCT):
+                prefix = "💡 Lean"
+            else:
+                prefix = "Pass"
+            ex_str = ""
+            if not started:
+                ex_note = _format_exchange_quote_for_line(
+                    books_for_game, bk, is_over, s_odds, only_if_beats=True, model_side_prob=sp
+                )
+                if ex_note:
+                    ex_str = f"<br>🏦 {ex_note}"
+            call_lines.append(f"*{prefix} · {side}{float(bk):.1f} {round(sp * 100)}%*{odds_tag}{ev_tag}{ex_str}")
+        elif started:
+            call_lines.append("*Pass*")
         elif "Pending" in disp:
-            prefix = "⏳ Pending"
-        elif (not started) and (ev_pct is not None) and (ev_pct >= LEAN_MIN_EV_PCT):
-            prefix = "💡 Lean"
+            call_lines.append(f"*{disp}*")
         else:
-            prefix = "Pass"
-        ex_str = ""
-        if not started:
-            ex_note = _format_exchange_quote_for_line(books_for_game, bk, is_over, s_odds, only_if_beats=True)
-            if ex_note:
-                ex_str = f"<br>🏦 {ex_note}"
-        return f"*{prefix} · {side}{float(bk):.1f} {round(sp * 100)}%*{odds_tag}{ev_tag}{ex_str}"
+            call_lines.append(f"*{disp.replace('➖ ', '')}*")
 
-    if "Pending" in disp:
-        return f"*{disp}*"
-    return f"*{disp.replace('➖ ', '')}*"
+    cur_ep = str(r.get("ex_pick", "")).strip().upper()
+    if cur_ep.startswith(("OVER ", "UNDER ")):
+        ev_venue = str(r.get("ex_venue", ""))
+        e_cost = _safe_float(r.get("ex_eff_cost"), 0.5)
+        e_edge = _safe_float(r.get("ex_edge"), 0.0)
+        call_lines.append(f"💎 **{ev_venue} {cur_ep}** @{round(e_cost * 100)}¢ *({e_edge * 100:+.1f}¢)*")
+    elif ex_triggered_rec:
+        tp = str(ex_triggered_rec.get("trigger_pick", "")).strip().upper()
+        tv = str(ex_triggered_rec.get("trigger_venue", ""))
+        tc = _safe_float(ex_triggered_rec.get("trigger_eff_cost"), 0.5)
+        te = _safe_float(ex_triggered_rec.get("trigger_edge"), 0.0)
+        call_lines.append(f"💎 **{tv} {tp}** @{round(tc * 100)}¢ *({te * 100:+.1f}¢)*")
+
+    return "<br>".join(call_lines)
 
 
 def _get_b2b_teams(target_date_str):
@@ -3883,8 +3962,8 @@ def _build_hud_table():
     stats = compute_official_action_stats(m, min_date=V2_START_DATE)
     rec = _fmt_record(stats["w"], stats["l"], stats["p"])
     t1_rec = _fmt_record(stats["t1_w"], stats["t1_l"], stats["t1_p"])
-    pct_str = f"{stats['pct']}%" if (stats["w"] + stats["l"]) > 0 else "—"
-    unit_str = f"**{stats['units']:+.2f}u**" if stats["priced_n"] > 0 else "**—**"
+    rec_cell = f"**{rec}** *({stats['pct']}%)*" if (stats["w"] + stats["l"]) > 0 else f"**{rec}** *(—)*"
+    unit_cell = f"**{stats['units']:+.2f}u** *({stats['roi']:+.1f}%)*" if stats["priced_n"] > 0 else "**—**"
 
     ex_m = pd.DataFrame()
     if os.path.exists(EX_GRADED_PATH):
@@ -3894,15 +3973,15 @@ def _build_hud_table():
             ex_m = pd.DataFrame()
     ex_stats = compute_exchange_stats(ex_m)
     ex_rec = _fmt_record(ex_stats["w"], ex_stats["l"], ex_stats["p"])
-    ex_pct = f"{ex_stats['pct']}%" if (ex_stats["w"] + ex_stats["l"]) > 0 else "—"
-    ex_units = f"**{ex_stats['units']:+.2f}u**" if ex_stats["total"] > 0 else "**—**"
+    ex_rec_cell = f"**{ex_rec}** *({ex_stats['pct']}%)*" if (ex_stats["w"] + ex_stats["l"]) > 0 else f"**{ex_rec}** *(—)*"
+    ex_unit_cell = f"**{ex_stats['units']:+.2f}u** *({ex_stats['roi']:+.1f}%)*" if ex_stats["total"] > 0 else "**—**"
 
     lines = [
         f"## 🏆 Official Records (Since {V2_START_DATE})",
-        "| Track | Record | Win % | Units | Tier 1 (60%+) |",
-        "|:---|:---:|:---:|:---:|:---:|",
-        f"| **Sportsbook (ESPN)** | **{rec}** | **{pct_str}** | {unit_str} | **{t1_rec}** |",
-        f"| **Exchange (Poly/Kalshi)** | **{ex_rec}** | **{ex_pct}** | {ex_units} | — |",
+        "| Track | Record | Units (ROI) | Tier 1 (60%+) |",
+        "|:---|:---:|:---:|:---:|",
+        f"| **Sportsbook (ESPN)** | {rec_cell} | {unit_cell} | **{t1_rec}** |",
+        f"| **Exchange (Poly/Kalshi)** | {ex_rec_cell} | {ex_unit_cell} | — |",
     ]
 
     clv = compute_clv_stats(m, min_date=V2_START_DATE)
@@ -3913,6 +3992,40 @@ def _build_hud_table():
 
     lines.append("")
     return lines
+
+
+def _build_slate_rows(sub_df, b2b_teams, books, triggered_map, ex_triggered_map):
+    rows = []
+    for _, r in sub_df.iterrows():
+        gid = str(r["game_id"])
+        tm = _format_ct_time(r.get("start_time_utc", ""))
+        tm_lbl = f"🔒 {tm}" if r["_started"] else tm
+        b2b = " 🔋" if (str(r["away"]) in b2b_teams or str(r["home"]) in b2b_teams) else ""
+        match_str = f"**{r['away']} @ {r['home']}**{b2b}<br>{tm_lbl}"
+
+        g_str = f"{_compact_goalie(r['away_goalie'])} / {_compact_goalie(r['home_goalie'])}"
+        sk_d = pd.to_numeric(r.get("skater_delta"), errors="coerce")
+        if pd.notna(sk_d) and abs(float(sk_d)) >= 0.04:
+            g_str += f"<br>🏥 *{float(sk_d):+.2f}*"
+
+        fair_val = _get_fair_total(r)
+        bk_val = pd.to_numeric(r.get("book_line"), errors="coerce")
+        if pd.notna(bk_val):
+            edge = fair_val - float(bk_val)
+            fb_str = f"**{fair_val:.2f}** vs {float(bk_val):.1f}<br>*({edge:+.2f})*"
+        else:
+            fb_str = f"**{fair_val:.2f}** vs -"
+
+        b_game = books.get((str(r["date"]), str(r["away"]), str(r["home"])))
+        call_str = _format_master_call(
+            r,
+            started=bool(r["_started"]),
+            books_for_game=b_game,
+            triggered_rec=triggered_map.get(gid),
+            ex_triggered_rec=ex_triggered_map.get(gid),
+        )
+        rows.append(f"| {match_str} | {g_str} | {fb_str} | {call_str} |")
+    return rows
 
 
 def _build_injury_drawer(df_all, today, tomorrow):
@@ -4060,48 +4173,124 @@ def _format_recap_bullets(rows, y_col):
     return rw, rl, rp, bullets
 
 
+def _format_exchange_recap_bullets(rows, y_col):
+    ew, el, ep = 0, 0, 0
+    bullets = []
+    for _, r in rows.iterrows():
+        pick = str(r.get("trigger_pick") or r.get("ex_pick") or "").strip().upper()
+        act = pd.to_numeric(r.get(y_col), errors="coerce")
+        cost = pd.to_numeric(r.get("trigger_eff_cost") or r.get("ex_eff_cost"), errors="coerce")
+        if not pick.startswith(("OVER ", "UNDER ")) or pd.isna(act) or pd.isna(cost):
+            continue
+        c = float(cost)
+        if c <= 0.0 or c >= 1.0:
+            continue
+        res = grade_pick_outcome(pick, float(act))
+        if res == "W":
+            ew += 1
+            badge = "✅"
+            u_val = (1.0 - c) / c
+        elif res == "L":
+            el += 1
+            badge = "❌"
+            u_val = -1.0
+        elif res == "P":
+            ep += 1
+            badge = "🅿️"
+            u_val = 0.0
+        else:
+            continue
+        venue = str(r.get("trigger_venue") or r.get("ex_venue") or "Ex")
+        bullets.append(
+            f"- **{r['away_team']} @ {r['home_team']}** | {venue} Take {pick} `{round(c * 100)}¢` | Final: **{int(float(act))}** | {badge} `{u_val:+.2f}u`"
+        )
+    return ew, el, ep, bullets
+
+
 def _build_latest_slate_drawer():
     graded_path = os.path.join(config.DATA_DIR, "graded_predictions.csv")
-    if not os.path.exists(graded_path):
+    m = pd.DataFrame()
+    if os.path.exists(graded_path):
+        try:
+            m = pd.read_csv(graded_path)
+        except Exception:
+            m = pd.DataFrame()
+
+    ex_m = pd.DataFrame()
+    if os.path.exists(EX_GRADED_PATH):
+        try:
+            ex_m = pd.read_csv(EX_GRADED_PATH)
+        except Exception:
+            ex_m = pd.DataFrame()
+
+    if m.empty and ex_m.empty:
         return []
+
     try:
-        m = pd.read_csv(graded_path)
-        if m.empty:
-            return []
-        m_v4 = m[m["game_date"].astype(str) >= V2_START_DATE].copy()
-        pool = m_v4 if not m_v4.empty else m.copy()
-        y_col = "settlement_total_goals" if "settlement_total_goals" in pool.columns else "actual_total_goals"
-        pool["resolved_pick"] = pool.apply(_resolve_row_pick, axis=1)
+        dates = []
+        pool = pd.DataFrame()
+        y_col = "settlement_total_goals"
+        if not m.empty:
+            m_v4 = m[m["game_date"].astype(str) >= V2_START_DATE].copy()
+            pool = m_v4 if not m_v4.empty else m.copy()
+            y_col = "settlement_total_goals" if "settlement_total_goals" in pool.columns else "actual_total_goals"
+            pool["resolved_pick"] = pool.apply(_resolve_row_pick, axis=1)
+            dates.append(str(pool["game_date"].max()))
 
-        latest_date = str(pool["game_date"].max())
-        recap = pool[pool["game_date"].astype(str) == latest_date].copy()
-        if recap.empty:
-            return []
+        ex_y_col = "settlement_total_goals"
+        if not ex_m.empty:
+            ex_y_col = "settlement_total_goals" if "settlement_total_goals" in ex_m.columns else "actual_total_goals"
+            dates.append(str(ex_m["game_date"].max()))
 
-        action_recap = recap[recap["resolved_pick"] != "PASS"].copy()
-        if action_recap.empty:
+        latest_date = max(dates)
+        recap = pool[pool["game_date"].astype(str) == latest_date].copy() if not pool.empty else pd.DataFrame()
+        action_recap = recap[recap["resolved_pick"] != "PASS"].copy() if not recap.empty else pd.DataFrame()
+        ex_recap = ex_m[ex_m["game_date"].astype(str) == latest_date].copy() if not ex_m.empty else pd.DataFrame()
+
+        if action_recap.empty and ex_recap.empty:
             lines = [
                 "<details>",
-                f"<summary>📅 Latest Slate ({latest_date}): <em>0 ESPN Official Plays (Disciplined Passes Only)</em></summary>",
-                "", "*All games on this slate were disciplined sportsbook passes.*",
+                f"<summary>📅 Latest Slate ({latest_date}): <em>0 Official Plays (Disciplined Passes Only)</em></summary>",
+                "", "*All games on this slate were disciplined passes.*",
             ]
-            past_actions = pool[(pool["resolved_pick"] != "PASS") & (pool["game_date"].astype(str) < latest_date)]
-            if not past_actions.empty:
-                prev_dt = str(past_actions["game_date"].max())
-                prev_rows = past_actions[past_actions["game_date"].astype(str) == prev_dt]
-                _, _, _, prev_bullets = _format_recap_bullets(prev_rows, y_col)
-                lines += ["", f"**Most Recent Graded Sportsbook Action ({prev_dt}):**"] + prev_bullets
+            if not pool.empty:
+                past_actions = pool[(pool["resolved_pick"] != "PASS") & (pool["game_date"].astype(str) < latest_date)]
+                if not past_actions.empty:
+                    prev_dt = str(past_actions["game_date"].max())
+                    prev_rows = past_actions[past_actions["game_date"].astype(str) == prev_dt]
+                    _, _, _, prev_bullets = _format_recap_bullets(prev_rows, y_col)
+                    lines += ["", f"**Most Recent Graded Sportsbook Action ({prev_dt}):**"] + prev_bullets
+            if not ex_m.empty:
+                past_ex = ex_m[ex_m["game_date"].astype(str) < latest_date]
+                if not past_ex.empty:
+                    prev_ex_dt = str(past_ex["game_date"].max())
+                    _, _, _, ex_prev_bullets = _format_exchange_recap_bullets(
+                        past_ex[past_ex["game_date"].astype(str) == prev_ex_dt], ex_y_col
+                    )
+                    if ex_prev_bullets:
+                        lines += ["", f"**Most Recent Graded Exchange Action ({prev_ex_dt}):**"] + ex_prev_bullets
             lines += ["", "</details>", ""]
             return lines
 
-        rw, rl, rp, recap_bullets = _format_recap_bullets(action_recap, y_col)
-        rpct = round(rw / (rw + rl) * 100, 1) if (rw + rl) > 0 else 0.0
-        rec_str = _fmt_record(rw, rl, rp)
+        summary_bits = []
+        body = []
+        if not action_recap.empty:
+            rw, rl, rp, recap_bullets = _format_recap_bullets(action_recap, y_col)
+            rpct = round(rw / (rw + rl) * 100, 1) if (rw + rl) > 0 else 0.0
+            summary_bits.append(f"ESPN <strong>{_fmt_record(rw, rl, rp)} ({rpct}%)</strong>")
+            body += ["**Sportsbook (ESPN):**"] + recap_bullets + [""]
+        if not ex_recap.empty:
+            ew, el, ep, ex_bullets = _format_exchange_recap_bullets(ex_recap, ex_y_col)
+            if ex_bullets:
+                epct = round(ew / (ew + el) * 100, 1) if (ew + el) > 0 else 0.0
+                summary_bits.append(f"Exchange <strong>{_fmt_record(ew, el, ep)} ({epct}%)</strong>")
+                body += ["**Exchange (Poly/Kalshi):**"] + ex_bullets + [""]
+
         return [
             "<details>",
-            f"<summary>📅 Latest Slate ({latest_date}): <strong>{rec_str} ({rpct}%)</strong> — Tap to expand</summary>",
+            f"<summary>📅 Latest Slate ({latest_date}): {' · '.join(summary_bits)} — Tap to expand</summary>",
             "",
-        ] + recap_bullets + ["", "</details>", ""]
+        ] + body + ["</details>", ""]
     except Exception:
         return []
 
@@ -4213,7 +4402,9 @@ def generate_signals_report():
             except Exception:
                 books = {}
 
-        drawer_rows, today_ex_spots, ex_edge_count = _compute_exchange_opportunities(scope_df, books, base_pmf)
+        drawer_rows, today_ex_spots, ex_edge_count, ex_watch_count = _compute_exchange_opportunities(
+            scope_df, books, base_pmf
+        )
 
         b2b_teams = _get_b2b_teams(today)
         df = df_all[df_all["date"] == today].copy()
@@ -4278,7 +4469,10 @@ def generate_signals_report():
                         odds_val = t_rec.get("trigger_over_odds") if is_over else t_rec.get("trigger_under_odds")
                         if pd.isna(pd.to_numeric(odds_val, errors="coerce")):
                             odds_val = best.get("over_odds") if is_over else best.get("under_odds")
-                        revert_note = " *(Locked pre-drop; later snapshot shifted to Pass)*"
+                        if best["_started"] and "Early Value" in str(best.get("call_display", "")):
+                            revert_note = " *(Locked pre-drop)*"
+                        else:
+                            revert_note = " *(Locked pre-drop; later snapshot shifted to Pass)*"
                     else:
                         pick = cur_pick
                         prob = _safe_float(best.get("pick_prob"), fallback=0.0)
@@ -4318,8 +4512,8 @@ def generate_signals_report():
                         f"**{lock_tag}{tm}** | Model: **`{fair:.2f}`** vs ESPN: **`{bk}`**{ev_line}\n"
                         f"{g_a} / {g_h}{sc}{inj_str}{ex_line}\n"
                     )
-            else:
-                report.append("*No ESPN official plays active right now.*\n")
+            elif ex_plays.empty:
+                report.append("*No ESPN or Exchange official plays active right now.*\n")
 
             if not ex_plays.empty:
                 report.append("### 💎 Official Exchange Plays (Poly / Kalshi · T-90m Take)")
@@ -4360,47 +4554,49 @@ def generate_signals_report():
 
             report.append("---\n")
 
-            report.append(f"## 📋 Today's Slate ({today_lbl})")
-            report.append("| Matchup | Goalies | Fair / Book | Call |")
-            report.append("|:---|:---|:---:|:---|")
+            df_upcoming = df[~df["_started"]].copy()
+            df_started = df[df["_started"]].copy()
 
-            for _, r in df.iterrows():
-                tm = _format_ct_time(r.get("start_time_utc", ""))
-                tm_lbl = f"🔒 {tm}" if r["_started"] else tm
-                b2b = " 🔋" if (str(r["away"]) in b2b_teams or str(r["home"]) in b2b_teams) else ""
-                match_str = f"**{r['away']} @ {r['home']}**{b2b}<br>{tm_lbl}"
+            if not df_upcoming.empty:
+                g_word = "Game" if len(df_upcoming) == 1 else "Games"
+                report.append(f"## 📋 Active Slate ({today_lbl} · {len(df_upcoming)} {g_word})")
+                report.append("| Matchup | Goalies | Fair / Book | Call |")
+                report.append("|:---|:---|:---:|:---|")
+                report.extend(_build_slate_rows(df_upcoming, b2b_teams, books, triggered_map, ex_triggered_map))
+                report.append("")
+            else:
+                report.append(f"## 📋 Active Slate ({today_lbl})")
+                report.append(f"*All {len(df)} scheduled games have started — expand Started Games below to review.*\n")
 
-                g_str = f"{_compact_goalie(r['away_goalie'])} / {_compact_goalie(r['home_goalie'])}"
-                sk_d = pd.to_numeric(r.get("skater_delta"), errors="coerce")
-                if pd.notna(sk_d) and abs(float(sk_d)) >= 0.04:
-                    g_str += f"<br>🏥 *{float(sk_d):+.2f}*"
+            if not df_started.empty:
+                g_word = "Game" if len(df_started) == 1 else "Games"
+                report += [
+                    "<details>",
+                    f"<summary>🔒 Started Games ({len(df_started)} {g_word}) — Tap to expand</summary>",
+                    "",
+                    "| Matchup | Goalies | Fair / Book | Call |",
+                    "|:---|:---|:---:|:---|",
+                ] + _build_slate_rows(df_started, b2b_teams, books, triggered_map, ex_triggered_map) + [
+                    "",
+                    "</details>",
+                    "",
+                ]
 
-                fair_val = _get_fair_total(r)
-                bk_val = pd.to_numeric(r.get("book_line"), errors="coerce")
-                if pd.notna(bk_val):
-                    edge = fair_val - float(bk_val)
-                    fb_str = f"**{fair_val:.2f}** vs {float(bk_val):.1f}<br>*({edge:+.2f})*"
-                else:
-                    fb_str = f"**{fair_val:.2f}** vs -"
-
-                b_game = books.get((str(r["date"]), str(r["away"]), str(r["home"])))
-                call_str = _format_master_call(r, started=bool(r["_started"]), books_for_game=b_game)
-                report.append(f"| {match_str} | {g_str} | {fb_str} | {call_str} |")
-
-            report.append("\n---\n")
+            report.append("---\n")
 
         report.append("## 📂 Deep Dives (Tap to Expand)")
         if drawer_rows:
-            e_word = "Edge" if ex_edge_count == 1 else "Edges"
+            e_word = "Verified Edge" if ex_edge_count == 1 else "Verified Edges"
+            w_tag = f" · {ex_watch_count} Pre-Goalie" if ex_watch_count > 0 else ""
             report += [
                 "<details>",
-                f"<summary>💎 Prediction Markets: Polymarket & Kalshi ({len(drawer_rows)} Lines · {ex_edge_count} {e_word}) — Tap to expand</summary>",
+                f"<summary>💎 Prediction Markets: Polymarket & Kalshi ({len(drawer_rows)} Lines · {ex_edge_count} {e_word}{w_tag}) — Tap to expand</summary>",
                 "",
                 "| Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |",
                 "|:---|:---:|:---:|:---:|:---:|:---|",
             ] + drawer_rows + [
                 "",
-                "*Note: Fair O blends 85% Model + 15% Exchange Mid; Kalshi Take includes `0.07*P*(1-P)` taker fee.*",
+                "*Note: Fair O blends 85% Model + 15% Exchange Mid; filters require spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ⏳ = unverified goalies.*",
                 "</details>",
                 "",
             ]
@@ -4409,7 +4605,7 @@ def generate_signals_report():
         report.extend(_build_latest_slate_drawer())
         report.extend(_build_accuracy_drawer())
 
-        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over | 🧊 Under | 💡 +3%+ EV Lean | 🏦 Better Exchange Price | ⏰ Locks at T-90m | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Star Inj | 🔋 Back-to-Back*\n")
+        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over / Take | 🧊 Under | 💎 Exchange Play | ⚖️ Maker Bid | 💡 +3%+ EV Lean | 🏦 +EV Exchange Beat | ⏰ Locks at T-90m | ⏳ Pending | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Star Inj | 🔋 Back-to-Back*\n")
 
         full_output = "\n".join(report)
 
@@ -5369,68 +5565,72 @@ jobs:
           git push
 
 --- START OF FILE reports/daily_signals.md ---
-# [TRUNCATED to first 120 of 125 lines]
+# [TRUNCATED to first 120 of 129 lines]
 # 🏒 NHL Totals Command Center
-*Dec 03, 9:08 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Stars/Inj (120 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (4 pregame lines, 4 w/ vig)*
+*Dec 03, 9:21 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Stars/Inj (121 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (4 pregame lines, 4 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
 ## 🏆 Official Records (Since 2026-11-24)
-| Track | Record | Win % | Units | Tier 1 (60%+) |
-|:---|:---:|:---:|:---:|:---:|
-| **Sportsbook (ESPN)** | **3-6** | **33.3%** | **-3.09u** | **0-5** |
-| **Exchange (Poly/Kalshi)** | **0-0** | **—** | **—** | — |
+| Track | Record | Units (ROI) | Tier 1 (60%+) |
+|:---|:---:|:---:|:---:|
+| **Sportsbook (ESPN)** | **3-6** *(33.3%)* | **-3.09u** *(-34.3%)* | **0-5** |
+| **Exchange (Poly/Kalshi)** | **0-0** *(—)* | **—** | — |
 
 *ESPN CLV (9 plays): Line CLV **+0.000** · Prob CLV: **-0.21%***
 
 ---
 
 ## 🎯 Today's Official Plays (Thu, Dec 3)
-### ✅ 🧊 WSH @ EDM — **UNDER 6.5 (`57%`)** `-110` *(Locked pre-drop; later snapshot shifted to Pass)*
+### ✅ 🧊 WSH @ EDM — **UNDER 6.5 (`57%`)** `-110` *(Locked pre-drop)*
 **🔒 Started · 7:00pm CT** | Model: **`5.95`** vs ESPN: **`6.5`** | EV: **`+9.8%`** · BE: `52.4%` · Fair Odds: `-135`
 🟢 Thompson / 🟢 Levi | Proj: `WSH 2.96 - EDM 2.99` | 🏥 `WSH:Chychrun(-0.20)`
 
 ---
 
-## 📋 Today's Slate (Thu, Dec 3)
+## 📋 Active Slate (Thu, Dec 3)
+*All 12 scheduled games have started — expand Started Games below to review.*
+
+<details>
+<summary>🔒 Started Games (12 Games) — Tap to expand</summary>
+
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **FLA @ TOR**<br>🔒 6:00pm CT | 🟢 Markstrom / 🟢 Bobrovsky | **6.48** vs 6.5<br>*(-0.02)* | *Pass · O6.5 50%* `-105` *(EV -1.7%)* |
-| **NJD @ OTT**<br>🔒 6:00pm CT | 🟢 Hellebuyck / 🟢 Ullmark | **5.80** vs 5.5<br>*(+0.30)* | *Pass · U5.5 51%* `-105` *(EV +0.5%)* |
-| **COL @ DET**<br>🔒 6:00pm CT | 🟢 Wedgewood / 🟢 Tarasov<br>🏥 *-0.44* | **5.91** vs 5.5<br>*(+0.41)* | *Pass · O5.5 50%* `-130` *(EV -11.1%)* |
-| **SJS @ NYR**<br>🔒 6:00pm CT | 🟢 Nedeljkovic / 🟢 Garand | **6.57** vs 6.5<br>*(+0.07)* | *Pass · O6.5 52%* `+102` *(EV +4.4%)* |
-| **CBJ @ CAR**<br>🔒 6:00pm CT | 🟢 Greaves / 🟢 Kochetkov<br>🏥 *+0.07* | **6.35** vs 5.5<br>*(+0.85)* | *Pass · O5.5 57%* `-135` *(EV -1.1%)* |
-| **NYI @ PHI**<br>🔒 6:30pm CT | 🟢 Sorokin / 🟢 Woll | **6.15** vs 5.5<br>*(+0.65)* | *Pass · O5.5 54%* `-125` *(EV -3.0%)* |
-| **CHI @ NSH**<br>🔒 7:00pm CT | 🟢 Knight / 🟢 Saros<br>🏥 *-0.18* | **6.42** vs 5.5<br>*(+0.92)* | *Pass · O5.5 58%* `-135` *(EV +0.6%)* |
-| **BUF @ CGY**<br>🔒 7:00pm CT | 🟢 Luukkonen / 🟢 Wolf<br>🏥 *+0.07* | **6.67** vs 6.5<br>*(+0.17)* | *Pass · O6.5 53%* `+100` *(EV +6.2%)* |
-| **WSH @ EDM**<br>🔒 7:00pm CT | 🟢 Thompson / 🟢 Levi<br>🏥 *-0.20* | **5.95** vs 6.5<br>*(-0.55)* | *⏰ Early · U6.5 57%* `-110` *(EV +9.8%)* |
-| **DAL @ SEA**<br>🔒 9:00pm CT | 🟢 DeSmith / 🟢 Kokko | **6.26** vs 6.5<br>*(-0.24)* | *Pass · U6.5 53%* `-135` *(EV -8.0%)* |
-| **UTA @ VGK** 🔋<br>🔒 9:00pm CT | 🟢 Cossa / 🟢 Hill<br>🏥 *-0.32* | **6.27** vs 6.5<br>*(-0.23)* | *Pass · U6.5 53%* `-112` *(EV -0.2%)* |
-| **MIN @ LAK**<br>🔒 9:00pm CT | 🟢 Wallstedt / 🟢 Kuemper | **6.05** vs 5.5<br>*(+0.55)* | *Pass · O5.5 52%* `-135` *(EV -8.8%)* |
+| **FLA @ TOR**<br>🔒 6:00pm CT | 🟢 Markstrom / 🟢 Bobrovsky | **6.48** vs 6.5<br>*(-0.02)* | *Pass · O6.5 50%* `-105` |
+| **NJD @ OTT**<br>🔒 6:00pm CT | 🟢 Hellebuyck / 🟢 Ullmark | **5.80** vs 5.5<br>*(+0.30)* | *Pass · U5.5 51%* `-105` |
+| **COL @ DET**<br>🔒 6:00pm CT | 🟢 Wedgewood / 🟢 Tarasov<br>🏥 *-0.44* | **5.91** vs 5.5<br>*(+0.41)* | *Pass · O5.5 50%* `-130` |
+| **SJS @ NYR**<br>🔒 6:00pm CT | 🟢 Nedeljkovic / 🟢 Garand | **6.57** vs 6.5<br>*(+0.07)* | *Pass · O6.5 52%* `+102` |
+| **CBJ @ CAR**<br>🔒 6:00pm CT | 🟢 Greaves / 🟢 Kochetkov<br>🏥 *+0.07* | **6.35** vs 5.5<br>*(+0.85)* | *Pass · O5.5 57%* `-135` |
+| **NYI @ PHI**<br>🔒 6:30pm CT | 🟢 Sorokin / 🟢 Woll | **6.15** vs 5.5<br>*(+0.65)* | *Pass · O5.5 54%* `-125` |
+| **CHI @ NSH**<br>🔒 7:00pm CT | 🟢 Knight / 🟢 Saros<br>🏥 *-0.18* | **6.42** vs 5.5<br>*(+0.92)* | *Pass · O5.5 58%* `-135` |
+| **BUF @ CGY**<br>🔒 7:00pm CT | 🟢 Luukkonen / 🟢 Wolf<br>🏥 *+0.07* | **6.67** vs 6.5<br>*(+0.17)* | *Pass · O6.5 53%* `+100` |
+| **WSH @ EDM**<br>🔒 7:00pm CT | 🟢 Thompson / 🟢 Levi<br>🏥 *-0.20* | **5.95** vs 6.5<br>*(-0.55)* | ✅ 🧊 **UNDER 6.5 (57%)** `-110` |
+| **DAL @ SEA**<br>🔒 9:00pm CT | 🟢 DeSmith / 🟢 Kokko | **6.26** vs 6.5<br>*(-0.24)* | *Pass · U6.5 53%* `-135` |
+| **UTA @ VGK** 🔋<br>🔒 9:00pm CT | 🟢 Cossa / 🟢 Hill<br>🏥 *-0.32* | **6.27** vs 6.5<br>*(-0.23)* | *Pass · U6.5 53%* `-112` |
+| **MIN @ LAK**<br>🔒 9:00pm CT | 🟢 Wallstedt / 🟢 Kuemper | **6.05** vs 5.5<br>*(+0.55)* | *Pass · O5.5 52%* `-135` |
+
+</details>
 
 ---
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (12 Lines · 8 Edges) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (9 Lines · 0 Verified Edges · 5 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **SJS @ NYI** (12/4) | **4.5** | `84¢` | `79/82¢` | `79/82¢` | 💡 **Poly Bid O4.5** @79¢ *(+5.0¢)* |
-| **SJS @ NYI** (12/4) | **5.5** | `65¢` | `59/62¢` | `59/62¢` | 💡 **Kalshi Bid O5.5** @59¢ *(+5.6¢)* |
-| **SJS @ NYI** (12/4) | **6.5** | `54¢` | `48/51¢` | `49/50¢` | 💡 **Kalshi Bid O6.5** @49¢ *(+5.1¢)* |
-| **SJS @ NYI** (12/4) | **7.5** | `33¢` | `27/31¢` | `29/31¢` | 💡 **Poly Bid O7.5** @27¢ *(+5.8¢)* |
-| **CHI @ STL** (12/4) | **4.5** | `81¢` | `77/79¢` | `78/79¢` | 💡 **Poly Bid O4.5** @77¢ *(+4.3¢)* |
-| **CHI @ STL** (12/4) | **5.5** | `60¢` | `55/57¢` | `56/57¢` | 💡 **Kalshi Bid O5.5** @56¢ *(+4.2¢)* |
-| **CHI @ STL** (12/4) | **6.5** | `49¢` | `44/46¢` | `44/46¢` | 💡 **Kalshi Bid O6.5** @44¢ *(+5.4¢)* |
-| **CHI @ STL** (12/4) | **7.5** | `28¢` | `24/26¢` | `24/26¢` | 💡 **Poly Bid O7.5** @24¢ *(+4.5¢)* |
-| **BUF @ VAN** (12/4) | **5.5** | `62¢` | `61/63¢` | `61/63¢` | ➖ Fair |
-| **BUF @ VAN** (12/4) | **6.5** | `51¢` | `50/52¢` | `50/52¢` | ➖ Fair |
-| **SEA @ ANA** (12/4) | **5.5** | `62¢` | `63/65¢` | `63/65¢` | ➖ Fair |
-| **SEA @ ANA** (12/4) | **6.5** | `52¢` | `52/54¢` | `52/53¢` | ➖ Fair |
+| **SJS @ NYI** (12/4 ⏳) | **5.5** | `65¢` | `59/62¢` | `60/62¢` | ⏳ **Poly Take O5.5** @62¢ *(+2.6¢)* |
+| **SJS @ NYI** (12/4 ⏳) | **6.5** | `54¢` | `48/50¢` | `49/50¢` | ⏳ **Poly Take O6.5** @50¢ *(+4.0¢)* |
+| **SJS @ NYI** (12/4 ⏳) | **7.5** | `33¢` | `28/30¢` | `28/31¢` | ⏳ **Poly Take O7.5** @30¢ *(+2.8¢)* |
+| **CHI @ STL** (12/4 ⏳) | **5.5** | `60¢` | `55/57¢` | `56/57¢` | ⏳ **Poly Take O5.5** @57¢ *(+3.2¢)* |
+| **CHI @ STL** (12/4 ⏳) | **6.5** | `49¢` | `44/46¢` | `44/46¢` | ⏳ **Poly Take O6.5** @46¢ *(+3.4¢)* |
+| **BUF @ VAN** (12/4 ⏳) | **5.5** | `62¢` | `61/63¢` | `61/63¢` | ➖ Fair |
+| **BUF @ VAN** (12/4 ⏳) | **6.5** | `51¢` | `50/52¢` | `50/52¢` | ➖ Fair |
+| **SEA @ ANA** (12/4 ⏳) | **5.5** | `62¢` | `63/65¢` | `63/65¢` | ➖ Fair |
+| **SEA @ ANA** (12/4 ⏳) | **6.5** | `52¢` | `52/54¢` | `52/53¢` | ➖ Fair |
 
-*Note: Fair O blends 85% Model + 15% Exchange Mid; Kalshi Take includes `0.07*P*(1-P)` taker fee.*
+*Note: Fair O blends 85% Model + 15% Exchange Mid; filters require spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ⏳ = unverified goalies.*
 </details>
 
 <details>
@@ -5463,9 +5663,9 @@ jobs:
 </details>
 
 <details>
-<summary>📅 Latest Slate (2026-12-02): <em>0 ESPN Official Plays (Disciplined Passes Only)</em></summary>
+<summary>📅 Latest Slate (2026-12-02): <em>0 Official Plays (Disciplined Passes Only)</em></summary>
 
-*All games on this slate were disciplined sportsbook passes.*
+*All games on this slate were disciplined passes.*
 
 **Most Recent Graded Sportsbook Action (2026-12-01):**
 - **CGY @ DET** | Model: 6.68 (Book: 5.5) | Final: **4** | 🔥 Over 5.5 (61%) `-115` ❌ `-1.00u`
@@ -5486,10 +5686,6 @@ jobs:
 **All Graded Pregame Logs w/ Goalies (122 Games)**
 | Metric | Base xG | + Goalies | Goalie Edge |
 |:---|---:|---:|---:|
-| RMSE | 2.5396 | **2.5257** | -0.0139 |
-| MAE | 1.9996 | **1.9946** | -0.0050 |
-| Brier (O5.5) | **0.24822** | 0.24838 | +0.00016 |
-| Brier (U6.5) | 0.25755 | **0.25685** | -0.00070 |
 
 --- START OF FILE reports/forward_scorecard.md ---
 # Official Action Scorecard
@@ -5595,7 +5791,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3332
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-04T03:08:31.033007+00:00
+### Run Time: 2026-12-04T03:21:30.583136+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (24 new rows)
 
@@ -5751,7 +5947,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 9907 lines]
+# [TRUNCATED to first 4 of 9931 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
