@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 03, 7:53 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Stars/Inj (119 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
+*Dec 03, 8:08 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Stars/Inj (95 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -19,7 +19,7 @@
 🟢 Thompson / 🟢 Levi | Proj: `WSH 2.96 - EDM 2.99` | 🏥 `WSH:Chychrun(-0.20)`
 
 **💎 Best Exchange Spots (Poly / Kalshi):**
-- **UTA @ VGK** Kalshi Bid U7.5 `70¢` *(+3.8¢)*
+- **UTA @ VGK** Poly Bid U7.5 `70¢` *(+3.8¢)*
 
 ---
 
@@ -27,7 +27,7 @@
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
 | **DAL @ SEA**<br>9:00pm CT | 🟢 DeSmith / 🟡 Kokko | **6.26** vs 6.5<br>*(-0.24)* | *Pass · U6.5 53%* `-135` *(EV -8.0%)*<br>🏦 Poly `54/55¢` · Kalshi `55/56¢` |
-| **UTA @ VGK** 🔋<br>9:00pm CT | ⚪ Cossa / 🟢 Hill<br>🏥 *-0.32* | **6.24** vs 6.5<br>*(-0.26)* | *⏳ Pending · U6.5 53%* `-112` *(EV +0.6%)*<br>🏦 Poly `50/51¢` · Kalshi `50/51¢` |
+| **UTA @ VGK** 🔋<br>9:00pm CT | ⚪ Cossa / 🟢 Hill<br>🏥 *-0.32* | **6.24** vs 6.5<br>*(-0.26)* | *⏳ Pending · U6.5 53%* `-112` *(EV +0.6%)*<br>🏦 Poly `51/52¢` · Kalshi `50/51¢` |
 | **MIN @ LAK**<br>9:00pm CT | 🟢 Wallstedt / 🟡 Kuemper | **6.05** vs 5.5<br>*(+0.55)* | *Pass · O5.5 52%* `-135` *(EV -8.8%)*<br>🏦 Poly `53/54¢` · Kalshi `54/55¢` |
 | **FLA @ TOR**<br>🔒 6:00pm CT | 🟢 Markstrom / 🟢 Bobrovsky | **6.48** vs 6.5<br>*(-0.02)* | *Pass · O6.5 50%* `-105` *(EV -1.7%)* |
 | **NJD @ OTT**<br>🔒 6:00pm CT | 🟢 Hellebuyck / 🟢 Ullmark | **5.80** vs 5.5<br>*(+0.30)* | *Pass · U5.5 51%* `-105` *(EV +0.5%)* |
@@ -50,20 +50,20 @@
 | **DAL @ SEA** (12/3) | **5.5** | `57¢` | `55/56¢` | `56/57¢` | ➖ Fair |
 | **DAL @ SEA** (12/3) | **6.5** | `46¢` | `45/46¢` | `44/45¢` | ➖ Fair |
 | **UTA @ VGK** (12/3) | **5.5** | `58¢` | `60/61¢` | `60/61¢` | ➖ Fair |
-| **UTA @ VGK** (12/3) | **6.5** | `47¢` | `49/50¢` | `49/50¢` | ➖ Fair |
-| **UTA @ VGK** (12/3) | **7.5** | `26¢` | `28/29¢` | `29/30¢` | 💡 **Kalshi Bid U7.5** @70¢ *(+3.8¢)* |
+| **UTA @ VGK** (12/3) | **6.5** | `47¢` | `48/49¢` | `49/50¢` | ➖ Fair |
+| **UTA @ VGK** (12/3) | **7.5** | `26¢` | `28/30¢` | `28/30¢` | 💡 **Poly Bid U7.5** @70¢ *(+3.8¢)* |
 | **MIN @ LAK** (12/3) | **5.5** | `54¢` | `53/54¢` | `54/55¢` | ➖ Fair |
 | **MIN @ LAK** (12/3) | **6.5** | `43¢` | `41/42¢` | `41/42¢` | ➖ Fair |
 | **SJS @ NYI** (12/4) | **4.5** | `84¢` | `79/82¢` | `79/82¢` | 💡 **Poly Bid O4.5** @79¢ *(+5.0¢)* |
 | **SJS @ NYI** (12/4) | **5.5** | `65¢` | `59/62¢` | `59/62¢` | 💡 **Kalshi Bid O5.5** @59¢ *(+5.6¢)* |
-| **SJS @ NYI** (12/4) | **6.5** | `54¢` | `48/51¢` | `48/51¢` | 💡 **Kalshi Bid O6.5** @48¢ *(+6.1¢)* |
-| **SJS @ NYI** (12/4) | **7.5** | `33¢` | `28/31¢` | `28/31¢` | 💡 **Poly Bid O7.5** @28¢ *(+4.8¢)* |
+| **SJS @ NYI** (12/4) | **6.5** | `54¢` | `48/50¢` | `49/50¢` | 💡 **Kalshi Bid O6.5** @49¢ *(+5.0¢)* |
+| **SJS @ NYI** (12/4) | **7.5** | `33¢` | `28/31¢` | `27/31¢` | 💡 **Kalshi Bid O7.5** @27¢ *(+5.8¢)* |
 | **CHI @ STL** (12/4) | **4.5** | `81¢` | `77/79¢` | `78/79¢` | 💡 **Poly Bid O4.5** @77¢ *(+4.3¢)* |
-| **CHI @ STL** (12/4) | **5.5** | `60¢` | `56/58¢` | `56/58¢` | 💡 **Poly Bid O5.5** @56¢ *(+4.3¢)* |
+| **CHI @ STL** (12/4) | **5.5** | `60¢` | `55/57¢` | `56/57¢` | 💡 **Kalshi Bid O5.5** @56¢ *(+4.2¢)* |
 | **CHI @ STL** (12/4) | **6.5** | `49¢` | `44/46¢` | `44/46¢` | 💡 **Kalshi Bid O6.5** @44¢ *(+5.4¢)* |
 | **CHI @ STL** (12/4) | **7.5** | `28¢` | `24/26¢` | `24/26¢` | 💡 **Poly Bid O7.5** @24¢ *(+4.5¢)* |
-| **BUF @ VAN** (12/4) | **5.5** | `62¢` | `60/63¢` | `60/63¢` | ➖ Fair |
-| **BUF @ VAN** (12/4) | **6.5** | `51¢` | `49/52¢` | `50/52¢` | ➖ Fair |
+| **BUF @ VAN** (12/4) | **5.5** | `62¢` | `61/63¢` | `61/63¢` | ➖ Fair |
+| **BUF @ VAN** (12/4) | **6.5** | `51¢` | `50/52¢` | `50/52¢` | ➖ Fair |
 | **SEA @ ANA** (12/4) | **5.5** | `62¢` | `62/65¢` | `62/65¢` | ➖ Fair |
 | **SEA @ ANA** (12/4) | **6.5** | `52¢` | `52/55¢` | `52/53¢` | ➖ Fair |
 
@@ -88,11 +88,11 @@
 </details>
 
 <details>
-<summary>🔮 Tomorrow's Market Lookahead (Fri, Dec 4 — 4 Games · 2 Leans) — Tap to expand</summary>
+<summary>🔮 Tomorrow's Market Lookahead (Fri, Dec 4 — 4 Games · 1 Lean) — Tap to expand</summary>
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
-| **SJS @ NYI**<br>12/4 · 6:00pm CT | **6.75** vs 6.5 | 💡 Lean · O6.5 54% `-108` *(EV +4.5%)* |
+| **SJS @ NYI**<br>12/4 · 6:00pm CT | **6.75** vs 6.5 | ➖ Pass · O6.5 54% `-115` *(EV +1.4%)* |
 | **CHI @ STL**<br>12/4 · 7:00pm CT | **6.47** vs 6.5<br>*(🏥-0.18)* | 💡 Lean · O6.5 50% `+110` *(EV +5.4%)* |
 | **BUF @ VAN**<br>12/4 · 8:00pm CT | **6.52** vs 6.5 | ➖ Pass · O6.5 51% `-112` *(EV -3.6%)* |
 | **SEA @ ANA**<br>12/4 · 9:00pm CT | **6.55** vs 6.5<br>*(🏥-0.14)* | ➖ Pass · O6.5 51% `-122` *(EV -6.5%)* |
