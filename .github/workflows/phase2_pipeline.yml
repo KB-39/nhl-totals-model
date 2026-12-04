@@ -46,6 +46,9 @@ jobs:
       - name: Score forward predictions
         run: python -c "import sys, forward_log; r = forward_log.score(); print(r); sys.exit(0 if r.get('status') in ('GREEN', 'YELLOW') else 1)"
 
+      - name: Score exchange predictions
+        run: python -c "import sys, exchange_log; r = exchange_log.score_exchange(); print(r); sys.exit(0 if r.get('status') in ('GREEN', 'YELLOW') else 1)"
+
       - name: Fetch Schedule & Generate Fresh Today Projections
         run: |
           python main.py
