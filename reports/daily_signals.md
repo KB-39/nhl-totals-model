@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 04, 5:46 PM CT*
-*🟢 Goalies (80 goalies, EB K=9189m) · 🟢 Stars/Inj (94 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (16 pregame lines, 16 w/ vig)*
+*Dec 04, 5:53 PM CT*
+*🟢 Goalies (80 goalies, EB K=9189m) · 🟢 Stars/Inj (118 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (16 pregame lines, 16 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -18,7 +18,7 @@
 *No ESPN or Exchange official plays active right now.*
 
 **💎 Best Exchange Spots (Poly / Kalshi):**
-- **SJS @ NYI** Poly Take O6.5 `51¢` *(+2.7¢)*
+- **SJS @ NYI** Poly Take O6.5 `50¢` *(+3.6¢)*
 - **CHI @ STL** Kalshi Bid O6.5 `43¢` *(+4.1¢)*
 
 ---
@@ -26,7 +26,7 @@
 ## 📋 Active Slate (Fri, Dec 4 · 4 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **SJS @ NYI** 🔋<br>6:00pm CT | 🟢 Askarov / 🟢 Varlamov | **6.72** vs 6.5<br>*(+0.22)* | *Pass · O6.5 54%* `-115` *(EV +0.6%)*<br>🏦 O6.5 Poly `49/51¢` |
+| **SJS @ NYI** 🔋<br>6:00pm CT | 🟢 Askarov / 🟢 Varlamov | **6.72** vs 6.5<br>*(+0.22)* | *Pass · O6.5 54%* `-115` *(EV +0.6%)*<br>🏦 O6.5 Poly `49/50¢` |
 | **CHI @ STL** 🔋<br>7:00pm CT | 🟡 Commesso / 🟢 Hofer<br>🏥 *-0.17* | **6.33** vs 6.5<br>*(-0.17)* | *Pass · U6.5 52%* `-135` |
 | **BUF @ VAN** 🔋<br>8:00pm CT | 🟡 Ellis / 🟡 Merilainen<br>🏥 *-0.04* | **6.54** vs 6.5<br>*(+0.04)* | *Pass · O6.5 51%* `-122` |
 | **SEA @ ANA** 🔋<br>9:00pm CT | 🟡 Daccord / 🟢 Dostal | **6.66** vs 6.5<br>*(+0.16)* | *Pass · O6.5 53%* `-130` |
@@ -40,7 +40,7 @@
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
 | **SJS @ NYI** (12/4) | **5.5** | `64¢` | `61/62¢` | - | ➖ Fair |
-| **SJS @ NYI** (12/4) | **6.5** | `54¢` | `49/51¢` | - | ⚡ **Poly Take O6.5** @51¢ *(+2.7¢)* |
+| **SJS @ NYI** (12/4) | **6.5** | `54¢` | `49/50¢` | - | ⚡ **Poly Take O6.5** @50¢ *(+3.6¢)* |
 | **CHI @ STL** (12/4) | **5.5** | `58¢` | `55/56¢` | `55/56¢` | ➖ Fair |
 | **CHI @ STL** (12/4) | **6.5** | `47¢` | `44/45¢` | `43/44¢` | ⚖️ **Kalshi Bid O6.5** @43¢ *(+4.1¢)* |
 | **BUF @ VAN** (12/4) | **5.5** | `62¢` | `64/65¢` | `64/65¢` | ➖ Fair |
@@ -71,9 +71,9 @@
 | **TOR @ CAR** (12/5 ⏳) | **5.5** | `66¢` | `62/63¢` | `61/63¢` | ⏳ **Poly Take O5.5** @63¢ *(+2.9¢)* |
 | **TOR @ CAR** (12/5 ⏳) | **6.5** | `55¢` | `51/52¢` | `51/52¢` | ⏳ **Poly Take O6.5** @52¢ *(+3.5¢)* |
 | **WPG @ VGK** (12/5 ⏳) | **5.5** | `60¢` | `59/61¢` | `58/62¢` | ➖ Fair |
-| **WPG @ VGK** (12/5 ⏳) | **6.5** | `49¢` | `48/50¢` | `48/50¢` | ➖ Fair |
+| **WPG @ VGK** (12/5 ⏳) | **6.5** | `50¢` | `48/50¢` | `48/50¢` | ➖ Fair |
 | **PHI @ MIN** (12/5 ⏳) | **5.5** | `57¢` | `54/56¢` | `56/57¢` | ➖ Fair |
-| **PHI @ MIN** (12/5 ⏳) | **6.5** | `47¢` | `45/46¢` | `43/45¢` | ⏳ **Kalshi Bid O6.5** @43¢ *(+3.5¢)* |
+| **PHI @ MIN** (12/5 ⏳) | **6.5** | `47¢` | `45/46¢` | `43/46¢` | ⏳ **Kalshi Bid O6.5** @43¢ *(+3.6¢)* |
 | **UTA @ LAK** (12/5 ⏳) | **5.5** | `54¢` | `58/59¢` | `58/60¢` | ⏳ **Poly Take U5.5** @42¢ *(+3.9¢)* |
 | **UTA @ LAK** (12/5 ⏳) | **6.5** | `43¢` | `47/48¢` | `47/48¢` | ⏳ **Poly Take U6.5** @53¢ *(+4.0¢)* |
 | **UTA @ LAK** (12/5 ⏳) | **7.5** | `23¢` | `26/28¢` | `25/29¢` | ⏳ **Poly Take U7.5** @74¢ *(+2.8¢)* |
@@ -90,8 +90,8 @@
 |:---|:---|---:|:---|
 | 12/5 | **COL @ NYR** | `-0.41` | COL:Necas(-0.18), COL:MacKinnon(-0.23) |
 | 12/5 | **UTA @ LAK** | `-0.32` | UTA:Schmidt(+0.05), UTA:Sergachev(-0.36) |
-| 12/5 | **WPG @ VGK** | `-0.22` | VGK:Stone(-0.22) |
 | 12/5 | **WSH @ CGY** | `-0.21` | WSH:Chychrun(-0.19) |
+| 12/5 | **WPG @ VGK** | `-0.18` | WPG:DeMelo(+0.04), VGK:Stone(-0.22) |
 | 12/4 | **CHI @ STL** | `-0.17` | CHI:Kane(-0.10), CHI:Bedard(-0.08) |
 | 12/5 | **DET @ BOS** | `-0.17` | BOS:Pastrnak(-0.17) |
 | 12/5 | **DAL @ VAN** | `-0.13` | VAN:Buium(+0.08), VAN:Pettersson(-0.19) |
@@ -114,7 +114,7 @@
 | **TBL @ OTT**<br>12/5 · 6:00pm CT | **6.25** vs 5.5<br>*(🏥+0.05)* | ➖ Pass · O5.5 55% `-125` *(EV -0.4%)* |
 | **COL @ NYR**<br>12/5 · 6:00pm CT | **5.95** vs 6.5<br>*(🏥-0.41)* | ➖ Pass · U6.5 58% `-130` *(EV +1.7%)* |
 | **TOR @ CAR**<br>12/5 · 6:00pm CT | **6.83** vs 6.5 | 💡 Lean · O6.5 55% `-115` *(EV +3.5%)* |
-| **WPG @ VGK**<br>12/5 · 6:00pm CT | **6.40** vs 6.5<br>*(🏥-0.22)* | ➖ Pass · U6.5 51% `-110` *(EV -3.0%)* |
+| **WPG @ VGK**<br>12/5 · 6:00pm CT | **6.44** vs 6.5<br>*(🏥-0.18)* | ➖ Pass · U6.5 50% `-110` *(EV -4.1%)* |
 | **PHI @ MIN**<br>12/5 · 7:00pm CT | **6.28** vs 6.5 | ➖ Pass · U6.5 53% `-135` *(EV -8.4%)* |
 | **UTA @ LAK**<br>12/5 · 9:00pm CT | **6.02** vs 6.5<br>*(🏥-0.32)* | 💡 Lean · U6.5 56% `-120` *(EV +3.5%)* |
 | **DAL @ VAN**<br>12/5 · 9:00pm CT | **6.28** vs 6.5<br>*(🏥-0.13)* | ➖ Pass · U6.5 53% `-130` *(EV -6.9%)* |
