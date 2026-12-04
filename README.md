@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 03, 7:23 PM CT*
-*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Stars/Inj (118 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
+*Dec 03, 7:38 PM CT*
+*🟢 Goalies (79 goalies, EB K=9189m) · 🟢 Stars/Inj (119 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -55,10 +55,10 @@
 | **MIN @ LAK** (12/3) | **5.5** | `54¢` | `53/54¢` | `54/55¢` | ➖ Fair |
 | **MIN @ LAK** (12/3) | **6.5** | `43¢` | `41/42¢` | `41/42¢` | ➖ Fair |
 | **SJS @ NYI** (12/4) | **4.5** | `84¢` | `79/82¢` | `79/82¢` | 💡 **Poly Bid O4.5** @79¢ *(+5.0¢)* |
-| **SJS @ NYI** (12/4) | **5.5** | `65¢` | `59/62¢` | `60/62¢` | 💡 **Kalshi Bid O5.5** @60¢ *(+4.6¢)* |
-| **SJS @ NYI** (12/4) | **6.5** | `54¢` | `48/51¢` | `48/50¢` | 💡 **Kalshi Bid O6.5** @48¢ *(+6.0¢)* |
-| **SJS @ NYI** (12/4) | **7.5** | `33¢` | `28/31¢` | `27/30¢` | 💡 **Kalshi Bid O7.5** @27¢ *(+5.8¢)* |
-| **CHI @ STL** (12/4) | **4.5** | `81¢` | `77/79¢` | `78/80¢` | 💡 **Poly Bid O4.5** @77¢ *(+4.3¢)* |
+| **SJS @ NYI** (12/4) | **5.5** | `65¢` | `59/62¢` | `59/62¢` | 💡 **Kalshi Bid O5.5** @59¢ *(+5.6¢)* |
+| **SJS @ NYI** (12/4) | **6.5** | `54¢` | `48/51¢` | `48/51¢` | 💡 **Kalshi Bid O6.5** @48¢ *(+6.1¢)* |
+| **SJS @ NYI** (12/4) | **7.5** | `33¢` | `28/31¢` | `29/31¢` | 💡 **Poly Bid O7.5** @28¢ *(+4.9¢)* |
+| **CHI @ STL** (12/4) | **4.5** | `81¢` | `77/79¢` | `78/79¢` | 💡 **Poly Bid O4.5** @77¢ *(+4.3¢)* |
 | **CHI @ STL** (12/4) | **5.5** | `60¢` | `56/58¢` | `56/58¢` | 💡 **Poly Bid O5.5** @56¢ *(+4.3¢)* |
 | **CHI @ STL** (12/4) | **6.5** | `49¢` | `44/46¢` | `44/46¢` | 💡 **Kalshi Bid O6.5** @44¢ *(+5.4¢)* |
 | **CHI @ STL** (12/4) | **7.5** | `28¢` | `24/26¢` | `24/25¢` | 💡 **Poly Bid O7.5** @24¢ *(+4.4¢)* |
@@ -78,8 +78,8 @@
 | 12/3 | **COL @ DET** | `-0.44` | COL:Necas(-0.19), COL:MacKinnon(-0.25) |
 | 12/3 | **UTA @ VGK** | `-0.32` | UTA:Schmidt(+0.05), UTA:Sergachev(-0.39) |
 | 12/3 | **WSH @ EDM** | `-0.20` | WSH:Chychrun(-0.20) |
-| 12/3 | **CHI @ NSH** | `-0.18` | CHI:Kane(-0.10), CHI:Bedard(-0.08) |
 | 12/4 | **CHI @ STL** | `-0.18` | CHI:Kane(-0.10), CHI:Bedard(-0.08) |
+| 12/3 | **CHI @ NSH** | `-0.18` | CHI:Kane(-0.10), CHI:Bedard(-0.08) |
 | 12/4 | **SEA @ ANA** | `-0.14` | ANA:Carlsson(-0.14) |
 | 12/3 | **CBJ @ CAR** | `+0.07` | CBJ:Mateychuk(+0.07) |
 | 12/3 | **BUF @ CGY** | `+0.07` | BUF:Ostlund(+0.10) |
