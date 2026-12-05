@@ -1,8 +1,8 @@
 # Official Action Scorecard
 
-*Updated: 2026-12-04T22:02:31.448295+00:00*
+*Updated: 2026-12-05T16:02:43.025051+00:00*
 
-- **Total Games Graded in Database:** 229
+- **Total Games Graded in Database:** 233
 
 ## 🏆 Official Record (Since 2026-11-24)
 - **Official Plays:** **4-6 (40.0%)** across 10 plays | **-2.18u (-21.8% ROI)**
@@ -13,18 +13,18 @@
 ## 📦 Legacy v1 Archive (Pre-2026-11-24)
 - **Verified Plays:** **0-1 (0.0%)** | Straight Priced: **0-0 (0.0%)**
 
-## 📊 Model Layer Accuracy — Since 2026-11-24 (75 Games)
+## 📊 Model Layer Accuracy — Since 2026-11-24 (79 Games)
 | Metric | Base xG | + Goalies | + Skaters (Final) |
 |:---|---:|---:|---:|
-| **RMSE** | 2.4620 | 2.4497 | 2.4485 |
-| **MAE** | 2.0321 | 2.0119 | 2.0027 |
-| **Brier (O5.5)** | 0.26407 | 0.26311 | 0.26370 |
-| **Brier (U6.5)** | 0.25670 | 0.25272 | 0.25164 |
+| **RMSE** | 2.5188 | 2.5051 | 2.5036 |
+| **MAE** | 2.0953 | 2.0742 | 2.0652 |
+| **Brier (O5.5)** | 0.26460 | 0.26328 | 0.26365 |
+| **Brier (U6.5)** | 0.25669 | 0.25256 | 0.25149 |
 
-## 📊 Model Layer Accuracy — All Graded Games w/ Goalies (134 Games)
+## 📊 Model Layer Accuracy — All Graded Games w/ Goalies (138 Games)
 | Metric | Base xG | + Goalies | Goalie Edge |
 |:---|---:|---:|---:|
-| **RMSE** | 2.5369 | 2.5215 | -0.0154 |
-| **MAE** | 1.9868 | 1.9753 | -0.0115 |
-| **Brier (O5.5)** | 0.24841 | 0.24871 | +0.00030 |
-| **Brier (U6.5)** | 0.25748 | 0.25529 | -0.00219 |
+| **RMSE** | 2.5666 | 2.5504 | -0.0162 |
+| **MAE** | 2.0243 | 2.0120 | -0.0123 |
+| **Brier (O5.5)** | 0.24916 | 0.24923 | +0.00007 |
+| **Brier (U6.5)** | 0.25745 | 0.25512 | -0.00233 |
