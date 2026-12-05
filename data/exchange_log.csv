@@ -1,2 +1,2 @@
 game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total_final,goalies_verified,ex_venue,ex_pick,ex_line,ex_price,ex_fee,ex_eff_cost,ex_fair_prob,ex_edge,was_triggered,trigger_venue,trigger_pick,trigger_eff_cost,trigger_fair_prob,trigger_edge
-2026020465,2026-12-05,FLA,MTL,2026-12-05T18:00:00Z,2026-12-05T17:38:38.659749+00:00,6.43,True,Poly,OVER 6.5,6.5,0.43,0.0,0.43,0.4838,0.0538,True,Poly,OVER 6.5,0.44,0.4846,0.0446
+2026020465,2026-12-05,FLA,MTL,2026-12-05T18:00:00Z,2026-12-05T17:53:34.069272+00:00,6.43,True,Poly,OVER 6.5,6.5,0.4,0.0,0.4,0.4801,0.0801,True,Poly,OVER 6.5,0.44,0.4846,0.0446
