@@ -1,6 +1,6 @@
 # forward_log.py
 # 1) log_predictions(): saves pregame predictions, trigger state/prob/odds, and closing odds (CLV).
-# 2) score(): grades official actionable plays, flat-1u units, and Base xG vs Goalie vs Skater+Goalie accuracy.
+# 2) score(): grades official actionable plays, shadow EV buckets, full recent game log, and layer accuracy.
 import csv
 import os
 import re
@@ -223,6 +223,42 @@ def calc_pick_units(res, odds_val):
     return None
 
 
+def _calc_ev_pct(prob, odds_val):
+    p = pd.to_numeric(prob, errors="coerce")
+    o = pd.to_numeric(odds_val, errors="coerce")
+    if pd.isna(p) or pd.isna(o) or float(p) <= 0.0 or float(p) >= 1.0 or abs(float(o)) < 100.0:
+        return None
+    ov = float(o)
+    dec = (1.0 + 100.0 / abs(ov)) if ov < 0 else (1.0 + ov / 100.0)
+    return round((float(p) * dec - 1.0) * 100.0, 1)
+
+
+def select_best_shadow_side(r):
+    bk = pd.to_numeric(r.get("book_line"), errors="coerce")
+    bo = pd.to_numeric(r.get("book_over_pct"), errors="coerce")
+    bu = pd.to_numeric(r.get("book_under_pct"), errors="coerce")
+    if pd.isna(bk) or pd.isna(bo) or pd.isna(bu):
+        return None
+
+    o_odds = pd.to_numeric(r.get("over_odds"), errors="coerce")
+    u_odds = pd.to_numeric(r.get("under_odds"), errors="coerce")
+    o_val = float(o_odds) if (pd.notna(o_odds) and abs(float(o_odds)) >= 100.0) else None
+    u_val = float(u_odds) if (pd.notna(u_odds) and abs(float(u_odds)) >= 100.0) else None
+
+    ev_o = _calc_ev_pct(bo, o_val)
+    ev_u = _calc_ev_pct(bu, u_val)
+
+    if ev_o is not None and ev_u is not None:
+        choose_over = ev_o >= ev_u
+    else:
+        choose_over = float(bo) >= float(bu)
+
+    bk_f = float(bk)
+    if choose_over:
+        return f"OVER {bk_f:.1f}", float(bo), o_val, ev_o
+    return f"UNDER {bk_f:.1f}", float(bu), u_val, ev_u
+
+
 def _pick_probability(r, pick):
     p = str(pick).upper()
     for col in ("trigger_prob", "pick_prob"):
@@ -322,6 +358,84 @@ def compute_official_action_stats(df, min_date=None, max_date=None):
     }
 
 
+def compute_shadow_bucket_stats(df, min_date=V2_START_DATE):
+    if df.empty:
+        return []
+    sub = df.copy()
+    if min_date and "game_date" in sub.columns:
+        sub = sub[sub["game_date"].astype(str) >= min_date].copy()
+    y_col = "settlement_total_goals" if "settlement_total_goals" in sub.columns else "actual_total_goals"
+    sub["y"] = pd.to_numeric(sub[y_col], errors="coerce")
+    sub = sub.dropna(subset=["y"])
+    if sub.empty:
+        return []
+
+    buckets_order = [
+        "Official Plays",
+        "Missed +3%+ EV Leans (💡)",
+        "Slight +0–3% EV Passes",
+        "Skipped -EV Passes",
+        "Unverified Goalies",
+    ]
+    acc = {b: {"w": 0, "l": 0, "p": 0, "units": 0.0, "priced_n": 0} for b in buckets_order}
+
+    for _, r in sub.iterrows():
+        y = float(r["y"])
+        rpick = _resolve_row_pick(r)
+        if rpick != "PASS":
+            bname = "Official Plays"
+            pick = rpick
+            odds_v = pick_odds_for_row(r, pick)
+        else:
+            shadow = select_best_shadow_side(r)
+            if not shadow:
+                continue
+            pick, _, odds_v, ev_pct = shadow
+            verified = str(r.get("goalies_verified", "")).strip().lower() == "true"
+            if not verified:
+                bname = "Unverified Goalies"
+            elif ev_pct is not None and ev_pct >= 3.0:
+                bname = "Missed +3%+ EV Leans (💡)"
+            elif ev_pct is not None and ev_pct >= 0.0:
+                bname = "Slight +0–3% EV Passes"
+            else:
+                bname = "Skipped -EV Passes"
+
+        res = grade_pick_outcome(pick, y)
+        if res is None:
+            continue
+        st = acc[bname]
+        if res == "W":
+            st["w"] += 1
+        elif res == "L":
+            st["l"] += 1
+        else:
+            st["p"] += 1
+        u = calc_pick_units(res, odds_v)
+        if u is not None:
+            st["units"] += u
+            if res in ("W", "L"):
+                st["priced_n"] += 1
+
+    out = []
+    for bname in buckets_order:
+        st = acc[bname]
+        n = st["w"] + st["l"] + st["p"]
+        if n == 0:
+            continue
+        dec_n = st["w"] + st["l"]
+        pct = round(st["w"] / dec_n * 100, 1) if dec_n > 0 else 0.0
+        roi = round(st["units"] / st["priced_n"] * 100, 1) if st["priced_n"] > 0 else None
+        out.append({
+            "bucket": bname,
+            "w": st["w"], "l": st["l"], "p": st["p"],
+            "n": n, "pct": pct,
+            "units": round(st["units"], 2) if st["priced_n"] > 0 else None,
+            "roi": roi,
+        })
+    return out
+
+
 def compute_clv_stats(df, min_date=V2_START_DATE):
     if df.empty or "trigger_book_line" not in df.columns or "closing_book_line" not in df.columns:
         return None
@@ -415,6 +529,80 @@ def compute_model_comparison_stats(df, min_date=None):
     return res
 
 
+def _build_recent_games_table(m, limit=35):
+    sub = m[m["game_date"].astype(str) >= V2_START_DATE].copy()
+    if sub.empty:
+        return []
+    y_col = "settlement_total_goals" if "settlement_total_goals" in sub.columns else "actual_total_goals"
+    sub = sub.sort_values(["game_date", "start_time_utc"], ascending=[False, False]).head(limit)
+
+    lines = [
+        f"## 📋 Recent Graded Games (Latest {len(sub)} — All Plays, Leans & Passes)",
+        "| Date | Matchup | Fair / Book | Final | Tier | Model Lean / Play | Result |",
+        "|:---|:---|:---:|:---:|:---:|:---|:---:|",
+    ]
+    for _, r in sub.iterrows():
+        gd = str(r["game_date"])[5:]
+        matchup = f"**{r['away_team']} @ {r['home_team']}**"
+        fair = pd.to_numeric(r.get("fair_total_final"), errors="coerce")
+        if pd.isna(fair):
+            fair = pd.to_numeric(r.get("fair_total_goalie"), errors="coerce")
+        if pd.isna(fair):
+            fair = pd.to_numeric(r.get("fair_total"), errors="coerce")
+        bk = pd.to_numeric(r.get("book_line"), errors="coerce")
+        fb = f"{float(fair):.2f} / {float(bk):.1f}" if (pd.notna(fair) and pd.notna(bk)) else (f"{float(fair):.2f} / -" if pd.notna(fair) else "-")
+
+        y = pd.to_numeric(r.get(y_col), errors="coerce")
+        ag = pd.to_numeric(r.get("away_goals"), errors="coerce")
+        hg = pd.to_numeric(r.get("home_goals"), errors="coerce")
+        if pd.notna(ag) and pd.notna(hg) and pd.notna(y):
+            fin = f"{int(ag)}-{int(hg)} (**{int(y)}**)"
+        elif pd.notna(y):
+            fin = f"**{int(y)}**"
+        else:
+            fin = "-"
+
+        rpick = _resolve_row_pick(r)
+        if rpick != "PASS":
+            prob = _pick_probability(r, rpick)
+            odds_v = pick_odds_for_row(r, rpick)
+            o_str = f" `{int(round(odds_v)):+d}`" if odds_v is not None else ""
+            tier = "Official"
+            call_txt = f"**{rpick} ({round(prob * 100)}%)**{o_str}"
+            res = grade_pick_outcome(rpick, float(y)) if pd.notna(y) else None
+            u = calc_pick_units(res, odds_v) if res else None
+            icon = "✅" if res == "W" else ("❌" if res == "L" else ("🅿️" if res == "P" else "-"))
+            res_txt = f"{icon}" + (f" `{u:+.2f}u`" if u is not None else "")
+        else:
+            shadow = select_best_shadow_side(r)
+            if shadow:
+                spick, sp, s_odds, ev_pct = shadow
+                verified = str(r.get("goalies_verified", "")).strip().lower() == "true"
+                if not verified:
+                    tier = "Unverif"
+                elif ev_pct is not None and ev_pct >= 3.0:
+                    tier = "💡 Lean"
+                elif ev_pct is not None and ev_pct >= 0.0:
+                    tier = "+0-3%"
+                else:
+                    tier = "-EV Pass"
+                o_str = f" `{int(round(s_odds)):+d}`" if s_odds is not None else ""
+                ev_str = f" *({ev_pct:+.1f}%)*" if ev_pct is not None else ""
+                call_txt = f"{spick} ({round(sp * 100)}%){o_str}{ev_str}"
+                res = grade_pick_outcome(spick, float(y)) if pd.notna(y) else None
+                u = calc_pick_units(res, s_odds) if res else None
+                icon = "✅" if res == "W" else ("❌" if res == "L" else ("🅿️" if res == "P" else "-"))
+                res_txt = f"{icon}" + (f" `{u:+.2f}u`" if u is not None else "")
+            else:
+                tier = "Pass"
+                call_txt = "-"
+                res_txt = "-"
+
+        lines.append(f"| {gd} | {matchup} | {fb} | {fin} | {tier} | {call_txt} | {res_txt} |")
+    lines.append("")
+    return lines
+
+
 def score():
     try:
         _ensure_log_schema()
@@ -454,7 +642,7 @@ def score():
             m.to_csv(os.path.join(config.DATA_DIR, "graded_predictions.csv"), index=False)
 
         lines = [
-            "# Official Action Scorecard", "",
+            "# Official Action & Shadow Scorecard", "",
             f"*Updated: {config.get_utc_timestamp()}*", "",
             f"- **Total Games Graded in Database:** {len(m)}", ""
         ]
@@ -477,6 +665,22 @@ def score():
                 f"- **Closing Line Value ({clv['n']} plays):** Avg Line CLV `{clv['avg_line_clv']:+.3f}` goals"
                 + (f" | Avg Implied Prob CLV `{clv['avg_prob_clv_pct']:+.2f}%` ({clv['n_prob']} plays)" if clv["avg_prob_clv_pct"] is not None else "")
             )
+            lines.append("")
+
+        shadow_rows = compute_shadow_bucket_stats(m, min_date=V2_START_DATE)
+        if shadow_rows:
+            lines += [
+                f"## 🔍 Shadow & Missed-Play Audit (Since {V2_START_DATE})",
+                "*Compares Official Plays against the model's best EV side on skipped games (observational only).*",
+                "",
+                "| Bucket | Record | Win % | Flat 1u | ROI |",
+                "|:---|:---:|:---:|:---:|:---:|",
+            ]
+            for sr in shadow_rows:
+                rec_s = f"{sr['w']}-{sr['l']}" + (f"-{sr['p']}" if sr["p"] else "")
+                u_s = f"`{sr['units']:+.2f}u`" if sr["units"] is not None else "—"
+                r_s = f"{sr['roi']:+.1f}%" if sr["roi"] is not None else "—"
+                lines.append(f"| **{sr['bucket']}** | {rec_s} | {sr['pct']}% | {u_s} | {r_s} |")
             lines.append("")
 
         leg_stats = compute_official_action_stats(m, max_date=V2_START_DATE)
@@ -504,6 +708,8 @@ def score():
                     f"| **Brier (U6.5)** | {comp['base_brier_u65']:.5f} | {comp['goalie_brier_u65']:.5f} | {comp['final_brier_u65']:.5f} |" if has_fin else f"| **Brier (U6.5)** | {comp['base_brier_u65']:.5f} | {comp['goalie_brier_u65']:.5f} | {comp['goalie_brier_u65'] - comp['base_brier_u65']:+.5f} |",
                     ""
                 ]
+
+        lines.extend(_build_recent_games_table(m, limit=35))
 
         with open(out_path, "w") as f:
             f.write("\n".join(lines))
