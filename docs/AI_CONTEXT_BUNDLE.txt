@@ -35,7 +35,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 06, 12:08 PM CT*
+*Dec 06, 12:23 PM CT*
 *🟢 Goalies (80 goalies, EB K=9189m) · 🟢 Stars/Inj (126 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (10 pregame lines, 10 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -81,7 +81,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **SJS @ PIT** (12/6) | **5.5** | `66¢` | `65/67¢` | `65/66¢` | ➖ Fair |
+| **SJS @ PIT** (12/6) | **5.5** | `66¢` | `66/67¢` | `65/66¢` | ➖ Fair |
 | **SJS @ PIT** (12/6) | **6.5** | `56¢` | `55/56¢` | `54/55¢` | ➖ Fair |
 | **NSH @ STL** (12/6 ⏳) | **4.5** | `82¢` | `77/79¢` | `77/79¢` | ⏳ **Poly Take O4.5** @79¢ *(+3.0¢)* |
 | **NSH @ STL** (12/6 ⏳) | **5.5** | `61¢` | `56/57¢` | `56/57¢` | ⏳ **Poly Take O5.5** @57¢ *(+4.3¢)* |
@@ -89,23 +89,23 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **NSH @ STL** (12/6 ⏳) | **7.5** | `30¢` | `25/27¢` | `25/26¢` | ⏳ **Poly Take O7.5** @27¢ *(+2.6¢)* |
 | **OTT @ MTL** (12/6) | **4.5** | `82¢` | `77/78¢` | `77/78¢` | 💡 **Poly Take O4.5** @78¢ *(+3.6¢)* |
 | **OTT @ MTL** (12/6) | **5.5** | `61¢` | `55/56¢` | `55/56¢` | 🔥 **Poly Take O5.5** @56¢ *(+4.8¢)* |
-| **OTT @ MTL** (12/6) | **6.5** | `50¢` | `43/45¢` | `44/45¢` | 🔥 **Poly Take O6.5** @45¢ *(+5.0¢)* |
+| **OTT @ MTL** (12/6) | **6.5** | `50¢` | `44/45¢` | `43/45¢` | 🔥 **Poly Take O6.5** @45¢ *(+5.0¢)* |
 | **OTT @ MTL** (12/6) | **7.5** | `29¢` | `24/26¢` | `24/25¢` | 💡 **Poly Take O7.5** @26¢ *(+3.1¢)* |
 | **EDM @ CHI** (12/6) | **5.5** | `54¢` | `54/55¢` | `54/55¢` | ➖ Fair |
 | **EDM @ CHI** (12/6) | **6.5** | `43¢` | `42/43¢` | `42/43¢` | ➖ Fair |
-| **WPG @ ANA** (12/6 ⏳) | **5.5** | `65¢` | `65/66¢` | `65/66¢` | ➖ Fair |
+| **WPG @ ANA** (12/6 ⏳) | **5.5** | `65¢` | `65/67¢` | `65/66¢` | ➖ Fair |
 | **WPG @ ANA** (12/6 ⏳) | **6.5** | `55¢` | `55/56¢` | `55/56¢` | ➖ Fair |
-| **BUF @ SEA** (12/6 ⏳) | **5.5** | `62¢` | `62/63¢` | `61/62¢` | ➖ Fair |
-| **BUF @ SEA** (12/6 ⏳) | **6.5** | `51¢` | `51/52¢` | `51/52¢` | ➖ Fair |
+| **BUF @ SEA** (12/6 ⏳) | **5.5** | `62¢` | `62/64¢` | `61/62¢` | ➖ Fair |
+| **BUF @ SEA** (12/6 ⏳) | **6.5** | `51¢` | `51/52¢` | `51/53¢` | ➖ Fair |
 | **COL @ NYI** (12/7 ⏳) | **5.5** | `59¢` | `56/59¢` | `56/59¢` | ➖ Fair |
 | **COL @ NYI** (12/7 ⏳) | **6.5** | `48¢` | `44/47¢` | `45/47¢` | ⏳ **Poly Bid O6.5** @44¢ *(+3.8¢)* |
-| **CBJ @ TBL** (12/7 ⏳) | **5.5** | `53¢` | `52/54¢` | `52/55¢` | ➖ Fair |
-| **CBJ @ TBL** (12/7 ⏳) | **6.5** | `42¢` | `41/44¢` | `41/44¢` | ➖ Fair |
+| **CBJ @ TBL** (12/7 ⏳) | **5.5** | `53¢` | `51/54¢` | `52/55¢` | ➖ Fair |
+| **CBJ @ TBL** (12/7 ⏳) | **6.5** | `42¢` | `41/44¢` | `42/44¢` | ➖ Fair |
 | **NJD @ NYR** (12/7 ⏳) | **5.5** | `60¢` | `57/60¢` | `57/59¢` | ➖ Fair |
-| **NJD @ NYR** (12/7 ⏳) | **6.5** | `49¢` | `44/48¢` | `45/47¢` | ⏳ **Kalshi Bid O6.5** @45¢ *(+4.3¢)* |
+| **NJD @ NYR** (12/7 ⏳) | **6.5** | `49¢` | `45/48¢` | `45/47¢` | ⏳ **Poly Bid O6.5** @45¢ *(+4.4¢)* |
 | **WSH @ VAN** (12/7 ⏳) | **5.5** | `61¢` | `63/66¢` | `63/66¢` | ⏳ **Poly Bid U5.5** @34¢ *(+5.1¢)* |
 | **WSH @ VAN** (12/7 ⏳) | **6.5** | `50¢` | `52/55¢` | `53/55¢` | ⏳ **Poly Bid U6.5** @45¢ *(+4.9¢)* |
-| **WSH @ VAN** (12/7 ⏳) | **7.5** | `29¢` | `32/35¢` | `31/34¢` | ⏳ **Poly Take U7.5** @68¢ *(+2.8¢)* |
+| **WSH @ VAN** (12/7 ⏳) | **7.5** | `29¢` | `32/35¢` | `32/34¢` | ⏳ **Poly Take U7.5** @68¢ *(+2.8¢)* |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid; filters require spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ⏳ = unverified goalies.*
 </details>
@@ -5972,7 +5972,7 @@ jobs:
 --- START OF FILE reports/daily_signals.md ---
 # [TRUNCATED to first 120 of 156 lines]
 # 🏒 NHL Totals Command Center
-*Dec 06, 12:08 PM CT*
+*Dec 06, 12:23 PM CT*
 *🟢 Goalies (80 goalies, EB K=9189m) · 🟢 Stars/Inj (126 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (10 pregame lines, 10 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -6018,7 +6018,7 @@ jobs:
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **SJS @ PIT** (12/6) | **5.5** | `66¢` | `65/67¢` | `65/66¢` | ➖ Fair |
+| **SJS @ PIT** (12/6) | **5.5** | `66¢` | `66/67¢` | `65/66¢` | ➖ Fair |
 | **SJS @ PIT** (12/6) | **6.5** | `56¢` | `55/56¢` | `54/55¢` | ➖ Fair |
 | **NSH @ STL** (12/6 ⏳) | **4.5** | `82¢` | `77/79¢` | `77/79¢` | ⏳ **Poly Take O4.5** @79¢ *(+3.0¢)* |
 | **NSH @ STL** (12/6 ⏳) | **5.5** | `61¢` | `56/57¢` | `56/57¢` | ⏳ **Poly Take O5.5** @57¢ *(+4.3¢)* |
@@ -6026,23 +6026,23 @@ jobs:
 | **NSH @ STL** (12/6 ⏳) | **7.5** | `30¢` | `25/27¢` | `25/26¢` | ⏳ **Poly Take O7.5** @27¢ *(+2.6¢)* |
 | **OTT @ MTL** (12/6) | **4.5** | `82¢` | `77/78¢` | `77/78¢` | 💡 **Poly Take O4.5** @78¢ *(+3.6¢)* |
 | **OTT @ MTL** (12/6) | **5.5** | `61¢` | `55/56¢` | `55/56¢` | 🔥 **Poly Take O5.5** @56¢ *(+4.8¢)* |
-| **OTT @ MTL** (12/6) | **6.5** | `50¢` | `43/45¢` | `44/45¢` | 🔥 **Poly Take O6.5** @45¢ *(+5.0¢)* |
+| **OTT @ MTL** (12/6) | **6.5** | `50¢` | `44/45¢` | `43/45¢` | 🔥 **Poly Take O6.5** @45¢ *(+5.0¢)* |
 | **OTT @ MTL** (12/6) | **7.5** | `29¢` | `24/26¢` | `24/25¢` | 💡 **Poly Take O7.5** @26¢ *(+3.1¢)* |
 | **EDM @ CHI** (12/6) | **5.5** | `54¢` | `54/55¢` | `54/55¢` | ➖ Fair |
 | **EDM @ CHI** (12/6) | **6.5** | `43¢` | `42/43¢` | `42/43¢` | ➖ Fair |
-| **WPG @ ANA** (12/6 ⏳) | **5.5** | `65¢` | `65/66¢` | `65/66¢` | ➖ Fair |
+| **WPG @ ANA** (12/6 ⏳) | **5.5** | `65¢` | `65/67¢` | `65/66¢` | ➖ Fair |
 | **WPG @ ANA** (12/6 ⏳) | **6.5** | `55¢` | `55/56¢` | `55/56¢` | ➖ Fair |
-| **BUF @ SEA** (12/6 ⏳) | **5.5** | `62¢` | `62/63¢` | `61/62¢` | ➖ Fair |
-| **BUF @ SEA** (12/6 ⏳) | **6.5** | `51¢` | `51/52¢` | `51/52¢` | ➖ Fair |
+| **BUF @ SEA** (12/6 ⏳) | **5.5** | `62¢` | `62/64¢` | `61/62¢` | ➖ Fair |
+| **BUF @ SEA** (12/6 ⏳) | **6.5** | `51¢` | `51/52¢` | `51/53¢` | ➖ Fair |
 | **COL @ NYI** (12/7 ⏳) | **5.5** | `59¢` | `56/59¢` | `56/59¢` | ➖ Fair |
 | **COL @ NYI** (12/7 ⏳) | **6.5** | `48¢` | `44/47¢` | `45/47¢` | ⏳ **Poly Bid O6.5** @44¢ *(+3.8¢)* |
-| **CBJ @ TBL** (12/7 ⏳) | **5.5** | `53¢` | `52/54¢` | `52/55¢` | ➖ Fair |
-| **CBJ @ TBL** (12/7 ⏳) | **6.5** | `42¢` | `41/44¢` | `41/44¢` | ➖ Fair |
+| **CBJ @ TBL** (12/7 ⏳) | **5.5** | `53¢` | `51/54¢` | `52/55¢` | ➖ Fair |
+| **CBJ @ TBL** (12/7 ⏳) | **6.5** | `42¢` | `41/44¢` | `42/44¢` | ➖ Fair |
 | **NJD @ NYR** (12/7 ⏳) | **5.5** | `60¢` | `57/60¢` | `57/59¢` | ➖ Fair |
-| **NJD @ NYR** (12/7 ⏳) | **6.5** | `49¢` | `44/48¢` | `45/47¢` | ⏳ **Kalshi Bid O6.5** @45¢ *(+4.3¢)* |
+| **NJD @ NYR** (12/7 ⏳) | **6.5** | `49¢` | `45/48¢` | `45/47¢` | ⏳ **Poly Bid O6.5** @45¢ *(+4.4¢)* |
 | **WSH @ VAN** (12/7 ⏳) | **5.5** | `61¢` | `63/66¢` | `63/66¢` | ⏳ **Poly Bid U5.5** @34¢ *(+5.1¢)* |
 | **WSH @ VAN** (12/7 ⏳) | **6.5** | `50¢` | `52/55¢` | `53/55¢` | ⏳ **Poly Bid U6.5** @45¢ *(+4.9¢)* |
-| **WSH @ VAN** (12/7 ⏳) | **7.5** | `29¢` | `32/35¢` | `31/34¢` | ⏳ **Poly Take U7.5** @68¢ *(+2.8¢)* |
+| **WSH @ VAN** (12/7 ⏳) | **7.5** | `29¢` | `32/35¢` | `32/34¢` | ⏳ **Poly Take U7.5** @68¢ *(+2.8¢)* |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid; filters require spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ⏳ = unverified goalies.*
 </details>
@@ -6262,7 +6262,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3750
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-06T18:08:25.079675+00:00
+### Run Time: 2026-12-06T18:23:23.500396+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (12 new rows)
 
@@ -6418,7 +6418,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 11947 lines]
+# [TRUNCATED to first 4 of 11959 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -6528,9 +6528,9 @@ game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,ov
 --- START OF FILE data/projections.csv ---
 # [TRUNCATED to first 4 of 52 lines]
 date,game_id,away,home,away_goalie,home_goalie,goalies_verified,away_gsax,home_gsax,net_goalie_delta,skater_delta,skater_notes,fair_total,fair_total_goalie,fair_total_final,book_line,over_odds,under_odds,market_edge,book_over_pct,book_under_pct,over_55_pct,under_55_pct,over_65_pct,under_65_pct,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,official_pick,call_display,pick_prob,ex_venue,ex_pick,ex_line,ex_price,ex_fee,ex_eff_cost,ex_fair_prob,ex_edge,expected_score,projection_timestamp
-2026-12-06,2026020476,SJS,PIT,Yaroslav Askarov (CONFIRMED),Sergei Murashov (CONFIRMED),True,-0.0682,-0.0428,-0.11,0.0,,6.72,6.83,6.83,6.5,-135.0,114.0,0.33,0.5532,0.4468,0.6484,0.3516,0.5433,0.4567,0.6651,0.3349,0.5614,0.4386,0.6651,0.3349,0.5614,0.4386,PASS,➖ Pass (6.83 vs 6.5),0.0,,,,,,,,,SJS 3.10 - PIT 3.73,2026-12-06T18:08:28.728639+00:00
-2026-12-06,2026020477,NSH,STL,Justus Annunen (UNKNOWN),Joel Hofer (UNKNOWN),False,0.0,0.0,0.0,0.0,,6.55,6.55,6.55,6.5,114.0,-135.0,0.05,0.5135,0.4865,0.6218,0.3782,0.5147,0.4853,0.6218,0.3782,0.5147,0.4853,0.6218,0.3782,0.5147,0.4853,PASS,⏳ Pending Goalies,0.0,,,,,,,,,NSH 3.22 - STL 3.33,2026-12-06T18:08:28.728639+00:00
-2026-12-06,2026020478,OTT,MTL,Samuel Ersson (PROJECTED),Jakub Dobes (CONFIRMED),True,-0.2028,0.0791,-0.12,0.057,MTL:Guhle(+0.07),6.34,6.46,6.52,5.5,-135.0,114.0,1.02,0.5921,0.4079,0.5876,0.4124,0.4786,0.5214,0.6073,0.3927,0.4993,0.5007,0.617,0.383,0.5096,0.4904,PASS,➖ Pass (6.52 vs 5.5),0.0,,,,,,,,,OTT 3.20 - MTL 3.32,2026-12-06T18:08:28.728639+00:00
+2026-12-06,2026020476,SJS,PIT,Yaroslav Askarov (CONFIRMED),Sergei Murashov (CONFIRMED),True,-0.0682,-0.0428,-0.11,0.0,,6.72,6.83,6.83,6.5,-135.0,114.0,0.33,0.5532,0.4468,0.6484,0.3516,0.5433,0.4567,0.6651,0.3349,0.5614,0.4386,0.6651,0.3349,0.5614,0.4386,PASS,➖ Pass (6.83 vs 6.5),0.0,,,,,,,,,SJS 3.10 - PIT 3.73,2026-12-06T18:23:26.409046+00:00
+2026-12-06,2026020477,NSH,STL,Justus Annunen (UNKNOWN),Joel Hofer (UNKNOWN),False,0.0,0.0,0.0,0.0,,6.55,6.55,6.55,6.5,114.0,-135.0,0.05,0.5135,0.4865,0.6218,0.3782,0.5147,0.4853,0.6218,0.3782,0.5147,0.4853,0.6218,0.3782,0.5147,0.4853,PASS,⏳ Pending Goalies,0.0,,,,,,,,,NSH 3.22 - STL 3.33,2026-12-06T18:23:26.409046+00:00
+2026-12-06,2026020478,OTT,MTL,Samuel Ersson (PROJECTED),Jakub Dobes (CONFIRMED),True,-0.2028,0.0791,-0.12,0.057,MTL:Guhle(+0.07),6.34,6.46,6.52,5.5,-135.0,114.0,1.02,0.5921,0.4079,0.5876,0.4124,0.4786,0.5214,0.6073,0.3927,0.4993,0.5007,0.617,0.383,0.5096,0.4904,PASS,➖ Pass (6.52 vs 5.5),0.0,,,,,,,,,OTT 3.20 - MTL 3.32,2026-12-06T18:23:26.409046+00:00
 
 --- START OF FILE data/schedule.csv ---
 # [TRUNCATED to first 4 of 519 lines]
