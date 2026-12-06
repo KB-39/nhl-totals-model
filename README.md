@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 05, 9:08 PM CT*
-*🟢 Goalies (80 goalies, EB K=9189m) · 🟢 Stars/Inj (124 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
+*Dec 05, 9:10 PM CT*
+*🟢 Goalies (80 goalies, EB K=9189m) · 🟢 Stars/Inj (100 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -75,7 +75,7 @@
 | **EDM @ CHI** (12/6 ⏳) | **5.5** | `56¢` | `56/57¢` | `56/57¢` | ➖ Fair |
 | **EDM @ CHI** (12/6 ⏳) | **6.5** | `45¢` | `44/46¢` | `44/45¢` | ➖ Fair |
 | **WPG @ ANA** (12/6 ⏳) | **5.5** | `65¢` | `64/66¢` | `64/65¢` | ➖ Fair |
-| **WPG @ ANA** (12/6 ⏳) | **6.5** | `55¢` | `54/55¢` | `54/56¢` | ➖ Fair |
+| **WPG @ ANA** (12/6 ⏳) | **6.5** | `54¢` | `54/55¢` | `54/56¢` | ➖ Fair |
 | **BUF @ SEA** (12/6 ⏳) | **5.5** | `62¢` | `61/62¢` | `61/62¢` | ➖ Fair |
 | **BUF @ SEA** (12/6 ⏳) | **6.5** | `51¢` | `50/51¢` | `49/51¢` | ➖ Fair |
 
@@ -83,7 +83,7 @@
 </details>
 
 <details>
-<summary>🏥 Star Injury Impacts (10 Games — TOI>=17.5m, Active 1.00x) — Tap to expand</summary>
+<summary>🏥 Star Injury Impacts (9 Games — TOI>=17.5m, Active 1.00x) — Tap to expand</summary>
 
 | Date | Matchup | Adj | Missing Star Skaters |
 |:---|:---|---:|:---|
@@ -96,7 +96,6 @@
 | 12/5 | **DAL @ VAN** | `-0.12` | VAN:Buium(+0.07), VAN:Pettersson(-0.18) |
 | 12/5 | **FLA @ MTL** | `+0.06` | MTL:Guhle(+0.07) |
 | 12/6 | **OTT @ MTL** | `+0.06` | MTL:Guhle(+0.07) |
-| 12/6 | **WPG @ ANA** | `+0.04` | WPG:DeMelo(+0.04) |
 
 </details>
 
@@ -109,7 +108,7 @@
 | **NSH @ STL**<br>12/6 · 4:00pm CT | **6.56** vs 5.5 | 💡 Lean · O5.5 60% `-135` *(EV +4.1%)* |
 | **OTT @ MTL**<br>12/6 · 6:00pm CT | **6.42** vs 6.5<br>*(🏥+0.06)* | ➖ Pass · U6.5 51% `-130` *(EV -10.6%)* |
 | **EDM @ CHI**<br>12/6 · 6:00pm CT | **6.15** vs 6.5<br>*(🏥-0.16)* | ➖ Pass · U6.5 55% `-130` *(EV -3.5%)* |
-| **WPG @ ANA**<br>12/6 · 7:00pm CT | **6.75** vs 6.5<br>*(🏥+0.04)* | ➖ Pass · O6.5 54% `-135` *(EV -5.6%)* |
+| **WPG @ ANA**<br>12/6 · 7:00pm CT | **6.71** vs 6.5 | ➖ Pass · O6.5 54% `-135` *(EV -6.6%)* |
 | **BUF @ SEA**<br>12/6 · 7:00pm CT | **6.52** vs 6.5 | ➖ Pass · O6.5 51% `-110` *(EV -2.8%)* |
 
 </details>

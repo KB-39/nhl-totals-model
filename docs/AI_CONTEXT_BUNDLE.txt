@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 05, 9:08 PM CT*
-*🟢 Goalies (80 goalies, EB K=9189m) · 🟢 Stars/Inj (124 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
+*Dec 05, 9:10 PM CT*
+*🟢 Goalies (80 goalies, EB K=9189m) · 🟢 Stars/Inj (100 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -111,7 +111,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **EDM @ CHI** (12/6 ⏳) | **5.5** | `56¢` | `56/57¢` | `56/57¢` | ➖ Fair |
 | **EDM @ CHI** (12/6 ⏳) | **6.5** | `45¢` | `44/46¢` | `44/45¢` | ➖ Fair |
 | **WPG @ ANA** (12/6 ⏳) | **5.5** | `65¢` | `64/66¢` | `64/65¢` | ➖ Fair |
-| **WPG @ ANA** (12/6 ⏳) | **6.5** | `55¢` | `54/55¢` | `54/56¢` | ➖ Fair |
+| **WPG @ ANA** (12/6 ⏳) | **6.5** | `54¢` | `54/55¢` | `54/56¢` | ➖ Fair |
 | **BUF @ SEA** (12/6 ⏳) | **5.5** | `62¢` | `61/62¢` | `61/62¢` | ➖ Fair |
 | **BUF @ SEA** (12/6 ⏳) | **6.5** | `51¢` | `50/51¢` | `49/51¢` | ➖ Fair |
 
@@ -119,7 +119,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 </details>
 
 <details>
-<summary>🏥 Star Injury Impacts (10 Games — TOI>=17.5m, Active 1.00x) — Tap to expand</summary>
+<summary>🏥 Star Injury Impacts (9 Games — TOI>=17.5m, Active 1.00x) — Tap to expand</summary>
 
 | Date | Matchup | Adj | Missing Star Skaters |
 |:---|:---|---:|:---|
@@ -132,7 +132,6 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | 12/5 | **DAL @ VAN** | `-0.12` | VAN:Buium(+0.07), VAN:Pettersson(-0.18) |
 | 12/5 | **FLA @ MTL** | `+0.06` | MTL:Guhle(+0.07) |
 | 12/6 | **OTT @ MTL** | `+0.06` | MTL:Guhle(+0.07) |
-| 12/6 | **WPG @ ANA** | `+0.04` | WPG:DeMelo(+0.04) |
 
 </details>
 
@@ -145,7 +144,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **NSH @ STL**<br>12/6 · 4:00pm CT | **6.56** vs 5.5 | 💡 Lean · O5.5 60% `-135` *(EV +4.1%)* |
 | **OTT @ MTL**<br>12/6 · 6:00pm CT | **6.42** vs 6.5<br>*(🏥+0.06)* | ➖ Pass · U6.5 51% `-130` *(EV -10.6%)* |
 | **EDM @ CHI**<br>12/6 · 6:00pm CT | **6.15** vs 6.5<br>*(🏥-0.16)* | ➖ Pass · U6.5 55% `-130` *(EV -3.5%)* |
-| **WPG @ ANA**<br>12/6 · 7:00pm CT | **6.75** vs 6.5<br>*(🏥+0.04)* | ➖ Pass · O6.5 54% `-135` *(EV -5.6%)* |
+| **WPG @ ANA**<br>12/6 · 7:00pm CT | **6.71** vs 6.5 | ➖ Pass · O6.5 54% `-135` *(EV -6.6%)* |
 | **BUF @ SEA**<br>12/6 · 7:00pm CT | **6.52** vs 6.5 | ➖ Pass · O6.5 51% `-110` *(EV -2.8%)* |
 
 </details>
@@ -5969,10 +5968,10 @@ jobs:
           git push
 
 --- START OF FILE reports/daily_signals.md ---
-# [TRUNCATED to first 120 of 155 lines]
+# [TRUNCATED to first 120 of 154 lines]
 # 🏒 NHL Totals Command Center
-*Dec 05, 9:08 PM CT*
-*🟢 Goalies (80 goalies, EB K=9189m) · 🟢 Stars/Inj (124 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
+*Dec 05, 9:10 PM CT*
+*🟢 Goalies (80 goalies, EB K=9189m) · 🟢 Stars/Inj (100 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -6047,7 +6046,7 @@ jobs:
 | **EDM @ CHI** (12/6 ⏳) | **5.5** | `56¢` | `56/57¢` | `56/57¢` | ➖ Fair |
 | **EDM @ CHI** (12/6 ⏳) | **6.5** | `45¢` | `44/46¢` | `44/45¢` | ➖ Fair |
 | **WPG @ ANA** (12/6 ⏳) | **5.5** | `65¢` | `64/66¢` | `64/65¢` | ➖ Fair |
-| **WPG @ ANA** (12/6 ⏳) | **6.5** | `55¢` | `54/55¢` | `54/56¢` | ➖ Fair |
+| **WPG @ ANA** (12/6 ⏳) | **6.5** | `54¢` | `54/55¢` | `54/56¢` | ➖ Fair |
 | **BUF @ SEA** (12/6 ⏳) | **5.5** | `62¢` | `61/62¢` | `61/62¢` | ➖ Fair |
 | **BUF @ SEA** (12/6 ⏳) | **6.5** | `51¢` | `50/51¢` | `49/51¢` | ➖ Fair |
 
@@ -6055,7 +6054,7 @@ jobs:
 </details>
 
 <details>
-<summary>🏥 Star Injury Impacts (10 Games — TOI>=17.5m, Active 1.00x) — Tap to expand</summary>
+<summary>🏥 Star Injury Impacts (9 Games — TOI>=17.5m, Active 1.00x) — Tap to expand</summary>
 
 | Date | Matchup | Adj | Missing Star Skaters |
 |:---|:---|---:|:---|
@@ -6068,7 +6067,6 @@ jobs:
 | 12/5 | **DAL @ VAN** | `-0.12` | VAN:Buium(+0.07), VAN:Pettersson(-0.18) |
 | 12/5 | **FLA @ MTL** | `+0.06` | MTL:Guhle(+0.07) |
 | 12/6 | **OTT @ MTL** | `+0.06` | MTL:Guhle(+0.07) |
-| 12/6 | **WPG @ ANA** | `+0.04` | WPG:DeMelo(+0.04) |
 
 </details>
 
@@ -6081,7 +6079,7 @@ jobs:
 | **NSH @ STL**<br>12/6 · 4:00pm CT | **6.56** vs 5.5 | 💡 Lean · O5.5 60% `-135` *(EV +4.1%)* |
 | **OTT @ MTL**<br>12/6 · 6:00pm CT | **6.42** vs 6.5<br>*(🏥+0.06)* | ➖ Pass · U6.5 51% `-130` *(EV -10.6%)* |
 | **EDM @ CHI**<br>12/6 · 6:00pm CT | **6.15** vs 6.5<br>*(🏥-0.16)* | ➖ Pass · U6.5 55% `-130` *(EV -3.5%)* |
-| **WPG @ ANA**<br>12/6 · 7:00pm CT | **6.75** vs 6.5<br>*(🏥+0.04)* | ➖ Pass · O6.5 54% `-135` *(EV -5.6%)* |
+| **WPG @ ANA**<br>12/6 · 7:00pm CT | **6.71** vs 6.5 | ➖ Pass · O6.5 54% `-135` *(EV -6.6%)* |
 | **BUF @ SEA**<br>12/6 · 7:00pm CT | **6.52** vs 6.5 | ➖ Pass · O6.5 51% `-110` *(EV -2.8%)* |
 
 </details>
@@ -6090,6 +6088,7 @@ jobs:
 <summary>📅 Latest Slate (2026-12-04): <em>0 Official · 4 Games Reviewed</em> — Tap to expand</summary>
 
 **Most Recent Graded Sportsbook Action (2026-12-03):**
+- **WSH @ EDM** | Model: 5.95 (Book: 6.5) | Final: **6** | 🧊 Under 6.5 (57%) `-110` ✅ `+0.91u`
 
 --- START OF FILE reports/exchange_scorecard.md ---
 # Prediction Market Exchange Scorecard (Risk-1u)
@@ -6253,7 +6252,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3560
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-06T03:08:30.772765+00:00
+### Run Time: 2026-12-06T03:09:58.530499+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (24 new rows)
 
@@ -6409,7 +6408,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 11707 lines]
+# [TRUNCATED to first 4 of 11731 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -6524,11 +6523,11 @@ game_id,game_date,start_time_utc,away_team,home_team,status
 2026020011,2026-10-01,2026-10-01T23:00:00Z,BUF,CBJ,OFF
 
 --- START OF FILE data/skater_misses.csv ---
-# [TRUNCATED to first 4 of 42 lines]
+# [TRUNCATED to first 4 of 27 lines]
 team,espn_name,status,reason
-BUF,Matt Grzelcyk,Injured Reserve,not_in_2026_skaters
 CGY,Jonathan Huberdeau,Injured Reserve,not_in_2026_skaters
 COL,Mackenzie Blackwood,Out,not_in_2026_skaters
+COL,Zachary L'Heureux,Injured Reserve,not_in_2026_skaters
 
 --- START OF FILE data/skaters_season_2023.csv ---
 # [TRUNCATED to first 4 of 809 lines]
