@@ -646,6 +646,7 @@ from forward_log import (
     compute_official_action_stats,
     grade_pick_outcome,
     pick_odds_for_row,
+    select_best_shadow_side,
     _pick_probability,
     _resolve_row_pick,
 )
@@ -881,7 +882,7 @@ def _compute_exchange_opportunities(df_scope, books, base_pmf):
                         take_edge = p_est - (s_ask + fee)
                         if take_edge >= 0.025 and take_edge > best_take_edge:
                             best_take_edge = take_edge
-                            icon = "🔥" if (is_verified and take_edge >= 0.04) else ("⚡" if is_verified else "⏳")
+                            icon = "🔥" if (is_verified and take_edge >= 0.04) else ("💡" if is_verified else "⏳")
                             best_take_txt = f"{icon} **{ex_name} Take {side_lbl}{lv:.1f}** @{round(s_ask*100)}¢ *({take_edge*100:+.1f}¢)*"
                             best_take_short = f"**{r['away']} @ {r['home']}** {ex_name} Take {side_lbl}{lv:.1f} `{round(s_ask*100)}¢` *({take_edge*100:+.1f}¢)*"
 
@@ -1153,6 +1154,7 @@ def _build_hud_table():
         p_word = "play" if clv["n"] == 1 else "plays"
         lines.append(f"\n*ESPN CLV ({clv['n']} {p_word}): Line CLV **{clv['avg_line_clv']:+.3f}**{prob_txt}*")
 
+    lines.append("\n*[📋 All Graded Games & Shadow Leans](reports/forward_scorecard.md) · [💎 Exchange Ledger](reports/exchange_scorecard.md)*")
     lines.append("")
     return lines
 
@@ -1370,6 +1372,78 @@ def _format_exchange_recap_bullets(rows, y_col):
     return ew, el, ep, bullets
 
 
+def _build_latest_slate_table(recap, ex_recap, y_col):
+    if recap.empty:
+        return []
+    ex_by_gid = {}
+    if not ex_recap.empty and "game_id" in ex_recap.columns:
+        for _, er in ex_recap.iterrows():
+            ex_by_gid[str(er["game_id"])] = er
+
+    lines = [
+        "**All Games on Slate:**",
+        "| Matchup | Fair / Book | Final | Call / Result |",
+        "|:---|:---:|:---:|:---|",
+    ]
+    sort_cols = [c for c in ("start_time_utc", "game_id") if c in recap.columns]
+    ordered = recap.sort_values(sort_cols) if sort_cols else recap
+    for _, r in ordered.iterrows():
+        matchup = f"**{r['away_team']} @ {r['home_team']}**"
+        fair = _get_fair_total(r)
+        bk = pd.to_numeric(r.get("book_line"), errors="coerce")
+        fb = f"{fair:.2f} / {float(bk):.1f}" if pd.notna(bk) else f"{fair:.2f} / -"
+
+        y = pd.to_numeric(r.get(y_col), errors="coerce")
+        ag = pd.to_numeric(r.get("away_goals"), errors="coerce")
+        hg = pd.to_numeric(r.get("home_goals"), errors="coerce")
+        if pd.notna(ag) and pd.notna(hg) and pd.notna(y):
+            fin = f"{int(ag)}-{int(hg)} (**{int(y)}**)"
+        elif pd.notna(y):
+            fin = f"**{int(y)}**"
+        else:
+            fin = "-"
+
+        parts = []
+        rpick = str(r.get("resolved_pick", "PASS")).upper()
+        if rpick != "PASS" and pd.notna(y):
+            prob = _pick_probability(r, rpick)
+            odds_v = pick_odds_for_row(r, rpick)
+            res = grade_pick_outcome(rpick, float(y))
+            u = calc_pick_units(res, odds_v)
+            badge = "✅" if res == "W" else ("❌" if res == "L" else "🅿️")
+            u_str = f" `{u:+.2f}u`" if u is not None else ""
+            parts.append(f"🔥 **{rpick} ({round(prob * 100)}%)**{_format_odds_tag(odds_v)} {badge}{u_str}")
+        else:
+            shadow = select_best_shadow_side(r)
+            if shadow and pd.notna(y):
+                spick, sp, s_odds, ev_pct = shadow
+                res = grade_pick_outcome(spick, float(y))
+                badge = "✅" if res == "W" else ("❌" if res == "L" else "🅿️")
+                verified = str(r.get("goalies_verified", "")).strip().lower() == "true"
+                prefix = "💡 Lean" if (verified and ev_pct is not None and ev_pct >= LEAN_MIN_EV_PCT) else "Pass"
+                ev_str = f" *({ev_pct:+.1f}%)*" if ev_pct is not None else ""
+                side_short = spick.replace("OVER ", "O").replace("UNDER ", "U")
+                parts.append(f"*{prefix} · {side_short} {round(sp * 100)}%*{_format_odds_tag(s_odds)}{ev_str} {badge}")
+            else:
+                parts.append("*Pass (No Line)*")
+
+        er = ex_by_gid.get(str(r.get("game_id", "")))
+        if er is not None and pd.notna(y):
+            epick = str(er.get("trigger_pick") or er.get("ex_pick") or "").strip().upper()
+            cost = pd.to_numeric(er.get("trigger_eff_cost") or er.get("ex_eff_cost"), errors="coerce")
+            if epick.startswith(("OVER ", "UNDER ")) and pd.notna(cost) and 0.0 < float(cost) < 1.0:
+                c = float(cost)
+                eres = grade_pick_outcome(epick, float(y))
+                eu = ((1.0 - c) / c) if eres == "W" else (-1.0 if eres == "L" else 0.0)
+                ebadge = "✅" if eres == "W" else ("❌" if eres == "L" else "🅿️")
+                evenue = str(er.get("trigger_venue") or er.get("ex_venue") or "Ex")
+                parts.append(f"💎 {evenue} {epick} `{round(c * 100)}¢` {ebadge} `{eu:+.2f}u`")
+
+        lines.append(f"| {matchup} | {fb} | {fin} | {'<br>'.join(parts)} |")
+    lines.append("")
+    return lines
+
+
 def _build_latest_slate_drawer():
     graded_path = os.path.join(config.DATA_DIR, "graded_predictions.csv")
     m = pd.DataFrame()
@@ -1410,19 +1484,33 @@ def _build_latest_slate_drawer():
         action_recap = recap[recap["resolved_pick"] != "PASS"].copy() if not recap.empty else pd.DataFrame()
         ex_recap = ex_m[ex_m["game_date"].astype(str) == latest_date].copy() if not ex_m.empty else pd.DataFrame()
 
-        if action_recap.empty and ex_recap.empty:
-            lines = [
-                "<details>",
-                f"<summary>📅 Latest Slate ({latest_date}): <em>0 Official Plays (Disciplined Passes Only)</em></summary>",
-                "", "*All games on this slate were disciplined passes.*",
-            ]
+        n_games = len(recap) if not recap.empty else len(ex_recap)
+        g_word = "Game" if n_games == 1 else "Games"
+        summary_bits = []
+        body = []
+
+        if not action_recap.empty:
+            rw, rl, rp, recap_bullets = _format_recap_bullets(action_recap, y_col)
+            rpct = round(rw / (rw + rl) * 100, 1) if (rw + rl) > 0 else 0.0
+            summary_bits.append(f"ESPN <strong>{_fmt_record(rw, rl, rp)} ({rpct}%)</strong>")
+            body += ["**Official Sportsbook (ESPN):**"] + recap_bullets + [""]
+
+        if not ex_recap.empty:
+            ew, el, ep, ex_bullets = _format_exchange_recap_bullets(ex_recap, ex_y_col)
+            if ex_bullets:
+                epct = round(ew / (ew + el) * 100, 1) if (ew + el) > 0 else 0.0
+                summary_bits.append(f"Exch <strong>{_fmt_record(ew, el, ep)} ({epct}%)</strong>")
+                body += ["**Official Exchange (Poly/Kalshi):**"] + ex_bullets + [""]
+
+        if not summary_bits:
+            summary_txt = f"<em>0 Official · {n_games} {g_word} Reviewed</em>"
             if not pool.empty:
                 past_actions = pool[(pool["resolved_pick"] != "PASS") & (pool["game_date"].astype(str) < latest_date)]
                 if not past_actions.empty:
                     prev_dt = str(past_actions["game_date"].max())
                     prev_rows = past_actions[past_actions["game_date"].astype(str) == prev_dt]
                     _, _, _, prev_bullets = _format_recap_bullets(prev_rows, y_col)
-                    lines += ["", f"**Most Recent Graded Sportsbook Action ({prev_dt}):**"] + prev_bullets
+                    body += [f"**Most Recent Graded Sportsbook Action ({prev_dt}):**"] + prev_bullets + [""]
             if not ex_m.empty:
                 past_ex = ex_m[ex_m["game_date"].astype(str) < latest_date]
                 if not past_ex.empty:
@@ -1431,27 +1519,15 @@ def _build_latest_slate_drawer():
                         past_ex[past_ex["game_date"].astype(str) == prev_ex_dt], ex_y_col
                     )
                     if ex_prev_bullets:
-                        lines += ["", f"**Most Recent Graded Exchange Action ({prev_ex_dt}):**"] + ex_prev_bullets
-            lines += ["", "</details>", ""]
-            return lines
+                        body += [f"**Most Recent Graded Exchange Action ({prev_ex_dt}):**"] + ex_prev_bullets + [""]
+        else:
+            summary_txt = " · ".join(summary_bits) + f" · {n_games} {g_word}"
 
-        summary_bits = []
-        body = []
-        if not action_recap.empty:
-            rw, rl, rp, recap_bullets = _format_recap_bullets(action_recap, y_col)
-            rpct = round(rw / (rw + rl) * 100, 1) if (rw + rl) > 0 else 0.0
-            summary_bits.append(f"ESPN <strong>{_fmt_record(rw, rl, rp)} ({rpct}%)</strong>")
-            body += ["**Sportsbook (ESPN):**"] + recap_bullets + [""]
-        if not ex_recap.empty:
-            ew, el, ep, ex_bullets = _format_exchange_recap_bullets(ex_recap, ex_y_col)
-            if ex_bullets:
-                epct = round(ew / (ew + el) * 100, 1) if (ew + el) > 0 else 0.0
-                summary_bits.append(f"Exchange <strong>{_fmt_record(ew, el, ep)} ({epct}%)</strong>")
-                body += ["**Exchange (Poly/Kalshi):**"] + ex_bullets + [""]
+        body.extend(_build_latest_slate_table(recap, ex_recap, y_col))
 
         return [
             "<details>",
-            f"<summary>📅 Latest Slate ({latest_date}): {' · '.join(summary_bits)} — Tap to expand</summary>",
+            f"<summary>📅 Latest Slate ({latest_date}): {summary_txt} — Tap to expand</summary>",
             "",
         ] + body + ["</details>", ""]
     except Exception:

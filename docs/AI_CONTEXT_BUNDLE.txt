@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 05, 6:08 PM CT*
-*🟢 Goalies (80 goalies, EB K=9189m) · 🟢 Stars/Inj (120 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
+*Dec 05, 6:16 PM CT*
+*🟢 Goalies (80 goalies, EB K=9189m) · 🟢 Stars/Inj (120 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (9 pregame lines, 9 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -47,6 +47,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **Exchange (Poly/Kalshi)** | **0-0** *(—)* | **—** | — |
 
 *ESPN CLV (10 plays): Line CLV **+0.000** · Prob CLV: **-0.19%***
+
+*[📋 All Graded Games & Shadow Leans](reports/forward_scorecard.md) · [💎 Exchange Ledger](reports/exchange_scorecard.md)*
 
 ---
 
@@ -106,7 +108,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 |:---|:---:|:---:|:---:|:---:|:---|
 | **PHI @ MIN** (12/5) | **5.5** | `55¢` | `54/55¢` | `54/55¢` | ➖ Fair |
 | **PHI @ MIN** (12/5) | **6.5** | `44¢` | `42/43¢` | `42/43¢` | ➖ Fair |
-| **UTA @ LAK** (12/5) | **4.5** | `76¢` | `80/81¢` | `80/81¢` | ⚡ **Poly Take U4.5** @20¢ *(+3.6¢)* |
+| **UTA @ LAK** (12/5) | **4.5** | `76¢` | `80/81¢` | `80/81¢` | 💡 **Poly Take U4.5** @20¢ *(+3.6¢)* |
 | **UTA @ LAK** (12/5) | **5.5** | `53¢` | `58/59¢` | `58/59¢` | 🔥 **Poly Take U5.5** @42¢ *(+4.8¢)* |
 | **UTA @ LAK** (12/5) | **6.5** | `42¢` | `47/48¢` | `47/48¢` | 🔥 **Poly Take U6.5** @53¢ *(+4.9¢)* |
 | **UTA @ LAK** (12/5) | **7.5** | `23¢` | `27/28¢` | `27/28¢` | 🔥 **Poly Take U7.5** @73¢ *(+4.4¢)* |
@@ -118,7 +120,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **NSH @ STL** (12/6 ⏳) | **5.5** | `61¢` | `55/58¢` | `55/57¢` | ⏳ **Poly Take O5.5** @58¢ *(+3.4¢)* |
 | **NSH @ STL** (12/6 ⏳) | **6.5** | `51¢` | `44/46¢` | `45/46¢` | ⏳ **Poly Take O6.5** @46¢ *(+4.7¢)* |
 | **NSH @ STL** (12/6 ⏳) | **7.5** | `30¢` | `25/26¢` | `24/26¢` | ⏳ **Poly Take O7.5** @26¢ *(+3.7¢)* |
-| **OTT @ MTL** (12/6 ⏳) | **5.5** | `59¢` | `55/57¢` | `54/57¢` | ⏳ **Kalshi Bid O5.5** @54¢ *(+5.4¢)* |
+| **OTT @ MTL** (12/6 ⏳) | **5.5** | `59¢` | `55/57¢` | `54/58¢` | ⏳ **Poly Bid O5.5** @55¢ *(+4.5¢)* |
 | **OTT @ MTL** (12/6 ⏳) | **6.5** | `49¢` | `44/45¢` | `44/47¢` | ⏳ **Poly Take O6.5** @45¢ *(+3.6¢)* |
 | **EDM @ CHI** (12/6 ⏳) | **5.5** | `56¢` | `56/57¢` | `56/57¢` | ➖ Fair |
 | **EDM @ CHI** (12/6 ⏳) | **6.5** | `45¢` | `45/46¢` | `44/46¢` | ➖ Fair |
@@ -163,12 +165,18 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 </details>
 
 <details>
-<summary>📅 Latest Slate (2026-12-04): <em>0 Official Plays (Disciplined Passes Only)</em></summary>
-
-*All games on this slate were disciplined passes.*
+<summary>📅 Latest Slate (2026-12-04): <em>0 Official · 4 Games Reviewed</em> — Tap to expand</summary>
 
 **Most Recent Graded Sportsbook Action (2026-12-03):**
 - **WSH @ EDM** | Model: 5.95 (Book: 6.5) | Final: **6** | 🧊 Under 6.5 (57%) `-110` ✅ `+0.91u`
+
+**All Games on Slate:**
+| Matchup | Fair / Book | Final | Call / Result |
+|:---|:---:|:---:|:---|
+| **SJS @ NYI** | 6.72 / 6.5 | 3-2 (**5**) | *Pass · O6.5 54%* `-115` *(+0.6%)* ❌ |
+| **CHI @ STL** | 6.33 / 6.5 | 0-3 (**3**) | *💡 Lean · O6.5 48%* `+114` *(+3.0%)* ❌ |
+| **BUF @ VAN** | 6.44 / 6.5 | 6-4 (**10**) | *Pass · U6.5 50%* `+102` *(+1.5%)* ❌ |
+| **SEA @ ANA** | 6.66 / 6.5 | 4-7 (**11**) | *Pass · U6.5 47%* `+110` *(-1.2%)* ❌ |
 
 </details>
 
@@ -786,7 +794,6 @@ def log_exchange_plays(now=None):
                 old_row = existing_df.loc[idx].to_dict()
                 old_start = pd.to_datetime(old_row.get("start_time_utc"), utc=True, errors="coerce")
                 if pd.notna(old_start) and now < old_start:
-                    # Keep original trigger entry price/pick once locked inside T-90m
                     if str(old_row.get("was_triggered", "")).strip().lower() == "true":
                         for tf in ("trigger_venue", "trigger_pick", "trigger_eff_cost", "trigger_fair_prob", "trigger_edge"):
                             if str(old_row.get(tf, "")).strip():
@@ -878,6 +885,34 @@ def score_exchange():
             f"- **Net Units (Risk 1u):** **`{st['units']:+.2f}u` ({st['roi']:+.1f}% ROI)**",
             "",
         ]
+
+        if not m.empty:
+            lines += [
+                "## 📋 Graded Exchange Plays",
+                "| Date | Matchup | Venue & Play | Cost | Fair | Final | Result |",
+                "|:---|:---|:---|:---:|:---:|:---:|:---:|",
+            ]
+            for _, r in m.sort_values(["game_date", "start_time_utc"], ascending=[False, False]).iterrows():
+                pick = str(r.get("trigger_pick") or r.get("ex_pick") or "").strip().upper()
+                cost = pd.to_numeric(r.get("trigger_eff_cost") or r.get("ex_eff_cost"), errors="coerce")
+                fair_p = pd.to_numeric(r.get("trigger_fair_prob") or r.get("ex_fair_prob"), errors="coerce")
+                y = pd.to_numeric(r.get("settlement_total_goals"), errors="coerce")
+                if not _is_ex_pick(pick) or pd.isna(cost) or pd.isna(y):
+                    continue
+                c = float(cost)
+                res = grade_pick_outcome(pick, float(y))
+                u = ((1.0 - c) / c) if res == "W" else (-1.0 if res == "L" else 0.0)
+                badge = "✅" if res == "W" else ("❌" if res == "L" else "🅿️")
+                venue = str(r.get("trigger_venue") or r.get("ex_venue") or "")
+                ag = pd.to_numeric(r.get("away_goals"), errors="coerce")
+                hg = pd.to_numeric(r.get("home_goals"), errors="coerce")
+                fin = f"{int(ag)}-{int(hg)} (**{int(y)}**)" if (pd.notna(ag) and pd.notna(hg)) else f"**{int(y)}**"
+                f_str = f"`{round(float(fair_p) * 100)}¢`" if pd.notna(fair_p) else "-"
+                lines.append(
+                    f"| {str(r['game_date'])[5:]} | **{r['away_team']} @ {r['home_team']}** | {venue} {pick} | `{round(c * 100)}¢` | {f_str} | {fin} | {badge} `{u:+.2f}u` |"
+                )
+            lines.append("")
+
         with open(out_path, "w") as f:
             f.write("\n".join(lines))
         return {"status": "GREEN", "scored": len(m), "error": ""}
@@ -1069,7 +1104,7 @@ if __name__ == "__main__":
 --- START OF FILE forward_log.py ---
 # forward_log.py
 # 1) log_predictions(): saves pregame predictions, trigger state/prob/odds, and closing odds (CLV).
-# 2) score(): grades official actionable plays, flat-1u units, and Base xG vs Goalie vs Skater+Goalie accuracy.
+# 2) score(): grades official actionable plays, shadow EV buckets, full recent game log, and layer accuracy.
 import csv
 import os
 import re
@@ -1292,6 +1327,42 @@ def calc_pick_units(res, odds_val):
     return None
 
 
+def _calc_ev_pct(prob, odds_val):
+    p = pd.to_numeric(prob, errors="coerce")
+    o = pd.to_numeric(odds_val, errors="coerce")
+    if pd.isna(p) or pd.isna(o) or float(p) <= 0.0 or float(p) >= 1.0 or abs(float(o)) < 100.0:
+        return None
+    ov = float(o)
+    dec = (1.0 + 100.0 / abs(ov)) if ov < 0 else (1.0 + ov / 100.0)
+    return round((float(p) * dec - 1.0) * 100.0, 1)
+
+
+def select_best_shadow_side(r):
+    bk = pd.to_numeric(r.get("book_line"), errors="coerce")
+    bo = pd.to_numeric(r.get("book_over_pct"), errors="coerce")
+    bu = pd.to_numeric(r.get("book_under_pct"), errors="coerce")
+    if pd.isna(bk) or pd.isna(bo) or pd.isna(bu):
+        return None
+
+    o_odds = pd.to_numeric(r.get("over_odds"), errors="coerce")
+    u_odds = pd.to_numeric(r.get("under_odds"), errors="coerce")
+    o_val = float(o_odds) if (pd.notna(o_odds) and abs(float(o_odds)) >= 100.0) else None
+    u_val = float(u_odds) if (pd.notna(u_odds) and abs(float(u_odds)) >= 100.0) else None
+
+    ev_o = _calc_ev_pct(bo, o_val)
+    ev_u = _calc_ev_pct(bu, u_val)
+
+    if ev_o is not None and ev_u is not None:
+        choose_over = ev_o >= ev_u
+    else:
+        choose_over = float(bo) >= float(bu)
+
+    bk_f = float(bk)
+    if choose_over:
+        return f"OVER {bk_f:.1f}", float(bo), o_val, ev_o
+    return f"UNDER {bk_f:.1f}", float(bu), u_val, ev_u
+
+
 def _pick_probability(r, pick):
     p = str(pick).upper()
     for col in ("trigger_prob", "pick_prob"):
@@ -1391,6 +1462,84 @@ def compute_official_action_stats(df, min_date=None, max_date=None):
     }
 
 
+def compute_shadow_bucket_stats(df, min_date=V2_START_DATE):
+    if df.empty:
+        return []
+    sub = df.copy()
+    if min_date and "game_date" in sub.columns:
+        sub = sub[sub["game_date"].astype(str) >= min_date].copy()
+    y_col = "settlement_total_goals" if "settlement_total_goals" in sub.columns else "actual_total_goals"
+    sub["y"] = pd.to_numeric(sub[y_col], errors="coerce")
+    sub = sub.dropna(subset=["y"])
+    if sub.empty:
+        return []
+
+    buckets_order = [
+        "Official Plays",
+        "Missed +3%+ EV Leans (💡)",
+        "Slight +0–3% EV Passes",
+        "Skipped -EV Passes",
+        "Unverified Goalies",
+    ]
+    acc = {b: {"w": 0, "l": 0, "p": 0, "units": 0.0, "priced_n": 0} for b in buckets_order}
+
+    for _, r in sub.iterrows():
+        y = float(r["y"])
+        rpick = _resolve_row_pick(r)
+        if rpick != "PASS":
+            bname = "Official Plays"
+            pick = rpick
+            odds_v = pick_odds_for_row(r, pick)
+        else:
+            shadow = select_best_shadow_side(r)
+            if not shadow:
+                continue
+            pick, _, odds_v, ev_pct = shadow
+            verified = str(r.get("goalies_verified", "")).strip().lower() == "true"
+            if not verified:
+                bname = "Unverified Goalies"
+            elif ev_pct is not None and ev_pct >= 3.0:
+                bname = "Missed +3%+ EV Leans (💡)"
+            elif ev_pct is not None and ev_pct >= 0.0:
+                bname = "Slight +0–3% EV Passes"
+            else:
+                bname = "Skipped -EV Passes"
+
+        res = grade_pick_outcome(pick, y)
+        if res is None:
+            continue
+        st = acc[bname]
+        if res == "W":
+            st["w"] += 1
+        elif res == "L":
+            st["l"] += 1
+        else:
+            st["p"] += 1
+        u = calc_pick_units(res, odds_v)
+        if u is not None:
+            st["units"] += u
+            if res in ("W", "L"):
+                st["priced_n"] += 1
+
+    out = []
+    for bname in buckets_order:
+        st = acc[bname]
+        n = st["w"] + st["l"] + st["p"]
+        if n == 0:
+            continue
+        dec_n = st["w"] + st["l"]
+        pct = round(st["w"] / dec_n * 100, 1) if dec_n > 0 else 0.0
+        roi = round(st["units"] / st["priced_n"] * 100, 1) if st["priced_n"] > 0 else None
+        out.append({
+            "bucket": bname,
+            "w": st["w"], "l": st["l"], "p": st["p"],
+            "n": n, "pct": pct,
+            "units": round(st["units"], 2) if st["priced_n"] > 0 else None,
+            "roi": roi,
+        })
+    return out
+
+
 def compute_clv_stats(df, min_date=V2_START_DATE):
     if df.empty or "trigger_book_line" not in df.columns or "closing_book_line" not in df.columns:
         return None
@@ -1484,6 +1633,80 @@ def compute_model_comparison_stats(df, min_date=None):
     return res
 
 
+def _build_recent_games_table(m, limit=35):
+    sub = m[m["game_date"].astype(str) >= V2_START_DATE].copy()
+    if sub.empty:
+        return []
+    y_col = "settlement_total_goals" if "settlement_total_goals" in sub.columns else "actual_total_goals"
+    sub = sub.sort_values(["game_date", "start_time_utc"], ascending=[False, False]).head(limit)
+
+    lines = [
+        f"## 📋 Recent Graded Games (Latest {len(sub)} — All Plays, Leans & Passes)",
+        "| Date | Matchup | Fair / Book | Final | Tier | Model Lean / Play | Result |",
+        "|:---|:---|:---:|:---:|:---:|:---|:---:|",
+    ]
+    for _, r in sub.iterrows():
+        gd = str(r["game_date"])[5:]
+        matchup = f"**{r['away_team']} @ {r['home_team']}**"
+        fair = pd.to_numeric(r.get("fair_total_final"), errors="coerce")
+        if pd.isna(fair):
+            fair = pd.to_numeric(r.get("fair_total_goalie"), errors="coerce")
+        if pd.isna(fair):
+            fair = pd.to_numeric(r.get("fair_total"), errors="coerce")
+        bk = pd.to_numeric(r.get("book_line"), errors="coerce")
+        fb = f"{float(fair):.2f} / {float(bk):.1f}" if (pd.notna(fair) and pd.notna(bk)) else (f"{float(fair):.2f} / -" if pd.notna(fair) else "-")
+
+        y = pd.to_numeric(r.get(y_col), errors="coerce")
+        ag = pd.to_numeric(r.get("away_goals"), errors="coerce")
+        hg = pd.to_numeric(r.get("home_goals"), errors="coerce")
+        if pd.notna(ag) and pd.notna(hg) and pd.notna(y):
+            fin = f"{int(ag)}-{int(hg)} (**{int(y)}**)"
+        elif pd.notna(y):
+            fin = f"**{int(y)}**"
+        else:
+            fin = "-"
+
+        rpick = _resolve_row_pick(r)
+        if rpick != "PASS":
+            prob = _pick_probability(r, rpick)
+            odds_v = pick_odds_for_row(r, rpick)
+            o_str = f" `{int(round(odds_v)):+d}`" if odds_v is not None else ""
+            tier = "Official"
+            call_txt = f"**{rpick} ({round(prob * 100)}%)**{o_str}"
+            res = grade_pick_outcome(rpick, float(y)) if pd.notna(y) else None
+            u = calc_pick_units(res, odds_v) if res else None
+            icon = "✅" if res == "W" else ("❌" if res == "L" else ("🅿️" if res == "P" else "-"))
+            res_txt = f"{icon}" + (f" `{u:+.2f}u`" if u is not None else "")
+        else:
+            shadow = select_best_shadow_side(r)
+            if shadow:
+                spick, sp, s_odds, ev_pct = shadow
+                verified = str(r.get("goalies_verified", "")).strip().lower() == "true"
+                if not verified:
+                    tier = "Unverif"
+                elif ev_pct is not None and ev_pct >= 3.0:
+                    tier = "💡 Lean"
+                elif ev_pct is not None and ev_pct >= 0.0:
+                    tier = "+0-3%"
+                else:
+                    tier = "-EV Pass"
+                o_str = f" `{int(round(s_odds)):+d}`" if s_odds is not None else ""
+                ev_str = f" *({ev_pct:+.1f}%)*" if ev_pct is not None else ""
+                call_txt = f"{spick} ({round(sp * 100)}%){o_str}{ev_str}"
+                res = grade_pick_outcome(spick, float(y)) if pd.notna(y) else None
+                u = calc_pick_units(res, s_odds) if res else None
+                icon = "✅" if res == "W" else ("❌" if res == "L" else ("🅿️" if res == "P" else "-"))
+                res_txt = f"{icon}" + (f" `{u:+.2f}u`" if u is not None else "")
+            else:
+                tier = "Pass"
+                call_txt = "-"
+                res_txt = "-"
+
+        lines.append(f"| {gd} | {matchup} | {fb} | {fin} | {tier} | {call_txt} | {res_txt} |")
+    lines.append("")
+    return lines
+
+
 def score():
     try:
         _ensure_log_schema()
@@ -1523,7 +1746,7 @@ def score():
             m.to_csv(os.path.join(config.DATA_DIR, "graded_predictions.csv"), index=False)
 
         lines = [
-            "# Official Action Scorecard", "",
+            "# Official Action & Shadow Scorecard", "",
             f"*Updated: {config.get_utc_timestamp()}*", "",
             f"- **Total Games Graded in Database:** {len(m)}", ""
         ]
@@ -1546,6 +1769,22 @@ def score():
                 f"- **Closing Line Value ({clv['n']} plays):** Avg Line CLV `{clv['avg_line_clv']:+.3f}` goals"
                 + (f" | Avg Implied Prob CLV `{clv['avg_prob_clv_pct']:+.2f}%` ({clv['n_prob']} plays)" if clv["avg_prob_clv_pct"] is not None else "")
             )
+            lines.append("")
+
+        shadow_rows = compute_shadow_bucket_stats(m, min_date=V2_START_DATE)
+        if shadow_rows:
+            lines += [
+                f"## 🔍 Shadow & Missed-Play Audit (Since {V2_START_DATE})",
+                "*Compares Official Plays against the model's best EV side on skipped games (observational only).*",
+                "",
+                "| Bucket | Record | Win % | Flat 1u | ROI |",
+                "|:---|:---:|:---:|:---:|:---:|",
+            ]
+            for sr in shadow_rows:
+                rec_s = f"{sr['w']}-{sr['l']}" + (f"-{sr['p']}" if sr["p"] else "")
+                u_s = f"`{sr['units']:+.2f}u`" if sr["units"] is not None else "—"
+                r_s = f"{sr['roi']:+.1f}%" if sr["roi"] is not None else "—"
+                lines.append(f"| **{sr['bucket']}** | {rec_s} | {sr['pct']}% | {u_s} | {r_s} |")
             lines.append("")
 
         leg_stats = compute_official_action_stats(m, max_date=V2_START_DATE)
@@ -1573,6 +1812,8 @@ def score():
                     f"| **Brier (U6.5)** | {comp['base_brier_u65']:.5f} | {comp['goalie_brier_u65']:.5f} | {comp['final_brier_u65']:.5f} |" if has_fin else f"| **Brier (U6.5)** | {comp['base_brier_u65']:.5f} | {comp['goalie_brier_u65']:.5f} | {comp['goalie_brier_u65'] - comp['base_brier_u65']:+.5f} |",
                     ""
                 ]
+
+        lines.extend(_build_recent_games_table(m, limit=35))
 
         with open(out_path, "w") as f:
             f.write("\n".join(lines))
@@ -3515,6 +3756,7 @@ from forward_log import (
     compute_official_action_stats,
     grade_pick_outcome,
     pick_odds_for_row,
+    select_best_shadow_side,
     _pick_probability,
     _resolve_row_pick,
 )
@@ -3750,7 +3992,7 @@ def _compute_exchange_opportunities(df_scope, books, base_pmf):
                         take_edge = p_est - (s_ask + fee)
                         if take_edge >= 0.025 and take_edge > best_take_edge:
                             best_take_edge = take_edge
-                            icon = "🔥" if (is_verified and take_edge >= 0.04) else ("⚡" if is_verified else "⏳")
+                            icon = "🔥" if (is_verified and take_edge >= 0.04) else ("💡" if is_verified else "⏳")
                             best_take_txt = f"{icon} **{ex_name} Take {side_lbl}{lv:.1f}** @{round(s_ask*100)}¢ *({take_edge*100:+.1f}¢)*"
                             best_take_short = f"**{r['away']} @ {r['home']}** {ex_name} Take {side_lbl}{lv:.1f} `{round(s_ask*100)}¢` *({take_edge*100:+.1f}¢)*"
 
@@ -4022,6 +4264,7 @@ def _build_hud_table():
         p_word = "play" if clv["n"] == 1 else "plays"
         lines.append(f"\n*ESPN CLV ({clv['n']} {p_word}): Line CLV **{clv['avg_line_clv']:+.3f}**{prob_txt}*")
 
+    lines.append("\n*[📋 All Graded Games & Shadow Leans](reports/forward_scorecard.md) · [💎 Exchange Ledger](reports/exchange_scorecard.md)*")
     lines.append("")
     return lines
 
@@ -4239,6 +4482,78 @@ def _format_exchange_recap_bullets(rows, y_col):
     return ew, el, ep, bullets
 
 
+def _build_latest_slate_table(recap, ex_recap, y_col):
+    if recap.empty:
+        return []
+    ex_by_gid = {}
+    if not ex_recap.empty and "game_id" in ex_recap.columns:
+        for _, er in ex_recap.iterrows():
+            ex_by_gid[str(er["game_id"])] = er
+
+    lines = [
+        "**All Games on Slate:**",
+        "| Matchup | Fair / Book | Final | Call / Result |",
+        "|:---|:---:|:---:|:---|",
+    ]
+    sort_cols = [c for c in ("start_time_utc", "game_id") if c in recap.columns]
+    ordered = recap.sort_values(sort_cols) if sort_cols else recap
+    for _, r in ordered.iterrows():
+        matchup = f"**{r['away_team']} @ {r['home_team']}**"
+        fair = _get_fair_total(r)
+        bk = pd.to_numeric(r.get("book_line"), errors="coerce")
+        fb = f"{fair:.2f} / {float(bk):.1f}" if pd.notna(bk) else f"{fair:.2f} / -"
+
+        y = pd.to_numeric(r.get(y_col), errors="coerce")
+        ag = pd.to_numeric(r.get("away_goals"), errors="coerce")
+        hg = pd.to_numeric(r.get("home_goals"), errors="coerce")
+        if pd.notna(ag) and pd.notna(hg) and pd.notna(y):
+            fin = f"{int(ag)}-{int(hg)} (**{int(y)}**)"
+        elif pd.notna(y):
+            fin = f"**{int(y)}**"
+        else:
+            fin = "-"
+
+        parts = []
+        rpick = str(r.get("resolved_pick", "PASS")).upper()
+        if rpick != "PASS" and pd.notna(y):
+            prob = _pick_probability(r, rpick)
+            odds_v = pick_odds_for_row(r, rpick)
+            res = grade_pick_outcome(rpick, float(y))
+            u = calc_pick_units(res, odds_v)
+            badge = "✅" if res == "W" else ("❌" if res == "L" else "🅿️")
+            u_str = f" `{u:+.2f}u`" if u is not None else ""
+            parts.append(f"🔥 **{rpick} ({round(prob * 100)}%)**{_format_odds_tag(odds_v)} {badge}{u_str}")
+        else:
+            shadow = select_best_shadow_side(r)
+            if shadow and pd.notna(y):
+                spick, sp, s_odds, ev_pct = shadow
+                res = grade_pick_outcome(spick, float(y))
+                badge = "✅" if res == "W" else ("❌" if res == "L" else "🅿️")
+                verified = str(r.get("goalies_verified", "")).strip().lower() == "true"
+                prefix = "💡 Lean" if (verified and ev_pct is not None and ev_pct >= LEAN_MIN_EV_PCT) else "Pass"
+                ev_str = f" *({ev_pct:+.1f}%)*" if ev_pct is not None else ""
+                side_short = spick.replace("OVER ", "O").replace("UNDER ", "U")
+                parts.append(f"*{prefix} · {side_short} {round(sp * 100)}%*{_format_odds_tag(s_odds)}{ev_str} {badge}")
+            else:
+                parts.append("*Pass (No Line)*")
+
+        er = ex_by_gid.get(str(r.get("game_id", "")))
+        if er is not None and pd.notna(y):
+            epick = str(er.get("trigger_pick") or er.get("ex_pick") or "").strip().upper()
+            cost = pd.to_numeric(er.get("trigger_eff_cost") or er.get("ex_eff_cost"), errors="coerce")
+            if epick.startswith(("OVER ", "UNDER ")) and pd.notna(cost) and 0.0 < float(cost) < 1.0:
+                c = float(cost)
+                eres = grade_pick_outcome(epick, float(y))
+                eu = ((1.0 - c) / c) if eres == "W" else (-1.0 if eres == "L" else 0.0)
+                ebadge = "✅" if eres == "W" else ("❌" if eres == "L" else "🅿️")
+                evenue = str(er.get("trigger_venue") or er.get("ex_venue") or "Ex")
+                parts.append(f"💎 {evenue} {epick} `{round(c * 100)}¢` {ebadge} `{eu:+.2f}u`")
+
+        lines.append(f"| {matchup} | {fb} | {fin} | {'<br>'.join(parts)} |")
+    lines.append("")
+    return lines
+
+
 def _build_latest_slate_drawer():
     graded_path = os.path.join(config.DATA_DIR, "graded_predictions.csv")
     m = pd.DataFrame()
@@ -4279,19 +4594,33 @@ def _build_latest_slate_drawer():
         action_recap = recap[recap["resolved_pick"] != "PASS"].copy() if not recap.empty else pd.DataFrame()
         ex_recap = ex_m[ex_m["game_date"].astype(str) == latest_date].copy() if not ex_m.empty else pd.DataFrame()
 
-        if action_recap.empty and ex_recap.empty:
-            lines = [
-                "<details>",
-                f"<summary>📅 Latest Slate ({latest_date}): <em>0 Official Plays (Disciplined Passes Only)</em></summary>",
-                "", "*All games on this slate were disciplined passes.*",
-            ]
+        n_games = len(recap) if not recap.empty else len(ex_recap)
+        g_word = "Game" if n_games == 1 else "Games"
+        summary_bits = []
+        body = []
+
+        if not action_recap.empty:
+            rw, rl, rp, recap_bullets = _format_recap_bullets(action_recap, y_col)
+            rpct = round(rw / (rw + rl) * 100, 1) if (rw + rl) > 0 else 0.0
+            summary_bits.append(f"ESPN <strong>{_fmt_record(rw, rl, rp)} ({rpct}%)</strong>")
+            body += ["**Official Sportsbook (ESPN):**"] + recap_bullets + [""]
+
+        if not ex_recap.empty:
+            ew, el, ep, ex_bullets = _format_exchange_recap_bullets(ex_recap, ex_y_col)
+            if ex_bullets:
+                epct = round(ew / (ew + el) * 100, 1) if (ew + el) > 0 else 0.0
+                summary_bits.append(f"Exch <strong>{_fmt_record(ew, el, ep)} ({epct}%)</strong>")
+                body += ["**Official Exchange (Poly/Kalshi):**"] + ex_bullets + [""]
+
+        if not summary_bits:
+            summary_txt = f"<em>0 Official · {n_games} {g_word} Reviewed</em>"
             if not pool.empty:
                 past_actions = pool[(pool["resolved_pick"] != "PASS") & (pool["game_date"].astype(str) < latest_date)]
                 if not past_actions.empty:
                     prev_dt = str(past_actions["game_date"].max())
                     prev_rows = past_actions[past_actions["game_date"].astype(str) == prev_dt]
                     _, _, _, prev_bullets = _format_recap_bullets(prev_rows, y_col)
-                    lines += ["", f"**Most Recent Graded Sportsbook Action ({prev_dt}):**"] + prev_bullets
+                    body += [f"**Most Recent Graded Sportsbook Action ({prev_dt}):**"] + prev_bullets + [""]
             if not ex_m.empty:
                 past_ex = ex_m[ex_m["game_date"].astype(str) < latest_date]
                 if not past_ex.empty:
@@ -4300,27 +4629,15 @@ def _build_latest_slate_drawer():
                         past_ex[past_ex["game_date"].astype(str) == prev_ex_dt], ex_y_col
                     )
                     if ex_prev_bullets:
-                        lines += ["", f"**Most Recent Graded Exchange Action ({prev_ex_dt}):**"] + ex_prev_bullets
-            lines += ["", "</details>", ""]
-            return lines
+                        body += [f"**Most Recent Graded Exchange Action ({prev_ex_dt}):**"] + ex_prev_bullets + [""]
+        else:
+            summary_txt = " · ".join(summary_bits) + f" · {n_games} {g_word}"
 
-        summary_bits = []
-        body = []
-        if not action_recap.empty:
-            rw, rl, rp, recap_bullets = _format_recap_bullets(action_recap, y_col)
-            rpct = round(rw / (rw + rl) * 100, 1) if (rw + rl) > 0 else 0.0
-            summary_bits.append(f"ESPN <strong>{_fmt_record(rw, rl, rp)} ({rpct}%)</strong>")
-            body += ["**Sportsbook (ESPN):**"] + recap_bullets + [""]
-        if not ex_recap.empty:
-            ew, el, ep, ex_bullets = _format_exchange_recap_bullets(ex_recap, ex_y_col)
-            if ex_bullets:
-                epct = round(ew / (ew + el) * 100, 1) if (ew + el) > 0 else 0.0
-                summary_bits.append(f"Exchange <strong>{_fmt_record(ew, el, ep)} ({epct}%)</strong>")
-                body += ["**Exchange (Poly/Kalshi):**"] + ex_bullets + [""]
+        body.extend(_build_latest_slate_table(recap, ex_recap, y_col))
 
         return [
             "<details>",
-            f"<summary>📅 Latest Slate ({latest_date}): {' · '.join(summary_bits)} — Tap to expand</summary>",
+            f"<summary>📅 Latest Slate ({latest_date}): {summary_txt} — Tap to expand</summary>",
             "",
         ] + body + ["</details>", ""]
     except Exception:
@@ -5666,10 +5983,10 @@ jobs:
           git push
 
 --- START OF FILE reports/daily_signals.md ---
-# [TRUNCATED to first 120 of 161 lines]
+# [TRUNCATED to first 120 of 169 lines]
 # 🏒 NHL Totals Command Center
-*Dec 05, 6:08 PM CT*
-*🟢 Goalies (80 goalies, EB K=9189m) · 🟢 Stars/Inj (120 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
+*Dec 05, 6:16 PM CT*
+*🟢 Goalies (80 goalies, EB K=9189m) · 🟢 Stars/Inj (120 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (9 pregame lines, 9 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -5680,6 +5997,8 @@ jobs:
 | **Exchange (Poly/Kalshi)** | **0-0** *(—)* | **—** | — |
 
 *ESPN CLV (10 plays): Line CLV **+0.000** · Prob CLV: **-0.19%***
+
+*[📋 All Graded Games & Shadow Leans](reports/forward_scorecard.md) · [💎 Exchange Ledger](reports/exchange_scorecard.md)*
 
 ---
 
@@ -5739,7 +6058,7 @@ jobs:
 |:---|:---:|:---:|:---:|:---:|:---|
 | **PHI @ MIN** (12/5) | **5.5** | `55¢` | `54/55¢` | `54/55¢` | ➖ Fair |
 | **PHI @ MIN** (12/5) | **6.5** | `44¢` | `42/43¢` | `42/43¢` | ➖ Fair |
-| **UTA @ LAK** (12/5) | **4.5** | `76¢` | `80/81¢` | `80/81¢` | ⚡ **Poly Take U4.5** @20¢ *(+3.6¢)* |
+| **UTA @ LAK** (12/5) | **4.5** | `76¢` | `80/81¢` | `80/81¢` | 💡 **Poly Take U4.5** @20¢ *(+3.6¢)* |
 | **UTA @ LAK** (12/5) | **5.5** | `53¢` | `58/59¢` | `58/59¢` | 🔥 **Poly Take U5.5** @42¢ *(+4.8¢)* |
 | **UTA @ LAK** (12/5) | **6.5** | `42¢` | `47/48¢` | `47/48¢` | 🔥 **Poly Take U6.5** @53¢ *(+4.9¢)* |
 | **UTA @ LAK** (12/5) | **7.5** | `23¢` | `27/28¢` | `27/28¢` | 🔥 **Poly Take U7.5** @73¢ *(+4.4¢)* |
@@ -5751,7 +6070,7 @@ jobs:
 | **NSH @ STL** (12/6 ⏳) | **5.5** | `61¢` | `55/58¢` | `55/57¢` | ⏳ **Poly Take O5.5** @58¢ *(+3.4¢)* |
 | **NSH @ STL** (12/6 ⏳) | **6.5** | `51¢` | `44/46¢` | `45/46¢` | ⏳ **Poly Take O6.5** @46¢ *(+4.7¢)* |
 | **NSH @ STL** (12/6 ⏳) | **7.5** | `30¢` | `25/26¢` | `24/26¢` | ⏳ **Poly Take O7.5** @26¢ *(+3.7¢)* |
-| **OTT @ MTL** (12/6 ⏳) | **5.5** | `59¢` | `55/57¢` | `54/57¢` | ⏳ **Kalshi Bid O5.5** @54¢ *(+5.4¢)* |
+| **OTT @ MTL** (12/6 ⏳) | **5.5** | `59¢` | `55/57¢` | `54/58¢` | ⏳ **Poly Bid O5.5** @55¢ *(+4.5¢)* |
 | **OTT @ MTL** (12/6 ⏳) | **6.5** | `49¢` | `44/45¢` | `44/47¢` | ⏳ **Poly Take O6.5** @45¢ *(+3.6¢)* |
 | **EDM @ CHI** (12/6 ⏳) | **5.5** | `56¢` | `56/57¢` | `56/57¢` | ➖ Fair |
 | **EDM @ CHI** (12/6 ⏳) | **6.5** | `45¢` | `45/46¢` | `44/46¢` | ➖ Fair |
@@ -5785,21 +6104,19 @@ jobs:
 <summary>🔮 Tomorrow's Market Lookahead (Sun, Dec 6 — 6 Games · 1 Lean) — Tap to expand</summary>
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
-|:---|:---:|:---|
-| **SJS @ PIT**<br>12/6 · 2:00pm CT | **6.71** vs 6.5 | ➖ Pass · O6.5 54% `-118` *(EV -0.9%)* |
 
 --- START OF FILE reports/exchange_scorecard.md ---
 # Prediction Market Exchange Scorecard (Risk-1u)
 
-*Updated: 2026-12-05T21:55:59.755828+00:00*
+*Updated: 2026-12-06T00:16:54.697567+00:00*
 
 - **Exchange Record:** **0-0 (0.0%)** across 0 plays
 - **Net Units (Risk 1u):** **`+0.00u` (+0.0% ROI)**
 
 --- START OF FILE reports/forward_scorecard.md ---
-# Official Action Scorecard
+# Official Action & Shadow Scorecard
 
-*Updated: 2026-12-05T21:55:59.426207+00:00*
+*Updated: 2026-12-06T00:16:54.210255+00:00*
 
 - **Total Games Graded in Database:** 233
 
@@ -5808,6 +6125,17 @@ jobs:
 - **🔥🔥 Tier 1 Plays (60%+):** **0-5 (0.0%)**
 
 - **Closing Line Value (10 plays):** Avg Line CLV `+0.000` goals | Avg Implied Prob CLV `-0.19%` (10 plays)
+
+## 🔍 Shadow & Missed-Play Audit (Since 2026-11-24)
+*Compares Official Plays against the model's best EV side on skipped games (observational only).*
+
+| Bucket | Record | Win % | Flat 1u | ROI |
+|:---|:---:|:---:|:---:|:---:|
+| **Official Plays** | 4-6 | 40.0% | `-2.18u` | -21.8% |
+| **Missed +3%+ EV Leans (💡)** | 4-8 | 33.3% | `-3.93u` | -32.7% |
+| **Slight +0–3% EV Passes** | 10-10 | 50.0% | `+0.07u` | +0.3% |
+| **Skipped -EV Passes** | 7-15 | 31.8% | `-8.14u` | -37.0% |
+| **Unverified Goalies** | 6-9 | 40.0% | `-3.34u` | -22.3% |
 
 ## 📦 Legacy v1 Archive (Pre-2026-11-24)
 - **Verified Plays:** **0-1 (0.0%)** | Straight Priced: **0-0 (0.0%)**
@@ -5827,6 +6155,45 @@ jobs:
 | **MAE** | 2.0243 | 2.0120 | -0.0123 |
 | **Brier (O5.5)** | 0.24916 | 0.24923 | +0.00007 |
 | **Brier (U6.5)** | 0.25745 | 0.25512 | -0.00233 |
+
+## 📋 Recent Graded Games (Latest 35 — All Plays, Leans & Passes)
+| Date | Matchup | Fair / Book | Final | Tier | Model Lean / Play | Result |
+|:---|:---|:---:|:---:|:---:|:---|:---:|
+| 12-04 | **SEA @ ANA** | 6.66 / 6.5 | 4-7 (**11**) | -EV Pass | UNDER 6.5 (47%) `+110` *(-1.2%)* | ❌ `-1.00u` |
+| 12-04 | **BUF @ VAN** | 6.44 / 6.5 | 6-4 (**10**) | +0-3% | UNDER 6.5 (50%) `+102` *(+1.5%)* | ❌ `-1.00u` |
+| 12-04 | **CHI @ STL** | 6.33 / 6.5 | 0-3 (**3**) | 💡 Lean | OVER 6.5 (48%) `+114` *(+3.0%)* | ❌ `-1.00u` |
+| 12-04 | **SJS @ NYI** | 6.72 / 6.5 | 3-2 (**5**) | +0-3% | OVER 6.5 (54%) `-115` *(+0.6%)* | ❌ `-1.00u` |
+| 12-03 | **DAL @ SEA** | 6.26 / 6.5 | 3-4 (**7**) | +0-3% | OVER 6.5 (47%) `+114` *(+0.9%)* | ✅ `+1.14u` |
+| 12-03 | **UTA @ VGK** | 6.27 / 6.5 | 1-6 (**7**) | -EV Pass | UNDER 6.5 (53%) `-112` *(-0.2%)* | ❌ `-1.00u` |
+| 12-03 | **MIN @ LAK** | 6.05 / 5.5 | 5-3 (**8**) | +0-3% | UNDER 5.5 (48%) `+114` *(+1.9%)* | ❌ `-1.00u` |
+| 12-03 | **CHI @ NSH** | 6.42 / 5.5 | 0-6 (**6**) | +0-3% | OVER 5.5 (58%) `-135` *(+0.6%)* | ✅ `+0.74u` |
+| 12-03 | **BUF @ CGY** | 6.67 / 6.5 | 4-0 (**4**) | 💡 Lean | OVER 6.5 (53%) `+100` *(+6.2%)* | ❌ `-1.00u` |
+| 12-03 | **WSH @ EDM** | 5.95 / 6.5 | 2-4 (**6**) | Official | **UNDER 6.5 (57%)** `-110` | ✅ `+0.91u` |
+| 12-03 | **NYI @ PHI** | 6.15 / 5.5 | 3-2 (**5**) | -EV Pass | OVER 5.5 (54%) `-125` *(-3.0%)* | ❌ `-1.00u` |
+| 12-03 | **FLA @ TOR** | 6.48 / 6.5 | 2-1 (**3**) | -EV Pass | OVER 6.5 (50%) `-105` *(-1.7%)* | ❌ `-1.00u` |
+| 12-03 | **NJD @ OTT** | 5.80 / 5.5 | 5-1 (**6**) | +0-3% | UNDER 5.5 (51%) `-105` *(+0.5%)* | ❌ `-1.00u` |
+| 12-03 | **COL @ DET** | 5.91 / 5.5 | 4-0 (**4**) | 💡 Lean | UNDER 5.5 (50%) `+110` *(+4.5%)* | ✅ `+1.10u` |
+| 12-03 | **SJS @ NYR** | 6.57 / 6.5 | 3-10 (**13**) | 💡 Lean | OVER 6.5 (52%) `+102` *(+4.4%)* | ✅ `+1.02u` |
+| 12-03 | **CBJ @ CAR** | 6.35 / 5.5 | 3-2 (**5**) | -EV Pass | OVER 5.5 (57%) `-135` *(-1.1%)* | ❌ `-1.00u` |
+| 12-02 | **WPG @ UTA** | 6.14 / 6.5 | 5-5 (**11**) | -EV Pass | OVER 6.5 (45%) `+114` *(-3.0%)* | ✅ `+1.14u` |
+| 12-02 | **PIT @ STL** | 6.66 / 6.5 | 3-2 (**5**) | +0-3% | OVER 6.5 (53%) `-108` *(+2.0%)* | ❌ `-1.00u` |
+| 12-02 | **TBL @ MTL** | 5.36 / 5.5 | 2-1 (**3**) | 💡 Lean | UNDER 5.5 (58%) `+100` *(+16.7%)* | ✅ `+1.00u` |
+| 12-01 | **MIN @ ANA** | 6.24 / 6.5 | 5-4 (**9**) | -EV Pass | UNDER 6.5 (53%) `-115` *(-0.6%)* | ❌ `-1.00u` |
+| 12-01 | **VGK @ LAK** | 6.23 / 6.5 | 3-3 (**7**) | +0-3% | OVER 6.5 (47%) `+120` *(+2.7%)* | ✅ `+1.20u` |
+| 12-01 | **DAL @ SEA** | 6.16 / 5.5 | 4-2 (**6**) | -EV Pass | UNDER 5.5 (46%) `+110` *(-3.4%)* | ❌ `-1.00u` |
+| 12-01 | **COL @ BOS** | 6.08 / 5.5 | 6-3 (**9**) | -EV Pass | UNDER 5.5 (47%) `+110` *(-0.9%)* | ❌ `-1.00u` |
+| 12-01 | **BUF @ EDM** | 6.20 / 6.5 | 2-2 (**5**) | +0-3% | UNDER 6.5 (54%) `-115` *(+0.5%)* | ✅ `+0.87u` |
+| 12-01 | **SJS @ NJD** | 6.45 / 6.5 | 2-5 (**7**) | -EV Pass | UNDER 6.5 (50%) `-110` *(-4.4%)* | ❌ `-1.00u` |
+| 12-01 | **CGY @ DET** | 6.68 / 5.5 | 3-1 (**4**) | Official | **OVER 5.5 (61%)** `-115` | ❌ `-1.00u` |
+| 12-01 | **FLA @ NYI** | 6.23 / 5.5 | 6-3 (**9**) | +0-3% | OVER 5.5 (55%) `-118` *(+1.7%)* | ✅ `+0.85u` |
+| 12-01 | **VAN @ WSH** | 6.75 / 6.5 | 0-3 (**3**) | +0-3% | UNDER 6.5 (46%) `+124` *(+2.5%)* | ✅ `+1.24u` |
+| 11-30 | **MTL @ UTA** | 6.53 / 6.5 | 0-1 (**1**) | Official | **UNDER 6.5 (56%)** `-108` | ✅ `+0.93u` |
+| 11-30 | **PHI @ TOR** | 6.21 / 6.5 | 2-3 (**5**) | -EV Pass | OVER 6.5 (46%) `+110` *(-2.6%)* | ❌ `-1.00u` |
+| 11-30 | **CHI @ WPG** | 6.66 / 6.5 | 3-2 (**5**) | 💡 Lean | OVER 6.5 (53%) `+110` *(+11.2%)* | ❌ `-1.00u` |
+| 11-30 | **CAR @ NYR** | 6.35 / 6.5 | 5-0 (**5**) | +0-3% | OVER 6.5 (48%) `+110` *(+1.8%)* | ❌ `-1.00u` |
+| 11-30 | **CBJ @ PIT** | 6.40 / 6.5 | 5-3 (**8**) | +0-3% | OVER 6.5 (49%) `+105` *(+0.9%)* | ✅ `+1.05u` |
+| 11-30 | **OTT @ NSH** | 6.43 / 5.5 | 3-2 (**5**) | Official | **OVER 5.5 (60%)** `-130` | ❌ `-1.00u` |
+| 11-29 | **VAN @ BOS** | 6.66 / 6.5 | 3-4 (**7**) | 💡 Lean | OVER 6.5 (53%) `-105` *(+4.2%)* | ✅ `+0.95u` |
 
 --- START OF FILE reports/historical_backtest.md ---
 # Historical Backtest & Calibration Audit (2024-2026 Walk-Forward)
@@ -5900,7 +6267,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3560
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-06T00:08:34.288440+00:00
+### Run Time: 2026-12-06T00:16:55.296968+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (24 new rows)
 
@@ -6056,7 +6423,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 11395 lines]
+# [TRUNCATED to first 4 of 11419 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -6123,9 +6490,9 @@ gameId,season,game_date,away_team,home_team,away_goals,home_goals,actual_total_g
 --- START OF FILE data/holdout_predictions.csv ---
 # [TRUNCATED to first 4 of 3088 lines]
 gameId,season,game_date,away_team,home_team,away_goals,home_goals,actual_total_goals,sportsbook_total_goals,away_5v5_fxGF,home_5v5_fxGF,away_5v5_fxGA,home_5v5_fxGA,away_sp_fxGF,home_sp_fxGF,away_sp_fxGA,home_sp_fxGA,away_5v5_hdGF,home_5v5_hdGF,away_5v5_hdGA,home_5v5_hdGA,away_proj_fxGF,away_proj_fxGA,away_post_proj_fxGF,away_post_proj_fxGA,away_post_ewm_fxGF,away_post_ewm_fxGA,away_proj_sp_fxGF,away_proj_sp_fxGA,away_post_proj_sp_fxGF,away_post_proj_sp_fxGA,away_post_ewm_sp_fxGF,away_post_ewm_sp_fxGA,away_proj_hdGF,away_proj_hdGA,away_post_proj_hdGF,away_post_proj_hdGA,away_post_ewm_hdGF,away_post_ewm_hdGA,home_proj_fxGF,home_proj_fxGA,home_post_proj_fxGF,home_post_proj_fxGA,home_post_ewm_fxGF,home_post_ewm_fxGA,home_proj_sp_fxGF,home_proj_sp_fxGA,home_post_proj_sp_fxGF,home_post_proj_sp_fxGA,home_post_ewm_sp_fxGF,home_post_ewm_sp_fxGA,home_proj_hdGF,home_proj_hdGA,home_post_proj_hdGF,home_post_proj_hdGA,home_post_ewm_hdGF,home_post_ewm_hdGA,baseline_pred,model_pred,scaled_ridgecv_pred
-2024020001,2024,2024-10-04,NJD,BUF,4.0,1.0,5.0,5.0,1.787,2.164,2.164,1.787,1.152,0.9170000000000004,0.9170000000000004,1.152,0.0,0.701,0.701,0.0,2.0833036654064263,2.156044062183474,2.062849990443177,2.1565932560852903,2.0699230671212074,2.156403339574657,0.8650452591380808,1.0726761455752822,0.8848535831110645,1.0619299090184018,0.8780036749857072,1.065646060531694,0.7481865754177138,0.6662317409689954,0.709534189813307,0.668027918819567,0.7277273741674943,0.6671824808405815,1.9504863746813763,2.245477104978775,1.9652250998554368,2.2138286889172845,1.9601283075440377,2.224773014274138,1.023332991152873,0.963396432671388,1.0159928847254764,0.9764156305870038,1.0185311638210015,0.9719134672687216,0.5587320430287418,0.6542782589210316,0.566081808598826,0.6204773108857418,0.5626223677936676,0.6363869855238378,6.225609756097561,6.281621818717062,6.289906596558111
-2024020002,2024,2024-10-05,BUF,NJD,1.0,3.0,4.0,4.0,1.44,2.573,2.573,1.44,0.619,2.853,2.853,0.619,0.0,1.178,1.178,0.0,1.9779875998554368,2.2251411889172847,1.9299081400438312,2.237473467103397,1.9366401474145591,2.2404983864246284,1.0170053847254763,0.9675281305870036,0.9888645284112884,1.104142302092953,1.0004889772750405,1.0568603179925822,0.5683318085988259,0.6338523108857418,0.5374005580813589,0.648087550792535,0.5472374295593252,0.651197421886879,2.0622999904431776,2.15536825608529,2.097009153793697,2.107949128115932,2.092641214519681,2.124051713806244,0.8756410831110645,1.0615674090184015,1.0189567742408656,1.031602428777434,0.9671913413061743,1.0454762408183516,0.722209189813307,0.667815418819567,0.7324880976597079,0.6340164237755743,0.7400401027996926,0.648938340816394,6.225609756097561,6.303219372354318,6.310270163940048
-2024020004,2024,2024-10-08,BOS,FLA,4.0,6.0,10.0,10.0,2.41,4.188,4.188,2.41,1.5509999999999995,1.7729999999999997,1.7729999999999997,1.5509999999999995,1.84,1.844,1.844,1.84,1.9473202996206216,1.956846253094722,1.9792588184731392,2.1108615382908726,1.9682141727929636,2.0576015777342285,0.8715320644097149,1.0170612154351266,0.9184353529108908,1.0692432435257857,0.9022157465752726,1.0511981984879857,0.6224366518252703,0.6069627655656874,0.6853377109697326,0.6708698734493983,0.6557309856099821,0.6407896137942547,1.9326362391863203,1.6910338461939347,2.088322727992656,1.7406636744289508,2.034484849223237,1.7235012045425138,1.4066849246376532,0.9768408363336242,1.4319714477568402,1.0164747196833108,1.4232271259044516,1.0027689432649345,0.5811565758891617,0.5469490841493599,0.6463968683382342,0.613749938705841,0.6156890957315222,0.5823076294418882,6.225609756097561,6.060276070086369,6.121102562058333
+2024020001,2024,2024-10-04,NJD,BUF,4.0,1.0,5.0,5.0,1.787,2.164,2.164,1.787,1.152,0.9170000000000004,0.9170000000000004,1.152,0.0,0.701,0.701,0.0,2.0833036654064294,2.1560440621834744,2.06284999044318,2.1565932560852907,2.0699230671212105,2.1564033395746574,0.8650452591380806,1.072676145575282,0.8848535831110643,1.0619299090184016,0.878003674985707,1.0656460605316938,0.7481865754177138,0.6662317409689954,0.709534189813307,0.668027918819567,0.7277273741674943,0.6671824808405815,1.950486374681376,2.245477104978776,1.9652250998554368,2.2138286889172853,1.9601283075440372,2.224773014274139,1.0233329911528737,0.9633964326713884,1.0159928847254769,0.9764156305870044,1.018531163821002,0.9719134672687224,0.5587320430287418,0.6542782589210316,0.566081808598826,0.6204773108857418,0.5626223677936676,0.6363869855238378,6.225609756097561,6.281621818717068,6.289906596558113
+2024020002,2024,2024-10-05,BUF,NJD,1.0,3.0,4.0,4.0,1.44,2.573,2.573,1.44,0.619,2.853,2.853,0.619,0.0,1.178,1.178,0.0,1.9779875998554368,2.2251411889172856,1.929908140043831,2.237473467103398,1.936640147414559,2.2404983864246293,1.017005384725477,0.9675281305870044,0.9888645284112886,1.1041423020929535,1.0004889772750407,1.0568603179925828,0.5683318085988259,0.6338523108857418,0.5374005580813589,0.648087550792535,0.5472374295593252,0.651197421886879,2.06229999044318,2.155368256085291,2.0970091537936995,2.107949128115932,2.092641214519684,2.1240517138062445,0.8756410831110643,1.0615674090184015,1.0189567742408656,1.0316024287774337,0.9671913413061743,1.045476240818351,0.722209189813307,0.667815418819567,0.7324880976597079,0.6340164237755743,0.7400401027996926,0.648938340816394,6.225609756097561,6.303219372354323,6.31027016394005
+2024020004,2024,2024-10-08,BOS,FLA,4.0,6.0,10.0,10.0,2.41,4.188,4.188,2.41,1.5509999999999995,1.7729999999999997,1.7729999999999997,1.5509999999999995,1.84,1.844,1.844,1.84,1.9473202996206216,1.9568462530947217,1.979258818473139,2.110861538290873,1.9682141727929632,2.057601577734229,0.8715320644097146,1.0170612154351275,0.9184353529108904,1.0692432435257866,0.9022157465752724,1.0511981984879863,0.6224366518252703,0.6069627655656874,0.6853377109697326,0.6708698734493983,0.6557309856099821,0.6407896137942547,1.9326362391863203,1.6910338461939345,2.0883227279926566,1.74066367442895,2.034484849223238,1.723501204542513,1.406684924637653,0.976840836333624,1.4319714477568402,1.0164747196833106,1.4232271259044516,1.002768943264934,0.5811565758891617,0.5469490841493599,0.6463968683382342,0.613749938705841,0.6156890957315222,0.5823076294418882,6.225609756097561,6.06027607008637,6.121102562058333
 
 --- START OF FILE data/live_goalies.csv ---
 # [TRUNCATED to first 4 of 81 lines]
@@ -6146,7 +6513,7 @@ retrieved_at_utc,game_date,away_team,home_team,book_line,over_odds,under_odds
 gameId,season,game_date,away_team,home_team,away_goals,home_goals,actual_total_goals,sportsbook_total_goals,away_5v5_fxGF,home_5v5_fxGF,away_5v5_fxGA,home_5v5_fxGA,away_sp_fxGF,home_sp_fxGF,away_sp_fxGA,home_sp_fxGA,away_5v5_hdGF,home_5v5_hdGF,away_5v5_hdGA,home_5v5_hdGA,away_proj_fxGF,away_proj_fxGA,away_post_proj_fxGF,away_post_proj_fxGA,away_post_ewm_fxGF,away_post_ewm_fxGA,away_proj_sp_fxGF,away_proj_sp_fxGA,away_post_proj_sp_fxGF,away_post_proj_sp_fxGA,away_post_ewm_sp_fxGF,away_post_ewm_sp_fxGA,away_proj_hdGF,away_proj_hdGA,away_post_proj_hdGF,away_post_proj_hdGA,away_post_ewm_hdGF,away_post_ewm_hdGA,home_proj_fxGF,home_proj_fxGA,home_post_proj_fxGF,home_post_proj_fxGA,home_post_ewm_fxGF,home_post_ewm_fxGA,home_proj_sp_fxGF,home_proj_sp_fxGA,home_post_proj_sp_fxGF,home_post_proj_sp_fxGA,home_post_ewm_sp_fxGF,home_post_ewm_sp_fxGA,home_proj_hdGF,home_proj_hdGA,home_post_proj_hdGF,home_post_proj_hdGA,home_post_ewm_hdGF,home_post_ewm_hdGA
 2008020001,2008,2008-10-04,NYR,TBL,2.0,1.0,3.0,3.0,1.764,1.559,1.559,1.764,0.5930000000000002,0.891,0.891,0.5930000000000002,0.0,0.606,0.606,0.0,2.0,2.0,1.764,1.559,1.764,1.559,0.5,0.5,0.5930000000000002,0.891,0.5930000000000002,0.891,0.8,0.8,0.0,0.606,0.0,0.606,2.0,2.0,1.559,1.764,1.559,1.764,0.5,0.5,0.891,0.5930000000000002,0.891,0.5930000000000002,0.8,0.8,0.606,0.0,0.606,0.0
 2008020002,2008,2008-10-04,PIT,OTT,4.0,3.0,7.0,7.0,1.218,1.168,1.168,1.218,1.1890000000000005,1.345,1.345,1.1890000000000005,0.0,0.0,0.0,0.0,2.0,2.0,1.218,1.1679999999999997,1.218,1.168,0.5,0.5,1.1890000000000005,1.345,1.1890000000000005,1.345,0.8,0.8,0.0,0.0,0.0,0.0,2.0,2.0,1.1679999999999997,1.218,1.168,1.218,0.5,0.5,1.345,1.1890000000000005,1.345,1.1890000000000005,0.8,0.8,0.0,0.0,0.0,0.0
-2008020003,2008,2008-10-05,TBL,NYR,1.0,2.0,3.0,3.0,0.803,1.102,1.102,0.803,0.1129999999999999,0.6020000000000001,0.6020000000000001,0.1129999999999999,0.0,0.0,0.0,0.0,1.559,1.764,1.1727045043427915,1.4257359548610158,1.1722678993082016,1.4253536366958062,0.891,0.5930000000000002,0.4934631010300155,0.5975987559006812,0.49301379055791106,0.5976039535796644,0.606,0.0,0.29900980729158994,0.0,0.29879979714904203,0.0,1.764,1.559,1.4257359548610158,1.1727045043427915,1.4253536366958062,1.1722678993082016,0.5930000000000002,0.891,0.5975987559006812,0.4934631010300155,0.5976039535796644,0.49301379055791106,0.0,0.606,0.0,0.29900980729158994,0.0,0.29879979714904203
+2008020003,2008,2008-10-05,TBL,NYR,1.0,2.0,3.0,3.0,0.803,1.102,1.102,0.803,0.1129999999999999,0.6020000000000001,0.6020000000000001,0.1129999999999999,0.0,0.0,0.0,0.0,1.559,1.764,1.1727045043427915,1.425735954861016,1.1722678993082016,1.4253536366958064,0.891,0.5930000000000002,0.4934631010300155,0.5975987559006813,0.49301379055791106,0.5976039535796646,0.606,0.0,0.29900980729158994,0.0,0.29879979714904203,0.0,1.764,1.559,1.425735954861016,1.1727045043427915,1.4253536366958064,1.1722678993082016,0.5930000000000002,0.891,0.5975987559006813,0.4934631010300155,0.5976039535796646,0.49301379055791106,0.0,0.606,0.0,0.29900980729158994,0.0,0.29879979714904203
 
 --- START OF FILE data/predictions_log.csv ---
 # [TRUNCATED to first 4 of 246 lines]

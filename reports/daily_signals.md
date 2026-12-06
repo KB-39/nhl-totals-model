@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 05, 6:08 PM CT*
-*🟢 Goalies (80 goalies, EB K=9189m) · 🟢 Stars/Inj (120 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
+*Dec 05, 6:16 PM CT*
+*🟢 Goalies (80 goalies, EB K=9189m) · 🟢 Stars/Inj (120 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (9 pregame lines, 9 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -11,6 +11,8 @@
 | **Exchange (Poly/Kalshi)** | **0-0** *(—)* | **—** | — |
 
 *ESPN CLV (10 plays): Line CLV **+0.000** · Prob CLV: **-0.19%***
+
+*[📋 All Graded Games & Shadow Leans](reports/forward_scorecard.md) · [💎 Exchange Ledger](reports/exchange_scorecard.md)*
 
 ---
 
@@ -70,7 +72,7 @@
 |:---|:---:|:---:|:---:|:---:|:---|
 | **PHI @ MIN** (12/5) | **5.5** | `55¢` | `54/55¢` | `54/55¢` | ➖ Fair |
 | **PHI @ MIN** (12/5) | **6.5** | `44¢` | `42/43¢` | `42/43¢` | ➖ Fair |
-| **UTA @ LAK** (12/5) | **4.5** | `76¢` | `80/81¢` | `80/81¢` | ⚡ **Poly Take U4.5** @20¢ *(+3.6¢)* |
+| **UTA @ LAK** (12/5) | **4.5** | `76¢` | `80/81¢` | `80/81¢` | 💡 **Poly Take U4.5** @20¢ *(+3.6¢)* |
 | **UTA @ LAK** (12/5) | **5.5** | `53¢` | `58/59¢` | `58/59¢` | 🔥 **Poly Take U5.5** @42¢ *(+4.8¢)* |
 | **UTA @ LAK** (12/5) | **6.5** | `42¢` | `47/48¢` | `47/48¢` | 🔥 **Poly Take U6.5** @53¢ *(+4.9¢)* |
 | **UTA @ LAK** (12/5) | **7.5** | `23¢` | `27/28¢` | `27/28¢` | 🔥 **Poly Take U7.5** @73¢ *(+4.4¢)* |
@@ -82,7 +84,7 @@
 | **NSH @ STL** (12/6 ⏳) | **5.5** | `61¢` | `55/58¢` | `55/57¢` | ⏳ **Poly Take O5.5** @58¢ *(+3.4¢)* |
 | **NSH @ STL** (12/6 ⏳) | **6.5** | `51¢` | `44/46¢` | `45/46¢` | ⏳ **Poly Take O6.5** @46¢ *(+4.7¢)* |
 | **NSH @ STL** (12/6 ⏳) | **7.5** | `30¢` | `25/26¢` | `24/26¢` | ⏳ **Poly Take O7.5** @26¢ *(+3.7¢)* |
-| **OTT @ MTL** (12/6 ⏳) | **5.5** | `59¢` | `55/57¢` | `54/57¢` | ⏳ **Kalshi Bid O5.5** @54¢ *(+5.4¢)* |
+| **OTT @ MTL** (12/6 ⏳) | **5.5** | `59¢` | `55/57¢` | `54/58¢` | ⏳ **Poly Bid O5.5** @55¢ *(+4.5¢)* |
 | **OTT @ MTL** (12/6 ⏳) | **6.5** | `49¢` | `44/45¢` | `44/47¢` | ⏳ **Poly Take O6.5** @45¢ *(+3.6¢)* |
 | **EDM @ CHI** (12/6 ⏳) | **5.5** | `56¢` | `56/57¢` | `56/57¢` | ➖ Fair |
 | **EDM @ CHI** (12/6 ⏳) | **6.5** | `45¢` | `45/46¢` | `44/46¢` | ➖ Fair |
@@ -127,12 +129,18 @@
 </details>
 
 <details>
-<summary>📅 Latest Slate (2026-12-04): <em>0 Official Plays (Disciplined Passes Only)</em></summary>
-
-*All games on this slate were disciplined passes.*
+<summary>📅 Latest Slate (2026-12-04): <em>0 Official · 4 Games Reviewed</em> — Tap to expand</summary>
 
 **Most Recent Graded Sportsbook Action (2026-12-03):**
 - **WSH @ EDM** | Model: 5.95 (Book: 6.5) | Final: **6** | 🧊 Under 6.5 (57%) `-110` ✅ `+0.91u`
+
+**All Games on Slate:**
+| Matchup | Fair / Book | Final | Call / Result |
+|:---|:---:|:---:|:---|
+| **SJS @ NYI** | 6.72 / 6.5 | 3-2 (**5**) | *Pass · O6.5 54%* `-115` *(+0.6%)* ❌ |
+| **CHI @ STL** | 6.33 / 6.5 | 0-3 (**3**) | *💡 Lean · O6.5 48%* `+114` *(+3.0%)* ❌ |
+| **BUF @ VAN** | 6.44 / 6.5 | 6-4 (**10**) | *Pass · U6.5 50%* `+102` *(+1.5%)* ❌ |
+| **SEA @ ANA** | 6.66 / 6.5 | 4-7 (**11**) | *Pass · U6.5 47%* `+110` *(-1.2%)* ❌ |
 
 </details>
 
