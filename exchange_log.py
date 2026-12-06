@@ -92,7 +92,6 @@ def log_exchange_plays(now=None):
                 old_row = existing_df.loc[idx].to_dict()
                 old_start = pd.to_datetime(old_row.get("start_time_utc"), utc=True, errors="coerce")
                 if pd.notna(old_start) and now < old_start:
-                    # Keep original trigger entry price/pick once locked inside T-90m
                     if str(old_row.get("was_triggered", "")).strip().lower() == "true":
                         for tf in ("trigger_venue", "trigger_pick", "trigger_eff_cost", "trigger_fair_prob", "trigger_edge"):
                             if str(old_row.get(tf, "")).strip():
@@ -184,6 +183,34 @@ def score_exchange():
             f"- **Net Units (Risk 1u):** **`{st['units']:+.2f}u` ({st['roi']:+.1f}% ROI)**",
             "",
         ]
+
+        if not m.empty:
+            lines += [
+                "## 📋 Graded Exchange Plays",
+                "| Date | Matchup | Venue & Play | Cost | Fair | Final | Result |",
+                "|:---|:---|:---|:---:|:---:|:---:|:---:|",
+            ]
+            for _, r in m.sort_values(["game_date", "start_time_utc"], ascending=[False, False]).iterrows():
+                pick = str(r.get("trigger_pick") or r.get("ex_pick") or "").strip().upper()
+                cost = pd.to_numeric(r.get("trigger_eff_cost") or r.get("ex_eff_cost"), errors="coerce")
+                fair_p = pd.to_numeric(r.get("trigger_fair_prob") or r.get("ex_fair_prob"), errors="coerce")
+                y = pd.to_numeric(r.get("settlement_total_goals"), errors="coerce")
+                if not _is_ex_pick(pick) or pd.isna(cost) or pd.isna(y):
+                    continue
+                c = float(cost)
+                res = grade_pick_outcome(pick, float(y))
+                u = ((1.0 - c) / c) if res == "W" else (-1.0 if res == "L" else 0.0)
+                badge = "✅" if res == "W" else ("❌" if res == "L" else "🅿️")
+                venue = str(r.get("trigger_venue") or r.get("ex_venue") or "")
+                ag = pd.to_numeric(r.get("away_goals"), errors="coerce")
+                hg = pd.to_numeric(r.get("home_goals"), errors="coerce")
+                fin = f"{int(ag)}-{int(hg)} (**{int(y)}**)" if (pd.notna(ag) and pd.notna(hg)) else f"**{int(y)}**"
+                f_str = f"`{round(float(fair_p) * 100)}¢`" if pd.notna(fair_p) else "-"
+                lines.append(
+                    f"| {str(r['game_date'])[5:]} | **{r['away_team']} @ {r['home_team']}** | {venue} {pick} | `{round(c * 100)}¢` | {f_str} | {fin} | {badge} `{u:+.2f}u` |"
+                )
+            lines.append("")
+
         with open(out_path, "w") as f:
             f.write("\n".join(lines))
         return {"status": "GREEN", "scored": len(m), "error": ""}
