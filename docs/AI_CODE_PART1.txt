@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 06, 6:53 PM CT*
-*🟢 Goalies (80 goalies, EB K=9189m) · 🟢 Stars/Inj (103 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
+*Dec 06, 7:08 PM CT*
+*🟢 Goalies (80 goalies, EB K=9189m) · 🟢 Stars/Inj (127 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (4 pregame lines, 4 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -58,14 +58,11 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 ---
 
-## 📋 Active Slate (Sun, Dec 6 · 2 Games)
-| Matchup | Goalies | Fair / Book | Call |
-|:---|:---|:---:|:---|
-| **WPG @ ANA** 🔋<br>7:00pm CT | 🟢 Skinner / 🟢 Dostal | **6.71** vs 6.5<br>*(+0.21)* | *Pass · O6.5 54%* `-130` |
-| **BUF @ SEA**<br>7:00pm CT | 🟢 Luukkonen / 🟢 Kokko | **6.49** vs 6.5<br>*(-0.01)* | *Pass · O6.5 50%* `-112` |
+## 📋 Active Slate (Sun, Dec 6)
+*All 6 scheduled games have started — expand Started Games below to review.*
 
 <details>
-<summary>🔒 Started Games (4 Games) — Tap to expand</summary>
+<summary>🔒 Started Games (6 Games) — Tap to expand</summary>
 
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
@@ -73,6 +70,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **NSH @ STL** 🔋<br>🔒 4:00pm CT | 🟢 Annunen / 🟢 Binnington | **6.64** vs 6.5<br>*(+0.14)* | *Pass · O6.5 53%* `-108` |
 | **OTT @ MTL** 🔋<br>🔒 6:00pm CT | 🟢 Ersson / 🟢 Dobes<br>🏥 *+0.06* | **6.52** vs 5.5<br>*(+1.02)* | *Pass · O5.5 59%* `-130`<br>💎 **Poly OVER 6.5** @44¢ *(+5.9¢)* |
 | **EDM @ CHI**<br>🔒 6:00pm CT | 🟢 Levi / 🟢 Knight<br>🏥 *-0.16* | **6.07** vs 5.5<br>*(+0.57)* | *Pass · O5.5 53%* `-135` |
+| **WPG @ ANA** 🔋<br>🔒 7:00pm CT | 🟢 Skinner / 🟢 Dostal | **6.71** vs 6.5<br>*(+0.21)* | *Pass · O6.5 54%* `-130` |
+| **BUF @ SEA**<br>🔒 7:00pm CT | 🟢 Luukkonen / 🟢 Kokko | **6.49** vs 6.5<br>*(-0.01)* | *Pass · O6.5 50%* `-112` |
 
 </details>
 
@@ -80,14 +79,10 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (13 Lines · 0 Verified Edges · 5 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (9 Lines · 0 Verified Edges · 5 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **WPG @ ANA** (12/6) | **5.5** | `65¢` | `65/66¢` | `65/67¢` | ➖ Fair |
-| **WPG @ ANA** (12/6) | **6.5** | `54¢` | `55/56¢` | `55/56¢` | ➖ Fair |
-| **BUF @ SEA** (12/6) | **5.5** | `61¢` | `60/61¢` | `60/61¢` | ➖ Fair |
-| **BUF @ SEA** (12/6) | **6.5** | `50¢` | `50/51¢` | `50/51¢` | ➖ Fair |
 | **COL @ NYI** (12/7 ⏳) | **5.5** | `59¢` | `58/59¢` | `58/60¢` | ➖ Fair |
 | **COL @ NYI** (12/7 ⏳) | **6.5** | `48¢` | `47/48¢` | `47/48¢` | ➖ Fair |
 | **CBJ @ TBL** (12/7 ⏳) | **5.5** | `53¢` | `54/55¢` | `54/56¢` | ➖ Fair |
