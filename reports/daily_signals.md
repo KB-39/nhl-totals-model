@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 06, 9:53 PM CT*
-*🟢 Goalies (80 goalies, EB K=9189m) · 🟢 Stars/Inj (103 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (4 pregame lines, 4 w/ vig)*
+*Dec 07, 7:55 AM CT*
+*🟢 Goalies (80 goalies, EB K=9189m) · 🟢 Stars/Inj (105 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (4 pregame lines, 4 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -16,72 +16,92 @@
 
 ---
 
-## 🎯 Today's Official Plays (Sun, Dec 6)
-### 💎 Official Exchange Plays (Poly / Kalshi · T-90m Take)
-- **OTT @ MTL** (🔒 Started · 6:00pm CT) — **Poly Take OVER 6.5** @ **`44¢`** *(Fair `50¢` · +5.9¢ Edge)* | Model `6.52` | 🟢 Ersson / 🟢 Dobes | 🏥 `MTL:Guhle(+0.07)`
+## 🎯 Today's Official Plays (Mon, Dec 7)
+*No ESPN or Exchange official plays active right now.*
 
 ---
 
-## 📋 Active Slate (Sun, Dec 6)
-*All 6 scheduled games have started — expand Started Games below to review.*
-
-<details>
-<summary>🔒 Started Games (6 Games) — Tap to expand</summary>
-
+## 📋 Active Slate (Mon, Dec 7 · 4 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **SJS @ PIT** 🔋<br>🔒 2:00pm CT | 🟢 Askarov / 🟢 Murashov | **6.83** vs 6.5<br>*(+0.33)* | *Pass · O6.5 55%* `-142` |
-| **NSH @ STL** 🔋<br>🔒 4:00pm CT | 🟢 Annunen / 🟢 Binnington | **6.64** vs 6.5<br>*(+0.14)* | *Pass · O6.5 53%* `-108` |
-| **OTT @ MTL** 🔋<br>🔒 6:00pm CT | 🟢 Ersson / 🟢 Dobes<br>🏥 *+0.06* | **6.52** vs 5.5<br>*(+1.02)* | *Pass · O5.5 59%* `-130`<br>💎 **Poly OVER 6.5** @44¢ *(+5.9¢)* |
-| **EDM @ CHI**<br>🔒 6:00pm CT | 🟢 Levi / 🟢 Knight<br>🏥 *-0.16* | **6.07** vs 5.5<br>*(+0.57)* | *Pass · O5.5 53%* `-135` |
-| **WPG @ ANA** 🔋<br>🔒 7:00pm CT | 🟢 Skinner / 🟢 Dostal | **6.71** vs 6.5<br>*(+0.21)* | *Pass · O6.5 54%* `-130` |
-| **BUF @ SEA**<br>🔒 7:00pm CT | 🟢 Luukkonen / 🟢 Kokko | **6.49** vs 6.5<br>*(-0.01)* | *Pass · O6.5 50%* `-112` |
-
-</details>
+| **COL @ NYI**<br>12:00pm CT | ⚪ Wedgewood / 🟡 Sorokin<br>🏥 *-0.21* | **6.36** vs 6.5<br>*(-0.14)* | *⏳ Pending · U6.5 51%* `-125` |
+| **CBJ @ TBL**<br>6:00pm CT | ⚪ Talbot / ⚪ Vasilevskiy<br>🏥 *-0.28* | **6.02** vs 5.5<br>*(+0.52)* | *⏳ Pending · O5.5 52%* `-130` |
+| **NJD @ NYR**<br>6:00pm CT | ⚪ Hellebuyck / ⚪ Garand | **6.46** vs 6.5<br>*(-0.04)* | *⏳ Pending · O6.5 50%* `+105` *(EV +2.6%)*<br>🏦 O6.5 Poly `45/47¢` · Kalshi `45/46¢` |
+| **WSH @ VAN**<br>8:00pm CT | ⚪ Thompson / ⚪ Merilainen<br>🏥 *-0.29* | **6.43** vs 6.5<br>*(-0.07)* | *⏳ Pending · U6.5 50%* `+102` *(EV +1.8%)*<br>🏦 U6.5 Poly `47/48¢` · Kalshi `47/48¢` |
 
 ---
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (9 Lines · 0 Verified Edges · 5 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (32 Lines · 0 Verified Edges · 10 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **COL @ NYI** (12/7 ⏳) | **5.5** | `59¢` | `58/59¢` | `58/60¢` | ➖ Fair |
-| **COL @ NYI** (12/7 ⏳) | **6.5** | `48¢` | `47/48¢` | `46/48¢` | ➖ Fair |
-| **CBJ @ TBL** (12/7 ⏳) | **5.5** | `53¢` | `54/55¢` | `53/56¢` | ➖ Fair |
-| **CBJ @ TBL** (12/7 ⏳) | **6.5** | `43¢` | `44/45¢` | `43/45¢` | ➖ Fair |
-| **NJD @ NYR** (12/7 ⏳) | **5.5** | `60¢` | `55/57¢` | `55/57¢` | ⏳ **Poly Take O5.5** @57¢ *(+3.0¢)* |
-| **NJD @ NYR** (12/7 ⏳) | **6.5** | `49¢` | `45/46¢` | `44/46¢` | ⏳ **Poly Take O6.5** @46¢ *(+3.2¢)* |
-| **WSH @ VAN** (12/7 ⏳) | **5.5** | `61¢` | `64/66¢` | `64/66¢` | ⏳ **Poly Take U5.5** @36¢ *(+3.0¢)* |
-| **WSH @ VAN** (12/7 ⏳) | **6.5** | `50¢` | `53/54¢` | `53/55¢` | ⏳ **Poly Take U6.5** @47¢ *(+2.9¢)* |
-| **WSH @ VAN** (12/7 ⏳) | **7.5** | `29¢` | `32/34¢` | `32/33¢` | ⏳ **Poly Take U7.5** @68¢ *(+2.9¢)* |
+| **COL @ NYI** (12/7 ⏳) | **5.5** | `59¢` | `58/59¢` | `58/59¢` | ➖ Fair |
+| **COL @ NYI** (12/7 ⏳) | **6.5** | `48¢` | `46/47¢` | `46/47¢` | ➖ Fair |
+| **CBJ @ TBL** (12/7 ⏳) | **5.5** | `53¢` | `53/54¢` | `53/54¢` | ➖ Fair |
+| **CBJ @ TBL** (12/7 ⏳) | **6.5** | `42¢` | `42/43¢` | `42/43¢` | ➖ Fair |
+| **NJD @ NYR** (12/7 ⏳) | **5.5** | `60¢` | `56/58¢` | `56/57¢` | ⏳ **Poly Bid O5.5** @56¢ *(+4.1¢)* |
+| **NJD @ NYR** (12/7 ⏳) | **6.5** | `49¢` | `45/47¢` | `45/46¢` | ⏳ **Poly Bid O6.5** @45¢ *(+4.3¢)* |
+| **WSH @ VAN** (12/7 ⏳) | **5.5** | `61¢` | `63/64¢` | `63/64¢` | ➖ Fair |
+| **WSH @ VAN** (12/7 ⏳) | **6.5** | `50¢` | `52/53¢` | `52/53¢` | ➖ Fair |
+| **VGK @ MTL** (12/8 ⏳) | **4.5** | `82¢` | `77/79¢` | `76/80¢` | ⏳ **Poly Take O4.5** @79¢ *(+3.3¢)* |
+| **VGK @ MTL** (12/8 ⏳) | **5.5** | `62¢` | `53/57¢` | `53/57¢` | ➖ Fair |
+| **VGK @ MTL** (12/8 ⏳) | **6.5** | `51¢` | `44/47¢` | `44/46¢` | ⏳ **Poly Take O6.5** @47¢ *(+4.1¢)* |
+| **VGK @ MTL** (12/8 ⏳) | **7.5** | `30¢` | `22/25¢` | `22/26¢` | ⏳ **Poly Take O7.5** @25¢ *(+4.8¢)* |
+| **ANA @ OTT** (12/8 ⏳) | **5.5** | `58¢` | `59/62¢` | `59/63¢` | ⏳ **Poly Bid U5.5** @38¢ *(+4.2¢)* |
+| **ANA @ OTT** (12/8 ⏳) | **6.5** | `47¢` | `48/50¢` | `47/51¢` | ➖ Fair |
+| **BOS @ FLA** (12/8 ⏳) | **5.5** | `61¢` | `53/57¢` | `53/58¢` | ➖ Fair |
+| **BOS @ FLA** (12/8 ⏳) | **6.5** | `51¢` | `42/46¢` | `41/46¢` | ➖ Fair |
+| **NYR @ CAR** (12/8 ⏳) | **5.5** | `63¢` | `57/60¢` | `56/61¢` | ⏳ **Poly Take O5.5** @60¢ *(+2.6¢)* |
+| **NYR @ CAR** (12/8 ⏳) | **6.5** | `52¢` | `44/48¢` | `43/48¢` | ➖ Fair |
+| **PHI @ WPG** (12/8 ⏳) | **5.5** | `59¢` | `53/57¢` | `53/58¢` | ➖ Fair |
+| **PHI @ WPG** (12/8 ⏳) | **6.5** | `48¢` | `42/46¢` | `42/47¢` | ➖ Fair |
+| **PHI @ WPG** (12/8 ⏳) | **7.5** | `28¢` | `22/25¢` | `21/26¢` | ⏳ **Poly Take O7.5** @25¢ *(+2.6¢)* |
+| **CHI @ PIT** (12/8 ⏳) | **5.5** | `62¢` | `56/61¢` | `57/61¢` | ➖ Fair |
+| **CHI @ PIT** (12/8 ⏳) | **6.5** | `51¢` | `46/50¢` | `46/50¢` | ➖ Fair |
+| **COL @ STL** (12/8 ⏳) | **5.5** | `58¢` | `56/61¢` | `57/61¢` | ➖ Fair |
+| **COL @ STL** (12/8 ⏳) | **6.5** | `47¢` | `45/48¢` | `45/48¢` | ➖ Fair |
+| **NSH @ CGY** (12/8 ⏳) | **5.5** | `62¢` | `52/58¢` | `52/57¢` | ➖ Fair |
+| **NSH @ CGY** (12/8 ⏳) | **6.5** | `51¢` | `41/47¢` | `42/45¢` | ⏳ **Kalshi Take O6.5** @45¢ *(+4.7¢)* |
+| **NSH @ CGY** (12/8 ⏳) | **7.5** | `30¢` | `21/26¢` | `21/24¢` | ⏳ **Kalshi Take O7.5** @24¢ *(+5.0¢)* |
+| **EDM @ MIN** (12/8 ⏳) | **5.5** | `56¢` | `53/59¢` | `53/58¢` | ➖ Fair |
+| **EDM @ MIN** (12/8 ⏳) | **6.5** | `45¢` | `42/48¢` | `42/47¢` | ➖ Fair |
+| **SEA @ SJS** (12/8 ⏳) | **5.5** | `62¢` | `59/64¢` | `59/65¢` | ➖ Fair |
+| **SEA @ SJS** (12/8 ⏳) | **6.5** | `51¢` | `48/54¢` | `48/55¢` | ➖ Fair |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid; filters require spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ⏳ = unverified goalies.*
 </details>
 
 <details>
-<summary>🏥 Star Injury Impacts (5 Games — TOI>=17.5m, Active 1.00x) — Tap to expand</summary>
+<summary>🏥 Star Injury Impacts (6 Games — TOI>=17.5m, Active 1.00x) — Tap to expand</summary>
 
 | Date | Matchup | Adj | Missing Star Skaters |
 |:---|:---|---:|:---|
 | 12/7 | **WSH @ VAN** | `-0.29` | WSH:Chychrun(-0.17), VAN:Buium(+0.07), VAN:Pettersson(-0.17) |
 | 12/7 | **CBJ @ TBL** | `-0.28` | TBL:Hagel(-0.33), TBL:Cernak(+0.05) |
+| 12/8 | **COL @ STL** | `-0.21` | COL:MacKinnon(-0.21) |
 | 12/7 | **COL @ NYI** | `-0.21` | COL:MacKinnon(-0.21) |
-| 12/6 | **EDM @ CHI** | `-0.16` | CHI:Kane(-0.09), CHI:Bedard(-0.07) |
-| 12/6 | **OTT @ MTL** | `+0.06` | MTL:Guhle(+0.07) |
+| 12/8 | **CHI @ PIT** | `-0.16` | CHI:Kane(-0.09), CHI:Bedard(-0.07) |
+| 12/8 | **VGK @ MTL** | `+0.06` | MTL:Guhle(+0.07) |
 
 </details>
 
 <details>
-<summary>🔮 Tomorrow's Market Lookahead (Mon, Dec 7 — 4 Games · 0 Leans) — Tap to expand</summary>
+<summary>🔮 Tomorrow's Market Lookahead (Tue, Dec 8 — 10 Games · 10 Leans) — Tap to expand</summary>
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
-| **COL @ NYI**<br>12/7 · 12:00pm CT | **6.36** vs 6.5<br>*(🏥-0.21)* | ➖ Pass · U6.5 51% `-120` *(EV -5.7%)* |
-| **CBJ @ TBL**<br>12/7 · 6:00pm CT | **6.02** vs 5.5<br>*(🏥-0.28)* | ➖ Pass · O5.5 52% `-135` *(EV -9.7%)* |
-| **NJD @ NYR**<br>12/7 · 6:00pm CT | **6.46** vs 6.5 | ➖ Pass · O6.5 50% `+105` *(EV +2.6%)* |
-| **WSH @ VAN**<br>12/7 · 8:00pm CT | **6.43** vs 6.5<br>*(🏥-0.29)* | ➖ Pass · U6.5 50% `+102` *(EV +1.8%)* |
+| **VGK @ MTL**<br>12/8 · 6:00pm CT | **6.59** vs -<br>*(🏥+0.06)* | 🔥🔥 🔥 O5.5 (63%) |
+| **ANA @ OTT**<br>12/8 · 6:00pm CT | **6.25** vs - | ✅ 🔥 O5.5 (57%) |
+| **BOS @ FLA**<br>12/8 · 6:00pm CT | **6.57** vs - | 🔥🔥 🔥 O5.5 (62%) |
+| **NYR @ CAR**<br>12/8 · 6:00pm CT | **6.62** vs - | 🔥🔥 🔥 O5.5 (63%) |
+| **PHI @ WPG**<br>12/8 · 6:00pm CT | **6.42** vs - | 🔥🔥 🔥 O5.5 (60%) |
+| **CHI @ PIT**<br>12/8 · 6:30pm CT | **6.57** vs -<br>*(🏥-0.16)* | 🔥🔥 🔥 O5.5 (62%) |
+| **COL @ STL**<br>12/8 · 7:00pm CT | **6.32** vs -<br>*(🏥-0.21)* | ⚡ 🔥 O5.5 (58%) |
+| **NSH @ CGY**<br>12/8 · 7:00pm CT | **6.63** vs - | 🔥🔥 🔥 O5.5 (63%) |
+| **EDM @ MIN**<br>12/8 · 7:00pm CT | **6.16** vs - | ✅ 🔥 O5.5 (56%) |
+| **SEA @ SJS**<br>12/8 · 9:00pm CT | **6.54** vs - | 🔥🔥 🔥 O5.5 (62%) |
 
 </details>
 
