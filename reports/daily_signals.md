@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 07, 1:38 PM CT*
+*Dec 07, 1:53 PM CT*
 *🟢 Goalies (80 goalies, EB K=9189m) · 🟢 Stars/Inj (126 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (13 pregame lines, 13 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -49,7 +49,7 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (35 Lines · 4 Verified Edges · 23 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (36 Lines · 4 Verified Edges · 24 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
@@ -71,8 +71,9 @@
 | **BOS @ FLA** (12/8 ⏳) | **6.5** | `51¢` | `43/45¢` | `42/43¢` | ⏳ **Kalshi Take O6.5** @43¢ *(+5.8¢)* |
 | **BOS @ FLA** (12/8 ⏳) | **7.5** | `29¢` | `22/24¢` | `22/24¢` | ⏳ **Poly Take O7.5** @24¢ *(+5.5¢)* |
 | **NYR @ CAR** (12/8 ⏳) | **5.5** | `62¢` | `56/59¢` | `56/59¢` | ⏳ **Poly Take O5.5** @59¢ *(+3.4¢)* |
-| **NYR @ CAR** (12/8 ⏳) | **6.5** | `52¢` | `45/47¢` | `44/46¢` | ⏳ **Poly Take O6.5** @47¢ *(+4.6¢)* |
-| **NYR @ CAR** (12/8 ⏳) | **7.5** | `31¢` | `25/27¢` | `25/27¢` | ⏳ **Poly Take O7.5** @27¢ *(+3.6¢)* |
+| **NYR @ CAR** (12/8 ⏳) | **6.5** | `52¢` | `45/47¢` | `45/46¢` | ⏳ **Poly Take O6.5** @47¢ *(+4.6¢)* |
+| **NYR @ CAR** (12/8 ⏳) | **7.5** | `31¢` | `25/28¢` | `25/28¢` | ⏳ **Poly Take O7.5** @28¢ *(+2.6¢)* |
+| **PHI @ WPG** (12/8 ⏳) | **4.5** | `81¢` | `76/79¢` | `76/77¢` | ⏳ **Kalshi Take O4.5** @77¢ *(+2.8¢)* |
 | **PHI @ WPG** (12/8 ⏳) | **5.5** | `60¢` | `53/56¢` | `53/54¢` | ⏳ **Kalshi Take O5.5** @54¢ *(+4.0¢)* |
 | **PHI @ WPG** (12/8 ⏳) | **6.5** | `49¢` | `43/46¢` | `43/44¢` | ⏳ **Kalshi Take O6.5** @44¢ *(+3.3¢)* |
 | **PHI @ WPG** (12/8 ⏳) | **7.5** | `28¢` | `23/25¢` | `23/24¢` | ⏳ **Poly Take O7.5** @25¢ *(+3.2¢)* |
@@ -81,9 +82,9 @@
 | **COL @ STL** (12/8 ⏳) | **5.5** | `58¢` | `56/59¢` | `56/59¢` | ➖ Fair |
 | **COL @ STL** (12/8 ⏳) | **6.5** | `47¢` | `45/48¢` | `44/47¢` | ➖ Fair |
 | **NSH @ CGY** (12/8 ⏳) | **4.5** | `83¢` | `76/79¢` | `76/77¢` | ⏳ **Kalshi Take O4.5** @77¢ *(+4.4¢)* |
-| **NSH @ CGY** (12/8 ⏳) | **5.5** | `62¢` | `53/56¢` | `52/55¢` | ⏳ **Poly Take O5.5** @56¢ *(+6.3¢)* |
-| **NSH @ CGY** (12/8 ⏳) | **6.5** | `52¢` | `43/46¢` | `43/44¢` | ⏳ **Kalshi Take O6.5** @44¢ *(+6.1¢)* |
-| **NSH @ CGY** (12/8 ⏳) | **7.5** | `30¢` | `22/24¢` | `21/23¢` | ⏳ **Poly Take O7.5** @24¢ *(+6.4¢)* |
+| **NSH @ CGY** (12/8 ⏳) | **5.5** | `62¢` | `53/56¢` | `53/54¢` | ⏳ **Kalshi Take O5.5** @54¢ *(+6.6¢)* |
+| **NSH @ CGY** (12/8 ⏳) | **6.5** | `52¢` | `43/45¢` | `43/44¢` | ⏳ **Poly Take O6.5** @45¢ *(+6.7¢)* |
+| **NSH @ CGY** (12/8 ⏳) | **7.5** | `30¢` | `22/24¢` | `21/24¢` | ⏳ **Poly Take O7.5** @24¢ *(+6.5¢)* |
 | **EDM @ MIN** (12/8 ⏳) | **5.5** | `56¢` | `55/57¢` | `55/57¢` | ➖ Fair |
 | **EDM @ MIN** (12/8 ⏳) | **6.5** | `45¢` | `43/46¢` | `43/45¢` | ➖ Fair |
 | **SEA @ SJS** (12/8 ⏳) | **5.5** | `62¢` | `60/62¢` | `60/62¢` | ➖ Fair |
