@@ -1,6 +1,6 @@
 # Prediction Market Exchange Scorecard (Risk-1u)
 
-*Updated: 2026-12-07T16:02:49.492656+00:00*
+*Updated: 2026-12-08T03:35:06.319189+00:00*
 
 - **Exchange Record:** **2-3 (40.0%)** across 5 plays
 - **Net Units (Risk 1u):** **`-1.19u` (-23.8% ROI)**
