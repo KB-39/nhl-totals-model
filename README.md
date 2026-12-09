@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 08, 7:08 PM CT*
+*Dec 08, 7:23 PM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (123 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (4 pregame lines, 4 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -56,14 +56,14 @@
 |:---|:---:|:---:|:---:|:---:|:---|
 | **SEA @ SJS** (12/8) | **5.5** | `64¢` | `63/64¢` | `62/63¢` | ➖ Fair |
 | **SEA @ SJS** (12/8) | **6.5** | `53¢` | `51/52¢` | `51/52¢` | ➖ Fair |
-| **DET @ NJD** (12/9 ⏳) | **4.5** | `83¢` | `77/79¢` | `77/78¢` | ⏳ **Poly Take O4.5** @79¢ *(+4.3¢)* |
+| **DET @ NJD** (12/9 ⏳) | **4.5** | `83¢` | `77/79¢` | `78/80¢` | ⏳ **Poly Take O4.5** @79¢ *(+4.5¢)* |
 | **DET @ NJD** (12/9 ⏳) | **5.5** | `63¢` | `55/56¢` | `55/56¢` | ⏳ **Poly Take O5.5** @56¢ *(+7.4¢)* |
 | **DET @ NJD** (12/9 ⏳) | **6.5** | `53¢` | `44/45¢` | `44/45¢` | ⏳ **Poly Take O6.5** @45¢ *(+7.8¢)* |
-| **DET @ NJD** (12/9 ⏳) | **7.5** | `32¢` | `24/27¢` | `24/25¢` | ⏳ **Kalshi Take O7.5** @25¢ *(+5.4¢)* |
+| **DET @ NJD** (12/9 ⏳) | **7.5** | `32¢` | `24/27¢` | `24/26¢` | ⏳ **Poly Take O7.5** @27¢ *(+4.8¢)* |
 | **TOR @ DAL** (12/9 ⏳) | **4.5** | `81¢` | `75/76¢` | `75/76¢` | ⏳ **Poly Take O4.5** @76¢ *(+5.3¢)* |
 | **TOR @ DAL** (12/9 ⏳) | **5.5** | `60¢` | `52/53¢` | `52/53¢` | ⏳ **Poly Take O5.5** @53¢ *(+7.3¢)* |
 | **TOR @ DAL** (12/9 ⏳) | **6.5** | `49¢` | `41/42¢` | `40/41¢` | ⏳ **Poly Take O6.5** @42¢ *(+7.5¢)* |
-| **TOR @ DAL** (12/9 ⏳) | **7.5** | `29¢` | `22/23¢` | `21/23¢` | ⏳ **Kalshi Take O7.5** @23¢ *(+4.5¢)* |
+| **TOR @ DAL** (12/9 ⏳) | **7.5** | `29¢` | `22/23¢` | `21/23¢` | ⏳ **Poly Take O7.5** @23¢ *(+5.7¢)* |
 | **SJS @ LAK** (12/9 ⏳) | **5.5** | `60¢` | `57/58¢` | `57/58¢` | ➖ Fair |
 | **SJS @ LAK** (12/9 ⏳) | **6.5** | `49¢` | `46/48¢` | `46/48¢` | ➖ Fair |
 
@@ -88,7 +88,7 @@
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
-| **DET @ NJD**<br>12/9 · 6:00pm CT | **6.72** vs 6.5<br>*(🏥+0.12)* | 💡 Lean · O6.5 54% `+114` *(EV +15.1%)* |
+| **DET @ NJD**<br>12/9 · 6:00pm CT | **6.72** vs 5.5<br>*(🏥+0.12)* | 🔥🔥 🔥 **O5.5 (62%)** `-135` *(EV +7.9%)* |
 | **TOR @ DAL**<br>12/9 · 6:30pm CT | **6.52** vs 5.5 | 💡 Lean · O5.5 59% `-125` *(EV +6.6%)* |
 | **SJS @ LAK**<br>12/9 · 8:30pm CT | **6.43** vs 6.5 | ➖ Pass · U6.5 50% `-135` *(EV -12.2%)* |
 
