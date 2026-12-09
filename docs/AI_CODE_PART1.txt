@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 09, 11:53 AM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (108 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
+*Dec 09, 11:56 AM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (126 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -59,7 +59,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 - **DET @ NJD** Poly Take O6.5 `43¢` *(+5.3¢)*
 - **DET @ NJD** Poly Take O5.5 `55¢` *(+4.3¢)*
 - **TOR @ DAL** Poly Take O6.5 `45¢` *(+2.9¢)*
-- **DET @ NJD** Poly Take O7.5 `25¢` *(+2.8¢)*
+- **DET @ NJD** Poly Take O7.5 `25¢` *(+2.7¢)*
 
 ---
 
@@ -78,10 +78,10 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **DET @ NJD** (12/9) | **4.5** | `81¢` | `77/78¢` | `77/79¢` | 💡 **Poly Take O4.5** @78¢ *(+2.8¢)* |
+| **DET @ NJD** (12/9) | **4.5** | `81¢` | `76/78¢` | `77/78¢` | 💡 **Poly Take O4.5** @78¢ *(+2.7¢)* |
 | **DET @ NJD** (12/9) | **5.5** | `59¢` | `54/55¢` | `54/55¢` | 🔥 **Poly Take O5.5** @55¢ *(+4.3¢)* |
 | **DET @ NJD** (12/9) | **6.5** | `48¢` | `42/43¢` | `43/44¢` | 🔥 **Poly Take O6.5** @43¢ *(+5.3¢)* |
-| **DET @ NJD** (12/9) | **7.5** | `28¢` | `24/25¢` | `24/25¢` | 💡 **Poly Take O7.5** @25¢ *(+2.8¢)* |
+| **DET @ NJD** (12/9) | **7.5** | `28¢` | `23/25¢` | `24/25¢` | 💡 **Poly Take O7.5** @25¢ *(+2.7¢)* |
 | **TOR @ DAL** (12/9) | **5.5** | `59¢` | `56/57¢` | `55/56¢` | ⚖️ **Kalshi Bid O5.5** @55¢ *(+3.9¢)* |
 | **TOR @ DAL** (12/9) | **6.5** | `48¢` | `44/45¢` | `43/44¢` | 💡 **Poly Take O6.5** @45¢ *(+2.9¢)* |
 | **TOR @ DAL** (12/9) | **7.5** | `27¢` | `23/25¢` | `23/24¢` | ⚖️ **Poly Bid O7.5** @23¢ *(+4.1¢)* |
@@ -107,10 +107,10 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **MIN @ CBJ** (12/10 ⏳) | **5.5** | `60¢` | `52/54¢` | `52/54¢` | ⏳ **Poly Take O5.5** @54¢ *(+5.6¢)* |
 | **MIN @ CBJ** (12/10 ⏳) | **6.5** | `49¢` | `41/43¢` | `40/43¢` | ⏳ **Poly Take O6.5** @43¢ *(+5.7¢)* |
 | **MIN @ CBJ** (12/10 ⏳) | **7.5** | `28¢` | `21/23¢` | `21/23¢` | ⏳ **Poly Take O7.5** @23¢ *(+4.9¢)* |
-| **CHI @ WPG** (12/10 ⏳) | **4.5** | `83¢` | `77/79¢` | `77/79¢` | ⏳ **Poly Take O4.5** @79¢ *(+3.6¢)* |
-| **CHI @ WPG** (12/10 ⏳) | **5.5** | `62¢` | `56/58¢` | `56/58¢` | ⏳ **Poly Take O5.5** @58¢ *(+4.5¢)* |
-| **CHI @ WPG** (12/10 ⏳) | **6.5** | `52¢` | `44/46¢` | `44/46¢` | ⏳ **Poly Take O6.5** @46¢ *(+5.6¢)* |
-| **CHI @ WPG** (12/10 ⏳) | **7.5** | `31¢` | `25/27¢` | `26/27¢` | ⏳ **Poly Take O7.5** @27¢ *(+3.7¢)* |
+| **CHI @ WPG** (12/10 ⏳) | **4.5** | `83¢` | `77/79¢` | `77/79¢` | ⏳ **Poly Take O4.5** @79¢ *(+4.0¢)* |
+| **CHI @ WPG** (12/10 ⏳) | **5.5** | `63¢` | `56/58¢` | `56/58¢` | ⏳ **Poly Take O5.5** @58¢ *(+5.0¢)* |
+| **CHI @ WPG** (12/10 ⏳) | **6.5** | `52¢` | `44/46¢` | `44/46¢` | ⏳ **Poly Take O6.5** @46¢ *(+6.2¢)* |
+| **CHI @ WPG** (12/10 ⏳) | **7.5** | `31¢` | `25/27¢` | `26/27¢` | ⏳ **Poly Take O7.5** @27¢ *(+4.3¢)* |
 | **STL @ UTA** (12/10 ⏳) | **5.5** | `57¢` | `58/60¢` | `58/60¢` | ➖ Fair |
 | **STL @ UTA** (12/10 ⏳) | **6.5** | `46¢` | `47/49¢` | `47/49¢` | ➖ Fair |
 | **NSH @ VAN** (12/10 ⏳) | **5.5** | `61¢` | `60/62¢` | `60/62¢` | ➖ Fair |
@@ -129,9 +129,9 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | 12/10 | **BOS @ TBL** | `-0.73` | TBL:Kucherov(-0.43), TBL:Hagel(-0.30) |
 | 12/10 | **STL @ UTA** | `-0.27` | UTA:Schmidt(+0.05), UTA:Sergachev(-0.33) |
 | 12/10 | **WSH @ SEA** | `-0.16` | WSH:Chychrun(-0.16) |
-| 12/10 | **CHI @ WPG** | `-0.14` | CHI:Kane(-0.08), CHI:Bedard(-0.06) |
 | 12/9 | **DET @ NJD** | `+0.12` | NJD:Pesce(+0.13) |
 | 12/10 | **NSH @ VAN** | `-0.10` | VAN:Pettersson(-0.15), VAN:Buium(+0.06) |
+| 12/10 | **CHI @ WPG** | `-0.10` | CHI:Kane(-0.08), CHI:Bedard(-0.06), WPG:DeMelo(+0.03) |
 
 </details>
 
@@ -147,7 +147,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **PIT @ FLA**<br>12/10 · 6:00pm CT | **6.57** vs 6.5 | ➖ Pass · O6.5 52% `-112` *(EV -2.3%)* |
 | **CGY @ NYI**<br>12/10 · 6:00pm CT | **6.89** vs 5.5 | 🔥🔥 🔥 **O5.5 (64%)** `-130` *(EV +13.7%)* |
 | **MIN @ CBJ**<br>12/10 · 6:00pm CT | **6.46** vs 5.5 | 💡 Lean · O5.5 58% `-125` *(EV +5.1%)* |
-| **CHI @ WPG**<br>12/10 · 6:00pm CT | **6.63** vs 6.5<br>*(🏥-0.14)* | 💡 Lean · O6.5 52% `+110` *(EV +10.3%)* |
+| **CHI @ WPG**<br>12/10 · 6:00pm CT | **6.67** vs 6.5<br>*(🏥-0.10)* | 💡 Lean · O6.5 53% `+110` *(EV +11.4%)* |
 | **STL @ UTA**<br>12/10 · 8:00pm CT | **6.20** vs 6.5<br>*(🏥-0.27)* | ➖ Pass · U6.5 54% `-118` *(EV -0.6%)* |
 | **NSH @ VAN**<br>12/10 · 8:00pm CT | **6.47** vs 6.5<br>*(🏥-0.10)* | ➖ Pass · O6.5 50% `-108` *(EV -3.4%)* |
 | **WSH @ SEA**<br>12/10 · 8:30pm CT | **6.48** vs 6.5<br>*(🏥-0.16)* | ➖ Pass · O6.5 50% `-115` *(EV -5.9%)* |
