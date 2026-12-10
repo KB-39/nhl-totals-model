@@ -35,7 +35,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 10, 2:38 PM CT*
+*Dec 10, 2:53 PM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (123 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -82,7 +82,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (44 Lines · 19 Verified Edges · 16 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (44 Lines · 18 Verified Edges · 16 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
@@ -92,9 +92,9 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **ANA @ MTL** (12/10 ⏳) | **6.5** | `53¢` | `56/57¢` | - | ⏳ **Poly Take U6.5** @44¢ *(+3.3¢)* |
 | **ANA @ MTL** (12/10 ⏳) | **7.5** | `31¢` | `35/36¢` | - | ⏳ **Poly Take U7.5** @65¢ *(+3.5¢)* |
 | **VGK @ OTT** (12/10) | **5.5** | `54¢` | `51/52¢` | - | ➖ Fair |
-| **VGK @ OTT** (12/10) | **6.5** | `43¢` | `39/41¢` | - | ⚖️ **Poly Bid O6.5** @39¢ *(+4.3¢)* |
+| **VGK @ OTT** (12/10) | **6.5** | `43¢` | `40/41¢` | - | ➖ Fair |
 | **BOS @ TBL** (12/10 ⏳) | **5.5** | `52¢` | `52/53¢` | - | ➖ Fair |
-| **BOS @ TBL** (12/10 ⏳) | **6.5** | `41¢` | `41/42¢` | - | ➖ Fair |
+| **BOS @ TBL** (12/10 ⏳) | **6.5** | `41¢` | `40/41¢` | - | ➖ Fair |
 | **PIT @ FLA** (12/10) | **5.5** | `64¢` | `61/62¢` | - | ➖ Fair |
 | **PIT @ FLA** (12/10) | **6.5** | `53¢` | `49/50¢` | - | 💡 **Poly Take O6.5** @50¢ *(+3.3¢)* |
 | **CGY @ NYI** (12/10) | **4.5** | `82¢` | `77/78¢` | - | 🔥 **Poly Take O4.5** @78¢ *(+4.4¢)* |
@@ -111,7 +111,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **STL @ UTA** (12/10) | **4.5** | `76¢` | `80/81¢` | `80/81¢` | 💡 **Poly Take U4.5** @20¢ *(+3.6¢)* |
 | **STL @ UTA** (12/10) | **5.5** | `53¢` | `59/60¢` | `59/60¢` | 🔥 **Poly Take U5.5** @41¢ *(+5.7¢)* |
 | **STL @ UTA** (12/10) | **6.5** | `42¢` | `48/49¢` | `48/49¢` | 🔥 **Poly Take U6.5** @52¢ *(+5.7¢)* |
-| **STL @ UTA** (12/10) | **7.5** | `23¢` | `27/28¢` | `28/29¢` | 🔥 **Poly Take U7.5** @73¢ *(+4.3¢)* |
+| **STL @ UTA** (12/10) | **7.5** | `23¢` | `27/28¢` | `27/28¢` | 🔥 **Poly Take U7.5** @73¢ *(+4.4¢)* |
 | **NSH @ VAN** (12/10 ⏳) | **5.5** | `61¢` | `61/62¢` | `61/62¢` | ➖ Fair |
 | **NSH @ VAN** (12/10 ⏳) | **6.5** | `50¢` | `50/51¢` | `50/51¢` | ➖ Fair |
 | **WSH @ SEA** (12/10 ⏳) | **5.5** | `62¢` | `65/66¢` | `65/66¢` | ⏳ **Poly Take U5.5** @35¢ *(+3.3¢)* |
