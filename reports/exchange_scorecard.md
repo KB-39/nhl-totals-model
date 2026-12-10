@@ -1,13 +1,15 @@
 # Prediction Market Exchange Scorecard (Risk-1u)
 
-*Updated: 2026-12-10T05:05:40.500212+00:00*
+*Updated: 2026-12-10T15:41:56.477718+00:00*
 
-- **Exchange Record:** **4-6 (40.0%)** across 10 plays
-- **Net Units (Risk 1u):** **`-1.90u` (-19.0% ROI)**
+- **Exchange Record:** **5-7 (41.7%)** across 12 plays
+- **Net Units (Risk 1u):** **`-1.58u` (-13.2% ROI)**
 
 ## 📋 Graded Exchange Plays
 | Date | Matchup | Venue & Play | Cost | Fair | Final | Result |
 |:---|:---|:---|:---:|:---:|:---:|:---:|
+| 12-09 | **TOR @ DAL** | Poly OVER 6.5 | `45¢` | `50¢` | 0-3 (**3**) | ❌ `-1.00u` |
+| 12-09 | **DET @ NJD** | Poly OVER 6.5 | `43¢` | `48¢` | 1-7 (**8**) | ✅ `+1.33u` |
 | 12-08 | **PHI @ WPG** | Poly OVER 6.5 | `43¢` | `47¢` | 3-4 (**7**) | ✅ `+1.33u` |
 | 12-08 | **NYR @ CAR** | Poly UNDER 5.5 | `39¢` | `43¢` | 0-6 (**6**) | ❌ `-1.00u` |
 | 12-08 | **ANA @ OTT** | Poly UNDER 5.5 | `39¢` | `43¢` | 1-6 (**7**) | ❌ `-1.00u` |
