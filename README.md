@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 10, 3:23 PM CT*
+*Dec 10, 3:38 PM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (123 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -40,7 +40,7 @@
 | **CHI @ WPG**<br>6:00pm CT | 🟡 Commesso / 🟢 Daws<br>🏥 *-0.10* | **6.60** vs 6.5<br>*(+0.10)* | *💡 Lean · O6.5 52%* `+105` *(EV +6.7%)*<br>🏦 O6.5 Poly `46/47¢` · Kalshi `45/46¢` |
 | **STL @ UTA**<br>8:00pm CT | 🟢 Hofer / 🟡 Vejmelka<br>🏥 *-0.32* | **5.96** vs 6.5<br>*(-0.54)* | *💡 Lean · U6.5 57%* `-118` *(EV +6.0%)*<br>🏦 U6.5 Poly `51/52¢` · Kalshi `51/52¢` |
 | **NSH @ VAN**<br>8:00pm CT | ⚪ Saros / 🟡 Merilainen<br>🏥 *-0.10* | **6.47** vs 6.5<br>*(-0.03)* | *⏳ Pending · O6.5 50%* `-108` |
-| **WSH @ SEA**<br>8:30pm CT | 🟡 Thompson / ⚪ Daccord<br>🏥 *-0.16* | **6.48** vs 6.5<br>*(-0.02)* | *⏳ Pending · O6.5 50%* `-125` |
+| **WSH @ SEA**<br>8:30pm CT | 🟡 Thompson / ⚪ Daccord<br>🏥 *-0.16* | **6.48** vs 6.5<br>*(-0.02)* | *⏳ Pending · O6.5 50%* `-130` |
 
 ---
 
@@ -61,7 +61,7 @@
 | **BOS @ TBL** (12/10 ⏳) | **6.5** | `41¢` | `40/41¢` | - | ➖ Fair |
 | **PIT @ FLA** (12/10) | **5.5** | `64¢` | `61/62¢` | - | ➖ Fair |
 | **PIT @ FLA** (12/10) | **6.5** | `53¢` | `49/50¢` | - | 💡 **Poly Take O6.5** @50¢ *(+3.3¢)* |
-| **CGY @ NYI** (12/10) | **4.5** | `82¢` | `77/78¢` | - | 🔥 **Poly Take O4.5** @78¢ *(+4.4¢)* |
+| **CGY @ NYI** (12/10) | **4.5** | `82¢` | `76/78¢` | - | 🔥 **Poly Take O4.5** @78¢ *(+4.3¢)* |
 | **CGY @ NYI** (12/10) | **5.5** | `62¢` | `53/54¢` | - | 🔥 **Poly Take O5.5** @54¢ *(+7.7¢)* |
 | **CGY @ NYI** (12/10) | **6.5** | `51¢` | `41/42¢` | - | 🔥 **Poly Take O6.5** @42¢ *(+8.8¢)* |
 | **CGY @ NYI** (12/10) | **7.5** | `30¢` | `24/25¢` | - | 🔥 **Poly Take O7.5** @25¢ *(+5.2¢)* |
@@ -78,10 +78,10 @@
 | **STL @ UTA** (12/10) | **7.5** | `23¢` | `27/28¢` | `27/28¢` | 🔥 **Poly Take U7.5** @73¢ *(+4.4¢)* |
 | **NSH @ VAN** (12/10 ⏳) | **5.5** | `61¢` | `61/62¢` | `61/62¢` | ➖ Fair |
 | **NSH @ VAN** (12/10 ⏳) | **6.5** | `50¢` | `50/51¢` | `50/51¢` | ➖ Fair |
-| **WSH @ SEA** (12/10 ⏳) | **5.5** | `62¢` | `65/66¢` | `65/66¢` | ⏳ **Poly Take U5.5** @35¢ *(+3.3¢)* |
+| **WSH @ SEA** (12/10 ⏳) | **5.5** | `62¢` | `65/66¢` | `64/65¢` | ⏳ **Poly Take U5.5** @35¢ *(+3.3¢)* |
 | **WSH @ SEA** (12/10 ⏳) | **6.5** | `51¢` | `53/54¢` | `53/54¢` | ➖ Fair |
 | **NYR @ DET** (12/11 ⏳) | **4.5** | `82¢` | `77/79¢` | `76/80¢` | ⏳ **Poly Take O4.5** @79¢ *(+2.8¢)* |
-| **NYR @ DET** (12/11 ⏳) | **5.5** | `61¢` | `55/57¢` | `54/57¢` | ⏳ **Poly Take O5.5** @57¢ *(+4.0¢)* |
+| **NYR @ DET** (12/11 ⏳) | **5.5** | `61¢` | `55/57¢` | `55/57¢` | ⏳ **Poly Take O5.5** @57¢ *(+4.0¢)* |
 | **NYR @ DET** (12/11 ⏳) | **6.5** | `50¢` | `44/47¢` | `43/46¢` | ⏳ **Poly Take O6.5** @47¢ *(+3.2¢)* |
 | **NYR @ DET** (12/11 ⏳) | **7.5** | `29¢` | `24/26¢` | `24/26¢` | ⏳ **Poly Take O7.5** @26¢ *(+3.3¢)* |
 | **CGY @ PHI** (12/11 ⏳) | **4.5** | `83¢` | `75/78¢` | `75/78¢` | ⏳ **Poly Take O4.5** @78¢ *(+5.1¢)* |
@@ -91,7 +91,7 @@
 | **NYI @ CAR** (12/11 ⏳) | **4.5** | `85¢` | `80/82¢` | `79/81¢` | ⏳ **Poly Take O4.5** @82¢ *(+2.7¢)* |
 | **NYI @ CAR** (12/11 ⏳) | **5.5** | `66¢` | `59/61¢` | `58/61¢` | ⏳ **Poly Take O5.5** @61¢ *(+4.6¢)* |
 | **NYI @ CAR** (12/11 ⏳) | **6.5** | `55¢` | `46/48¢` | `46/48¢` | ⏳ **Poly Take O6.5** @48¢ *(+6.9¢)* |
-| **NYI @ CAR** (12/11 ⏳) | **7.5** | `34¢` | `26/28¢` | `24/28¢` | ⏳ **Poly Take O7.5** @28¢ *(+5.6¢)* |
+| **NYI @ CAR** (12/11 ⏳) | **7.5** | `34¢` | `26/29¢` | `25/28¢` | ⏳ **Poly Take O7.5** @29¢ *(+4.7¢)* |
 | **LAK @ SJS** (12/11 ⏳) | **5.5** | `59¢` | `58/59¢` | `58/59¢` | ➖ Fair |
 | **LAK @ SJS** (12/11 ⏳) | **6.5** | `48¢` | `47/49¢` | `47/49¢` | ➖ Fair |
 
