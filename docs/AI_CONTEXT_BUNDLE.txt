@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 09, 8:23 PM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (126 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
+*Dec 09, 8:38 PM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (125 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -59,18 +59,17 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 ---
 
-## 📋 Active Slate (Wed, Dec 9 · 1 Game)
-| Matchup | Goalies | Fair / Book | Call |
-|:---|:---|:---:|:---|
-| **SJS @ LAK** 🔋<br>8:30pm CT | 🟢 Askarov / 🟢 Kuemper | **6.49** vs 6.5<br>*(-0.01)* | *Pass · O6.5 50%* `-112` |
+## 📋 Active Slate (Wed, Dec 9)
+*All 3 scheduled games have started — expand Started Games below to review.*
 
 <details>
-<summary>🔒 Started Games (2 Games) — Tap to expand</summary>
+<summary>🔒 Started Games (3 Games) — Tap to expand</summary>
 
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
 | **DET @ NJD**<br>🔒 6:00pm CT | 🟢 Tarasov / 🟢 Hellebuyck<br>🏥 *+0.12* | **6.42** vs 5.5<br>*(+0.92)* | *Pass · O5.5 58%* `-125`<br>💎 **Poly OVER 6.5** @42¢ *(+6.1¢)* |
 | **TOR @ DAL**<br>🔒 6:30pm CT | 🟢 Bobrovsky / 🟢 Oettinger<br>🏥 *+0.11* | **6.49** vs 5.5<br>*(+0.99)* | *Pass · O5.5 59%* `-130`<br>💎 **Poly OVER 6.5** @45¢ *(+4.5¢)* |
+| **SJS @ LAK** 🔋<br>🔒 8:30pm CT | 🟢 Askarov / 🟢 Kuemper | **6.49** vs 6.5<br>*(-0.01)* | *Pass · O6.5 50%* `-112` |
 
 </details>
 
@@ -78,12 +77,10 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (31 Lines · 0 Verified Edges · 20 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (29 Lines · 0 Verified Edges · 20 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **SJS @ LAK** (12/9) | **5.5** | `61¢` | `61/62¢` | - | ➖ Fair |
-| **SJS @ LAK** (12/9) | **6.5** | `51¢` | `51/52¢` | - | ➖ Fair |
 | **EDM @ BUF** (12/10 ⏳) | **5.5** | `58¢` | `59/60¢` | - | ➖ Fair |
 | **EDM @ BUF** (12/10 ⏳) | **6.5** | `47¢` | `48/49¢` | - | ➖ Fair |
 | **ANA @ MTL** (12/10 ⏳) | **5.5** | `63¢` | `65/66¢` | - | ➖ Fair |
@@ -92,7 +89,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **VGK @ OTT** (12/10 ⏳) | **6.5** | `47¢` | `41/43¢` | - | ⏳ **Poly Take O6.5** @43¢ *(+3.5¢)* |
 | **BOS @ TBL** (12/10 ⏳) | **5.5** | `49¢` | `53/55¢` | `53/54¢` | ⏳ **Poly Take U5.5** @47¢ *(+4.4¢)* |
 | **BOS @ TBL** (12/10 ⏳) | **6.5** | `38¢` | `42/43¢` | `42/43¢` | ⏳ **Poly Take U6.5** @58¢ *(+4.4¢)* |
-| **BOS @ TBL** (12/10 ⏳) | **7.5** | `19¢` | `23/24¢` | `23/25¢` | ⏳ **Poly Take U7.5** @77¢ *(+3.8¢)* |
+| **BOS @ TBL** (12/10 ⏳) | **7.5** | `19¢` | `23/24¢` | `23/24¢` | ⏳ **Poly Take U7.5** @77¢ *(+3.8¢)* |
 | **PIT @ FLA** (12/10 ⏳) | **5.5** | `62¢` | `61/62¢` | `62/63¢` | ➖ Fair |
 | **PIT @ FLA** (12/10 ⏳) | **6.5** | `52¢` | `50/51¢` | `50/51¢` | ➖ Fair |
 | **CGY @ NYI** (12/10 ⏳) | **4.5** | `85¢` | `76/78¢` | - | ⏳ **Poly Take O4.5** @78¢ *(+6.5¢)* |
@@ -106,7 +103,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **CHI @ WPG** (12/10 ⏳) | **4.5** | `83¢` | `77/79¢` | `76/78¢` | ⏳ **Poly Take O4.5** @79¢ *(+3.9¢)* |
 | **CHI @ WPG** (12/10 ⏳) | **5.5** | `63¢` | `55/57¢` | `55/57¢` | ⏳ **Poly Take O5.5** @57¢ *(+5.9¢)* |
 | **CHI @ WPG** (12/10 ⏳) | **6.5** | `52¢` | `44/45¢` | `44/45¢` | ⏳ **Poly Take O6.5** @45¢ *(+7.1¢)* |
-| **CHI @ WPG** (12/10 ⏳) | **7.5** | `31¢` | `24/26¢` | `24/26¢` | ⏳ **Poly Take O7.5** @26¢ *(+5.1¢)* |
+| **CHI @ WPG** (12/10 ⏳) | **7.5** | `31¢` | `24/26¢` | `24/25¢` | ⏳ **Poly Take O7.5** @26¢ *(+5.0¢)* |
 | **STL @ UTA** (12/10 ⏳) | **5.5** | `56¢` | `58/60¢` | `59/60¢` | ⏳ **Poly Bid U5.5** @40¢ *(+3.9¢)* |
 | **STL @ UTA** (12/10 ⏳) | **6.5** | `45¢` | `48/49¢` | `48/49¢` | ⏳ **Poly Take U6.5** @52¢ *(+2.9¢)* |
 | **NSH @ VAN** (12/10 ⏳) | **5.5** | `61¢` | `60/62¢` | `61/62¢` | ➖ Fair |
@@ -5978,10 +5975,10 @@ jobs:
           git push
 
 --- START OF FILE reports/daily_signals.md ---
-# [TRUNCATED to first 120 of 164 lines]
+# [TRUNCATED to first 120 of 161 lines]
 # 🏒 NHL Totals Command Center
-*Dec 09, 8:23 PM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (126 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
+*Dec 09, 8:38 PM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (125 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -6004,18 +6001,17 @@ jobs:
 
 ---
 
-## 📋 Active Slate (Wed, Dec 9 · 1 Game)
-| Matchup | Goalies | Fair / Book | Call |
-|:---|:---|:---:|:---|
-| **SJS @ LAK** 🔋<br>8:30pm CT | 🟢 Askarov / 🟢 Kuemper | **6.49** vs 6.5<br>*(-0.01)* | *Pass · O6.5 50%* `-112` |
+## 📋 Active Slate (Wed, Dec 9)
+*All 3 scheduled games have started — expand Started Games below to review.*
 
 <details>
-<summary>🔒 Started Games (2 Games) — Tap to expand</summary>
+<summary>🔒 Started Games (3 Games) — Tap to expand</summary>
 
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
 | **DET @ NJD**<br>🔒 6:00pm CT | 🟢 Tarasov / 🟢 Hellebuyck<br>🏥 *+0.12* | **6.42** vs 5.5<br>*(+0.92)* | *Pass · O5.5 58%* `-125`<br>💎 **Poly OVER 6.5** @42¢ *(+6.1¢)* |
 | **TOR @ DAL**<br>🔒 6:30pm CT | 🟢 Bobrovsky / 🟢 Oettinger<br>🏥 *+0.11* | **6.49** vs 5.5<br>*(+0.99)* | *Pass · O5.5 59%* `-130`<br>💎 **Poly OVER 6.5** @45¢ *(+4.5¢)* |
+| **SJS @ LAK** 🔋<br>🔒 8:30pm CT | 🟢 Askarov / 🟢 Kuemper | **6.49** vs 6.5<br>*(-0.01)* | *Pass · O6.5 50%* `-112` |
 
 </details>
 
@@ -6023,12 +6019,10 @@ jobs:
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (31 Lines · 0 Verified Edges · 20 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (29 Lines · 0 Verified Edges · 20 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **SJS @ LAK** (12/9) | **5.5** | `61¢` | `61/62¢` | - | ➖ Fair |
-| **SJS @ LAK** (12/9) | **6.5** | `51¢` | `51/52¢` | - | ➖ Fair |
 | **EDM @ BUF** (12/10 ⏳) | **5.5** | `58¢` | `59/60¢` | - | ➖ Fair |
 | **EDM @ BUF** (12/10 ⏳) | **6.5** | `47¢` | `48/49¢` | - | ➖ Fair |
 | **ANA @ MTL** (12/10 ⏳) | **5.5** | `63¢` | `65/66¢` | - | ➖ Fair |
@@ -6037,7 +6031,7 @@ jobs:
 | **VGK @ OTT** (12/10 ⏳) | **6.5** | `47¢` | `41/43¢` | - | ⏳ **Poly Take O6.5** @43¢ *(+3.5¢)* |
 | **BOS @ TBL** (12/10 ⏳) | **5.5** | `49¢` | `53/55¢` | `53/54¢` | ⏳ **Poly Take U5.5** @47¢ *(+4.4¢)* |
 | **BOS @ TBL** (12/10 ⏳) | **6.5** | `38¢` | `42/43¢` | `42/43¢` | ⏳ **Poly Take U6.5** @58¢ *(+4.4¢)* |
-| **BOS @ TBL** (12/10 ⏳) | **7.5** | `19¢` | `23/24¢` | `23/25¢` | ⏳ **Poly Take U7.5** @77¢ *(+3.8¢)* |
+| **BOS @ TBL** (12/10 ⏳) | **7.5** | `19¢` | `23/24¢` | `23/24¢` | ⏳ **Poly Take U7.5** @77¢ *(+3.8¢)* |
 | **PIT @ FLA** (12/10 ⏳) | **5.5** | `62¢` | `61/62¢` | `62/63¢` | ➖ Fair |
 | **PIT @ FLA** (12/10 ⏳) | **6.5** | `52¢` | `50/51¢` | `50/51¢` | ➖ Fair |
 | **CGY @ NYI** (12/10 ⏳) | **4.5** | `85¢` | `76/78¢` | - | ⏳ **Poly Take O4.5** @78¢ *(+6.5¢)* |
@@ -6051,7 +6045,7 @@ jobs:
 | **CHI @ WPG** (12/10 ⏳) | **4.5** | `83¢` | `77/79¢` | `76/78¢` | ⏳ **Poly Take O4.5** @79¢ *(+3.9¢)* |
 | **CHI @ WPG** (12/10 ⏳) | **5.5** | `63¢` | `55/57¢` | `55/57¢` | ⏳ **Poly Take O5.5** @57¢ *(+5.9¢)* |
 | **CHI @ WPG** (12/10 ⏳) | **6.5** | `52¢` | `44/45¢` | `44/45¢` | ⏳ **Poly Take O6.5** @45¢ *(+7.1¢)* |
-| **CHI @ WPG** (12/10 ⏳) | **7.5** | `31¢` | `24/26¢` | `24/26¢` | ⏳ **Poly Take O7.5** @26¢ *(+5.1¢)* |
+| **CHI @ WPG** (12/10 ⏳) | **7.5** | `31¢` | `24/26¢` | `24/25¢` | ⏳ **Poly Take O7.5** @26¢ *(+5.0¢)* |
 | **STL @ UTA** (12/10 ⏳) | **5.5** | `56¢` | `58/60¢` | `59/60¢` | ⏳ **Poly Bid U5.5** @40¢ *(+3.9¢)* |
 | **STL @ UTA** (12/10 ⏳) | **6.5** | `45¢` | `48/49¢` | `48/49¢` | ⏳ **Poly Take U6.5** @52¢ *(+2.9¢)* |
 | **NSH @ VAN** (12/10 ⏳) | **5.5** | `61¢` | `60/62¢` | `61/62¢` | ➖ Fair |
@@ -6098,6 +6092,10 @@ jobs:
 
 <details>
 <summary>📅 Latest Slate (2026-12-08): Exch <strong>1-2 (33.3%)</strong> · 10 Games — Tap to expand</summary>
+
+**Official Exchange (Poly/Kalshi):**
+- **PHI @ WPG** | Poly Take OVER 6.5 `43¢` | Final: **7** | ✅ `+1.33u`
+- **NYR @ CAR** | Poly Take UNDER 5.5 `39¢` | Final: **6** | ❌ `-1.00u`
 
 --- START OF FILE reports/exchange_scorecard.md ---
 # Prediction Market Exchange Scorecard (Risk-1u)
@@ -6275,7 +6273,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3688
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-10T02:23:31.797696+00:00
+### Run Time: 2026-12-10T02:38:29.080227+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (6 new rows)
 
@@ -6431,7 +6429,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 14197 lines]
+# [TRUNCATED to first 4 of 14203 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
