@@ -35,7 +35,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 09, 7:38 PM CT*
+*Dec 09, 7:53 PM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (127 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -98,7 +98,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **CGY @ NYI** (12/10 ⏳) | **4.5** | `85¢` | `76/78¢` | - | ⏳ **Poly Take O4.5** @78¢ *(+6.5¢)* |
 | **CGY @ NYI** (12/10 ⏳) | **5.5** | `66¢` | `55/56¢` | - | ⏳ **Poly Take O5.5** @56¢ *(+9.6¢)* |
 | **CGY @ NYI** (12/10 ⏳) | **6.5** | `55¢` | `44/45¢` | - | ⏳ **Poly Take O6.5** @45¢ *(+10.2¢)* |
-| **CGY @ NYI** (12/10 ⏳) | **7.5** | `34¢` | `23/26¢` | - | ⏳ **Poly Take O7.5** @26¢ *(+7.9¢)* |
+| **CGY @ NYI** (12/10 ⏳) | **7.5** | `34¢` | `23/25¢` | - | ⏳ **Poly Take O7.5** @25¢ *(+8.9¢)* |
 | **MIN @ CBJ** (12/10 ⏳) | **4.5** | `81¢` | `76/77¢` | `75/77¢` | ⏳ **Poly Take O4.5** @77¢ *(+3.9¢)* |
 | **MIN @ CBJ** (12/10 ⏳) | **5.5** | `60¢` | `54/55¢` | `54/55¢` | ⏳ **Poly Take O5.5** @55¢ *(+4.8¢)* |
 | **MIN @ CBJ** (12/10 ⏳) | **6.5** | `49¢` | `42/43¢` | `42/43¢` | ⏳ **Poly Take O6.5** @43¢ *(+5.8¢)* |
@@ -5980,7 +5980,7 @@ jobs:
 --- START OF FILE reports/daily_signals.md ---
 # [TRUNCATED to first 120 of 164 lines]
 # 🏒 NHL Totals Command Center
-*Dec 09, 7:38 PM CT*
+*Dec 09, 7:53 PM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (127 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -6043,7 +6043,7 @@ jobs:
 | **CGY @ NYI** (12/10 ⏳) | **4.5** | `85¢` | `76/78¢` | - | ⏳ **Poly Take O4.5** @78¢ *(+6.5¢)* |
 | **CGY @ NYI** (12/10 ⏳) | **5.5** | `66¢` | `55/56¢` | - | ⏳ **Poly Take O5.5** @56¢ *(+9.6¢)* |
 | **CGY @ NYI** (12/10 ⏳) | **6.5** | `55¢` | `44/45¢` | - | ⏳ **Poly Take O6.5** @45¢ *(+10.2¢)* |
-| **CGY @ NYI** (12/10 ⏳) | **7.5** | `34¢` | `23/26¢` | - | ⏳ **Poly Take O7.5** @26¢ *(+7.9¢)* |
+| **CGY @ NYI** (12/10 ⏳) | **7.5** | `34¢` | `23/25¢` | - | ⏳ **Poly Take O7.5** @25¢ *(+8.9¢)* |
 | **MIN @ CBJ** (12/10 ⏳) | **4.5** | `81¢` | `76/77¢` | `75/77¢` | ⏳ **Poly Take O4.5** @77¢ *(+3.9¢)* |
 | **MIN @ CBJ** (12/10 ⏳) | **5.5** | `60¢` | `54/55¢` | `54/55¢` | ⏳ **Poly Take O5.5** @55¢ *(+4.8¢)* |
 | **MIN @ CBJ** (12/10 ⏳) | **6.5** | `49¢` | `42/43¢` | `42/43¢` | ⏳ **Poly Take O6.5** @43¢ *(+5.8¢)* |
@@ -6275,7 +6275,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3688
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-10T01:38:28.869600+00:00
+### Run Time: 2026-12-10T01:53:30.348576+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (6 new rows)
 
@@ -6431,7 +6431,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 14179 lines]
+# [TRUNCATED to first 4 of 14185 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -6543,7 +6543,7 @@ game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,ov
 date,game_id,away,home,away_goalie,home_goalie,goalies_verified,away_gsax,home_gsax,net_goalie_delta,skater_delta,skater_notes,fair_total,fair_total_goalie,fair_total_final,book_line,over_odds,under_odds,market_edge,book_over_pct,book_under_pct,over_55_pct,under_55_pct,over_65_pct,under_65_pct,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,official_pick,call_display,pick_prob,ex_venue,ex_pick,ex_line,ex_price,ex_fee,ex_eff_cost,ex_fair_prob,ex_edge,expected_score,projection_timestamp
 2026-12-09,2026020496,DET,NJD,Daniil Tarasov (CONFIRMED),Connor Hellebuyck (CONFIRMED),True,0.0099,0.2986,0.31,0.125,NJD:Pesce(+0.13),6.61,6.3,6.42,5.5,-125.0,105.0,0.92,0.5781,0.4219,0.6316,0.3684,0.5248,0.4752,0.5811,0.4189,0.4716,0.5284,0.6011,0.3989,0.4924,0.5076,PASS,➖ Pass (6.42 vs 5.5),0.0,Poly,OVER 6.5,6.5,0.42,0.0,0.42,0.4808,0.0608,DET 2.48 - NJD 3.94,2026-12-09T23:53:31.989040+00:00
 2026-12-09,2026020497,TOR,DAL,Sergei Bobrovsky (CONFIRMED),Jake Oettinger (CONFIRMED),True,0.0003,0.1592,0.16,0.109,TOR:Ekman-Larsson(+0.11),6.54,6.38,6.49,5.5,-130.0,110.0,0.99,0.588,0.412,0.6205,0.3795,0.5129,0.4871,0.5945,0.4055,0.4855,0.5145,0.6124,0.3876,0.5044,0.4956,PASS,➖ Pass (6.49 vs 5.5),0.0,Poly,OVER 6.5,6.5,0.45,0.0,0.45,0.4955,0.0455,TOR 2.80 - DAL 3.69,2026-12-10T00:23:35.050424+00:00
-2026-12-09,2026020498,SJS,LAK,Yaroslav Askarov (CONFIRMED),Darcy Kuemper (PROJECTED),True,-0.0783,0.0216,-0.06,-0.019,,6.45,6.51,6.49,6.5,-112.0,-108.0,-0.01,0.5048,0.4952,0.606,0.394,0.4976,0.5024,0.6157,0.3843,0.5078,0.4922,0.6124,0.3876,0.5044,0.4956,PASS,➖ Pass (6.49 vs 6.5),0.0,,,,,,,,,SJS 2.87 - LAK 3.62,2026-12-10T01:38:32.916830+00:00
+2026-12-09,2026020498,SJS,LAK,Yaroslav Askarov (CONFIRMED),Darcy Kuemper (PROJECTED),True,-0.0783,0.0216,-0.06,-0.019,,6.45,6.51,6.49,6.5,-112.0,-108.0,-0.01,0.5048,0.4952,0.606,0.394,0.4976,0.5024,0.6157,0.3843,0.5078,0.4922,0.6124,0.3876,0.5044,0.4956,PASS,➖ Pass (6.49 vs 6.5),0.0,,,,,,,,,SJS 2.87 - LAK 3.62,2026-12-10T01:53:33.560734+00:00
 
 --- START OF FILE data/schedule.csv ---
 # [TRUNCATED to first 4 of 539 lines]
