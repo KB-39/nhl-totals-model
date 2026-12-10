@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 10, 9:42 AM CT*
+*Dec 10, 9:43 AM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (124 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (11 pregame lines, 11 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -42,7 +42,7 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (40 Lines · 0 Verified Edges · 29 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (40 Lines · 0 Verified Edges · 28 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
@@ -76,7 +76,7 @@
 | **NSH @ VAN** (12/10 ⏳) | **6.5** | `50¢` | `50/51¢` | `50/51¢` | ➖ Fair |
 | **WSH @ SEA** (12/10 ⏳) | **5.5** | `62¢` | `65/66¢` | `65/66¢` | ⏳ **Poly Take U5.5** @35¢ *(+3.3¢)* |
 | **WSH @ SEA** (12/10 ⏳) | **6.5** | `51¢` | `52/54¢` | `53/54¢` | ➖ Fair |
-| **NYR @ DET** (12/11 ⏳) | **5.5** | `56¢` | `52/56¢` | `52/55¢` | ⏳ **Kalshi Bid O5.5** @52¢ *(+3.9¢)* |
+| **NYR @ DET** (12/11 ⏳) | **5.5** | `56¢` | `52/56¢` | `52/56¢` | ➖ Fair |
 | **NYR @ DET** (12/11 ⏳) | **6.5** | `45¢` | `42/46¢` | `42/45¢` | ➖ Fair |
 | **CGY @ PHI** (12/11 ⏳) | **5.5** | `63¢` | `54/57¢` | `53/56¢` | ⏳ **Poly Take O5.5** @57¢ *(+6.3¢)* |
 | **CGY @ PHI** (12/11 ⏳) | **6.5** | `53¢` | `42/46¢` | `41/46¢` | ➖ Fair |
