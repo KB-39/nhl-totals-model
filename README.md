@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 10, 7:38 PM CT*
+*Dec 10, 7:53 PM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (120 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -30,7 +30,7 @@
 **💎 Best Exchange Spots (Poly / Kalshi):**
 - **STL @ UTA** Poly Take U6.5 `52¢` *(+5.9¢)*
 - **STL @ UTA** Poly Take U5.5 `41¢` *(+5.8¢)*
-- **STL @ UTA** Poly Take U7.5 `73¢` *(+4.5¢)*
+- **STL @ UTA** Poly Take U7.5 `72¢` *(+5.4¢)*
 - **STL @ UTA** Poly Take U4.5 `21¢` *(+2.8¢)*
 
 ---
@@ -69,13 +69,13 @@
 | **STL @ UTA** (12/10) | **4.5** | `76¢` | `79/81¢` | - | 💡 **Poly Take U4.5** @21¢ *(+2.8¢)* |
 | **STL @ UTA** (12/10) | **5.5** | `53¢` | `59/60¢` | - | 🔥 **Poly Take U5.5** @41¢ *(+5.8¢)* |
 | **STL @ UTA** (12/10) | **6.5** | `42¢` | `48/49¢` | - | 🔥 **Poly Take U6.5** @52¢ *(+5.9¢)* |
-| **STL @ UTA** (12/10) | **7.5** | `22¢` | `27/28¢` | - | 🔥 **Poly Take U7.5** @73¢ *(+4.5¢)* |
+| **STL @ UTA** (12/10) | **7.5** | `23¢` | `28/29¢` | - | 🔥 **Poly Take U7.5** @72¢ *(+5.4¢)* |
 | **NSH @ VAN** (12/10) | **5.5** | `60¢` | `61/62¢` | - | ➖ Fair |
 | **NSH @ VAN** (12/10) | **6.5** | `50¢` | `50/51¢` | - | ➖ Fair |
 | **WSH @ SEA** (12/10 ⏳) | **5.5** | `62¢` | `65/66¢` | - | ⏳ **Poly Take U5.5** @35¢ *(+3.3¢)* |
 | **WSH @ SEA** (12/10 ⏳) | **6.5** | `51¢` | `53/54¢` | - | ➖ Fair |
 | **NYR @ DET** (12/11 ⏳) | **4.5** | `82¢` | `76/79¢` | `76/79¢` | ⏳ **Poly Take O4.5** @79¢ *(+2.7¢)* |
-| **NYR @ DET** (12/11 ⏳) | **5.5** | `61¢` | `54/57¢` | `54/57¢` | ⏳ **Poly Take O5.5** @57¢ *(+3.9¢)* |
+| **NYR @ DET** (12/11 ⏳) | **5.5** | `61¢` | `54/57¢` | `55/57¢` | ⏳ **Poly Take O5.5** @57¢ *(+4.0¢)* |
 | **NYR @ DET** (12/11 ⏳) | **6.5** | `50¢` | `43/45¢` | `43/45¢` | ⏳ **Poly Take O6.5** @45¢ *(+5.1¢)* |
 | **NYR @ DET** (12/11 ⏳) | **7.5** | `29¢` | `24/26¢` | `23/26¢` | ⏳ **Poly Take O7.5** @26¢ *(+3.2¢)* |
 | **CGY @ PHI** (12/11 ⏳) | **4.5** | `83¢` | `76/78¢` | `75/78¢` | ⏳ **Poly Take O4.5** @78¢ *(+5.1¢)* |
