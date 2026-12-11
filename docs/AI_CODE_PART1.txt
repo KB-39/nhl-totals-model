@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 10, 9:38 PM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (123 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (4 pregame lines, 4 w/ vig)*
+*Dec 10, 9:53 PM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (125 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (4 pregame lines, 4 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -109,7 +109,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **NYI @ CAR** (12/11 ⏳) | **6.5** | `55¢` | `47/48¢` | `47/48¢` | ⏳ **Poly Take O6.5** @48¢ *(+7.0¢)* |
 | **NYI @ CAR** (12/11 ⏳) | **7.5** | `34¢` | `27/28¢` | `27/29¢` | ⏳ **Poly Take O7.5** @28¢ *(+5.8¢)* |
 | **LAK @ SJS** (12/11 ⏳) | **5.5** | `59¢` | `58/60¢` | `59/60¢` | ➖ Fair |
-| **LAK @ SJS** (12/11 ⏳) | **6.5** | `48¢` | `48/49¢` | `48/49¢` | ➖ Fair |
+| **LAK @ SJS** (12/11 ⏳) | **6.5** | `48¢` | `48/49¢` | `48/50¢` | ➖ Fair |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid; filters require spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ⏳ = unverified goalies.*
 </details>
