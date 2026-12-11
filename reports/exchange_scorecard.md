@@ -1,13 +1,18 @@
 # Prediction Market Exchange Scorecard (Risk-1u)
 
-*Updated: 2026-12-11T07:10:39.164664+00:00*
+*Updated: 2026-12-11T16:02:42.736799+00:00*
 
-- **Exchange Record:** **5-7 (41.7%)** across 12 plays
-- **Net Units (Risk 1u):** **`-1.58u` (-13.2% ROI)**
+- **Exchange Record:** **7-10 (41.2%)** across 17 plays
+- **Net Units (Risk 1u):** **`-2.49u` (-14.6% ROI)**
 
 ## 📋 Graded Exchange Plays
 | Date | Matchup | Venue & Play | Cost | Fair | Final | Result |
 |:---|:---|:---|:---:|:---:|:---:|:---:|
+| 12-10 | **WSH @ SEA** | Poly UNDER 5.5 | `35¢` | `42¢` | 6-3 (**9**) | ❌ `-1.00u` |
+| 12-10 | **STL @ UTA** | Poly UNDER 6.5 | `51¢` | `58¢` | 1-3 (**4**) | ✅ `+0.96u` |
+| 12-10 | **CGY @ NYI** | Poly OVER 6.5 | `42¢` | `51¢` | 3-2 (**5**) | ❌ `-1.00u` |
+| 12-10 | **CHI @ WPG** | Poly OVER 6.5 | `47¢` | `51¢` | 2-5 (**7**) | ✅ `+1.13u` |
+| 12-10 | **BOS @ TBL** | Poly UNDER 5.5 | `48¢` | `52¢` | 5-1 (**6**) | ❌ `-1.00u` |
 | 12-09 | **TOR @ DAL** | Poly OVER 6.5 | `45¢` | `50¢` | 0-3 (**3**) | ❌ `-1.00u` |
 | 12-09 | **DET @ NJD** | Poly OVER 6.5 | `43¢` | `48¢` | 1-7 (**8**) | ✅ `+1.33u` |
 | 12-08 | **PHI @ WPG** | Poly OVER 6.5 | `43¢` | `47¢` | 3-4 (**7**) | ✅ `+1.33u` |
