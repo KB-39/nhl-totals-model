@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 11, 4:08 PM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (122 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (17 pregame lines, 17 w/ vig)*
+*Dec 11, 4:23 PM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (108 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (17 pregame lines, 17 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -30,7 +30,7 @@
 ## 📋 Active Slate (Fri, Dec 11 · 4 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **NYR @ DET**<br>6:00pm CT | 🟡 Korpisalo / 🟢 Tarasov | **6.57** vs 5.5<br>*(+1.07)* | *💡 Lean · O5.5 60%* `-135` *(EV +4.4%)* |
+| **NYR @ DET**<br>6:00pm CT | 🟡 Korpisalo / 🟢 Tarasov | **6.57** vs 6.5<br>*(+0.07)* | *💡 Lean · O6.5 52%* `+114` *(EV +10.5%)*<br>🏦 O6.5 Poly `44/45¢` · Kalshi `44/45¢` |
 | **CGY @ PHI** 🔋<br>6:00pm CT | 🟢 Cooley / 🟢 Woll | **6.59** vs 5.5<br>*(+1.09)* | *💡 Lean · O5.5 60%* `-130` *(EV +6.5%)* |
 | **NYI @ CAR** 🔋<br>6:00pm CT | 🟢 Varlamov / 🟡 Bussi | **6.71** vs 6.5<br>*(+0.21)* | *💡 Lean · O6.5 54%* `-102` *(EV +6.2%)* |
 | **LAK @ SJS**<br>9:00pm CT | 🟡 Kuemper / 🟢 Nedeljkovic | **6.40** vs 6.5<br>*(-0.10)* | *Pass · U6.5 51%* `-102` *(EV +0.7%)* |
