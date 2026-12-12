@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 11, 6:23 PM CT*
+*Dec 11, 6:38 PM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (122 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -64,7 +64,7 @@
 | **WPG @ MIN** (12/12 ⏳) | **5.5** | `65¢` | `57/58¢` | `58/59¢` | ⏳ **Poly Take O5.5** @58¢ *(+6.9¢)* |
 | **WPG @ MIN** (12/12 ⏳) | **6.5** | `54¢` | `46/47¢` | `46/47¢` | ⏳ **Poly Take O6.5** @47¢ *(+7.3¢)* |
 | **WPG @ MIN** (12/12 ⏳) | **7.5** | `33¢` | `25/28¢` | `25/28¢` | ⏳ **Poly Take O7.5** @28¢ *(+5.0¢)* |
-| **ANA @ BUF** (12/12 ⏳) | **5.5** | `63¢` | `65/68¢` | `67/68¢` | ⏳ **Kalshi Take U5.5** @33¢ *(+2.8¢)* |
+| **ANA @ BUF** (12/12 ⏳) | **5.5** | `63¢` | `64/68¢` | `67/68¢` | ⏳ **Kalshi Take U5.5** @33¢ *(+2.8¢)* |
 | **ANA @ BUF** (12/12 ⏳) | **6.5** | `52¢` | `56/57¢` | `56/57¢` | ⏳ **Poly Take U6.5** @44¢ *(+4.1¢)* |
 | **ANA @ BUF** (12/12 ⏳) | **7.5** | `31¢` | `34/36¢` | `34/36¢` | ⏳ **Poly Take U7.5** @66¢ *(+3.2¢)* |
 | **VGK @ TOR** (12/12 ⏳) | **5.5** | `61¢` | `55/56¢` | `55/56¢` | ⏳ **Poly Take O5.5** @56¢ *(+4.9¢)* |
