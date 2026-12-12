@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 11, 5:53 PM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (122 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (17 pregame lines, 17 w/ vig)*
+*Dec 11, 6:08 PM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (122 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -54,53 +54,45 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 ## 🎯 Today's Official Plays (Fri, Dec 11)
 ### 💎 Official Exchange Plays (Poly / Kalshi · T-90m Take)
-- **NYR @ DET** (6:00pm CT) — **Poly Take OVER 6.5** @ **`46¢`** *(Fair `51¢` · +4.9¢ Edge)* | Model `6.57` | 🟢 Korpisalo / 🟢 Tarasov
-- **CGY @ PHI** (6:00pm CT) — **Poly Take OVER 6.5** @ **`46¢`** *(Fair `51¢` · +5.1¢ Edge)* | Model `6.59` | 🟢 Cooley / 🟢 Woll
-- **NYI @ CAR** (6:00pm CT) — **Poly Take OVER 6.5** @ **`49¢`** *(Fair `53¢` · +4.3¢ Edge)* | Model `6.71` | 🟢 Varlamov / 🟢 Bussi
-
-**💎 Best Exchange Spots (Poly / Kalshi):**
-- **CGY @ PHI** Poly Take O6.5 `46¢` *(+5.2¢)*
-- **NYR @ DET** Poly Take O6.5 `46¢` *(+4.9¢)*
-- **NYR @ DET** Poly Take O7.5 `25¢` *(+4.7¢)*
-- **NYR @ DET** Poly Take O5.5 `57¢` *(+4.6¢)*
+- **NYR @ DET** (🔒 Started · 6:00pm CT) — **Poly Take OVER 6.5** @ **`46¢`** *(Fair `51¢` · +4.9¢ Edge)* | Model `6.57` | 🟢 Korpisalo / 🟢 Tarasov
+- **CGY @ PHI** (🔒 Started · 6:00pm CT) — **Poly Take OVER 6.5** @ **`46¢`** *(Fair `51¢` · +5.1¢ Edge)* | Model `6.59` | 🟢 Cooley / 🟢 Woll
+- **NYI @ CAR** (🔒 Started · 6:00pm CT) — **Poly Take OVER 6.5** @ **`49¢`** *(Fair `53¢` · +4.3¢ Edge)* | Model `6.71` | 🟢 Varlamov / 🟢 Bussi
 
 ---
 
-## 📋 Active Slate (Fri, Dec 11 · 4 Games)
+## 📋 Active Slate (Fri, Dec 11 · 1 Game)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **NYR @ DET**<br>6:00pm CT | 🟢 Korpisalo / 🟢 Tarasov | **6.57** vs 6.5<br>*(+0.07)* | *💡 Lean · O6.5 52%* `+114` *(EV +10.5%)*<br>💎 **Poly OVER 6.5** @46¢ *(+4.9¢)* |
-| **CGY @ PHI** 🔋<br>6:00pm CT | 🟢 Cooley / 🟢 Woll | **6.59** vs 6.5<br>*(+0.09)* | *💡 Lean · O6.5 52%* `+114` *(EV +11.1%)*<br>💎 **Poly OVER 6.5** @46¢ *(+5.1¢)* |
-| **NYI @ CAR** 🔋<br>6:00pm CT | 🟢 Varlamov / 🟢 Bussi | **6.71** vs 6.5<br>*(+0.21)* | *💡 Lean · O6.5 54%* `-108` *(EV +3.3%)*<br>🏦 O6.5 Poly `49/50¢` · Kalshi `48/49¢`<br>💎 **Poly OVER 6.5** @49¢ *(+4.3¢)* |
 | **LAK @ SJS**<br>9:00pm CT | 🟡 Kuemper / 🟢 Nedeljkovic | **6.40** vs 6.5<br>*(-0.10)* | *Pass · U6.5 51%* `-102` *(EV +0.7%)* |
+
+<details>
+<summary>🔒 Started Games (3 Games) — Tap to expand</summary>
+
+| Matchup | Goalies | Fair / Book | Call |
+|:---|:---|:---:|:---|
+| **NYR @ DET**<br>🔒 6:00pm CT | 🟢 Korpisalo / 🟢 Tarasov | **6.57** vs 6.5<br>*(+0.07)* | *Pass · O6.5 52%* `+114`<br>💎 **Poly OVER 6.5** @46¢ *(+4.9¢)* |
+| **CGY @ PHI** 🔋<br>🔒 6:00pm CT | 🟢 Cooley / 🟢 Woll | **6.59** vs 6.5<br>*(+0.09)* | *Pass · O6.5 52%* `+114`<br>💎 **Poly OVER 6.5** @46¢ *(+5.1¢)* |
+| **NYI @ CAR** 🔋<br>🔒 6:00pm CT | 🟢 Varlamov / 🟢 Bussi | **6.71** vs 6.5<br>*(+0.21)* | *Pass · O6.5 54%* `-108`<br>💎 **Poly OVER 6.5** @49¢ *(+4.3¢)* |
+
+</details>
 
 ---
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (49 Lines · 9 Verified Edges · 29 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (39 Lines · 0 Verified Edges · 29 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **NYR @ DET** (12/11) | **4.5** | `82¢` | `77/78¢` | `77/78¢` | 🔥 **Poly Take O4.5** @78¢ *(+4.0¢)* |
-| **NYR @ DET** (12/11) | **5.5** | `62¢` | `56/57¢` | `56/57¢` | 🔥 **Poly Take O5.5** @57¢ *(+4.6¢)* |
-| **NYR @ DET** (12/11) | **6.5** | `51¢` | `45/46¢` | `45/46¢` | 🔥 **Poly Take O6.5** @46¢ *(+4.9¢)* |
-| **NYR @ DET** (12/11) | **7.5** | `30¢` | `24/25¢` | `24/25¢` | 🔥 **Poly Take O7.5** @25¢ *(+4.7¢)* |
-| **CGY @ PHI** (12/11) | **4.5** | `82¢` | `77/78¢` | `78/79¢` | 🔥 **Poly Take O4.5** @78¢ *(+4.3¢)* |
-| **CGY @ PHI** (12/11) | **5.5** | `62¢` | `57/58¢` | `57/58¢` | 🔥 **Poly Take O5.5** @58¢ *(+4.1¢)* |
-| **CGY @ PHI** (12/11) | **6.5** | `51¢` | `45/46¢` | `45/46¢` | 🔥 **Poly Take O6.5** @46¢ *(+5.2¢)* |
-| **CGY @ PHI** (12/11) | **7.5** | `30¢` | `25/26¢` | `24/26¢` | 🔥 **Poly Take O7.5** @26¢ *(+4.1¢)* |
-| **NYI @ CAR** (12/11) | **5.5** | `64¢` | `61/62¢` | `61/62¢` | ➖ Fair |
-| **NYI @ CAR** (12/11) | **6.5** | `53¢` | `49/50¢` | `48/49¢` | 💡 **Poly Take O6.5** @50¢ *(+3.4¢)* |
 | **LAK @ SJS** (12/11) | **5.5** | `60¢` | `61/62¢` | `61/62¢` | ➖ Fair |
 | **LAK @ SJS** (12/11) | **6.5** | `49¢` | `50/51¢` | `50/51¢` | ➖ Fair |
 | **NJD @ BOS** (12/12 ⏳) | **5.5** | `62¢` | `58/59¢` | `59/60¢` | ⏳ **Poly Take O5.5** @59¢ *(+2.6¢)* |
 | **NJD @ BOS** (12/12 ⏳) | **6.5** | `51¢` | `48/49¢` | `47/48¢` | ⏳ **Kalshi Bid O6.5** @47¢ *(+3.8¢)* |
-| **MTL @ CBJ** (12/12 ⏳) | **4.5** | `84¢` | `77/79¢` | `76/79¢` | ⏳ **Poly Take O4.5** @79¢ *(+4.7¢)* |
+| **MTL @ CBJ** (12/12 ⏳) | **4.5** | `84¢` | `76/79¢` | `76/79¢` | ⏳ **Poly Take O4.5** @79¢ *(+4.6¢)* |
 | **MTL @ CBJ** (12/12 ⏳) | **5.5** | `64¢` | `56/57¢` | `56/57¢` | ⏳ **Poly Take O5.5** @57¢ *(+7.1¢)* |
 | **MTL @ CBJ** (12/12 ⏳) | **6.5** | `54¢` | `45/46¢` | `44/45¢` | ⏳ **Poly Take O6.5** @46¢ *(+7.5¢)* |
 | **MTL @ CBJ** (12/12 ⏳) | **7.5** | `32¢` | `24/26¢` | `24/26¢` | ⏳ **Poly Take O7.5** @26¢ *(+6.3¢)* |
-| **PIT @ TBL** (12/12 ⏳) | **4.5** | `75¢` | `78/80¢` | `77/80¢` | ⏳ **Poly Take U4.5** @22¢ *(+3.1¢)* |
+| **PIT @ TBL** (12/12 ⏳) | **4.5** | `75¢` | `78/81¢` | `77/80¢` | ⏳ **Poly Take U4.5** @22¢ *(+3.1¢)* |
 | **PIT @ TBL** (12/12 ⏳) | **5.5** | `51¢` | `57/58¢` | `58/59¢` | ⏳ **Poly Take U5.5** @43¢ *(+5.6¢)* |
 | **PIT @ TBL** (12/12 ⏳) | **6.5** | `40¢` | `46/47¢` | `46/47¢` | ⏳ **Poly Take U6.5** @54¢ *(+5.7¢)* |
 | **PIT @ TBL** (12/12 ⏳) | **7.5** | `21¢` | `25/28¢` | `25/28¢` | ⏳ **Poly Take U7.5** @75¢ *(+3.8¢)* |
@@ -115,12 +107,12 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **VGK @ TOR** (12/12 ⏳) | **6.5** | `50¢` | `44/46¢` | `44/45¢` | ⏳ **Poly Take O6.5** @46¢ *(+4.2¢)* |
 | **EDM @ OTT** (12/12 ⏳) | **5.5** | `53¢` | `53/54¢` | `53/55¢` | ➖ Fair |
 | **EDM @ OTT** (12/12 ⏳) | **6.5** | `42¢` | `42/43¢` | `42/43¢` | ➖ Fair |
-| **FLA @ DET** (12/12 ⏳) | **4.5** | `81¢` | `74/76¢` | `74/77¢` | ⏳ **Poly Take O4.5** @76¢ *(+5.2¢)* |
-| **FLA @ DET** (12/12 ⏳) | **5.5** | `60¢` | `53/54¢` | `53/54¢` | ⏳ **Poly Take O5.5** @54¢ *(+6.4¢)* |
-| **FLA @ DET** (12/12 ⏳) | **6.5** | `49¢` | `41/43¢` | `41/43¢` | ⏳ **Poly Take O6.5** @43¢ *(+6.5¢)* |
+| **FLA @ DET** (12/12 ⏳) | **4.5** | `81¢` | `73/75¢` | `73/76¢` | ⏳ **Poly Take O4.5** @75¢ *(+6.0¢)* |
+| **FLA @ DET** (12/12 ⏳) | **5.5** | `60¢` | `52/54¢` | `52/54¢` | ⏳ **Poly Take O5.5** @54¢ *(+6.3¢)* |
+| **FLA @ DET** (12/12 ⏳) | **6.5** | `49¢` | `40/43¢` | `40/43¢` | ⏳ **Poly Take O6.5** @43¢ *(+6.4¢)* |
 | **FLA @ DET** (12/12 ⏳) | **7.5** | `29¢` | `21/23¢` | `21/24¢` | ⏳ **Poly Take O7.5** @23¢ *(+5.6¢)* |
-| **UTA @ CHI** (12/12 ⏳) | **5.5** | `57¢` | `58/60¢` | `59/60¢` | ➖ Fair |
-| **UTA @ CHI** (12/12 ⏳) | **6.5** | `46¢` | `47/49¢` | `47/49¢` | ➖ Fair |
+| **UTA @ CHI** (12/12 ⏳) | **5.5** | `57¢` | `58/59¢` | `59/60¢` | ➖ Fair |
+| **UTA @ CHI** (12/12 ⏳) | **6.5** | `46¢` | `47/48¢` | `47/49¢` | ➖ Fair |
 | **STL @ DAL** (12/12 ⏳) | **4.5** | `79¢` | `75/77¢` | `74/75¢` | ⏳ **Kalshi Take O4.5** @75¢ *(+3.1¢)* |
 | **STL @ DAL** (12/12 ⏳) | **5.5** | `57¢` | `51/53¢` | `51/53¢` | ⏳ **Poly Take O5.5** @53¢ *(+4.5¢)* |
 | **STL @ DAL** (12/12 ⏳) | **6.5** | `46¢` | `40/42¢` | `40/41¢` | ⏳ **Poly Take O6.5** @42¢ *(+4.5¢)* |
