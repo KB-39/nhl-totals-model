@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 11, 7:23 PM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (121 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
+*Dec 11, 7:38 PM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (107 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -51,7 +51,7 @@
 | **LAK @ SJS** (12/11) | **5.5** | `60¢` | `61/62¢` | `61/62¢` | ➖ Fair |
 | **LAK @ SJS** (12/11) | **6.5** | `49¢` | `50/51¢` | `50/51¢` | ➖ Fair |
 | **NJD @ BOS** (12/12 ⏳) | **5.5** | `62¢` | `59/60¢` | `59/60¢` | ➖ Fair |
-| **NJD @ BOS** (12/12 ⏳) | **6.5** | `51¢` | `48/49¢` | `48/49¢` | ➖ Fair |
+| **NJD @ BOS** (12/12 ⏳) | **6.5** | `51¢` | `48/50¢` | `48/49¢` | ➖ Fair |
 | **MTL @ CBJ** (12/12 ⏳) | **4.5** | `84¢` | `76/78¢` | `76/78¢` | ⏳ **Poly Take O4.5** @78¢ *(+5.5¢)* |
 | **MTL @ CBJ** (12/12 ⏳) | **5.5** | `64¢` | `56/57¢` | `56/57¢` | ⏳ **Poly Take O5.5** @57¢ *(+7.1¢)* |
 | **MTL @ CBJ** (12/12 ⏳) | **6.5** | `54¢` | `45/46¢` | `44/45¢` | ⏳ **Poly Take O6.5** @46¢ *(+7.5¢)* |
@@ -59,7 +59,7 @@
 | **PIT @ TBL** (12/12 ⏳) | **4.5** | `75¢` | `78/80¢` | `77/80¢` | ⏳ **Poly Take U4.5** @22¢ *(+3.1¢)* |
 | **PIT @ TBL** (12/12 ⏳) | **5.5** | `51¢` | `57/58¢` | `58/59¢` | ⏳ **Poly Take U5.5** @43¢ *(+5.6¢)* |
 | **PIT @ TBL** (12/12 ⏳) | **6.5** | `40¢` | `46/47¢` | `46/47¢` | ⏳ **Poly Take U6.5** @54¢ *(+5.7¢)* |
-| **PIT @ TBL** (12/12 ⏳) | **7.5** | `21¢` | `25/28¢` | `25/28¢` | ⏳ **Poly Take U7.5** @75¢ *(+3.8¢)* |
+| **PIT @ TBL** (12/12 ⏳) | **7.5** | `21¢` | `26/28¢` | `25/28¢` | ⏳ **Poly Take U7.5** @74¢ *(+4.8¢)* |
 | **WPG @ MIN** (12/12 ⏳) | **4.5** | `84¢` | `78/81¢` | `78/80¢` | ⏳ **Poly Take O4.5** @81¢ *(+3.2¢)* |
 | **WPG @ MIN** (12/12 ⏳) | **5.5** | `65¢` | `57/59¢` | `58/59¢` | ⏳ **Poly Take O5.5** @59¢ *(+5.9¢)* |
 | **WPG @ MIN** (12/12 ⏳) | **6.5** | `54¢` | `46/47¢` | `46/47¢` | ⏳ **Poly Take O6.5** @47¢ *(+7.3¢)* |
