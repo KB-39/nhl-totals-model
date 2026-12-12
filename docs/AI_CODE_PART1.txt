@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 12, 3:53 PM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (110 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (13 pregame lines, 13 w/ vig)*
+*Dec 12, 4:08 PM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (96 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (13 pregame lines, 13 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -93,7 +93,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (33 Lines · 0 Verified Edges · 21 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (32 Lines · 0 Verified Edges · 20 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
@@ -119,15 +119,14 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **VAN @ LAK** (12/12 ⏳) | **5.5** | `60¢` | `58/59¢` | `58/59¢` | ➖ Fair |
 | **VAN @ LAK** (12/12 ⏳) | **6.5** | `49¢` | `46/47¢` | `46/47¢` | ➖ Fair |
 | **NSH @ SEA** (12/12) | **5.5** | `62¢` | `61/62¢` | `61/62¢` | ➖ Fair |
-| **NSH @ SEA** (12/12) | **6.5** | `51¢` | `49/50¢` | `49/50¢` | ➖ Fair |
-| **BOS @ CAR** (12/13 ⏳) | **4.5** | `84¢` | `79/81¢` | `79/81¢` | ⏳ **Poly Take O4.5** @81¢ *(+2.5¢)* |
-| **BOS @ CAR** (12/13 ⏳) | **5.5** | `64¢` | `60/62¢` | `58/60¢` | ⏳ **Kalshi Bid O5.5** @58¢ *(+5.9¢)* |
+| **NSH @ SEA** (12/12) | **6.5** | `51¢` | `49/50¢` | `50/51¢` | ➖ Fair |
+| **BOS @ CAR** (12/13 ⏳) | **5.5** | `64¢` | `60/62¢` | `58/59¢` | ⏳ **Kalshi Take O5.5** @59¢ *(+3.2¢)* |
 | **BOS @ CAR** (12/13 ⏳) | **6.5** | `53¢` | `46/48¢` | `46/48¢` | ⏳ **Poly Take O6.5** @48¢ *(+5.0¢)* |
-| **CBJ @ NYR** (12/13 ⏳) | **5.5** | `59¢` | `57/59¢` | `57/58¢` | ➖ Fair |
-| **CBJ @ NYR** (12/13 ⏳) | **6.5** | `48¢` | `43/46¢` | `42/45¢` | ⏳ **Kalshi Bid O6.5** @42¢ *(+6.0¢)* |
+| **CBJ @ NYR** (12/13 ⏳) | **5.5** | `59¢` | `57/59¢` | `56/58¢` | ➖ Fair |
+| **CBJ @ NYR** (12/13 ⏳) | **6.5** | `48¢` | `44/46¢` | `44/45¢` | ⏳ **Poly Bid O6.5** @44¢ *(+4.1¢)* |
 | **ANA @ TOR** (12/13 ⏳) | **5.5** | `62¢` | `63/65¢` | `62/66¢` | ➖ Fair |
-| **ANA @ TOR** (12/13 ⏳) | **6.5** | `51¢` | `53/55¢` | `53/55¢` | ⏳ **Poly Bid U6.5** @45¢ *(+4.2¢)* |
-| **TBL @ STL** (12/13 ⏳) | **4.5** | `72¢` | `77/80¢` | `77/80¢` | ⏳ **Poly Take U4.5** @23¢ *(+4.8¢)* |
+| **ANA @ TOR** (12/13 ⏳) | **6.5** | `51¢` | `54/55¢` | `53/55¢` | ⏳ **Poly Take U6.5** @46¢ *(+3.1¢)* |
+| **TBL @ STL** (12/13 ⏳) | **4.5** | `72¢` | `78/80¢` | `77/80¢` | ⏳ **Poly Take U4.5** @22¢ *(+5.7¢)* |
 | **TBL @ STL** (12/13 ⏳) | **5.5** | `48¢` | `56/58¢` | `56/58¢` | ⏳ **Poly Take U5.5** @44¢ *(+8.0¢)* |
 | **TBL @ STL** (12/13 ⏳) | **6.5** | `37¢` | `44/47¢` | `44/47¢` | ⏳ **Poly Take U6.5** @56¢ *(+6.9¢)* |
 
@@ -157,7 +156,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
 | **BOS @ CAR**<br>12/13 · 12:00pm CT | **6.70** vs 6.5<br>*(🏥-0.12)* | 💡 Lean · O6.5 54% `+102` *(EV +8.1%)* |
-| **CBJ @ NYR**<br>12/13 · 5:00pm CT | **6.39** vs 6.5 | ➖ Pass · U6.5 51% `-142` *(EV -13.1%)* |
+| **CBJ @ NYR**<br>12/13 · 5:00pm CT | **6.39** vs 5.5 | ➖ Pass · O5.5 57% `-135` *(EV -0.1%)* |
 | **ANA @ TOR**<br>12/13 · 6:00pm CT | **6.48** vs 6.5 | ➖ Pass · O6.5 50% `-125` *(EV -9.4%)* |
 | **TBL @ STL**<br>12/13 · 7:00pm CT | **5.64** vs 6.5<br>*(🏥-0.90)* | 🔥🔥 🧊 **U6.5 (62%)** `-122` *(EV +13.1%)* |
 
