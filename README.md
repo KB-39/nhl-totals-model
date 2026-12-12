@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 12, 2:08 PM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (111 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
+*Dec 12, 2:23 PM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (97 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -17,29 +17,29 @@
 ---
 
 ## 🎯 Today's Official Plays (Sat, Dec 12)
-### 🔥🔥 🧊 PIT @ TBL — **UNDER 6.5 (`62%`)** `-130`
-**2:30pm CT** | Model: **`5.65`** vs ESPN: **`6.5`** | EV: **`+9.7%`** · BE: `56.5%` · Fair Odds: `-163`
-🟢 Murashov / 🟢 Vasilevskiy | Proj: `PIT 2.39 - TBL 3.26` | 🏥 `TBL:Kucherov(-0.40), TBL:Hagel(-0.28)`
+### 🔥🔥 🧊 PIT @ TBL — **UNDER 6.5 (`61%`)** `-130`
+**2:30pm CT** | Model: **`5.70`** vs ESPN: **`6.5`** | EV: **`+8.4%`** · BE: `56.5%` · Fair Odds: `-158`
+🟢 Murashov / 🟢 Vasilevskiy | Proj: `PIT 2.41 - TBL 3.29` | 🏥 `PIT:Riemsdyk(+0.04), TBL:Kucherov(-0.40), TBL:Hagel(-0.28)`
 🏦 **Exchange:** U6.5 Poly `54/55¢` · Kalshi `54/55¢`
 
 ### 💎 Official Exchange Plays (Poly / Kalshi · T-90m Take)
-- **PIT @ TBL** (2:30pm CT) — **Poly Take UNDER 5.5** @ **`44¢`** *(Fair `52¢` · +7.8¢ Edge)* | Model `5.65` | 🟢 Murashov / 🟢 Vasilevskiy | 🏥 `TBL:Kucherov(-0.40), TBL:Hagel(-0.28)`
+- **PIT @ TBL** (2:30pm CT) — **Poly Take UNDER 6.5** @ **`55¢`** *(Fair `62¢` · +7.1¢ Edge)* | Model `5.70` | 🟢 Murashov / 🟢 Vasilevskiy | 🏥 `PIT:Riemsdyk(+0.04), TBL:Kucherov(-0.40), TBL:Hagel(-0.28)`
 - **NJD @ BOS** (🔒 Started · 12:00pm CT) — **Poly Take UNDER 5.5** @ **`41¢`** *(Fair `45¢` · +4.3¢ Edge)* | Model `6.05` | 🟢 Hellebuyck / 🟢 Swayman | 🏥 `NJD:Pesce(+0.12), BOS:Pastrnak(-0.14)`
 - **MTL @ CBJ** (🔒 Started · 12:00pm CT) — **Poly Take OVER 6.5** @ **`46¢`** *(Fair `51¢` · +5.4¢ Edge)* | Model `6.61` | 🟢 Dobes / 🟢 Talbot | 🏥 `MTL:Guhle(+0.06)`
 
 **💎 Best Exchange Spots (Poly / Kalshi):**
-- **PIT @ TBL** Poly Take U6.5 `55¢` *(+7.8¢)*
-- **PIT @ TBL** Poly Take U5.5 `44¢` *(+7.8¢)*
-- **PIT @ TBL** Poly Take U7.5 `75¢` *(+6.1¢)*
-- **PIT @ TBL** Poly Take U4.5 `22¢` *(+5.6¢)*
+- **PIT @ TBL** Poly Take U6.5 `55¢` *(+7.1¢)*
+- **PIT @ TBL** Poly Take U5.5 `44¢` *(+7.0¢)*
+- **PIT @ TBL** Poly Take U7.5 `75¢` *(+5.5¢)*
+- **PIT @ TBL** Poly Take U4.5 `22¢` *(+5.0¢)*
 
 ---
 
 ## 📋 Active Slate (Sat, Dec 12 · 11 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **PIT @ TBL**<br>2:30pm CT | 🟢 Murashov / 🟢 Vasilevskiy<br>🏥 *-0.68* | **5.65** vs 6.5<br>*(-0.85)* | 🔥🔥 🧊 **UNDER 6.5 (62%)** `-130`<br>*EV +9.7%*<br>🏦 U6.5 Poly `54/55¢` · Kalshi `54/55¢`<br>💎 **Poly UNDER 5.5** @44¢ *(+7.8¢)* |
-| **WPG @ MIN**<br>2:30pm CT | 🟡 Daws / 🟢 Wallstedt<br>🏥 *-0.23* | **6.25** vs 6.5<br>*(-0.25)* | *Pass · U6.5 53%* `-130` |
+| **PIT @ TBL**<br>2:30pm CT | 🟢 Murashov / 🟢 Vasilevskiy<br>🏥 *-0.63* | **5.70** vs 6.5<br>*(-0.80)* | 🔥🔥 🧊 **UNDER 6.5 (61%)** `-130`<br>*EV +8.4%*<br>🏦 U6.5 Poly `54/55¢` · Kalshi `54/55¢`<br>💎 **Poly UNDER 6.5** @55¢ *(+7.1¢)* |
+| **WPG @ MIN**<br>2:30pm CT | 🟢 Daws / 🟢 Wallstedt<br>🏥 *-0.23* | **6.25** vs 6.5<br>*(-0.25)* | *Pass · U6.5 53%* `-130` |
 | **ANA @ BUF**<br>6:00pm CT | ⚪ Husso / 🟡 Luukkonen | **6.53** vs 6.5<br>*(+0.03)* | *⏳ Pending · O6.5 51%* `-148` |
 | **VGK @ TOR**<br>6:00pm CT | ⚪ Hill / 🟢 Stolarz | **6.53** vs 6.5<br>*(+0.03)* | *⏳ Pending · O6.5 51%* `+110` *(EV +7.2%)* |
 | **EDM @ OTT**<br>6:00pm CT | 🟢 Levi / 🟢 Ullmark | **5.75** vs 5.5<br>*(+0.25)* | *Pass · U5.5 52%* `-105` *(EV +1.9%)*<br>🏦 U5.5 Poly `48/49¢` · Kalshi `49/50¢` |
@@ -48,7 +48,7 @@
 | **STL @ DAL**<br>7:00pm CT | 🟢 Hofer / 🟢 Oettinger<br>🏥 *-0.22* | **5.77** vs 5.5<br>*(+0.27)* | *💡 Lean · U5.5 52%* `+100` *(EV +3.8%)* |
 | **WSH @ COL**<br>8:00pm CT | ⚪ Thompson / 🟡 Nabokov<br>🏥 *-0.33* | **6.36** vs 6.5<br>*(-0.14)* | *⏳ Pending · U6.5 51%* `+105` *(EV +5.4%)*<br>🏦 U6.5 Poly `46/47¢` · Kalshi `46/47¢` |
 | **VAN @ LAK** 🔋<br>9:00pm CT | 🟡 Lankinen / ⚪ Forsberg<br>🏥 *-0.10* | **6.32** vs 6.5<br>*(-0.18)* | *⏳ Pending · U6.5 52%* `-122` |
-| **NSH @ SEA**<br>9:00pm CT | 🟢 Saros / 🟡 Grubauer | **6.55** vs 6.5<br>*(+0.05)* | *Pass · O6.5 51%* `-112` *(EV -2.8%)* |
+| **NSH @ SEA**<br>9:00pm CT | 🟢 Saros / 🟡 Grubauer | **6.55** vs 6.5<br>*(+0.05)* | *Pass · O6.5 51%* `-108` *(EV -1.1%)* |
 
 <details>
 <summary>🔒 Started Games (2 Games) — Tap to expand</summary>
@@ -68,12 +68,12 @@
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **PIT @ TBL** (12/12) | **4.5** | `72¢` | `78/80¢` | `78/79¢` | 🔥 **Poly Take U4.5** @22¢ *(+5.6¢)* |
-| **PIT @ TBL** (12/12) | **5.5** | `48¢` | `56/57¢` | `57/58¢` | 🔥 **Poly Take U5.5** @44¢ *(+7.8¢)* |
-| **PIT @ TBL** (12/12) | **6.5** | `37¢` | `45/46¢` | `45/46¢` | 🔥 **Poly Take U6.5** @55¢ *(+7.8¢)* |
-| **PIT @ TBL** (12/12) | **7.5** | `19¢` | `25/27¢` | `26/27¢` | 🔥 **Poly Take U7.5** @75¢ *(+6.1¢)* |
+| **PIT @ TBL** (12/12) | **4.5** | `73¢` | `78/80¢` | `78/79¢` | 🔥 **Poly Take U4.5** @22¢ *(+5.0¢)* |
+| **PIT @ TBL** (12/12) | **5.5** | `49¢` | `56/57¢` | `57/58¢` | 🔥 **Poly Take U5.5** @44¢ *(+7.0¢)* |
+| **PIT @ TBL** (12/12) | **6.5** | `38¢` | `45/46¢` | `45/46¢` | 🔥 **Poly Take U6.5** @55¢ *(+7.1¢)* |
+| **PIT @ TBL** (12/12) | **7.5** | `19¢` | `25/27¢` | `26/27¢` | 🔥 **Poly Take U7.5** @75¢ *(+5.5¢)* |
 | **WPG @ MIN** (12/12) | **5.5** | `57¢` | `57/58¢` | `56/57¢` | ➖ Fair |
-| **WPG @ MIN** (12/12) | **6.5** | `46¢` | `43/44¢` | `43/44¢` | ➖ Fair |
+| **WPG @ MIN** (12/12) | **6.5** | `46¢` | `43/44¢` | `44/45¢` | ➖ Fair |
 | **ANA @ BUF** (12/12 ⏳) | **5.5** | `63¢` | `67/69¢` | `68/69¢` | ⏳ **Poly Take U5.5** @33¢ *(+4.1¢)* |
 | **ANA @ BUF** (12/12 ⏳) | **6.5** | `52¢` | `58/59¢` | `58/59¢` | ⏳ **Poly Take U6.5** @42¢ *(+5.8¢)* |
 | **ANA @ BUF** (12/12 ⏳) | **7.5** | `31¢` | `36/37¢` | `37/38¢` | ⏳ **Poly Take U7.5** @64¢ *(+4.9¢)* |
@@ -104,7 +104,7 @@
 | **ANA @ TOR** (12/13 ⏳) | **5.5** | `62¢` | `63/66¢` | `62/66¢` | ⏳ **Poly Bid U5.5** @34¢ *(+4.4¢)* |
 | **ANA @ TOR** (12/13 ⏳) | **6.5** | `51¢` | `54/56¢` | `53/55¢` | ⏳ **Poly Take U6.5** @46¢ *(+3.1¢)* |
 | **TBL @ STL** (12/13 ⏳) | **4.5** | `72¢` | `75/78¢` | `76/79¢` | ⏳ **Poly Take U4.5** @25¢ *(+3.0¢)* |
-| **TBL @ STL** (12/13 ⏳) | **5.5** | `48¢` | `54/57¢` | `54/57¢` | ⏳ **Poly Take U5.5** @46¢ *(+6.2¢)* |
+| **TBL @ STL** (12/13 ⏳) | **5.5** | `48¢` | `54/56¢` | `54/57¢` | ⏳ **Poly Take U5.5** @46¢ *(+6.2¢)* |
 | **TBL @ STL** (12/13 ⏳) | **6.5** | `37¢` | `42/45¢` | `42/45¢` | ⏳ **Poly Take U6.5** @58¢ *(+5.2¢)* |
 | **TBL @ STL** (12/13 ⏳) | **7.5** | `18¢` | `23/25¢` | `22/25¢` | ⏳ **Poly Take U7.5** @77¢ *(+4.5¢)* |
 
@@ -117,7 +117,7 @@
 | Date | Matchup | Adj | Missing Star Skaters |
 |:---|:---|---:|:---|
 | 12/13 | **TBL @ STL** | `-0.90` | TBL:Kucherov(-0.40), TBL:Hagel(-0.28), STL:Thomas(-0.22) |
-| 12/12 | **PIT @ TBL** | `-0.68` | TBL:Kucherov(-0.40), TBL:Hagel(-0.28) |
+| 12/12 | **PIT @ TBL** | `-0.63` | PIT:Riemsdyk(+0.04), TBL:Kucherov(-0.40), TBL:Hagel(-0.28) |
 | 12/12 | **UTA @ CHI** | `-0.43` | UTA:Sergachev(-0.30), CHI:Kane(-0.07), CHI:Bedard(-0.06) |
 | 12/12 | **WSH @ COL** | `-0.33` | WSH:Chychrun(-0.15), COL:MacKinnon(-0.18) |
 | 12/12 | **WPG @ MIN** | `-0.23` | MIN:Kaprizov(-0.40), MIN:Brodin(+0.14) |
