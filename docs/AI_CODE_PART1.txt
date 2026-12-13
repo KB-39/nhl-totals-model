@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 13, 4:53 PM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (111 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (8 pregame lines, 8 w/ vig)*
+*Dec 13, 5:08 PM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (97 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -57,19 +57,19 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 ---
 
-## 📋 Active Slate (Sun, Dec 13 · 3 Games)
+## 📋 Active Slate (Sun, Dec 13 · 2 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **CBJ @ NYR** 🔋<br>5:00pm CT | 🟢 Greaves / 🟢 Garand | **6.17** vs 6.5<br>*(-0.33)* | *Pass · U6.5 54%* `-135` |
 | **ANA @ TOR** 🔋<br>6:00pm CT | ⚪ Dostal / 🟢 Bobrovsky<br>🏥 *+0.09* | **6.54** vs 6.5<br>*(+0.04)* | *⏳ Pending · O6.5 51%* `-142` |
 | **TBL @ STL** 🔋<br>7:00pm CT | ⚪ Hildeby / ⚪ Binnington<br>🏥 *-0.63* | **5.90** vs 6.5<br>*(-0.60)* | *⏳ Pending · U6.5 58%* `-125` *(EV +4.9%)* |
 
 <details>
-<summary>🔒 Started Games (1 Game) — Tap to expand</summary>
+<summary>🔒 Started Games (2 Games) — Tap to expand</summary>
 
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
 | **BOS @ CAR** 🔋<br>🔒 12:00pm CT | 🟢 DiPietro / 🟢 Kochetkov | **6.67** vs 6.5<br>*(+0.17)* | *Pass · O6.5 53%* `-108` |
+| **CBJ @ NYR** 🔋<br>🔒 5:00pm CT | 🟢 Greaves / 🟢 Garand | **6.17** vs 6.5<br>*(-0.33)* | *Pass · U6.5 54%* `-135` |
 
 </details>
 
@@ -77,12 +77,10 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (21 Lines · 0 Verified Edges · 13 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (19 Lines · 0 Verified Edges · 13 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **CBJ @ NYR** (12/13) | **5.5** | `56¢` | `56/57¢` | `56/57¢` | ➖ Fair |
-| **CBJ @ NYR** (12/13) | **6.5** | `45¢` | `45/46¢` | `45/46¢` | ➖ Fair |
 | **ANA @ TOR** (12/13 ⏳) | **5.5** | `63¢` | `67/69¢` | `68/69¢` | ⏳ **Poly Take U5.5** @33¢ *(+4.0¢)* |
 | **ANA @ TOR** (12/13 ⏳) | **6.5** | `52¢` | `56/58¢` | `57/58¢` | ⏳ **Poly Take U6.5** @44¢ *(+3.8¢)* |
 | **ANA @ TOR** (12/13 ⏳) | **7.5** | `31¢` | `35/36¢` | `35/36¢` | ⏳ **Poly Take U7.5** @65¢ *(+4.0¢)* |
@@ -94,12 +92,12 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **FLA @ PHI** (12/14 ⏳) | **4.5** | `81¢` | `76/77¢` | `75/77¢` | ⏳ **Poly Take O4.5** @77¢ *(+4.2¢)* |
 | **FLA @ PHI** (12/14 ⏳) | **5.5** | `60¢` | `52/54¢` | `53/54¢` | ⏳ **Poly Take O5.5** @54¢ *(+6.2¢)* |
 | **FLA @ PHI** (12/14 ⏳) | **6.5** | `49¢` | `41/43¢` | `41/42¢` | ⏳ **Poly Take O6.5** @43¢ *(+6.3¢)* |
-| **FLA @ PHI** (12/14 ⏳) | **7.5** | `29¢` | `21/24¢` | `22/24¢` | ⏳ **Poly Take O7.5** @24¢ *(+4.5¢)* |
+| **FLA @ PHI** (12/14 ⏳) | **7.5** | `29¢` | `22/24¢` | `22/24¢` | ⏳ **Poly Take O7.5** @24¢ *(+4.6¢)* |
 | **EDM @ MTL** (12/14 ⏳) | **5.5** | `57¢` | `55/57¢` | `56/57¢` | ➖ Fair |
 | **EDM @ MTL** (12/14 ⏳) | **6.5** | `46¢` | `44/46¢` | `45/46¢` | ➖ Fair |
 | **UTA @ COL** (12/14 ⏳) | **5.5** | `56¢` | `62/64¢` | `62/63¢` | ⏳ **Poly Take U5.5** @38¢ *(+5.7¢)* |
 | **UTA @ COL** (12/14 ⏳) | **6.5** | `45¢` | `51/52¢` | `51/52¢` | ⏳ **Poly Take U6.5** @49¢ *(+5.7¢)* |
-| **UTA @ COL** (12/14 ⏳) | **7.5** | `25¢` | `29/31¢` | `30/31¢` | ⏳ **Poly Take U7.5** @71¢ *(+4.0¢)* |
+| **UTA @ COL** (12/14 ⏳) | **7.5** | `25¢` | `29/32¢` | `30/31¢` | ⏳ **Poly Take U7.5** @71¢ *(+3.9¢)* |
 | **VAN @ SJS** (12/14 ⏳) | **5.5** | `64¢` | `64/66¢` | `64/65¢` | ➖ Fair |
 | **VAN @ SJS** (12/14 ⏳) | **6.5** | `53¢` | `53/54¢` | `53/55¢` | ➖ Fair |
 
