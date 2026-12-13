@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 13, 5:23 PM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (111 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
+*Dec 13, 5:38 PM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (97 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -61,7 +61,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
 | **ANA @ TOR** 🔋<br>6:00pm CT | ⚪ Dostal / 🟢 Bobrovsky<br>🏥 *+0.09* | **6.54** vs 6.5<br>*(+0.04)* | *⏳ Pending · O6.5 51%* `-142` |
-| **TBL @ STL** 🔋<br>7:00pm CT | ⚪ Hildeby / ⚪ Binnington<br>🏥 *-0.63* | **5.90** vs 6.5<br>*(-0.60)* | *⏳ Pending · U6.5 58%* `-135` *(EV +1.4%)* |
+| **TBL @ STL** 🔋<br>7:00pm CT | ⚪ Hildeby / ⚪ Binnington<br>🏥 *-0.63* | **5.90** vs 5.5<br>*(+0.40)* | *⏳ Pending · O5.5 50%* `-125` |
 
 <details>
 <summary>🔒 Started Games (2 Games) — Tap to expand</summary>
@@ -77,16 +77,15 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (19 Lines · 0 Verified Edges · 13 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (18 Lines · 0 Verified Edges · 10 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
 | **ANA @ TOR** (12/13 ⏳) | **5.5** | `63¢` | `67/69¢` | `68/69¢` | ⏳ **Poly Take U5.5** @33¢ *(+4.0¢)* |
-| **ANA @ TOR** (12/13 ⏳) | **6.5** | `52¢` | `56/57¢` | `57/58¢` | ⏳ **Poly Take U6.5** @44¢ *(+3.8¢)* |
+| **ANA @ TOR** (12/13 ⏳) | **6.5** | `52¢` | `56/57¢` | `56/57¢` | ⏳ **Poly Take U6.5** @44¢ *(+3.9¢)* |
 | **ANA @ TOR** (12/13 ⏳) | **7.5** | `31¢` | `35/36¢` | `35/36¢` | ⏳ **Poly Take U7.5** @65¢ *(+4.0¢)* |
-| **TBL @ STL** (12/13 ⏳) | **5.5** | `52¢` | `56/57¢` | `56/57¢` | ⏳ **Poly Take U5.5** @44¢ *(+4.0¢)* |
-| **TBL @ STL** (12/13 ⏳) | **6.5** | `41¢` | `44/45¢` | `45/46¢` | ⏳ **Poly Take U6.5** @56¢ *(+3.1¢)* |
-| **TBL @ STL** (12/13 ⏳) | **7.5** | `22¢` | `25/26¢` | `25/26¢` | ⏳ **Poly Take U7.5** @75¢ *(+3.4¢)* |
+| **TBL @ STL** (12/13 ⏳) | **5.5** | `51¢` | `53/54¢` | `52/53¢` | ➖ Fair |
+| **TBL @ STL** (12/13 ⏳) | **6.5** | `40¢` | `41/42¢` | `41/42¢` | ➖ Fair |
 | **BUF @ OTT** (12/14 ⏳) | **5.5** | `57¢` | `55/56¢` | `56/57¢` | ➖ Fair |
 | **BUF @ OTT** (12/14 ⏳) | **6.5** | `46¢` | `44/45¢` | `45/46¢` | ➖ Fair |
 | **FLA @ PHI** (12/14 ⏳) | **4.5** | `81¢` | `76/77¢` | `75/77¢` | ⏳ **Poly Take O4.5** @77¢ *(+4.2¢)* |
@@ -97,7 +96,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **EDM @ MTL** (12/14 ⏳) | **6.5** | `46¢` | `45/46¢` | `45/46¢` | ➖ Fair |
 | **UTA @ COL** (12/14 ⏳) | **5.5** | `56¢` | `62/64¢` | `62/63¢` | ⏳ **Poly Take U5.5** @38¢ *(+5.7¢)* |
 | **UTA @ COL** (12/14 ⏳) | **6.5** | `45¢` | `51/52¢` | `51/52¢` | ⏳ **Poly Take U6.5** @49¢ *(+5.7¢)* |
-| **UTA @ COL** (12/14 ⏳) | **7.5** | `25¢` | `30/32¢` | `31/32¢` | ⏳ **Poly Take U7.5** @70¢ *(+4.8¢)* |
+| **UTA @ COL** (12/14 ⏳) | **7.5** | `25¢` | `30/31¢` | `31/32¢` | ⏳ **Poly Take U7.5** @70¢ *(+4.9¢)* |
 | **VAN @ SJS** (12/14 ⏳) | **5.5** | `64¢` | `64/66¢` | `64/65¢` | ➖ Fair |
 | **VAN @ SJS** (12/14 ⏳) | **6.5** | `53¢` | `53/54¢` | `53/54¢` | ➖ Fair |
 
