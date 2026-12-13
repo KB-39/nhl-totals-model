@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 13, 1:07 PM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (112 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (8 pregame lines, 8 w/ vig)*
+*Dec 13, 1:08 PM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (98 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (8 pregame lines, 8 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -64,7 +64,7 @@
 | **UTA @ COL** (12/14 ⏳) | **5.5** | `56¢` | `60/62¢` | `60/62¢` | ⏳ **Poly Take U5.5** @40¢ *(+3.9¢)* |
 | **UTA @ COL** (12/14 ⏳) | **6.5** | `45¢` | `48/51¢` | `48/50¢` | ⏳ **Poly Take U6.5** @52¢ *(+3.0¢)* |
 | **UTA @ COL** (12/14 ⏳) | **7.5** | `25¢` | `27/30¢` | `29/30¢` | ⏳ **Kalshi Take U7.5** @71¢ *(+2.7¢)* |
-| **VAN @ SJS** (12/14 ⏳) | **5.5** | `64¢` | `64/67¢` | `64/66¢` | ➖ Fair |
+| **VAN @ SJS** (12/14 ⏳) | **5.5** | `64¢` | `64/66¢` | `64/66¢` | ➖ Fair |
 | **VAN @ SJS** (12/14 ⏳) | **6.5** | `53¢` | `51/53¢` | `52/53¢` | ➖ Fair |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid; filters require spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ⏳ = unverified goalies.*
