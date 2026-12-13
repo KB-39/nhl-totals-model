@@ -35,7 +35,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 13, 3:35 AM CT*
+*Dec 13, 10:02 AM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (98 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (4 pregame lines, 4 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -43,146 +43,141 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 ## 🏆 Official Records (Since 2026-11-24)
 | Track | Record | Units (ROI) | Tier 1 (60%+) |
 |:---|:---:|:---:|:---:|
-| **Sportsbook (ESPN)** | **6-8** *(42.9%)* | **-2.46u** *(-17.6%)* | **2-7** |
-| **Exchange (Poly/Kalshi)** | **8-12** *(40.0%)* | **-3.27u** *(-16.3%)* | — |
+| **Sportsbook (ESPN)** | **7-8** *(46.7%)* | **-1.69u** *(-11.3%)* | **3-7** |
+| **Exchange (Poly/Kalshi)** | **13-13** *(50.0%)* | **+3.68u** *(+14.1%)* | — |
 
-*ESPN CLV (14 plays): Line CLV **+0.000** · Prob CLV: **-0.13%***
+*ESPN CLV (15 plays): Line CLV **+0.000** · Prob CLV: **-0.12%***
 
 *[📋 All Graded Games & Shadow Leans](reports/forward_scorecard.md) · [💎 Exchange Ledger](reports/exchange_scorecard.md)*
 
 ---
 
-## 🎯 Today's Official Plays (Sat, Dec 12)
-### 🔥🔥 🧊 PIT @ TBL — **UNDER 6.5 (`61%`)** `-130`
-**🔒 Started · 2:30pm CT** | Model: **`5.70`** vs ESPN: **`6.5`** | EV: **`+8.4%`** · BE: `56.5%` · Fair Odds: `-158`
-🟢 Murashov / 🟢 Vasilevskiy | Proj: `PIT 2.41 - TBL 3.29` | 🏥 `PIT:Riemsdyk(+0.04), TBL:Kucherov(-0.40), TBL:Hagel(-0.28)`
-
-### 💎 Official Exchange Plays (Poly / Kalshi · T-90m Take)
-- **NJD @ BOS** (🔒 Started · 12:00pm CT) — **Poly Take UNDER 5.5** @ **`41¢`** *(Fair `45¢` · +4.3¢ Edge)* | Model `6.05` | 🟢 Hellebuyck / 🟢 Swayman | 🏥 `NJD:Pesce(+0.12), BOS:Pastrnak(-0.14)`
-- **MTL @ CBJ** (🔒 Started · 12:00pm CT) — **Poly Take OVER 6.5** @ **`46¢`** *(Fair `51¢` · +5.4¢ Edge)* | Model `6.61` | 🟢 Dobes / 🟢 Talbot | 🏥 `MTL:Guhle(+0.06)`
-- **PIT @ TBL** (🔒 Started · 2:30pm CT) — **Poly Take UNDER 6.5** @ **`55¢`** *(Fair `62¢` · +7.1¢ Edge)* | Model `5.70` | 🟢 Murashov / 🟢 Vasilevskiy | 🏥 `PIT:Riemsdyk(+0.04), TBL:Kucherov(-0.40), TBL:Hagel(-0.28)`
-- **ANA @ BUF** (🔒 Started · 6:00pm CT) — **Poly Take UNDER 5.5** @ **`30¢`** *(Fair `35¢` · +5.3¢ Edge)* | Model `6.64` | 🟢 Husso / 🟢 Luukkonen | 🏥 `BUF:Samuelsson(-0.08), BUF:Ostlund(+0.07)`
-- **FLA @ DET** (🔒 Started · 6:00pm CT) — **Poly Take OVER 6.5** @ **`45¢`** *(Fair `50¢` · +4.6¢ Edge)* | Model `6.50` | 🟢 Markstrom / 🟢 Tarasov
-- **WSH @ COL** (🔒 Started · 8:00pm CT) — **Poly Take UNDER 5.5** @ **`34¢`** *(Fair `43¢` · +8.6¢ Edge)* | Model `6.16` | 🟢 Thompson / 🟢 Nabokov | 🏥 `WSH:Chychrun(-0.15), COL:MacKinnon(-0.18)`
+## 🎯 Today's Official Plays (Sun, Dec 13)
+*No ESPN or Exchange official plays active right now.*
 
 ---
 
-## 📋 Active Slate (Sat, Dec 12)
-*All 13 scheduled games have started — expand Started Games below to review.*
-
-<details>
-<summary>🔒 Started Games (13 Games) — Tap to expand</summary>
-
+## 📋 Active Slate (Sun, Dec 13 · 4 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **NJD @ BOS**<br>🔒 12:00pm CT | 🟢 Hellebuyck / 🟢 Swayman | **6.05** vs 6.5<br>*(-0.45)* | *Pass · U6.5 56%* `-122`<br>💎 **Poly UNDER 5.5** @41¢ *(+4.3¢)* |
-| **MTL @ CBJ**<br>🔒 12:00pm CT | 🟢 Dobes / 🟢 Talbot<br>🏥 *+0.06* | **6.61** vs 6.5<br>*(+0.11)* | *Pass · O6.5 52%* `+110`<br>💎 **Poly OVER 6.5** @46¢ *(+5.4¢)* |
-| **PIT @ TBL**<br>🔒 2:30pm CT | 🟢 Murashov / 🟢 Vasilevskiy<br>🏥 *-0.63* | **5.70** vs 6.5<br>*(-0.80)* | 🔥🔥 🧊 **UNDER 6.5 (61%)** `-130`<br>💎 **Poly UNDER 6.5** @55¢ *(+7.1¢)* |
-| **WPG @ MIN**<br>🔒 2:30pm CT | 🟢 Daws / 🟢 Wallstedt<br>🏥 *-0.23* | **6.25** vs 6.5<br>*(-0.25)* | *Pass · U6.5 53%* `-130` |
-| **ANA @ BUF**<br>🔒 6:00pm CT | 🟢 Husso / 🟢 Luukkonen | **6.64** vs 6.5<br>*(+0.14)* | *Pass · O6.5 53%* `-148`<br>💎 **Poly UNDER 5.5** @30¢ *(+5.3¢)* |
-| **VGK @ TOR**<br>🔒 6:00pm CT | ⚪ Hill / 🟢 Stolarz<br>🏥 *+0.10* | **6.63** vs 6.5<br>*(+0.13)* | *Pass · O6.5 53%* `+110` |
-| **EDM @ OTT**<br>🔒 6:00pm CT | 🟢 Levi / 🟢 Ullmark | **5.75** vs 5.5<br>*(+0.25)* | *Pass · U5.5 52%* `-105` |
-| **FLA @ DET** 🔋<br>🔒 6:00pm CT | 🟢 Markstrom / 🟢 Tarasov | **6.50** vs 5.5<br>*(+1.00)* | *Pass · O5.5 59%* `-130`<br>💎 **Poly OVER 6.5** @45¢ *(+4.6¢)* |
-| **UTA @ CHI**<br>🔒 6:00pm CT | 🟢 Vejmelka / 🟢 Knight<br>🏥 *-0.43* | **6.12** vs 6.5<br>*(-0.38)* | *Pass · U6.5 55%* `-120` |
-| **STL @ DAL**<br>🔒 7:00pm CT | 🟢 Hofer / 🟢 Oettinger<br>🏥 *-0.22* | **5.77** vs 5.5<br>*(+0.27)* | *Pass · U5.5 52%* `+100` |
-| **WSH @ COL**<br>🔒 8:00pm CT | 🟢 Thompson / 🟢 Nabokov<br>🏥 *-0.33* | **6.16** vs 6.5<br>*(-0.34)* | *Pass · U6.5 54%* `+110`<br>💎 **Poly UNDER 5.5** @34¢ *(+8.6¢)* |
-| **VAN @ LAK** 🔋<br>🔒 9:00pm CT | 🟢 Lankinen / 🟢 Forsberg<br>🏥 *-0.14* | **6.37** vs 6.5<br>*(-0.13)* | *Pass · U6.5 51%* `-118` |
-| **NSH @ SEA**<br>🔒 9:00pm CT | 🟢 Saros / 🟢 Grubauer | **6.55** vs 6.5<br>*(+0.05)* | *Pass · O6.5 51%* `-112` |
-
-</details>
+| **BOS @ CAR** 🔋<br>12:00pm CT | ⚪ DiPietro / ⚪ Kochetkov<br>🏥 *-0.11* | **6.70** vs 6.5<br>*(+0.20)* | *⏳ Pending · O6.5 54%* `-102` *(EV +6.0%)*<br>🏦 O6.5 Poly `47/48¢` · Kalshi `47/48¢` |
+| **CBJ @ NYR** 🔋<br>5:00pm CT | ⚪ Greaves / ⚪ Garand | **6.37** vs 6.5<br>*(-0.13)* | *⏳ Pending · U6.5 51%* `-135` |
+| **ANA @ TOR** 🔋<br>6:00pm CT | ⚪ Dostal / ⚪ Bobrovsky | **6.45** vs 6.5<br>*(-0.05)* | *⏳ Pending · U6.5 50%* `+120` *(EV +10.2%)* |
+| **TBL @ STL** 🔋<br>7:00pm CT | ⚪ Hildeby / ⚪ Binnington<br>🏥 *-0.63* | **5.90** vs 6.5<br>*(-0.60)* | *⏳ Pending · U6.5 58%* `-125` *(EV +4.9%)*<br>🏦 U6.5 Poly `53/54¢` · Kalshi `54/55¢` |
 
 ---
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (13 Lines · 0 Verified Edges · 12 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (24 Lines · 0 Verified Edges · 18 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **BOS @ CAR** (12/13 ⏳) | **4.5** | `84¢` | `80/81¢` | `80/81¢` | ⏳ **Poly Take O4.5** @81¢ *(+2.6¢)* |
-| **BOS @ CAR** (12/13 ⏳) | **5.5** | `64¢` | `60/61¢` | `59/60¢` | ⏳ **Poly Take O5.5** @61¢ *(+2.9¢)* |
+| **BOS @ CAR** (12/13 ⏳) | **5.5** | `64¢` | `60/62¢` | `60/61¢` | ⏳ **Poly Bid O5.5** @60¢ *(+4.0¢)* |
 | **BOS @ CAR** (12/13 ⏳) | **6.5** | `53¢` | `47/48¢` | `47/48¢` | ⏳ **Poly Take O6.5** @48¢ *(+5.0¢)* |
 | **BOS @ CAR** (12/13 ⏳) | **7.5** | `32¢` | `28/29¢` | `28/29¢` | ⏳ **Poly Take O7.5** @29¢ *(+3.0¢)* |
 | **CBJ @ NYR** (12/13 ⏳) | **5.5** | `59¢` | `56/57¢` | `56/57¢` | ➖ Fair |
-| **CBJ @ NYR** (12/13 ⏳) | **6.5** | `48¢` | `44/45¢` | `44/45¢` | ⏳ **Poly Take O6.5** @45¢ *(+3.1¢)* |
-| **ANA @ TOR** (12/13 ⏳) | **5.5** | `63¢` | `66/67¢` | `67/68¢` | ⏳ **Poly Take U5.5** @34¢ *(+2.7¢)* |
-| **ANA @ TOR** (12/13 ⏳) | **6.5** | `53¢` | `57/58¢` | `57/58¢` | ⏳ **Poly Take U6.5** @43¢ *(+4.2¢)* |
-| **ANA @ TOR** (12/13 ⏳) | **7.5** | `32¢` | `36/37¢` | `36/37¢` | ⏳ **Poly Take U7.5** @64¢ *(+4.4¢)* |
-| **TBL @ STL** (12/13 ⏳) | **4.5** | `72¢` | `77/79¢` | `77/79¢` | ⏳ **Poly Take U4.5** @23¢ *(+4.8¢)* |
-| **TBL @ STL** (12/13 ⏳) | **5.5** | `48¢` | `56/57¢` | `56/57¢` | ⏳ **Poly Take U5.5** @44¢ *(+8.0¢)* |
-| **TBL @ STL** (12/13 ⏳) | **6.5** | `37¢` | `45/46¢` | `45/46¢` | ⏳ **Poly Take U6.5** @55¢ *(+7.9¢)* |
-| **TBL @ STL** (12/13 ⏳) | **7.5** | `19¢` | `24/25¢` | `23/25¢` | ⏳ **Poly Take U7.5** @76¢ *(+5.5¢)* |
+| **CBJ @ NYR** (12/13 ⏳) | **6.5** | `48¢` | `46/47¢` | `46/47¢` | ➖ Fair |
+| **ANA @ TOR** (12/13 ⏳) | **5.5** | `62¢` | `68/69¢` | `67/68¢` | ⏳ **Poly Take U5.5** @32¢ *(+6.3¢)* |
+| **ANA @ TOR** (12/13 ⏳) | **6.5** | `51¢` | `56/58¢` | `57/58¢` | ⏳ **Poly Take U6.5** @44¢ *(+5.1¢)* |
+| **ANA @ TOR** (12/13 ⏳) | **7.5** | `30¢` | `36/37¢` | `35/37¢` | ⏳ **Poly Take U7.5** @64¢ *(+6.1¢)* |
+| **TBL @ STL** (12/13 ⏳) | **4.5** | `75¢` | `78/80¢` | `78/79¢` | ⏳ **Poly Take U4.5** @22¢ *(+2.6¢)* |
+| **TBL @ STL** (12/13 ⏳) | **5.5** | `52¢` | `56/58¢` | `56/57¢` | ⏳ **Poly Take U5.5** @44¢ *(+4.0¢)* |
+| **TBL @ STL** (12/13 ⏳) | **6.5** | `41¢` | `46/47¢` | `45/46¢` | ⏳ **Poly Take U6.5** @54¢ *(+5.0¢)* |
+| **TBL @ STL** (12/13 ⏳) | **7.5** | `22¢` | `25/27¢` | `25/26¢` | ⏳ **Poly Take U7.5** @75¢ *(+3.4¢)* |
+| **BUF @ OTT** (12/14 ⏳) | **5.5** | `56¢` | `53/55¢` | `52/55¢` | ⏳ **Kalshi Bid O5.5** @52¢ *(+4.5¢)* |
+| **BUF @ OTT** (12/14 ⏳) | **6.5** | `45¢` | `41/44¢` | `41/44¢` | ⏳ **Poly Bid O6.5** @41¢ *(+4.4¢)* |
+| **FLA @ PHI** (12/14 ⏳) | **4.5** | `81¢` | `76/78¢` | `76/78¢` | ⏳ **Poly Take O4.5** @78¢ *(+3.3¢)* |
+| **FLA @ PHI** (12/14 ⏳) | **5.5** | `60¢` | `52/54¢` | `52/55¢` | ⏳ **Poly Take O5.5** @54¢ *(+6.2¢)* |
+| **FLA @ PHI** (12/14 ⏳) | **6.5** | `49¢` | `40/43¢` | `40/43¢` | ⏳ **Poly Take O6.5** @43¢ *(+6.3¢)* |
+| **FLA @ PHI** (12/14 ⏳) | **7.5** | `29¢` | `21/24¢` | `21/24¢` | ⏳ **Poly Take O7.5** @24¢ *(+4.5¢)* |
+| **EDM @ MTL** (12/14 ⏳) | **5.5** | `57¢` | `54/56¢` | `54/57¢` | ➖ Fair |
+| **EDM @ MTL** (12/14 ⏳) | **6.5** | `46¢` | `43/46¢` | `43/46¢` | ➖ Fair |
+| **UTA @ COL** (12/14 ⏳) | **5.5** | `56¢` | `58/61¢` | `59/62¢` | ⏳ **Kalshi Bid U5.5** @38¢ *(+6.1¢)* |
+| **UTA @ COL** (12/14 ⏳) | **6.5** | `45¢` | `47/50¢` | `48/51¢` | ⏳ **Kalshi Bid U6.5** @49¢ *(+6.1¢)* |
+| **VAN @ SJS** (12/14 ⏳) | **5.5** | `63¢` | `61/64¢` | `62/65¢` | ➖ Fair |
+| **VAN @ SJS** (12/14 ⏳) | **6.5** | `53¢` | `51/53¢` | `51/54¢` | ➖ Fair |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid; filters require spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ⏳ = unverified goalies.*
 </details>
 
 <details>
-<summary>🏥 Star Injury Impacts (11 Games — TOI>=17.5m, Active 1.00x) — Tap to expand</summary>
+<summary>🏥 Star Injury Impacts (5 Games — TOI>=17.5m, Active 1.00x) — Tap to expand</summary>
 
 | Date | Matchup | Adj | Missing Star Skaters |
 |:---|:---|---:|:---|
-| 12/13 | **TBL @ STL** | `-0.90` | TBL:Kucherov(-0.40), TBL:Hagel(-0.28), STL:Thomas(-0.22) |
-| 12/12 | **PIT @ TBL** | `-0.63` | PIT:Riemsdyk(+0.04), TBL:Kucherov(-0.40), TBL:Hagel(-0.28) |
-| 12/12 | **UTA @ CHI** | `-0.43` | UTA:Sergachev(-0.30), CHI:Kane(-0.07), CHI:Bedard(-0.06) |
-| 12/12 | **WSH @ COL** | `-0.33` | WSH:Chychrun(-0.15), COL:MacKinnon(-0.18) |
-| 12/12 | **WPG @ MIN** | `-0.23` | MIN:Kaprizov(-0.40), MIN:Brodin(+0.14) |
-| 12/12 | **STL @ DAL** | `-0.22` | STL:Thomas(-0.22) |
-| 12/12 | **VAN @ LAK** | `-0.14` | VAN:Buium(+0.06), LAK:Byfield(-0.18) |
-| 12/13 | **BOS @ CAR** | `-0.12` | BOS:Pastrnak(-0.14) |
-| 12/12 | **VGK @ TOR** | `+0.10` | TOR:Ekman-Larsson(+0.10) |
-| 12/13 | **ANA @ TOR** | `+0.10` | TOR:Ekman-Larsson(+0.10) |
-| 12/12 | **MTL @ CBJ** | `+0.06` | MTL:Guhle(+0.06) |
+| 12/13 | **TBL @ STL** | `-0.63` | TBL:Kucherov(-0.37), TBL:Hagel(-0.26) |
+| 12/14 | **UTA @ COL** | `-0.45` | UTA:Sergachev(-0.28), COL:MacKinnon(-0.17) |
+| 12/13 | **BOS @ CAR** | `-0.11` | BOS:Pastrnak(-0.13) |
+| 12/14 | **EDM @ MTL** | `+0.06` | MTL:Guhle(+0.06) |
+| 12/14 | **VAN @ SJS** | `+0.04` | VAN:Buium(+0.05) |
 
 </details>
 
 <details>
-<summary>🔮 Tomorrow's Market Lookahead (Sun, Dec 13 — 4 Games · 2 Leans) — Tap to expand</summary>
+<summary>🔮 Tomorrow's Market Lookahead (Mon, Dec 14 — 5 Games · 5 Leans) — Tap to expand</summary>
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
-| **BOS @ CAR**<br>12/13 · 12:00pm CT | **6.70** vs 6.5<br>*(🏥-0.12)* | 💡 Lean · O6.5 54% `+102` *(EV +8.1%)* |
-| **CBJ @ NYR**<br>12/13 · 5:00pm CT | **6.39** vs 5.5 | ➖ Pass · O5.5 57% `-135` *(EV -0.1%)* |
-| **ANA @ TOR**<br>12/13 · 6:00pm CT | **6.58** vs 6.5<br>*(🏥+0.10)* | ➖ Pass · O6.5 52% `-142` *(EV -11.8%)* |
-| **TBL @ STL**<br>12/13 · 7:00pm CT | **5.64** vs 6.5<br>*(🏥-0.90)* | 🔥🔥 🧊 **U6.5 (62%)** `-125` *(EV +11.9%)* |
+| **BUF @ OTT**<br>12/14 · 1:00pm CT | **6.23** vs - | ✅ 🔥 O5.5 (57%) |
+| **FLA @ PHI**<br>12/14 · 6:00pm CT | **6.50** vs - | 🔥🔥 🔥 O5.5 (61%) |
+| **EDM @ MTL**<br>12/14 · 6:30pm CT | **6.27** vs -<br>*(🏥+0.06)* | ⚡ 🔥 O5.5 (58%) |
+| **UTA @ COL**<br>12/14 · 8:00pm CT | **6.13** vs -<br>*(🏥-0.45)* | ✅ 🧊 U6.5 (56%) |
+| **VAN @ SJS**<br>12/14 · 9:00pm CT | **6.62** vs -<br>*(🏥+0.04)* | 🔥🔥 🔥 O5.5 (63%) |
 
 </details>
 
 <details>
-<summary>📅 Latest Slate (2026-12-11): Exch <strong>1-2 (33.3%)</strong> · 4 Games — Tap to expand</summary>
+<summary>📅 Latest Slate (2026-12-12): ESPN <strong>1-0 (100.0%)</strong> · Exch <strong>5-1 (83.3%)</strong> · 13 Games — Tap to expand</summary>
+
+**Official Sportsbook (ESPN):**
+- **PIT @ TBL** | Model: 5.70 (Book: 6.5) | Final: **3** | 🧊 Under 6.5 (61%) `-130` ✅ `+0.77u`
 
 **Official Exchange (Poly/Kalshi):**
-- **NYR @ DET** | Poly Take OVER 6.5 `45¢` | Final: **9** | ✅ `+1.22u`
-- **CGY @ PHI** | Poly Take OVER 6.5 `45¢` | Final: **4** | ❌ `-1.00u`
-- **NYI @ CAR** | Poly Take OVER 6.5 `49¢` | Final: **5** | ❌ `-1.00u`
+- **MTL @ CBJ** | Poly Take OVER 6.5 `46¢` | Final: **7** | ✅ `+1.17u`
+- **NJD @ BOS** | Poly Take UNDER 5.5 `41¢` | Final: **8** | ❌ `-1.00u`
+- **PIT @ TBL** | Poly Take UNDER 5.5 `44¢` | Final: **3** | ✅ `+1.27u`
+- **FLA @ DET** | Poly Take OVER 6.5 `45¢` | Final: **9** | ✅ `+1.22u`
+- **ANA @ BUF** | Poly Take UNDER 5.5 `30¢` | Final: **5** | ✅ `+2.33u`
+- **WSH @ COL** | Poly Take UNDER 5.5 `34¢` | Final: **2** | ✅ `+1.94u`
 
 **All Games on Slate:**
 | Matchup | Fair / Book | Final | Call / Result |
 |:---|:---:|:---:|:---|
-| **NYR @ DET** | 6.57 / 6.5 | 5-4 (**9**) | *💡 Lean · O6.5 52%* `+114` *(+10.5%)* ✅<br>💎 Poly OVER 6.5 `45¢` ✅ `+1.22u` |
-| **CGY @ PHI** | 6.59 / 6.5 | 0-4 (**4**) | *💡 Lean · O6.5 52%* `+114` *(+11.1%)* ❌<br>💎 Poly OVER 6.5 `45¢` ❌ `-1.00u` |
-| **NYI @ CAR** | 6.71 / 6.5 | 2-3 (**5**) | *💡 Lean · O6.5 54%* `-108` *(+3.3%)* ❌<br>💎 Poly OVER 6.5 `49¢` ❌ `-1.00u` |
-| **LAK @ SJS** | 6.42 / 6.5 | 2-5 (**7**) | *Pass · U6.5 51%* `-102` *(+0.1%)* ❌ |
+| **NJD @ BOS** | 6.05 / 6.5 | 5-3 (**8**) | *Pass · U6.5 56%* `-122` *(+2.0%)* ❌<br>💎 Poly UNDER 5.5 `41¢` ❌ `-1.00u` |
+| **MTL @ CBJ** | 6.61 / 6.5 | 5-2 (**7**) | *💡 Lean · O6.5 52%* `+110` *(+9.7%)* ✅<br>💎 Poly OVER 6.5 `46¢` ✅ `+1.17u` |
+| **PIT @ TBL** | 5.70 / 6.5 | 1-1 (**3**) | 🔥 **UNDER 6.5 (62%)** `-130` ✅ `+0.77u`<br>💎 Poly UNDER 5.5 `44¢` ✅ `+1.27u` |
+| **WPG @ MIN** | 6.25 / 6.5 | 1-3 (**4**) | *Pass · O6.5 47%* `+110` *(-1.4%)* ❌ |
+| **ANA @ BUF** | 6.64 / 6.5 | 2-3 (**5**) | *💡 Lean · U6.5 47%* `+124` *(+6.1%)* ✅<br>💎 Poly UNDER 5.5 `30¢` ✅ `+2.33u` |
+| **VGK @ TOR** | 6.63 / 6.5 | 3-4 (**7**) | *Pass · O6.5 53%* `+110` *(+10.3%)* ✅ |
+| **EDM @ OTT** | 5.75 / 5.5 | 1-0 (**1**) | *Pass · U5.5 52%* `-105` *(+1.9%)* ✅ |
+| **FLA @ DET** | 6.50 / 5.5 | 4-4 (**9**) | *💡 Lean · O5.5 59%* `-130` *(+4.3%)* ✅<br>💎 Poly OVER 6.5 `45¢` ✅ `+1.22u` |
+| **UTA @ CHI** | 6.12 / 6.5 | 7-1 (**8**) | *Pass · U6.5 55%* `-120` *(+0.8%)* ❌ |
+| **STL @ DAL** | 5.77 / 5.5 | 4-8 (**12**) | *💡 Lean · U5.5 52%* `+100` *(+3.8%)* ❌ |
+| **WSH @ COL** | 6.16 / 6.5 | 2-0 (**2**) | *💡 Lean · U6.5 54%* `+110` *(+14.2%)* ✅<br>💎 Poly UNDER 5.5 `34¢` ✅ `+1.94u` |
+| **VAN @ LAK** | 6.37 / 6.5 | 3-2 (**5**) | *Pass · O6.5 49%* `-102` *(-3.5%)* ❌ |
+| **NSH @ SEA** | 6.55 / 6.5 | 3-2 (**5**) | *Pass · O6.5 51%* `-112` *(-2.8%)* ❌ |
 
 </details>
 
 <details>
-<summary>📊 Model Layer Accuracy (129 Games) — Tap to expand</summary>
+<summary>📊 Model Layer Accuracy (142 Games) — Tap to expand</summary>
 
-**Since 2026-11-24 (129 Games)**
+**Since 2026-11-24 (142 Games)**
 | Metric | Base xG | + Goalies | + Skaters (Final) |
 |:---|---:|---:|---:|
-| RMSE | 2.4902 | 2.4906 | **2.4855** |
-| MAE | 2.0425 | 2.0280 | **2.0074** |
-| Brier (O5.5) | 0.24742 | **0.24741** | 0.24771 |
-| Brier (U6.5) | 0.25289 | 0.25030 | **0.24727** |
+| RMSE | 2.5390 | 2.5402 | **2.5298** |
+| MAE | 2.0811 | 2.0718 | **2.0471** |
+| Brier (O5.5) | 0.24919 | 0.24951 | **0.24854** |
+| Brier (U6.5) | 0.25218 | 0.25062 | **0.24708** |
 
-**All Graded Pregame Logs w/ Goalies (188 Games)**
+**All Graded Pregame Logs w/ Goalies (201 Games)**
 | Metric | Base xG | + Goalies | Goalie Edge |
 |:---|---:|---:|---:|
-| RMSE | 2.5346 | **2.5286** | -0.0060 |
-| MAE | 2.0069 | **1.9969** | -0.0100 |
-| Brier (O5.5) | **0.24149** | 0.24207 | +0.00058 |
-| Brier (U6.5) | 0.25464 | **0.25289** | -0.00175 |
+| RMSE | 2.5658 | **2.5608** | -0.0050 |
+| MAE | 2.0365 | **2.0298** | -0.0067 |
+| Brier (O5.5) | **0.24312** | 0.24390 | +0.00078 |
+| Brier (U6.5) | 0.25403 | **0.25295** | -0.00108 |
 
 </details>
 
