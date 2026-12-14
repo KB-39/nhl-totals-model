@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 13, 8:53 PM CT*
+*Dec 13, 9:08 PM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (110 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (5 pregame lines, 5 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -49,13 +49,13 @@
 | **FLA @ PHI** (12/14 ⏳) | **4.5** | `81¢` | `76/77¢` | `76/77¢` | ⏳ **Poly Take O4.5** @77¢ *(+4.3¢)* |
 | **FLA @ PHI** (12/14 ⏳) | **5.5** | `60¢` | `52/53¢` | `53/54¢` | ⏳ **Poly Take O5.5** @53¢ *(+7.1¢)* |
 | **FLA @ PHI** (12/14 ⏳) | **6.5** | `49¢` | `41/42¢` | `41/42¢` | ⏳ **Poly Take O6.5** @42¢ *(+7.3¢)* |
-| **FLA @ PHI** (12/14 ⏳) | **7.5** | `29¢` | `22/24¢` | `21/24¢` | ⏳ **Poly Take O7.5** @24¢ *(+4.5¢)* |
+| **FLA @ PHI** (12/14 ⏳) | **7.5** | `29¢` | `22/24¢` | `22/24¢` | ⏳ **Poly Take O7.5** @24¢ *(+4.6¢)* |
 | **EDM @ MTL** (12/14 ⏳) | **5.5** | `57¢` | `56/57¢` | `56/57¢` | ➖ Fair |
 | **EDM @ MTL** (12/14 ⏳) | **6.5** | `46¢` | `45/46¢` | `45/46¢` | ➖ Fair |
 | **UTA @ COL** (12/14 ⏳) | **5.5** | `56¢` | `62/63¢` | `63/64¢` | ⏳ **Poly Take U5.5** @38¢ *(+5.6¢)* |
 | **UTA @ COL** (12/14 ⏳) | **6.5** | `45¢` | `51/52¢` | `51/52¢` | ⏳ **Poly Take U6.5** @49¢ *(+5.7¢)* |
 | **UTA @ COL** (12/14 ⏳) | **7.5** | `25¢` | `30/31¢` | `30/31¢` | ⏳ **Poly Take U7.5** @70¢ *(+4.9¢)* |
-| **VAN @ SJS** (12/14 ⏳) | **5.5** | `64¢` | `64/66¢` | `64/65¢` | ➖ Fair |
+| **VAN @ SJS** (12/14 ⏳) | **5.5** | `63¢` | `64/65¢` | `64/65¢` | ➖ Fair |
 | **VAN @ SJS** (12/14 ⏳) | **6.5** | `53¢` | `53/54¢` | `53/54¢` | ➖ Fair |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid; filters require spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ⏳ = unverified goalies.*
