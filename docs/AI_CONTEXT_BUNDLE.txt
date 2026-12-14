@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 13, 6:23 PM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (96 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
+*Dec 13, 6:38 PM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (110 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -60,7 +60,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 ## 📋 Active Slate (Sun, Dec 13 · 1 Game)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **TBL @ STL** 🔋<br>7:00pm CT | ⚪ Hildeby / 🟢 Binnington<br>🏥 *-0.63* | **5.90** vs 5.5<br>*(+0.40)* | *⏳ Pending · O5.5 50%* `-125` |
+| **TBL @ STL** 🔋<br>7:00pm CT | 🟢 Hildeby / 🟢 Binnington<br>🏥 *-0.63* | **6.03** vs 5.5<br>*(+0.53)* | *Pass · O5.5 52%* `-125` |
 
 <details>
 <summary>🔒 Started Games (3 Games) — Tap to expand</summary>
@@ -81,15 +81,15 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **TBL @ STL** (12/13 ⏳) | **5.5** | `51¢` | `52/53¢` | `53/54¢` | ➖ Fair |
-| **TBL @ STL** (12/13 ⏳) | **6.5** | `40¢` | `41/42¢` | `42/43¢` | ➖ Fair |
+| **TBL @ STL** (12/13) | **5.5** | `53¢` | `53/54¢` | `53/54¢` | ➖ Fair |
+| **TBL @ STL** (12/13) | **6.5** | `42¢` | `42/43¢` | `42/43¢` | ➖ Fair |
 | **BUF @ OTT** (12/14 ⏳) | **5.5** | `57¢` | `55/56¢` | `55/56¢` | ➖ Fair |
 | **BUF @ OTT** (12/14 ⏳) | **6.5** | `46¢` | `44/45¢` | `45/46¢` | ➖ Fair |
-| **FLA @ PHI** (12/14 ⏳) | **4.5** | `81¢` | `76/77¢` | `75/77¢` | ⏳ **Poly Take O4.5** @77¢ *(+4.2¢)* |
+| **FLA @ PHI** (12/14 ⏳) | **4.5** | `81¢` | `76/77¢` | `76/77¢` | ⏳ **Poly Take O4.5** @77¢ *(+4.3¢)* |
 | **FLA @ PHI** (12/14 ⏳) | **5.5** | `60¢` | `52/53¢` | `53/54¢` | ⏳ **Poly Take O5.5** @53¢ *(+7.1¢)* |
 | **FLA @ PHI** (12/14 ⏳) | **6.5** | `49¢` | `41/42¢` | `41/42¢` | ⏳ **Poly Take O6.5** @42¢ *(+7.3¢)* |
-| **FLA @ PHI** (12/14 ⏳) | **7.5** | `29¢` | `22/24¢` | `22/24¢` | ⏳ **Poly Take O7.5** @24¢ *(+4.6¢)* |
-| **EDM @ MTL** (12/14 ⏳) | **5.5** | `57¢` | `55/57¢` | `56/57¢` | ➖ Fair |
+| **FLA @ PHI** (12/14 ⏳) | **7.5** | `29¢` | `22/23¢` | `21/24¢` | ⏳ **Poly Take O7.5** @23¢ *(+5.5¢)* |
+| **EDM @ MTL** (12/14 ⏳) | **5.5** | `57¢` | `56/57¢` | `56/57¢` | ➖ Fair |
 | **EDM @ MTL** (12/14 ⏳) | **6.5** | `46¢` | `45/46¢` | `45/46¢` | ➖ Fair |
 | **UTA @ COL** (12/14 ⏳) | **5.5** | `56¢` | `62/64¢` | `62/63¢` | ⏳ **Poly Take U5.5** @38¢ *(+5.7¢)* |
 | **UTA @ COL** (12/14 ⏳) | **6.5** | `45¢` | `51/52¢` | `51/52¢` | ⏳ **Poly Take U6.5** @49¢ *(+5.7¢)* |
@@ -5964,8 +5964,8 @@ jobs:
 --- START OF FILE reports/daily_signals.md ---
 # [TRUNCATED to first 120 of 148 lines]
 # 🏒 NHL Totals Command Center
-*Dec 13, 6:23 PM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (96 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
+*Dec 13, 6:38 PM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (110 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -5989,7 +5989,7 @@ jobs:
 ## 📋 Active Slate (Sun, Dec 13 · 1 Game)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **TBL @ STL** 🔋<br>7:00pm CT | ⚪ Hildeby / 🟢 Binnington<br>🏥 *-0.63* | **5.90** vs 5.5<br>*(+0.40)* | *⏳ Pending · O5.5 50%* `-125` |
+| **TBL @ STL** 🔋<br>7:00pm CT | 🟢 Hildeby / 🟢 Binnington<br>🏥 *-0.63* | **6.03** vs 5.5<br>*(+0.53)* | *Pass · O5.5 52%* `-125` |
 
 <details>
 <summary>🔒 Started Games (3 Games) — Tap to expand</summary>
@@ -6010,15 +6010,15 @@ jobs:
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **TBL @ STL** (12/13 ⏳) | **5.5** | `51¢` | `52/53¢` | `53/54¢` | ➖ Fair |
-| **TBL @ STL** (12/13 ⏳) | **6.5** | `40¢` | `41/42¢` | `42/43¢` | ➖ Fair |
+| **TBL @ STL** (12/13) | **5.5** | `53¢` | `53/54¢` | `53/54¢` | ➖ Fair |
+| **TBL @ STL** (12/13) | **6.5** | `42¢` | `42/43¢` | `42/43¢` | ➖ Fair |
 | **BUF @ OTT** (12/14 ⏳) | **5.5** | `57¢` | `55/56¢` | `55/56¢` | ➖ Fair |
 | **BUF @ OTT** (12/14 ⏳) | **6.5** | `46¢` | `44/45¢` | `45/46¢` | ➖ Fair |
-| **FLA @ PHI** (12/14 ⏳) | **4.5** | `81¢` | `76/77¢` | `75/77¢` | ⏳ **Poly Take O4.5** @77¢ *(+4.2¢)* |
+| **FLA @ PHI** (12/14 ⏳) | **4.5** | `81¢` | `76/77¢` | `76/77¢` | ⏳ **Poly Take O4.5** @77¢ *(+4.3¢)* |
 | **FLA @ PHI** (12/14 ⏳) | **5.5** | `60¢` | `52/53¢` | `53/54¢` | ⏳ **Poly Take O5.5** @53¢ *(+7.1¢)* |
 | **FLA @ PHI** (12/14 ⏳) | **6.5** | `49¢` | `41/42¢` | `41/42¢` | ⏳ **Poly Take O6.5** @42¢ *(+7.3¢)* |
-| **FLA @ PHI** (12/14 ⏳) | **7.5** | `29¢` | `22/24¢` | `22/24¢` | ⏳ **Poly Take O7.5** @24¢ *(+4.6¢)* |
-| **EDM @ MTL** (12/14 ⏳) | **5.5** | `57¢` | `55/57¢` | `56/57¢` | ➖ Fair |
+| **FLA @ PHI** (12/14 ⏳) | **7.5** | `29¢` | `22/23¢` | `21/24¢` | ⏳ **Poly Take O7.5** @23¢ *(+5.5¢)* |
+| **EDM @ MTL** (12/14 ⏳) | **5.5** | `57¢` | `56/57¢` | `56/57¢` | ➖ Fair |
 | **EDM @ MTL** (12/14 ⏳) | **6.5** | `46¢` | `45/46¢` | `45/46¢` | ➖ Fair |
 | **UTA @ COL** (12/14 ⏳) | **5.5** | `56¢` | `62/64¢` | `62/63¢` | ⏳ **Poly Take U5.5** @38¢ *(+5.7¢)* |
 | **UTA @ COL** (12/14 ⏳) | **6.5** | `45¢` | `51/52¢` | `51/52¢` | ⏳ **Poly Take U6.5** @49¢ *(+5.7¢)* |
@@ -6276,7 +6276,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3966
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-14T00:23:31.644727+00:00
+### Run Time: 2026-12-14T00:38:35.314689+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (8 new rows)
 
@@ -6432,7 +6432,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 17451 lines]
+# [TRUNCATED to first 4 of 17459 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -6554,11 +6554,11 @@ game_id,game_date,start_time_utc,away_team,home_team,status
 2026020011,2026-10-01,2026-10-01T23:00:00Z,BUF,CBJ,OFF
 
 --- START OF FILE data/skater_misses.csv ---
-# [TRUNCATED to first 4 of 21 lines]
+# [TRUNCATED to first 4 of 33 lines]
 team,espn_name,status,reason
+BUF,Matt Grzelcyk,Injured Reserve,not_in_2026_skaters
 CGY,Jonathan Huberdeau,Injured Reserve,not_in_2026_skaters
 COL,Zachary L'Heureux,Injured Reserve,not_in_2026_skaters
-COL,Mackenzie Blackwood,Out,not_in_2026_skaters
 
 --- START OF FILE data/skaters_season_2023.csv ---
 # [TRUNCATED to first 4 of 809 lines]
