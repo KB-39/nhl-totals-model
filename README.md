@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 14, 5:23 PM CT*
+*Dec 14, 5:38 PM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (104 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -49,7 +49,7 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (34 Lines · 3 Verified Edges · 16 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (34 Lines · 3 Verified Edges · 15 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
@@ -62,7 +62,7 @@
 | **UTA @ COL** (12/14) | **7.5** | `24¢` | `31/32¢` | `31/32¢` | 🔥 **Poly Take U7.5** @69¢ *(+7.4¢)* |
 | **VAN @ SJS** (12/14) | **5.5** | `67¢` | `67/69¢` | `68/69¢` | ➖ Fair |
 | **VAN @ SJS** (12/14) | **6.5** | `57¢` | `58/59¢` | `57/58¢` | ➖ Fair |
-| **FLA @ BOS** (12/15 ⏳) | **5.5** | `56¢` | `57/60¢` | - | ⏳ **Poly Bid U5.5** @40¢ *(+3.9¢)* |
+| **FLA @ BOS** (12/15 ⏳) | **5.5** | `56¢` | `56/59¢` | - | ➖ Fair |
 | **FLA @ BOS** (12/15 ⏳) | **6.5** | `45¢` | `45/48¢` | - | ➖ Fair |
 | **CGY @ BUF** (12/15 ⏳) | **5.5** | `65¢` | `58/61¢` | - | ⏳ **Poly Take O5.5** @61¢ *(+4.1¢)* |
 | **CGY @ BUF** (12/15 ⏳) | **6.5** | `55¢` | `47/50¢` | - | ⏳ **Poly Take O6.5** @50¢ *(+4.6¢)* |
@@ -75,7 +75,7 @@
 | **CAR @ CBJ** (12/15 ⏳) | **6.5** | `50¢` | `45/46¢` | - | ⏳ **Poly Take O6.5** @46¢ *(+4.0¢)* |
 | **LAK @ DET** (12/15 ⏳) | **5.5** | `59¢` | `54/56¢` | - | ⏳ **Poly Take O5.5** @56¢ *(+3.5¢)* |
 | **LAK @ DET** (12/15 ⏳) | **6.5** | `49¢` | `43/44¢` | - | ⏳ **Poly Take O6.5** @44¢ *(+4.5¢)* |
-| **WPG @ STL** (12/15 ⏳) | **5.5** | `65¢` | `58/61¢` | - | ⏳ **Poly Take O5.5** @61¢ *(+4.0¢)* |
+| **WPG @ STL** (12/15 ⏳) | **5.5** | `65¢` | `59/61¢` | - | ⏳ **Poly Take O5.5** @61¢ *(+4.0¢)* |
 | **WPG @ STL** (12/15 ⏳) | **6.5** | `55¢` | `48/50¢` | - | ⏳ **Poly Take O6.5** @50¢ *(+4.5¢)* |
 | **WPG @ STL** (12/15 ⏳) | **7.5** | `33¢` | `26/29¢` | - | ⏳ **Poly Take O7.5** @29¢ *(+4.1¢)* |
 | **SEA @ NSH** (12/15 ⏳) | **5.5** | `63¢` | `58/60¢` | - | ⏳ **Poly Take O5.5** @60¢ *(+3.5¢)* |
