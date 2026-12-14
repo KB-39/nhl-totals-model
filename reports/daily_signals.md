@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 13, 6:08 PM CT*
+*Dec 13, 6:23 PM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (96 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -45,7 +45,7 @@
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **TBL @ STL** (12/13 ⏳) | **5.5** | `51¢` | `52/53¢` | `52/53¢` | ➖ Fair |
+| **TBL @ STL** (12/13 ⏳) | **5.5** | `51¢` | `52/53¢` | `53/54¢` | ➖ Fair |
 | **TBL @ STL** (12/13 ⏳) | **6.5** | `40¢` | `41/42¢` | `42/43¢` | ➖ Fair |
 | **BUF @ OTT** (12/14 ⏳) | **5.5** | `57¢` | `55/56¢` | `55/56¢` | ➖ Fair |
 | **BUF @ OTT** (12/14 ⏳) | **6.5** | `46¢` | `44/45¢` | `45/46¢` | ➖ Fair |
