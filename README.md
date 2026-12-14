@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 13, 5:53 PM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (111 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
+*Dec 13, 6:08 PM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (96 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -19,24 +19,21 @@
 ## 🎯 Today's Official Plays (Sun, Dec 13)
 *No ESPN or Exchange official plays active right now.*
 
-**💎 Best Exchange Spots (Poly / Kalshi):**
-- **ANA @ TOR** Poly Bid U5.5 `31¢` *(+4.2¢)*
-
 ---
 
-## 📋 Active Slate (Sun, Dec 13 · 2 Games)
+## 📋 Active Slate (Sun, Dec 13 · 1 Game)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **ANA @ TOR** 🔋<br>6:00pm CT | 🟡 Husso / 🟢 Bobrovsky<br>🏥 *+0.09* | **6.68** vs 6.5<br>*(+0.18)* | *Pass · O6.5 53%* `-142` |
 | **TBL @ STL** 🔋<br>7:00pm CT | ⚪ Hildeby / 🟢 Binnington<br>🏥 *-0.63* | **5.90** vs 5.5<br>*(+0.40)* | *⏳ Pending · O5.5 50%* `-125` |
 
 <details>
-<summary>🔒 Started Games (2 Games) — Tap to expand</summary>
+<summary>🔒 Started Games (3 Games) — Tap to expand</summary>
 
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
 | **BOS @ CAR** 🔋<br>🔒 12:00pm CT | 🟢 DiPietro / 🟢 Kochetkov | **6.67** vs 6.5<br>*(+0.17)* | *Pass · O6.5 53%* `-108` |
 | **CBJ @ NYR** 🔋<br>🔒 5:00pm CT | 🟢 Greaves / 🟢 Garand | **6.17** vs 6.5<br>*(-0.33)* | *Pass · U6.5 54%* `-135` |
+| **ANA @ TOR** 🔋<br>🔒 6:00pm CT | 🟡 Husso / 🟢 Bobrovsky<br>🏥 *+0.09* | **6.68** vs 6.5<br>*(+0.18)* | *Pass · O6.5 53%* `-142` |
 
 </details>
 
@@ -44,25 +41,23 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (17 Lines · 1 Verified Edge · 7 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (15 Lines · 0 Verified Edges · 7 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **ANA @ TOR** (12/13) | **5.5** | `65¢` | `67/69¢` | `68/69¢` | ⚖️ **Poly Bid U5.5** @31¢ *(+4.2¢)* |
-| **ANA @ TOR** (12/13) | **6.5** | `54¢` | `56/57¢` | `56/57¢` | ➖ Fair |
 | **TBL @ STL** (12/13 ⏳) | **5.5** | `51¢` | `52/53¢` | `52/53¢` | ➖ Fair |
 | **TBL @ STL** (12/13 ⏳) | **6.5** | `40¢` | `41/42¢` | `42/43¢` | ➖ Fair |
-| **BUF @ OTT** (12/14 ⏳) | **5.5** | `57¢` | `55/56¢` | `56/57¢` | ➖ Fair |
+| **BUF @ OTT** (12/14 ⏳) | **5.5** | `57¢` | `55/56¢` | `55/56¢` | ➖ Fair |
 | **BUF @ OTT** (12/14 ⏳) | **6.5** | `46¢` | `44/45¢` | `45/46¢` | ➖ Fair |
 | **FLA @ PHI** (12/14 ⏳) | **4.5** | `81¢` | `76/77¢` | `75/77¢` | ⏳ **Poly Take O4.5** @77¢ *(+4.2¢)* |
 | **FLA @ PHI** (12/14 ⏳) | **5.5** | `60¢` | `52/53¢` | `53/54¢` | ⏳ **Poly Take O5.5** @53¢ *(+7.1¢)* |
-| **FLA @ PHI** (12/14 ⏳) | **6.5** | `49¢` | `41/43¢` | `41/42¢` | ⏳ **Poly Take O6.5** @43¢ *(+6.3¢)* |
+| **FLA @ PHI** (12/14 ⏳) | **6.5** | `49¢` | `41/42¢` | `41/42¢` | ⏳ **Poly Take O6.5** @42¢ *(+7.3¢)* |
 | **FLA @ PHI** (12/14 ⏳) | **7.5** | `29¢` | `22/24¢` | `22/24¢` | ⏳ **Poly Take O7.5** @24¢ *(+4.6¢)* |
 | **EDM @ MTL** (12/14 ⏳) | **5.5** | `57¢` | `55/57¢` | `56/57¢` | ➖ Fair |
 | **EDM @ MTL** (12/14 ⏳) | **6.5** | `46¢` | `45/46¢` | `45/46¢` | ➖ Fair |
 | **UTA @ COL** (12/14 ⏳) | **5.5** | `56¢` | `62/64¢` | `62/63¢` | ⏳ **Poly Take U5.5** @38¢ *(+5.7¢)* |
 | **UTA @ COL** (12/14 ⏳) | **6.5** | `45¢` | `51/52¢` | `51/52¢` | ⏳ **Poly Take U6.5** @49¢ *(+5.7¢)* |
-| **UTA @ COL** (12/14 ⏳) | **7.5** | `25¢` | `30/31¢` | `31/32¢` | ⏳ **Poly Take U7.5** @70¢ *(+4.9¢)* |
+| **UTA @ COL** (12/14 ⏳) | **7.5** | `25¢` | `30/32¢` | `31/32¢` | ⏳ **Poly Take U7.5** @70¢ *(+4.8¢)* |
 | **VAN @ SJS** (12/14 ⏳) | **5.5** | `64¢` | `64/66¢` | `64/65¢` | ➖ Fair |
 | **VAN @ SJS** (12/14 ⏳) | **6.5** | `53¢` | `53/54¢` | `53/54¢` | ➖ Fair |
 
