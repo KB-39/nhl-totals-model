@@ -35,7 +35,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 15, 3:08 PM CT*
+*Dec 15, 3:23 PM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (99 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -82,7 +82,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (35 Lines · 11 Verified Edges · 3 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (34 Lines · 10 Verified Edges · 3 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
@@ -100,7 +100,6 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **CAR @ CBJ** (12/15) | **6.5** | `46¢` | `45/46¢` | `45/46¢` | ➖ Fair |
 | **LAK @ DET** (12/15) | **5.5** | `59¢` | `55/56¢` | - | 💡 **Poly Take O5.5** @56¢ *(+3.4¢)* |
 | **LAK @ DET** (12/15) | **6.5** | `49¢` | `44/45¢` | - | 💡 **Poly Take O6.5** @45¢ *(+3.6¢)* |
-| **LAK @ DET** (12/15) | **7.5** | `28¢` | `24/25¢` | - | 💡 **Poly Take O7.5** @25¢ *(+2.8¢)* |
 | **WPG @ STL** (12/15) | **5.5** | `60¢` | `58/59¢` | `58/59¢` | ➖ Fair |
 | **WPG @ STL** (12/15) | **6.5** | `49¢` | `46/47¢` | `47/48¢` | ➖ Fair |
 | **SEA @ NSH** (12/15) | **5.5** | `64¢` | `60/61¢` | `60/61¢` | 💡 **Poly Take O5.5** @61¢ *(+2.8¢)* |
