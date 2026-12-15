@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 15, 3:38 PM CT*
+*Dec 15, 3:53 PM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (99 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -20,10 +20,10 @@
 *No ESPN or Exchange official plays active right now.*
 
 **💎 Best Exchange Spots (Poly / Kalshi):**
-- **CGY @ BUF** Poly Take O7.5 `28¢` *(+4.9¢)*
-- **CGY @ BUF** Poly Take O5.5 `60¢` *(+4.8¢)*
 - **CGY @ BUF** Poly Take O6.5 `50¢` *(+4.3¢)*
 - **SEA @ NSH** Poly Take O6.5 `49¢` *(+4.1¢)*
+- **CGY @ BUF** Poly Take O7.5 `29¢` *(+3.9¢)*
+- **CGY @ BUF** Poly Take O5.5 `61¢` *(+3.9¢)*
 
 ---
 
@@ -53,10 +53,10 @@
 | **FLA @ BOS** (12/15) | **5.5** | `54¢` | `57/58¢` | `57/58¢` | 💡 **Poly Take U5.5** @43¢ *(+2.6¢)* |
 | **FLA @ BOS** (12/15) | **6.5** | `43¢` | `45/46¢` | `45/46¢` | ➖ Fair |
 | **CGY @ BUF** (12/15) | **4.5** | `84¢` | `80/81¢` | `81/82¢` | 💡 **Poly Take O4.5** @81¢ *(+3.2¢)* |
-| **CGY @ BUF** (12/15) | **5.5** | `65¢` | `59/60¢` | `60/61¢` | 🔥 **Poly Take O5.5** @60¢ *(+4.8¢)* |
+| **CGY @ BUF** (12/15) | **5.5** | `65¢` | `60/61¢` | `60/61¢` | 💡 **Poly Take O5.5** @61¢ *(+3.9¢)* |
 | **CGY @ BUF** (12/15) | **6.5** | `54¢` | `49/50¢` | `49/50¢` | 🔥 **Poly Take O6.5** @50¢ *(+4.3¢)* |
-| **CGY @ BUF** (12/15) | **7.5** | `33¢` | `27/28¢` | `28/29¢` | 🔥 **Poly Take O7.5** @28¢ *(+4.9¢)* |
-| **NYR @ NJD** (12/15) | **5.5** | `60¢` | `60/61¢` | `60/61¢` | ➖ Fair |
+| **CGY @ BUF** (12/15) | **7.5** | `33¢` | `27/29¢` | `28/29¢` | 💡 **Poly Take O7.5** @29¢ *(+3.9¢)* |
+| **NYR @ NJD** (12/15) | **5.5** | `60¢` | `60/61¢` | `61/62¢` | ➖ Fair |
 | **NYR @ NJD** (12/15) | **6.5** | `49¢` | `48/49¢` | `49/50¢` | ➖ Fair |
 | **TBL @ PIT** (12/15 ⏳) | **5.5** | `52¢` | `53/54¢` | - | ➖ Fair |
 | **TBL @ PIT** (12/15 ⏳) | **6.5** | `41¢` | `41/42¢` | - | ➖ Fair |
