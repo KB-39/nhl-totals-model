@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 15, 12:23 PM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (101 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
+*Dec 15, 12:38 PM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (100 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -36,17 +36,17 @@
 | **TBL @ PIT**<br>6:00pm CT | ⚪ Vasilevskiy / 🟢 Silovs<br>🏥 *-0.54* | **5.92** vs 5.5<br>*(+0.42)* | *⏳ Pending · O5.5 50%* `-122` |
 | **CAR @ CBJ**<br>6:00pm CT | 🟡 Kochetkov / 🟢 Greaves | **6.24** vs 6.5<br>*(-0.26)* | *Pass · U6.5 53%* `-130` |
 | **LAK @ DET**<br>6:30pm CT | 🟡 Kuemper / 🟢 Postava | **6.42** vs 5.5<br>*(+0.92)* | *Pass · O5.5 58%* `-135` *(EV +0.6%)*<br>🏦 O5.5 Poly `54/55¢` |
-| **WPG @ STL**<br>7:00pm CT | 🟡 Skinner / 🟡 Hofer<br>🏥 *-0.16* | **6.41** vs 6.5<br>*(-0.09)* | *Pass · U6.5 51%* `-120` |
+| **WPG @ STL**<br>7:00pm CT | 🟡 Skinner / 🟢 Hofer<br>🏥 *-0.16* | **6.41** vs 6.5<br>*(-0.09)* | *Pass · U6.5 51%* `-120` |
 | **SEA @ NSH**<br>7:00pm CT | 🟡 Grubauer / 🟢 Saros | **6.69** vs 6.5<br>*(+0.19)* | *💡 Lean · O6.5 53%* `-105` *(EV +4.2%)*<br>🏦 O6.5 Poly `48/49¢` · Kalshi `48/49¢` |
 | **TOR @ MIN**<br>7:00pm CT | 🟢 Stolarz / 🟢 Wallstedt<br>🏥 *-0.37* | **5.98** vs 5.5<br>*(+0.48)* | *Pass · O5.5 51%* `-130` |
 | **NYI @ UTA** 🔋<br>8:00pm CT | 🟢 Sorokin / ⚪ Cossa<br>🏥 *-0.26* | **6.30** vs 6.5<br>*(-0.20)* | *⏳ Pending · U6.5 52%* `-130` |
-| **WSH @ DAL**<br>8:30pm CT | ⚪ Thompson / 🟢 Oettinger<br>🏥 *-0.14* | **6.33** vs 6.5<br>*(-0.17)* | *⏳ Pending · U6.5 52%* `-125` |
+| **WSH @ DAL**<br>8:30pm CT | ⚪ Thompson / 🟢 Oettinger<br>🏥 *-0.14* | **6.33** vs 6.5<br>*(-0.17)* | *⏳ Pending · U6.5 52%* `-130` |
 
 ---
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (35 Lines · 11 Verified Edges · 4 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (36 Lines · 12 Verified Edges · 4 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
@@ -65,6 +65,7 @@
 | **LAK @ DET** (12/15) | **4.5** | `81¢` | `76/77¢` | - | 💡 **Poly Take O4.5** @77¢ *(+3.5¢)* |
 | **LAK @ DET** (12/15) | **5.5** | `59¢` | `54/55¢` | - | 🔥 **Poly Take O5.5** @55¢ *(+4.3¢)* |
 | **LAK @ DET** (12/15) | **6.5** | `49¢` | `44/45¢` | - | 💡 **Poly Take O6.5** @45¢ *(+3.6¢)* |
+| **LAK @ DET** (12/15) | **7.5** | `28¢` | `24/25¢` | `24/25¢` | 💡 **Poly Take O7.5** @25¢ *(+2.8¢)* |
 | **WPG @ STL** (12/15) | **5.5** | `60¢` | `57/59¢` | `58/59¢` | ➖ Fair |
 | **WPG @ STL** (12/15) | **6.5** | `49¢` | `46/48¢` | `47/48¢` | ➖ Fair |
 | **SEA @ NSH** (12/15) | **5.5** | `64¢` | `60/61¢` | `60/61¢` | 💡 **Poly Take O5.5** @61¢ *(+2.8¢)* |
