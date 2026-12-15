@@ -2,14 +2,14 @@
 - **Status:** GREEN
 
 ## Performance vs Trailing League Average
-- **Baseline RMSE:** 2.3274
-- **Model RMSE:** 2.3156
+- **Baseline RMSE:** 2.3259
+- **Model RMSE:** 2.3141
 - **RMSE Improvement:** 0.51%
-- **95% Bootstrap CI:** [0.22%, 0.78%]
-- **Scaled RidgeCV RMSE:** 2.3164 (0.47%)
+- **95% Bootstrap CI:** [0.22%, 0.8%]
+- **Scaled RidgeCV RMSE:** 2.3149 (0.47%)
 
 ## Model Parameters
-- **Coefficients:** {"away_proj_fxGF": 0.6754, "home_proj_fxGF": 0.5372, "away_proj_fxGA": 0.6296, "home_proj_fxGA": 0.6331, "away_proj_sp_fxGF": 0.1812, "home_proj_sp_fxGF": 0.2254, "away_proj_sp_fxGA": 0.531, "home_proj_sp_fxGA": 0.0234, "away_proj_hdGF": -1.2195, "home_proj_hdGF": -0.5307, "away_proj_hdGA": -0.2742, "home_proj_hdGA": 0.2863, "intercept": 1.3048}
+- **Coefficients:** {"away_proj_fxGF": 0.6758, "home_proj_fxGF": 0.533, "away_proj_fxGA": 0.631, "home_proj_fxGA": 0.6344, "away_proj_sp_fxGF": 0.1799, "home_proj_sp_fxGF": 0.2247, "away_proj_sp_fxGA": 0.5309, "home_proj_sp_fxGA": 0.0222, "away_proj_hdGF": -1.2193, "home_proj_hdGF": -0.5232, "away_proj_hdGA": -0.2706, "home_proj_hdGA": 0.2818, "intercept": 1.3062}
 
 ## Acceptance Test Result
 - **PASSED:** True
