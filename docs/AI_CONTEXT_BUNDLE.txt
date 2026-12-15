@@ -35,7 +35,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 14, 8:23 PM CT*
+*Dec 14, 8:38 PM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (104 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -65,7 +65,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 ## 📋 Active Slate (Mon, Dec 14 · 1 Game)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **VAN @ SJS**<br>9:00pm CT | 🟡 Lankinen / 🟡 Askarov<br>🏥 *+0.04* | **6.85** vs 6.5<br>*(+0.35)* | *Pass · O6.5 56%* `-148` *(EV -6.8%)* |
+| **VAN @ SJS**<br>9:00pm CT | 🟢 Lankinen / 🟢 Askarov<br>🏥 *+0.04* | **6.85** vs 6.5<br>*(+0.35)* | *Pass · O6.5 56%* `-148` *(EV -6.8%)* |
 
 <details>
 <summary>🔒 Started Games (4 Games) — Tap to expand</summary>
@@ -83,14 +83,14 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (28 Lines · 0 Verified Edges · 16 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (29 Lines · 0 Verified Edges · 17 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
 | **VAN @ SJS** (12/14) | **5.5** | `67¢` | `69/70¢` | `68/69¢` | ➖ Fair |
-| **VAN @ SJS** (12/14) | **6.5** | `57¢` | `58/59¢` | `57/58¢` | ➖ Fair |
+| **VAN @ SJS** (12/14) | **6.5** | `57¢` | `57/58¢` | `57/58¢` | ➖ Fair |
 | **FLA @ BOS** (12/15 ⏳) | **5.5** | `56¢` | `56/59¢` | - | ➖ Fair |
-| **FLA @ BOS** (12/15 ⏳) | **6.5** | `45¢` | `44/48¢` | - | ➖ Fair |
+| **FLA @ BOS** (12/15 ⏳) | **6.5** | `45¢` | `45/48¢` | - | ➖ Fair |
 | **CGY @ BUF** (12/15 ⏳) | **5.5** | `65¢` | `58/59¢` | - | ⏳ **Poly Take O5.5** @59¢ *(+5.9¢)* |
 | **CGY @ BUF** (12/15 ⏳) | **6.5** | `54¢` | `47/48¢` | - | ⏳ **Poly Take O6.5** @48¢ *(+6.4¢)* |
 | **CGY @ BUF** (12/15 ⏳) | **7.5** | `33¢` | `26/28¢` | - | ⏳ **Poly Take O7.5** @28¢ *(+5.1¢)* |
@@ -99,6 +99,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **NYR @ NJD** (12/15 ⏳) | **7.5** | `32¢` | `26/29¢` | - | ⏳ **Poly Take O7.5** @29¢ *(+2.6¢)* |
 | **TBL @ PIT** (12/15 ⏳) | **5.5** | `58¢` | `57/59¢` | - | ➖ Fair |
 | **TBL @ PIT** (12/15 ⏳) | **6.5** | `47¢` | `46/48¢` | - | ➖ Fair |
+| **CAR @ CBJ** (12/15 ⏳) | **4.5** | `82¢` | `76/79¢` | - | ⏳ **Poly Take O4.5** @79¢ *(+2.5¢)* |
 | **CAR @ CBJ** (12/15 ⏳) | **5.5** | `61¢` | `56/57¢` | - | ⏳ **Poly Take O5.5** @57¢ *(+3.8¢)* |
 | **CAR @ CBJ** (12/15 ⏳) | **6.5** | `50¢` | `45/46¢` | - | ⏳ **Poly Take O6.5** @46¢ *(+4.0¢)* |
 | **LAK @ DET** (12/15 ⏳) | **5.5** | `59¢` | `54/55¢` | - | ⏳ **Poly Take O5.5** @55¢ *(+4.4¢)* |
@@ -114,7 +115,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **NYI @ UTA** (12/15 ⏳) | **5.5** | `58¢` | `52/61¢` | - | ➖ Fair |
 | **NYI @ UTA** (12/15 ⏳) | **6.5** | `48¢` | `46/49¢` | - | ➖ Fair |
 | **WSH @ DAL** (12/15 ⏳) | **5.5** | `58¢` | `57/58¢` | - | ➖ Fair |
-| **WSH @ DAL** (12/15 ⏳) | **6.5** | `48¢` | `46/48¢` | - | ➖ Fair |
+| **WSH @ DAL** (12/15 ⏳) | **6.5** | `48¢` | `46/47¢` | - | ➖ Fair |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid; filters require spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ⏳ = unverified goalies.*
 </details>
@@ -5983,9 +5984,9 @@ jobs:
           git push
 
 --- START OF FILE reports/daily_signals.md ---
-# [TRUNCATED to first 120 of 169 lines]
+# [TRUNCATED to first 120 of 170 lines]
 # 🏒 NHL Totals Command Center
-*Dec 14, 8:23 PM CT*
+*Dec 14, 8:38 PM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (104 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -6015,7 +6016,7 @@ jobs:
 ## 📋 Active Slate (Mon, Dec 14 · 1 Game)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **VAN @ SJS**<br>9:00pm CT | 🟡 Lankinen / 🟡 Askarov<br>🏥 *+0.04* | **6.85** vs 6.5<br>*(+0.35)* | *Pass · O6.5 56%* `-148` *(EV -6.8%)* |
+| **VAN @ SJS**<br>9:00pm CT | 🟢 Lankinen / 🟢 Askarov<br>🏥 *+0.04* | **6.85** vs 6.5<br>*(+0.35)* | *Pass · O6.5 56%* `-148` *(EV -6.8%)* |
 
 <details>
 <summary>🔒 Started Games (4 Games) — Tap to expand</summary>
@@ -6033,14 +6034,14 @@ jobs:
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (28 Lines · 0 Verified Edges · 16 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (29 Lines · 0 Verified Edges · 17 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
 | **VAN @ SJS** (12/14) | **5.5** | `67¢` | `69/70¢` | `68/69¢` | ➖ Fair |
-| **VAN @ SJS** (12/14) | **6.5** | `57¢` | `58/59¢` | `57/58¢` | ➖ Fair |
+| **VAN @ SJS** (12/14) | **6.5** | `57¢` | `57/58¢` | `57/58¢` | ➖ Fair |
 | **FLA @ BOS** (12/15 ⏳) | **5.5** | `56¢` | `56/59¢` | - | ➖ Fair |
-| **FLA @ BOS** (12/15 ⏳) | **6.5** | `45¢` | `44/48¢` | - | ➖ Fair |
+| **FLA @ BOS** (12/15 ⏳) | **6.5** | `45¢` | `45/48¢` | - | ➖ Fair |
 | **CGY @ BUF** (12/15 ⏳) | **5.5** | `65¢` | `58/59¢` | - | ⏳ **Poly Take O5.5** @59¢ *(+5.9¢)* |
 | **CGY @ BUF** (12/15 ⏳) | **6.5** | `54¢` | `47/48¢` | - | ⏳ **Poly Take O6.5** @48¢ *(+6.4¢)* |
 | **CGY @ BUF** (12/15 ⏳) | **7.5** | `33¢` | `26/28¢` | - | ⏳ **Poly Take O7.5** @28¢ *(+5.1¢)* |
@@ -6049,6 +6050,7 @@ jobs:
 | **NYR @ NJD** (12/15 ⏳) | **7.5** | `32¢` | `26/29¢` | - | ⏳ **Poly Take O7.5** @29¢ *(+2.6¢)* |
 | **TBL @ PIT** (12/15 ⏳) | **5.5** | `58¢` | `57/59¢` | - | ➖ Fair |
 | **TBL @ PIT** (12/15 ⏳) | **6.5** | `47¢` | `46/48¢` | - | ➖ Fair |
+| **CAR @ CBJ** (12/15 ⏳) | **4.5** | `82¢` | `76/79¢` | - | ⏳ **Poly Take O4.5** @79¢ *(+2.5¢)* |
 | **CAR @ CBJ** (12/15 ⏳) | **5.5** | `61¢` | `56/57¢` | - | ⏳ **Poly Take O5.5** @57¢ *(+3.8¢)* |
 | **CAR @ CBJ** (12/15 ⏳) | **6.5** | `50¢` | `45/46¢` | - | ⏳ **Poly Take O6.5** @46¢ *(+4.0¢)* |
 | **LAK @ DET** (12/15 ⏳) | **5.5** | `59¢` | `54/55¢` | - | ⏳ **Poly Take O5.5** @55¢ *(+4.4¢)* |
@@ -6064,7 +6066,7 @@ jobs:
 | **NYI @ UTA** (12/15 ⏳) | **5.5** | `58¢` | `52/61¢` | - | ➖ Fair |
 | **NYI @ UTA** (12/15 ⏳) | **6.5** | `48¢` | `46/49¢` | - | ➖ Fair |
 | **WSH @ DAL** (12/15 ⏳) | **5.5** | `58¢` | `57/58¢` | - | ➖ Fair |
-| **WSH @ DAL** (12/15 ⏳) | **6.5** | `48¢` | `46/48¢` | - | ➖ Fair |
+| **WSH @ DAL** (12/15 ⏳) | **6.5** | `48¢` | `46/47¢` | - | ➖ Fair |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid; filters require spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ⏳ = unverified goalies.*
 </details>
@@ -6296,7 +6298,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3955
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-15T02:23:25.794173+00:00
+### Run Time: 2026-12-15T02:38:37.763557+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (10 new rows)
 
@@ -6452,7 +6454,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 18031 lines]
+# [TRUNCATED to first 4 of 18041 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
