@@ -35,7 +35,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 15, 9:53 PM CT*
+*Dec 16, 12:59 AM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (100 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (4 pregame lines, 4 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -89,16 +89,16 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **NYR @ PHI** (12/16 ⏳) | **4.5** | `81¢` | `77/78¢` | `78/79¢` | ⏳ **Poly Take O4.5** @78¢ *(+3.4¢)* |
+| **NYR @ PHI** (12/16 ⏳) | **4.5** | `82¢` | `78/79¢` | `79/80¢` | ⏳ **Poly Take O4.5** @79¢ *(+2.6¢)* |
 | **NYR @ PHI** (12/16 ⏳) | **5.5** | `60¢` | `55/56¢` | `56/57¢` | ⏳ **Poly Take O5.5** @56¢ *(+4.5¢)* |
-| **NYR @ PHI** (12/16 ⏳) | **6.5** | `50¢` | `44/45¢` | `44/45¢` | ⏳ **Poly Take O6.5** @45¢ *(+4.6¢)* |
+| **NYR @ PHI** (12/16 ⏳) | **6.5** | `50¢` | `45/46¢` | `45/46¢` | ⏳ **Poly Take O6.5** @46¢ *(+3.7¢)* |
 | **NYR @ PHI** (12/16 ⏳) | **7.5** | `29¢` | `24/26¢` | `25/26¢` | ⏳ **Poly Take O7.5** @26¢ *(+2.8¢)* |
-| **NYI @ COL** (12/16 ⏳) | **5.5** | `61¢` | `59/60¢` | `59/60¢` | ➖ Fair |
+| **NYI @ COL** (12/16 ⏳) | **5.5** | `61¢` | `58/60¢` | `58/60¢` | ➖ Fair |
 | **NYI @ COL** (12/16 ⏳) | **6.5** | `50¢` | `47/48¢` | `47/48¢` | ➖ Fair |
 | **VAN @ ANA** (12/16 ⏳) | **5.5** | `66¢` | `68/69¢` | `68/69¢` | ➖ Fair |
 | **VAN @ ANA** (12/16 ⏳) | **6.5** | `55¢` | `58/59¢` | `57/58¢` | ⏳ **Poly Take U6.5** @42¢ *(+2.7¢)* |
 | **SJS @ VGK** (12/16 ⏳) | **5.5** | `63¢` | `63/65¢` | `63/64¢` | ➖ Fair |
-| **SJS @ VGK** (12/16 ⏳) | **6.5** | `53¢` | `52/53¢` | `51/52¢` | ➖ Fair |
+| **SJS @ VGK** (12/16 ⏳) | **6.5** | `53¢` | `52/53¢` | `52/53¢` | ➖ Fair |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid; filters require spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ⏳ = unverified goalies.*
 </details>
@@ -5957,7 +5957,7 @@ jobs:
 --- START OF FILE reports/daily_signals.md ---
 # [TRUNCATED to first 120 of 141 lines]
 # 🏒 NHL Totals Command Center
-*Dec 15, 9:53 PM CT*
+*Dec 16, 12:59 AM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (100 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (4 pregame lines, 4 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -6011,16 +6011,16 @@ jobs:
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **NYR @ PHI** (12/16 ⏳) | **4.5** | `81¢` | `77/78¢` | `78/79¢` | ⏳ **Poly Take O4.5** @78¢ *(+3.4¢)* |
+| **NYR @ PHI** (12/16 ⏳) | **4.5** | `82¢` | `78/79¢` | `79/80¢` | ⏳ **Poly Take O4.5** @79¢ *(+2.6¢)* |
 | **NYR @ PHI** (12/16 ⏳) | **5.5** | `60¢` | `55/56¢` | `56/57¢` | ⏳ **Poly Take O5.5** @56¢ *(+4.5¢)* |
-| **NYR @ PHI** (12/16 ⏳) | **6.5** | `50¢` | `44/45¢` | `44/45¢` | ⏳ **Poly Take O6.5** @45¢ *(+4.6¢)* |
+| **NYR @ PHI** (12/16 ⏳) | **6.5** | `50¢` | `45/46¢` | `45/46¢` | ⏳ **Poly Take O6.5** @46¢ *(+3.7¢)* |
 | **NYR @ PHI** (12/16 ⏳) | **7.5** | `29¢` | `24/26¢` | `25/26¢` | ⏳ **Poly Take O7.5** @26¢ *(+2.8¢)* |
-| **NYI @ COL** (12/16 ⏳) | **5.5** | `61¢` | `59/60¢` | `59/60¢` | ➖ Fair |
+| **NYI @ COL** (12/16 ⏳) | **5.5** | `61¢` | `58/60¢` | `58/60¢` | ➖ Fair |
 | **NYI @ COL** (12/16 ⏳) | **6.5** | `50¢` | `47/48¢` | `47/48¢` | ➖ Fair |
 | **VAN @ ANA** (12/16 ⏳) | **5.5** | `66¢` | `68/69¢` | `68/69¢` | ➖ Fair |
 | **VAN @ ANA** (12/16 ⏳) | **6.5** | `55¢` | `58/59¢` | `57/58¢` | ⏳ **Poly Take U6.5** @42¢ *(+2.7¢)* |
 | **SJS @ VGK** (12/16 ⏳) | **5.5** | `63¢` | `63/65¢` | `63/64¢` | ➖ Fair |
-| **SJS @ VGK** (12/16 ⏳) | **6.5** | `53¢` | `52/53¢` | `51/52¢` | ➖ Fair |
+| **SJS @ VGK** (12/16 ⏳) | **6.5** | `53¢` | `52/53¢` | `52/53¢` | ➖ Fair |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid; filters require spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ⏳ = unverified goalies.*
 </details>
@@ -6080,7 +6080,7 @@ jobs:
 --- START OF FILE reports/exchange_scorecard.md ---
 # Prediction Market Exchange Scorecard (Risk-1u)
 
-*Updated: 2026-12-15T16:02:45.061944+00:00*
+*Updated: 2026-12-16T06:59:48.255381+00:00*
 
 - **Exchange Record:** **14-13 (51.9%)** across 27 plays
 - **Net Units (Risk 1u):** **`+5.38u` (+19.9% ROI)**
@@ -6119,7 +6119,7 @@ jobs:
 --- START OF FILE reports/forward_scorecard.md ---
 # Official Action & Shadow Scorecard
 
-*Updated: 2026-12-15T16:02:44.526278+00:00*
+*Updated: 2026-12-16T06:59:47.734041+00:00*
 
 - **Total Games Graded in Database:** 305
 
@@ -6270,9 +6270,9 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3830
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-16T03:53:33.720014+00:00
+### Run Time: 2026-12-16T06:59:48.877325+00:00
 - NHL Schedule: GREEN (0 new games)
-- DFO Goalies: GREEN (22 new rows)
+- DFO Goalies: GREEN (8 new rows)
 
 --- START OF FILE reports/model_evaluation.md ---
 # Sportsbook-Settled Walk-Forward Model Evaluation (v4.0 — 12-Feature HD Core)
@@ -6426,7 +6426,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 19257 lines]
+# [TRUNCATED to first 4 of 19265 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -6474,8 +6474,8 @@ connor ingram,1778.2333333333333,1.6599999999999966
 # [TRUNCATED to first 4 of 82 lines]
 name_clean,icetime_mins,raw_gsax
 igor shesterkin,267.68333333333334,4.960000000000001
-karel vejmelka,1409.3333333333333,-4.489999999999995
-jake oettinger,1461.1333333333334,15.269999999999996
+juuse saros,1541.6,4.230000000000004
+karel vejmelka,1409.3333333333333,-4.6200000000000045
 
 --- START OF FILE data/graded_exchange.csv ---
 # [TRUNCATED to first 4 of 28 lines]
@@ -6509,8 +6509,8 @@ gameId,season,game_date,away_team,home_team,away_goals,home_goals,actual_total_g
 # [TRUNCATED to first 4 of 82 lines]
 name_clean,icetime_mins,raw_gsax
 igor shesterkin,267.68333333333334,4.960000000000001
-karel vejmelka,1409.3333333333333,-4.489999999999995
-jake oettinger,1461.1333333333334,15.269999999999996
+juuse saros,1541.6,4.230000000000004
+karel vejmelka,1409.3333333333333,-4.6200000000000045
 
 --- START OF FILE data/market_lines.csv ---
 # [TRUNCATED to first 4 of 205 lines]
@@ -6576,8 +6576,8 @@ pid,name,name_norm,team_norm,pos_group,gp,icetime_mins,toi_pg,on_off_xg60,toi_pe
 8475790,Erik Gudbranson,erik gudbranson,CBJ,D,37,657.5333333333333,17.77117117117117,-0.10179557648535997,0.29618618618618614
 
 --- START OF FILE data/skaters_season_2026.csv ---
-# [TRUNCATED to first 4 of 727 lines]
+# [TRUNCATED to first 4 of 728 lines]
 pid,name,name_norm,team_norm,pos_group,gp,icetime_mins,toi_pg,on_off_xg60,toi_per_game_hrs
-8478042,Viktor Arvidsson,viktor arvidsson,DET,F,32,573.55,17.9234375,2.030103441130769,0.2987239583333333
-8481559,Jack Hughes,jack hughes,NJD,F,33,680.7833333333333,20.629797979797978,2.1669922893311018,0.3438299663299663
-8482964,Arber Xhekaj,arber xhekaj,MTL,D,34,465.96666666666664,13.704901960784312,-0.9799209973736822,0.22841503267973853
+8477500,Bo Horvat,bo horvat,NYI,F,32,664.8,20.775,1.7442742163718084,0.34625
+8475794,Tyler Seguin,tyler seguin,DAL,F,31,462.0,14.903225806451612,0.38401426899281077,0.24838709677419354
+8484262,Travis Mitchell,travis mitchell,ANA,D,14,194.11666666666667,13.86547619047619,-1.7693812734253616,0.23109126984126985
