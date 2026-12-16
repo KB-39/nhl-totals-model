@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 15, 5:53 PM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (85 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
+*Dec 15, 6:08 PM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (98 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (11 pregame lines, 11 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -18,52 +18,48 @@
 
 ## 🎯 Today's Official Plays (Tue, Dec 15)
 ### 💎 Official Exchange Plays (Poly / Kalshi · T-90m Take)
-- **CGY @ BUF** (6:00pm CT) — **Poly Take OVER 7.5** @ **`28¢`** *(Fair `33¢` · +4.9¢ Edge)* | Model `6.77` | 🟢 Wolf / 🟢 Luukkonen | 🏥 `BUF:Samuelsson(-0.07), BUF:Ostlund(+0.06)`
 - **SEA @ NSH** (7:00pm CT) — **Poly Take OVER 6.5** @ **`49¢`** *(Fair `53¢` · +4.1¢ Edge)* | Model `6.69` | 🟡 Grubauer / 🟢 Saros
+- **CGY @ BUF** (🔒 Started · 6:00pm CT) — **Poly Take OVER 7.5** @ **`28¢`** *(Fair `33¢` · +4.9¢ Edge)* | Model `6.77` | 🟢 Wolf / 🟢 Luukkonen | 🏥 `BUF:Samuelsson(-0.07), BUF:Ostlund(+0.06)`
 
 **💎 Best Exchange Spots (Poly / Kalshi):**
-- **CGY @ BUF** Poly Take O7.5 `28¢` *(+4.9¢)*
-- **CGY @ BUF** Poly Take O5.5 `60¢` *(+4.8¢)*
-- **CGY @ BUF** Poly Take O6.5 `50¢` *(+4.3¢)*
 - **SEA @ NSH** Poly Take O6.5 `49¢` *(+4.1¢)*
+- **LAK @ DET** Poly Take O6.5 `45¢` *(+3.6¢)*
+- **LAK @ DET** Poly Take O5.5 `56¢` *(+3.4¢)*
+- **SEA @ NSH** Poly Take O7.5 `29¢` *(+2.9¢)*
 
 ---
 
-## 📋 Active Slate (Tue, Dec 15 · 11 Games)
+## 📋 Active Slate (Tue, Dec 15 · 6 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **FLA @ BOS** 🔋<br>6:00pm CT | 🟢 Markstrom / 🟢 Swayman<br>🏥 *-0.28* | **6.05** vs 6.5<br>*(-0.45)* | *Pass · U6.5 56%* `-125` *(EV +0.8%)* |
-| **CGY @ BUF** 🔋<br>6:00pm CT | 🟢 Wolf / 🟢 Luukkonen | **6.77** vs 6.5<br>*(+0.27)* | *💡 Lean · O6.5 55%* `-102` *(EV +8.0%)*<br>💎 **Poly OVER 7.5** @28¢ *(+4.9¢)* |
-| **NYR @ NJD**<br>6:00pm CT | 🟢 Korpisalo / 🟢 Hellebuyck<br>🏥 *+0.11* | **6.41** vs 6.5<br>*(-0.09)* | *Pass · U6.5 51%* `-115` |
-| **TBL @ PIT**<br>6:00pm CT | 🟢 Vasilevskiy / 🟢 Silovs<br>🏥 *-0.54* | **5.80** vs 5.5<br>*(+0.30)* | *💡 Lean · U5.5 51%* `+102` *(EV +3.9%)*<br>🏦 U5.5 Poly `46/47¢` |
-| **CAR @ CBJ**<br>6:00pm CT | 🟢 Kochetkov / 🟢 Greaves | **6.24** vs 6.5<br>*(-0.26)* | *Pass · U6.5 53%* `-125` |
-| **LAK @ DET**<br>6:30pm CT | 🟡 Kuemper / 🟢 Postava | **6.42** vs 6.5<br>*(-0.08)* | *Pass · U6.5 51%* `-135` |
+| **LAK @ DET**<br>6:30pm CT | 🟢 Kuemper / 🟢 Postava | **6.42** vs 6.5<br>*(-0.08)* | *Pass · U6.5 51%* `-135` |
 | **WPG @ STL**<br>7:00pm CT | 🟡 Skinner / 🟢 Hofer<br>🏥 *-0.16* | **6.41** vs 6.5<br>*(-0.09)* | *Pass · U6.5 51%* `-120` |
 | **SEA @ NSH**<br>7:00pm CT | 🟡 Grubauer / 🟢 Saros | **6.69** vs 6.5<br>*(+0.19)* | *💡 Lean · O6.5 53%* `-105` *(EV +4.2%)*<br>🏦 O6.5 Poly `48/49¢` · Kalshi `48/49¢`<br>💎 **Poly OVER 6.5** @49¢ *(+4.1¢)* |
 | **TOR @ MIN**<br>7:00pm CT | 🟢 Stolarz / 🟢 Wallstedt<br>🏥 *-0.37* | **5.98** vs 5.5<br>*(+0.48)* | *Pass · O5.5 51%* `-130` |
 | **NYI @ UTA** 🔋<br>8:00pm CT | 🟢 Sorokin / ⚪ Cossa<br>🏥 *-0.26* | **6.30** vs 6.5<br>*(-0.20)* | *⏳ Pending · U6.5 52%* `-130` |
 | **WSH @ DAL**<br>8:30pm CT | 🟢 Thompson / 🟢 Oettinger<br>🏥 *-0.14* | **5.95** vs 5.5<br>*(+0.45)* | *Pass · O5.5 51%* `-115` |
 
+<details>
+<summary>🔒 Started Games (5 Games) — Tap to expand</summary>
+
+| Matchup | Goalies | Fair / Book | Call |
+|:---|:---|:---:|:---|
+| **FLA @ BOS** 🔋<br>🔒 6:00pm CT | 🟢 Markstrom / 🟢 Swayman<br>🏥 *-0.28* | **6.05** vs 6.5<br>*(-0.45)* | *Pass · U6.5 56%* `-125` |
+| **CGY @ BUF** 🔋<br>🔒 6:00pm CT | 🟢 Wolf / 🟢 Luukkonen | **6.77** vs 6.5<br>*(+0.27)* | *Pass · O6.5 55%* `-102`<br>💎 **Poly OVER 7.5** @28¢ *(+4.9¢)* |
+| **NYR @ NJD**<br>🔒 6:00pm CT | 🟢 Korpisalo / 🟢 Hellebuyck<br>🏥 *+0.11* | **6.41** vs 6.5<br>*(-0.09)* | *Pass · U6.5 51%* `-115` |
+| **TBL @ PIT**<br>🔒 6:00pm CT | 🟢 Vasilevskiy / 🟢 Silovs<br>🏥 *-0.54* | **5.80** vs 5.5<br>*(+0.30)* | *Pass · U5.5 51%* `+102` |
+| **CAR @ CBJ**<br>🔒 6:00pm CT | 🟢 Kochetkov / 🟢 Greaves | **6.24** vs 6.5<br>*(-0.26)* | *Pass · U6.5 53%* `-125` |
+
+</details>
+
 ---
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (34 Lines · 11 Verified Edges · 3 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (22 Lines · 5 Verified Edges · 3 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **FLA @ BOS** (12/15) | **5.5** | `54¢` | `57/58¢` | `57/58¢` | 💡 **Poly Take U5.5** @43¢ *(+2.6¢)* |
-| **FLA @ BOS** (12/15) | **6.5** | `43¢` | `45/46¢` | `45/46¢` | ➖ Fair |
-| **CGY @ BUF** (12/15) | **4.5** | `84¢` | `80/81¢` | `80/81¢` | 💡 **Poly Take O4.5** @81¢ *(+3.1¢)* |
-| **CGY @ BUF** (12/15) | **5.5** | `65¢` | `59/60¢` | `60/61¢` | 🔥 **Poly Take O5.5** @60¢ *(+4.8¢)* |
-| **CGY @ BUF** (12/15) | **6.5** | `54¢` | `49/50¢` | `49/50¢` | 🔥 **Poly Take O6.5** @50¢ *(+4.3¢)* |
-| **CGY @ BUF** (12/15) | **7.5** | `33¢` | `27/28¢` | `28/29¢` | 🔥 **Poly Take O7.5** @28¢ *(+4.9¢)* |
-| **NYR @ NJD** (12/15) | **5.5** | `60¢` | `61/62¢` | `61/62¢` | ➖ Fair |
-| **NYR @ NJD** (12/15) | **6.5** | `49¢` | `48/49¢` | `49/50¢` | ➖ Fair |
-| **TBL @ PIT** (12/15) | **5.5** | `50¢` | `53/54¢` | - | 💡 **Poly Take U5.5** @47¢ *(+3.0¢)* |
-| **TBL @ PIT** (12/15) | **6.5** | `39¢` | `41/42¢` | - | ➖ Fair |
-| **CAR @ CBJ** (12/15) | **5.5** | `57¢` | `59/60¢` | `59/60¢` | ➖ Fair |
-| **CAR @ CBJ** (12/15) | **6.5** | `46¢` | `47/48¢` | `46/47¢` | ➖ Fair |
 | **LAK @ DET** (12/15) | **5.5** | `59¢` | `55/56¢` | - | 💡 **Poly Take O5.5** @56¢ *(+3.4¢)* |
 | **LAK @ DET** (12/15) | **6.5** | `49¢` | `44/45¢` | - | 💡 **Poly Take O6.5** @45¢ *(+3.6¢)* |
 | **WPG @ STL** (12/15) | **5.5** | `60¢` | `58/59¢` | `58/59¢` | ➖ Fair |
