@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 16, 1:23 PM CT*
+*Dec 16, 1:38 PM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (102 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -30,7 +30,7 @@
 | **NYR @ PHI** 🔋<br>6:30pm CT | 🟡 Garand / 🟢 Woll | **6.35** vs 5.5<br>*(+0.85)* | *Pass · O5.5 57%* `-135` *(EV -1.1%)* |
 | **NYI @ COL** 🔋<br>8:00pm CT | 🟡 Varlamov / 🟢 Nabokov<br>🏥 *-0.16* | **6.38** vs 6.5<br>*(-0.12)* | *Pass · U6.5 51%* `-125` |
 | **VAN @ ANA**<br>8:00pm CT | 🟡 Merilainen / 🟢 Husso | **6.89** vs 6.5<br>*(+0.39)* | *Pass · O6.5 56%* `-148` *(EV -5.8%)* |
-| **SJS @ VGK**<br>9:00pm CT | 🟡 Askarov / ⚪ Hart | **6.61** vs 6.5<br>*(+0.11)* | *⏳ Pending · O6.5 52%* `-130` |
+| **SJS @ VGK**<br>9:00pm CT | 🟡 Askarov / ⚪ Hill | **6.61** vs 6.5<br>*(+0.11)* | *⏳ Pending · O6.5 52%* `-135` |
 
 ---
 
@@ -46,7 +46,7 @@
 | **NYI @ COL** (12/16) | **6.5** | `48¢` | `46/47¢` | `47/48¢` | ➖ Fair |
 | **VAN @ ANA** (12/16) | **5.5** | `68¢` | `69/70¢` | `69/70¢` | ➖ Fair |
 | **VAN @ ANA** (12/16) | **6.5** | `57¢` | `57/59¢` | `57/58¢` | ➖ Fair |
-| **SJS @ VGK** (12/16 ⏳) | **5.5** | `64¢` | `65/66¢` | `66/67¢` | ➖ Fair |
+| **SJS @ VGK** (12/16 ⏳) | **5.5** | `64¢` | `66/67¢` | `66/67¢` | ➖ Fair |
 | **SJS @ VGK** (12/16 ⏳) | **6.5** | `53¢` | `55/56¢` | `55/56¢` | ➖ Fair |
 | **STL @ BOS** (12/17 ⏳) | **5.5** | `62¢` | `58/60¢` | `58/60¢` | ⏳ **Poly Bid O5.5** @58¢ *(+3.6¢)* |
 | **STL @ BOS** (12/17 ⏳) | **6.5** | `51¢` | `48/49¢` | `47/49¢` | ⏳ **Kalshi Bid O6.5** @47¢ *(+3.9¢)* |
@@ -60,16 +60,16 @@
 | **DET @ WSH** (12/17 ⏳) | **6.5** | `49¢` | `47/49¢` | `47/49¢` | ➖ Fair |
 | **SEA @ CBJ** (12/17 ⏳) | **4.5** | `82¢` | `77/79¢` | `78/79¢` | ⏳ **Poly Take O4.5** @79¢ *(+3.5¢)* |
 | **SEA @ CBJ** (12/17 ⏳) | **5.5** | `62¢` | `56/57¢` | `57/58¢` | ⏳ **Poly Take O5.5** @57¢ *(+5.2¢)* |
-| **SEA @ CBJ** (12/17 ⏳) | **6.5** | `51¢` | `45/46¢` | `45/46¢` | ⏳ **Poly Take O6.5** @46¢ *(+5.5¢)* |
+| **SEA @ CBJ** (12/17 ⏳) | **6.5** | `52¢` | `45/46¢` | `45/47¢` | ⏳ **Poly Take O6.5** @46¢ *(+5.5¢)* |
 | **SEA @ CBJ** (12/17 ⏳) | **7.5** | `30¢` | `24/26¢` | `25/26¢` | ⏳ **Poly Take O7.5** @26¢ *(+4.3¢)* |
-| **TOR @ NJD** (12/17 ⏳) | **5.5** | `65¢` | `58/59¢` | `58/60¢` | ⏳ **Poly Take O5.5** @59¢ *(+6.1¢)* |
-| **TOR @ NJD** (12/17 ⏳) | **6.5** | `55¢` | `48/49¢` | `48/49¢` | ⏳ **Poly Take O6.5** @49¢ *(+5.7¢)* |
-| **TOR @ NJD** (12/17 ⏳) | **7.5** | `33¢` | `28/29¢` | `26/29¢` | ⏳ **Poly Take O7.5** @29¢ *(+4.4¢)* |
-| **DAL @ EDM** (12/17 ⏳) | **5.5** | `53¢` | `49/51¢` | `49/51¢` | ⏳ **Poly Bid O5.5** @49¢ *(+4.1¢)* |
+| **TOR @ NJD** (12/17 ⏳) | **5.5** | `65¢` | `58/59¢` | `59/60¢` | ⏳ **Poly Take O5.5** @59¢ *(+6.1¢)* |
+| **TOR @ NJD** (12/17 ⏳) | **6.5** | `55¢` | `47/49¢` | `47/49¢` | ⏳ **Poly Take O6.5** @49¢ *(+5.7¢)* |
+| **TOR @ NJD** (12/17 ⏳) | **7.5** | `33¢` | `26/27¢` | `26/28¢` | ⏳ **Poly Take O7.5** @27¢ *(+6.2¢)* |
+| **DAL @ EDM** (12/17 ⏳) | **5.5** | `53¢` | `50/51¢` | `49/51¢` | ⏳ **Kalshi Bid O5.5** @49¢ *(+4.1¢)* |
 | **DAL @ EDM** (12/17 ⏳) | **6.5** | `42¢` | `39/41¢` | `39/41¢` | ➖ Fair |
 | **CAR @ UTA** (12/17 ⏳) | **5.5** | `56¢` | `60/62¢` | `60/62¢` | ⏳ **Poly Take U5.5** @40¢ *(+4.1¢)* |
 | **CAR @ UTA** (12/17 ⏳) | **6.5** | `45¢` | `49/51¢` | `49/51¢` | ⏳ **Poly Take U6.5** @51¢ *(+4.1¢)* |
-| **CAR @ UTA** (12/17 ⏳) | **7.5** | `25¢` | `29/31¢` | `29/30¢` | ⏳ **Poly Take U7.5** @71¢ *(+4.2¢)* |
+| **CAR @ UTA** (12/17 ⏳) | **7.5** | `25¢` | `29/30¢` | `29/30¢` | ⏳ **Poly Take U7.5** @71¢ *(+4.2¢)* |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid; filters require spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ⏳ = unverified goalies.*
 </details>
