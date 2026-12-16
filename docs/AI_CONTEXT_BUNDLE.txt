@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 15, 8:53 PM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (85 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (4 pregame lines, 4 w/ vig)*
+*Dec 15, 9:08 PM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (99 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (4 pregame lines, 4 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -128,7 +128,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **NYR @ PHI**<br>12/16 · 6:30pm CT | **6.49** vs 5.5 | ➖ Pass · O5.5 59% `-135` *(EV +2.4%)* |
 | **NYI @ COL**<br>12/16 · 8:00pm CT | **6.48** vs 6.5<br>*(🏥-0.16)* | ➖ Pass · O6.5 50% `-102` *(EV -0.3%)* |
 | **VAN @ ANA**<br>12/16 · 8:00pm CT | **6.75** vs 6.5 | ➖ Pass · O6.5 54% `-148` *(EV -9.1%)* |
-| **SJS @ VGK**<br>12/16 · 9:00pm CT | **6.62** vs 6.5 | ➖ Pass · O6.5 52% `-118` *(EV -3.2%)* |
+| **SJS @ VGK**<br>12/16 · 9:00pm CT | **6.62** vs 6.5 | ➖ Pass · O6.5 52% `-122` *(EV -4.7%)* |
 
 </details>
 
@@ -5957,8 +5957,8 @@ jobs:
 --- START OF FILE reports/daily_signals.md ---
 # [TRUNCATED to first 120 of 141 lines]
 # 🏒 NHL Totals Command Center
-*Dec 15, 8:53 PM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (85 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (4 pregame lines, 4 w/ vig)*
+*Dec 15, 9:08 PM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (99 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (4 pregame lines, 4 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -6050,7 +6050,7 @@ jobs:
 | **NYR @ PHI**<br>12/16 · 6:30pm CT | **6.49** vs 5.5 | ➖ Pass · O5.5 59% `-135` *(EV +2.4%)* |
 | **NYI @ COL**<br>12/16 · 8:00pm CT | **6.48** vs 6.5<br>*(🏥-0.16)* | ➖ Pass · O6.5 50% `-102` *(EV -0.3%)* |
 | **VAN @ ANA**<br>12/16 · 8:00pm CT | **6.75** vs 6.5 | ➖ Pass · O6.5 54% `-148` *(EV -9.1%)* |
-| **SJS @ VGK**<br>12/16 · 9:00pm CT | **6.62** vs 6.5 | ➖ Pass · O6.5 52% `-118` *(EV -3.2%)* |
+| **SJS @ VGK**<br>12/16 · 9:00pm CT | **6.62** vs 6.5 | ➖ Pass · O6.5 52% `-122` *(EV -4.7%)* |
 
 </details>
 
@@ -6270,7 +6270,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3830
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-16T02:53:36.029913+00:00
+### Run Time: 2026-12-16T03:08:34.894705+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (22 new rows)
 
@@ -6426,7 +6426,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 19169 lines]
+# [TRUNCATED to first 4 of 19191 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -6548,11 +6548,11 @@ game_id,game_date,start_time_utc,away_team,home_team,status
 2026020011,2026-10-01,2026-10-01T23:00:00Z,BUF,CBJ,OFF
 
 --- START OF FILE data/skater_misses.csv ---
-# [TRUNCATED to first 4 of 20 lines]
+# [TRUNCATED to first 4 of 32 lines]
 team,espn_name,status,reason
+BUF,Matt Grzelcyk,Injured Reserve,not_in_2026_skaters
 COL,Mackenzie Blackwood,Out,not_in_2026_skaters
 DAL,Matt Duchene,Injured Reserve,not_in_2026_skaters
-DET,John Gibson,Out,not_in_2026_skaters
 
 --- START OF FILE data/skaters_season_2023.csv ---
 # [TRUNCATED to first 4 of 809 lines]

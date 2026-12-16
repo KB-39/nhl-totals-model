@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 15, 8:53 PM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (85 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (4 pregame lines, 4 w/ vig)*
+*Dec 15, 9:08 PM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (99 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (4 pregame lines, 4 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -92,7 +92,7 @@
 | **NYR @ PHI**<br>12/16 · 6:30pm CT | **6.49** vs 5.5 | ➖ Pass · O5.5 59% `-135` *(EV +2.4%)* |
 | **NYI @ COL**<br>12/16 · 8:00pm CT | **6.48** vs 6.5<br>*(🏥-0.16)* | ➖ Pass · O6.5 50% `-102` *(EV -0.3%)* |
 | **VAN @ ANA**<br>12/16 · 8:00pm CT | **6.75** vs 6.5 | ➖ Pass · O6.5 54% `-148` *(EV -9.1%)* |
-| **SJS @ VGK**<br>12/16 · 9:00pm CT | **6.62** vs 6.5 | ➖ Pass · O6.5 52% `-118` *(EV -3.2%)* |
+| **SJS @ VGK**<br>12/16 · 9:00pm CT | **6.62** vs 6.5 | ➖ Pass · O6.5 52% `-122` *(EV -4.7%)* |
 
 </details>
 
