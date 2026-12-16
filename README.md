@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 15, 7:53 PM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (99 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
+*Dec 15, 8:08 PM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (99 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (5 pregame lines, 5 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -23,14 +23,13 @@
 
 ---
 
-## 📋 Active Slate (Tue, Dec 15 · 2 Games)
+## 📋 Active Slate (Tue, Dec 15 · 1 Game)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **NYI @ UTA** 🔋<br>8:00pm CT | 🟢 Sorokin / 🟢 Cossa<br>🏥 *-0.26* | **6.06** vs 6.5<br>*(-0.44)* | *Pass · U6.5 56%* `-130` *(EV -1.2%)* |
 | **WSH @ DAL**<br>8:30pm CT | 🟢 Thompson / 🟢 Oettinger<br>🏥 *-0.14* | **5.95** vs 5.5<br>*(+0.45)* | *Pass · O5.5 51%* `-115` |
 
 <details>
-<summary>🔒 Started Games (9 Games) — Tap to expand</summary>
+<summary>🔒 Started Games (10 Games) — Tap to expand</summary>
 
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
@@ -43,6 +42,7 @@
 | **WPG @ STL**<br>🔒 7:00pm CT | 🟢 Skinner / 🟢 Hofer<br>🏥 *-0.16* | **6.41** vs 6.5<br>*(-0.09)* | *Pass · U6.5 51%* `-125` |
 | **SEA @ NSH**<br>🔒 7:00pm CT | 🟢 Grubauer / 🟢 Saros | **6.69** vs 6.5<br>*(+0.19)* | *Pass · O6.5 53%* `-105`<br>💎 **Poly OVER 6.5** @49¢ *(+4.1¢)* |
 | **TOR @ MIN**<br>🔒 7:00pm CT | 🟢 Stolarz / 🟢 Wallstedt<br>🏥 *-0.37* | **5.98** vs 5.5<br>*(+0.48)* | *Pass · O5.5 51%* `-130` |
+| **NYI @ UTA** 🔋<br>🔒 8:00pm CT | 🟢 Sorokin / 🟢 Cossa<br>🏥 *-0.26* | **6.06** vs 6.5<br>*(-0.44)* | *Pass · U6.5 56%* `-130` |
 
 </details>
 
@@ -50,23 +50,21 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (14 Lines · 0 Verified Edges · 4 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (12 Lines · 0 Verified Edges · 4 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **NYI @ UTA** (12/15) | **5.5** | `54¢` | `56/57¢` | `56/57¢` | ➖ Fair |
-| **NYI @ UTA** (12/15) | **6.5** | `43¢` | `44/45¢` | `44/45¢` | ➖ Fair |
-| **WSH @ DAL** (12/15) | **5.5** | `52¢` | `53/54¢` | `53/54¢` | ➖ Fair |
+| **WSH @ DAL** (12/15) | **5.5** | `52¢` | `52/53¢` | `53/54¢` | ➖ Fair |
 | **WSH @ DAL** (12/15) | **6.5** | `41¢` | `41/42¢` | `40/41¢` | ➖ Fair |
 | **NYR @ PHI** (12/16 ⏳) | **4.5** | `81¢` | `77/78¢` | `78/79¢` | ⏳ **Poly Take O4.5** @78¢ *(+3.4¢)* |
 | **NYR @ PHI** (12/16 ⏳) | **5.5** | `60¢` | `55/57¢` | `56/57¢` | ⏳ **Poly Take O5.5** @57¢ *(+3.5¢)* |
 | **NYR @ PHI** (12/16 ⏳) | **6.5** | `50¢` | `44/46¢` | `44/45¢` | ⏳ **Poly Take O6.5** @46¢ *(+3.6¢)* |
-| **NYR @ PHI** (12/16 ⏳) | **7.5** | `29¢` | `24/25¢` | `24/25¢` | ⏳ **Poly Take O7.5** @25¢ *(+3.7¢)* |
-| **NYI @ COL** (12/16 ⏳) | **5.5** | `61¢` | `59/60¢` | `59/60¢` | ➖ Fair |
+| **NYR @ PHI** (12/16 ⏳) | **7.5** | `29¢` | `24/26¢` | `24/25¢` | ⏳ **Poly Take O7.5** @26¢ *(+2.7¢)* |
+| **NYI @ COL** (12/16 ⏳) | **5.5** | `61¢` | `59/61¢` | `59/60¢` | ➖ Fair |
 | **NYI @ COL** (12/16 ⏳) | **6.5** | `50¢` | `47/49¢` | `47/48¢` | ➖ Fair |
 | **VAN @ ANA** (12/16 ⏳) | **5.5** | `66¢` | `67/69¢` | `68/69¢` | ➖ Fair |
 | **VAN @ ANA** (12/16 ⏳) | **6.5** | `55¢` | `56/57¢` | `57/58¢` | ➖ Fair |
-| **SJS @ VGK** (12/16 ⏳) | **5.5** | `63¢` | `63/64¢` | `63/64¢` | ➖ Fair |
+| **SJS @ VGK** (12/16 ⏳) | **5.5** | `63¢` | `62/64¢` | `63/64¢` | ➖ Fair |
 | **SJS @ VGK** (12/16 ⏳) | **6.5** | `53¢` | `51/53¢` | `51/52¢` | ➖ Fair |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid; filters require spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ⏳ = unverified goalies.*
