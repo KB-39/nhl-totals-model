@@ -35,7 +35,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 16, 9:38 PM CT*
+*Dec 16, 9:53 PM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (90 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (8 pregame lines, 8 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -96,9 +96,9 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **SEA @ CBJ** (12/17 ⏳) | **6.5** | `52¢` | `46/47¢` | - | ⏳ **Poly Take O6.5** @47¢ *(+4.6¢)* |
 | **SEA @ CBJ** (12/17 ⏳) | **7.5** | `30¢` | `25/27¢` | - | ⏳ **Poly Take O7.5** @27¢ *(+3.5¢)* |
 | **TOR @ NJD** (12/17 ⏳) | **4.5** | `84¢` | `79/80¢` | `80/81¢` | ⏳ **Poly Take O4.5** @80¢ *(+4.4¢)* |
-| **TOR @ NJD** (12/17 ⏳) | **5.5** | `65¢` | `58/59¢` | `59/60¢` | ⏳ **Poly Take O5.5** @59¢ *(+6.1¢)* |
+| **TOR @ NJD** (12/17 ⏳) | **5.5** | `65¢` | `59/60¢` | `59/60¢` | ⏳ **Poly Take O5.5** @60¢ *(+5.2¢)* |
 | **TOR @ NJD** (12/17 ⏳) | **6.5** | `55¢` | `48/49¢` | `48/49¢` | ⏳ **Poly Take O6.5** @49¢ *(+5.7¢)* |
-| **TOR @ NJD** (12/17 ⏳) | **7.5** | `33¢` | `26/27¢` | `27/28¢` | ⏳ **Poly Take O7.5** @27¢ *(+6.3¢)* |
+| **TOR @ NJD** (12/17 ⏳) | **7.5** | `33¢` | `27/28¢` | `27/28¢` | ⏳ **Poly Take O7.5** @28¢ *(+5.3¢)* |
 | **DAL @ EDM** (12/17 ⏳) | **5.5** | `53¢` | `49/50¢` | `49/50¢` | ⏳ **Poly Take O5.5** @50¢ *(+3.0¢)* |
 | **DAL @ EDM** (12/17 ⏳) | **6.5** | `42¢` | `38/40¢` | `38/39¢` | ⏳ **Poly Bid O6.5** @38¢ *(+4.1¢)* |
 | **CAR @ UTA** (12/17 ⏳) | **5.5** | `56¢` | `61/63¢` | `61/62¢` | ⏳ **Poly Take U5.5** @39¢ *(+5.0¢)* |
@@ -5968,7 +5968,7 @@ jobs:
 --- START OF FILE reports/daily_signals.md ---
 # [TRUNCATED to first 120 of 152 lines]
 # 🏒 NHL Totals Command Center
-*Dec 16, 9:38 PM CT*
+*Dec 16, 9:53 PM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (90 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (8 pregame lines, 8 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -6029,9 +6029,9 @@ jobs:
 | **SEA @ CBJ** (12/17 ⏳) | **6.5** | `52¢` | `46/47¢` | - | ⏳ **Poly Take O6.5** @47¢ *(+4.6¢)* |
 | **SEA @ CBJ** (12/17 ⏳) | **7.5** | `30¢` | `25/27¢` | - | ⏳ **Poly Take O7.5** @27¢ *(+3.5¢)* |
 | **TOR @ NJD** (12/17 ⏳) | **4.5** | `84¢` | `79/80¢` | `80/81¢` | ⏳ **Poly Take O4.5** @80¢ *(+4.4¢)* |
-| **TOR @ NJD** (12/17 ⏳) | **5.5** | `65¢` | `58/59¢` | `59/60¢` | ⏳ **Poly Take O5.5** @59¢ *(+6.1¢)* |
+| **TOR @ NJD** (12/17 ⏳) | **5.5** | `65¢` | `59/60¢` | `59/60¢` | ⏳ **Poly Take O5.5** @60¢ *(+5.2¢)* |
 | **TOR @ NJD** (12/17 ⏳) | **6.5** | `55¢` | `48/49¢` | `48/49¢` | ⏳ **Poly Take O6.5** @49¢ *(+5.7¢)* |
-| **TOR @ NJD** (12/17 ⏳) | **7.5** | `33¢` | `26/27¢` | `27/28¢` | ⏳ **Poly Take O7.5** @27¢ *(+6.3¢)* |
+| **TOR @ NJD** (12/17 ⏳) | **7.5** | `33¢` | `27/28¢` | `27/28¢` | ⏳ **Poly Take O7.5** @28¢ *(+5.3¢)* |
 | **DAL @ EDM** (12/17 ⏳) | **5.5** | `53¢` | `49/50¢` | `49/50¢` | ⏳ **Poly Take O5.5** @50¢ *(+3.0¢)* |
 | **DAL @ EDM** (12/17 ⏳) | **6.5** | `42¢` | `38/40¢` | `38/39¢` | ⏳ **Poly Bid O6.5** @38¢ *(+4.1¢)* |
 | **CAR @ UTA** (12/17 ⏳) | **5.5** | `56¢` | `61/63¢` | `61/62¢` | ⏳ **Poly Take U5.5** @39¢ *(+5.0¢)* |
@@ -6283,7 +6283,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3838
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-17T03:38:32.975891+00:00
+### Run Time: 2026-12-17T03:53:37.439865+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (8 new rows)
 
@@ -6439,7 +6439,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 19681 lines]
+# [TRUNCATED to first 4 of 19689 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
