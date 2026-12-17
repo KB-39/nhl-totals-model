@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 17, 1:23 PM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (105 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (16 pregame lines, 16 w/ vig)*
+*Dec 17, 1:38 PM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (104 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (16 pregame lines, 16 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -21,33 +21,33 @@
 
 **💎 Best Exchange Spots (Poly / Kalshi):**
 - **CAR @ UTA** Poly Take U5.5 `38¢` *(+7.0¢)*
-- **CAR @ UTA** Poly Take U6.5 `51¢` *(+5.3¢)*
-- **CAR @ UTA** Poly Take U7.5 `71¢` *(+5.2¢)*
+- **CAR @ UTA** Poly Take U6.5 `50¢` *(+6.2¢)*
+- **CAR @ UTA** Poly Take U7.5 `71¢` *(+5.1¢)*
 
 ---
 
 ## 📋 Active Slate (Thu, Dec 17 · 8 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **STL @ BOS**<br>6:00pm CT | ⚪ Hofer / 🟢 Swayman | **6.54** vs 6.5<br>*(+0.04)* | *⏳ Pending · O6.5 51%* `-108` *(EV -1.3%)* |
+| **STL @ BOS**<br>6:00pm CT | ⚪ Hofer / 🟢 Swayman<br>🏥 *+0.12* | **6.65** vs 6.5<br>*(+0.15)* | *⏳ Pending · O6.5 53%* `-108` *(EV +1.7%)*<br>🏦 O6.5 Poly `49/50¢` |
 | **CGY @ TBL**<br>6:00pm CT | 🟢 Wolf / 🟢 Hildeby<br>🏥 *-0.24* | **6.54** vs 6.5<br>*(+0.04)* | *Pass · O6.5 51%* `-110` *(EV -2.2%)* |
 | **LAK @ PIT**<br>6:00pm CT | 🟡 Kuemper / 🟢 Murashov | **6.52** vs 6.5<br>*(+0.02)* | *Pass · O6.5 51%* `+102` *(EV +2.9%)*<br>🏦 O6.5 Poly `47/48¢` |
 | **DET @ WSH**<br>6:00pm CT | 🟢 Postava / 🟡 Thompson<br>🏥 *-0.12* | **6.17** vs 6.5<br>*(-0.33)* | *Pass · U6.5 54%* `-125` *(EV -2.4%)* |
 | **SEA @ CBJ**<br>6:00pm CT | ⚪ Grubauer / 🟢 Talbot | **6.61** vs 6.5<br>*(+0.11)* | *⏳ Pending · O6.5 52%* `-102` *(EV +3.5%)* |
 | **TOR @ NJD**<br>6:30pm CT | ⚪ Stolarz / 🟡 Hellebuyck<br>🏥 *+0.10* | **6.82** vs 6.5<br>*(+0.32)* | *⏳ Pending · O6.5 55%* `+102` *(EV +11.5%)*<br>🏦 O6.5 Poly `46/47¢` · Kalshi `46/47¢` |
 | **DAL @ EDM**<br>7:00pm CT | 🟢 DeSmith / 🟢 Levi | **5.89** vs 5.5<br>*(+0.39)* | *Pass · U5.5 50%* `+102` *(EV +1.1%)*<br>🏦 U5.5 Poly `47/48¢` · Kalshi `47/48¢` |
-| **CAR @ UTA**<br>8:00pm CT | 🟡 Bussi / 🟡 Vejmelka<br>🏥 *-0.24* | **6.04** vs 6.5<br>*(-0.46)* | *💡 Lean · U6.5 56%* `-112` *(EV +6.3%)*<br>🏦 U6.5 Poly `50/51¢` · Kalshi `49/50¢` |
+| **CAR @ UTA**<br>8:00pm CT | 🟡 Bussi / 🟡 Vejmelka<br>🏥 *-0.24* | **6.04** vs 6.5<br>*(-0.46)* | *💡 Lean · U6.5 56%* `-112` *(EV +6.3%)*<br>🏦 U6.5 Poly `49/50¢` · Kalshi `49/50¢` |
 
 ---
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (45 Lines · 3 Verified Edges · 27 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (45 Lines · 3 Verified Edges · 28 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **STL @ BOS** (12/17 ⏳) | **5.5** | `62¢` | `60/61¢` | - | ➖ Fair |
-| **STL @ BOS** (12/17 ⏳) | **6.5** | `51¢` | `49/50¢` | - | ➖ Fair |
+| **STL @ BOS** (12/17 ⏳) | **5.5** | `63¢` | `60/61¢` | - | ➖ Fair |
+| **STL @ BOS** (12/17 ⏳) | **6.5** | `53¢` | `49/50¢` | - | ⏳ **Poly Take O6.5** @50¢ *(+2.6¢)* |
 | **CGY @ TBL** (12/17) | **5.5** | `62¢` | `61/62¢` | - | ➖ Fair |
 | **CGY @ TBL** (12/17) | **6.5** | `51¢` | `49/50¢` | - | ➖ Fair |
 | **LAK @ PIT** (12/17) | **5.5** | `61¢` | `58/59¢` | - | ➖ Fair |
@@ -64,8 +64,8 @@
 | **DAL @ EDM** (12/17) | **5.5** | `51¢` | `52/53¢` | `52/53¢` | ➖ Fair |
 | **DAL @ EDM** (12/17) | **6.5** | `40¢` | `40/41¢` | `41/42¢` | ➖ Fair |
 | **CAR @ UTA** (12/17) | **5.5** | `55¢` | `62/63¢` | `62/63¢` | 🔥 **Poly Take U5.5** @38¢ *(+7.0¢)* |
-| **CAR @ UTA** (12/17) | **6.5** | `44¢` | `49/50¢` | `50/51¢` | 🔥 **Poly Take U6.5** @51¢ *(+5.3¢)* |
-| **CAR @ UTA** (12/17) | **7.5** | `24¢` | `29/30¢` | `29/30¢` | 🔥 **Poly Take U7.5** @71¢ *(+5.2¢)* |
+| **CAR @ UTA** (12/17) | **6.5** | `44¢` | `50/51¢` | `50/51¢` | 🔥 **Poly Take U6.5** @50¢ *(+6.2¢)* |
+| **CAR @ UTA** (12/17) | **7.5** | `24¢` | `29/31¢` | `30/31¢` | 🔥 **Poly Take U7.5** @71¢ *(+5.1¢)* |
 | **CHI @ OTT** (12/18 ⏳) | **4.5** | `78¢` | `73/74¢` | `73/74¢` | ⏳ **Poly Take O4.5** @74¢ *(+4.4¢)* |
 | **CHI @ OTT** (12/18 ⏳) | **5.5** | `56¢` | `50/52¢` | `50/52¢` | ⏳ **Poly Take O5.5** @52¢ *(+4.2¢)* |
 | **CHI @ OTT** (12/18 ⏳) | **6.5** | `45¢` | `38/40¢` | `38/39¢` | ⏳ **Poly Take O6.5** @40¢ *(+5.0¢)* |
@@ -86,7 +86,7 @@
 | **ANA @ MIN** (12/18 ⏳) | **6.5** | `44¢` | `52/53¢` | `52/54¢` | ⏳ **Poly Take U6.5** @48¢ *(+8.1¢)* |
 | **ANA @ MIN** (12/18 ⏳) | **7.5** | `24¢` | `31/32¢` | `31/33¢` | ⏳ **Poly Take U7.5** @69¢ *(+7.1¢)* |
 | **CAR @ COL** (12/18 ⏳) | **5.5** | `59¢` | `60/62¢` | `60/62¢` | ➖ Fair |
-| **CAR @ COL** (12/18 ⏳) | **6.5** | `48¢` | `50/52¢` | `50/52¢` | ⏳ **Poly Bid U6.5** @48¢ *(+3.9¢)* |
+| **CAR @ COL** (12/18 ⏳) | **6.5** | `48¢` | `51/52¢` | `50/52¢` | ⏳ **Poly Take U6.5** @49¢ *(+2.9¢)* |
 | **NYI @ VGK** (12/18 ⏳) | **4.5** | `83¢` | `77/80¢` | `77/80¢` | ⏳ **Poly Take O4.5** @80¢ *(+3.1¢)* |
 | **NYI @ VGK** (12/18 ⏳) | **5.5** | `63¢` | `56/57¢` | `56/57¢` | ⏳ **Poly Take O5.5** @57¢ *(+6.1¢)* |
 | **NYI @ VGK** (12/18 ⏳) | **6.5** | `52¢` | `45/46¢` | `44/46¢` | ⏳ **Poly Take O6.5** @46¢ *(+6.4¢)* |
@@ -96,7 +96,7 @@
 </details>
 
 <details>
-<summary>🏥 Star Injury Impacts (10 Games — TOI>=17.5m, Active 1.00x) — Tap to expand</summary>
+<summary>🏥 Star Injury Impacts (11 Games — TOI>=17.5m, Active 1.00x) — Tap to expand</summary>
 
 | Date | Matchup | Adj | Missing Star Skaters |
 |:---|:---|---:|:---|
@@ -105,6 +105,7 @@
 | 12/17 | **CGY @ TBL** | `-0.24` | TBL:Hagel(-0.22) |
 | 12/18 | **CAR @ COL** | `-0.14` | COL:MacKinnon(-0.14) |
 | 12/17 | **DET @ WSH** | `-0.12` | WSH:Chychrun(-0.12) |
+| 12/17 | **STL @ BOS** | `+0.12` | BOS:Lindholm(+0.10) |
 | 12/18 | **CHI @ OTT** | `-0.12` | CHI:Kane(-0.06), CHI:Bedard(-0.05) |
 | 12/17 | **TOR @ NJD** | `+0.10` | NJD:Pesce(+0.10) |
 | 12/18 | **MTL @ BUF** | `+0.05` | MTL:Guhle(+0.05), BUF:Samuelsson(-0.06), BUF:Ostlund(+0.05) |
