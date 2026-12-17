@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 16, 8:23 PM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (89 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (9 pregame lines, 9 w/ vig)*
+*Dec 16, 8:38 PM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (103 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (9 pregame lines, 9 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -46,7 +46,7 @@
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **SJS @ VGK** (12/16 ⏳) | **5.5** | `64¢` | `65/67¢` | - | ➖ Fair |
+| **SJS @ VGK** (12/16 ⏳) | **5.5** | `63¢` | `64/66¢` | - | ➖ Fair |
 | **SJS @ VGK** (12/16 ⏳) | **6.5** | `53¢` | `54/55¢` | - | ➖ Fair |
 | **STL @ BOS** (12/17 ⏳) | **5.5** | `62¢` | `59/60¢` | `59/60¢` | ➖ Fair |
 | **STL @ BOS** (12/17 ⏳) | **6.5** | `51¢` | `48/49¢` | `48/49¢` | ➖ Fair |
@@ -61,15 +61,15 @@
 | **SEA @ CBJ** (12/17 ⏳) | **4.5** | `83¢` | `78/79¢` | - | ⏳ **Poly Take O4.5** @79¢ *(+3.5¢)* |
 | **SEA @ CBJ** (12/17 ⏳) | **5.5** | `62¢` | `56/57¢` | - | ⏳ **Poly Take O5.5** @57¢ *(+5.2¢)* |
 | **SEA @ CBJ** (12/17 ⏳) | **6.5** | `51¢` | `45/46¢` | - | ⏳ **Poly Take O6.5** @46¢ *(+5.5¢)* |
-| **SEA @ CBJ** (12/17 ⏳) | **7.5** | `30¢` | `25/27¢` | `25/27¢` | ⏳ **Poly Take O7.5** @27¢ *(+3.5¢)* |
+| **SEA @ CBJ** (12/17 ⏳) | **7.5** | `30¢` | `25/27¢` | - | ⏳ **Poly Take O7.5** @27¢ *(+3.5¢)* |
 | **TOR @ NJD** (12/17 ⏳) | **4.5** | `84¢` | `80/81¢` | `80/82¢` | ⏳ **Poly Take O4.5** @81¢ *(+3.5¢)* |
 | **TOR @ NJD** (12/17 ⏳) | **5.5** | `65¢` | `58/59¢` | `59/60¢` | ⏳ **Poly Take O5.5** @59¢ *(+6.1¢)* |
 | **TOR @ NJD** (12/17 ⏳) | **6.5** | `55¢` | `48/49¢` | `48/49¢` | ⏳ **Poly Take O6.5** @49¢ *(+5.7¢)* |
 | **TOR @ NJD** (12/17 ⏳) | **7.5** | `33¢` | `26/27¢` | `27/28¢` | ⏳ **Poly Take O7.5** @27¢ *(+6.3¢)* |
 | **DAL @ EDM** (12/17 ⏳) | **5.5** | `53¢` | `49/50¢` | `49/51¢` | ⏳ **Poly Take O5.5** @50¢ *(+3.0¢)* |
-| **DAL @ EDM** (12/17 ⏳) | **6.5** | `42¢` | `39/40¢` | `38/39¢` | ⏳ **Kalshi Bid O6.5** @38¢ *(+4.1¢)* |
-| **CAR @ UTA** (12/17 ⏳) | **5.5** | `56¢` | `62/63¢` | `61/63¢` | ⏳ **Poly Take U5.5** @38¢ *(+5.9¢)* |
-| **CAR @ UTA** (12/17 ⏳) | **6.5** | `45¢` | `51/52¢` | `50/52¢` | ⏳ **Poly Take U6.5** @49¢ *(+5.9¢)* |
+| **DAL @ EDM** (12/17 ⏳) | **6.5** | `42¢` | `38/40¢` | `38/39¢` | ⏳ **Poly Bid O6.5** @38¢ *(+4.1¢)* |
+| **CAR @ UTA** (12/17 ⏳) | **5.5** | `56¢` | `61/63¢` | `61/63¢` | ⏳ **Poly Take U5.5** @39¢ *(+4.9¢)* |
+| **CAR @ UTA** (12/17 ⏳) | **6.5** | `45¢` | `50/52¢` | `50/52¢` | ⏳ **Poly Take U6.5** @50¢ *(+4.9¢)* |
 | **CAR @ UTA** (12/17 ⏳) | **7.5** | `25¢` | `30/31¢` | `30/31¢` | ⏳ **Poly Take U7.5** @70¢ *(+5.1¢)* |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid; filters require spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ⏳ = unverified goalies.*
