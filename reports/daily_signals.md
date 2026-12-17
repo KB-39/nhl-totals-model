@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 16, 8:53 PM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (103 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (9 pregame lines, 9 w/ vig)*
+*Dec 16, 9:08 PM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (89 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (9 pregame lines, 9 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -22,19 +22,18 @@
 
 ---
 
-## 📋 Active Slate (Wed, Dec 16 · 1 Game)
-| Matchup | Goalies | Fair / Book | Call |
-|:---|:---|:---:|:---|
-| **SJS @ VGK**<br>9:00pm CT | 🟢 Askarov / ⚪ Hill | **6.61** vs 6.5<br>*(+0.11)* | *⏳ Pending · O6.5 52%* `-135` |
+## 📋 Active Slate (Wed, Dec 16)
+*All 4 scheduled games have started — expand Started Games below to review.*
 
 <details>
-<summary>🔒 Started Games (3 Games) — Tap to expand</summary>
+<summary>🔒 Started Games (4 Games) — Tap to expand</summary>
 
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
 | **NYR @ PHI** 🔋<br>🔒 6:30pm CT | 🟢 Garand / 🟢 Woll | **6.35** vs 5.5<br>*(+0.85)* | *Pass · O5.5 57%* `-130`<br>💎 **Poly OVER 6.5** @43¢ *(+4.2¢)* |
 | **NYI @ COL** 🔋<br>🔒 8:00pm CT | 🟢 Varlamov / 🟢 Nabokov<br>🏥 *-0.16* | **6.38** vs 6.5<br>*(-0.12)* | *Pass · U6.5 51%* `-122` |
 | **VAN @ ANA**<br>🔒 8:00pm CT | 🟢 Merilainen / 🟢 Husso | **6.89** vs 6.5<br>*(+0.39)* | *Pass · O6.5 56%* `-148` |
+| **SJS @ VGK**<br>🔒 9:00pm CT | 🟢 Askarov / ⚪ Hill | **6.61** vs 6.5<br>*(+0.11)* | *Pass · O6.5 52%* `-135` |
 
 </details>
 
@@ -42,12 +41,10 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (25 Lines · 0 Verified Edges · 17 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (23 Lines · 0 Verified Edges · 17 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **SJS @ VGK** (12/16 ⏳) | **5.5** | `64¢` | `65/66¢` | - | ➖ Fair |
-| **SJS @ VGK** (12/16 ⏳) | **6.5** | `53¢` | `53/54¢` | - | ➖ Fair |
 | **STL @ BOS** (12/17 ⏳) | **5.5** | `62¢` | `59/60¢` | `59/60¢` | ➖ Fair |
 | **STL @ BOS** (12/17 ⏳) | **6.5** | `51¢` | `48/49¢` | `48/49¢` | ➖ Fair |
 | **CGY @ TBL** (12/17 ⏳) | **4.5** | `82¢` | `77/79¢` | `78/79¢` | ⏳ **Poly Take O4.5** @79¢ *(+2.8¢)* |
@@ -60,7 +57,7 @@
 | **DET @ WSH** (12/17 ⏳) | **6.5** | `49¢` | `48/49¢` | `48/49¢` | ➖ Fair |
 | **SEA @ CBJ** (12/17 ⏳) | **4.5** | `83¢` | `78/79¢` | - | ⏳ **Poly Take O4.5** @79¢ *(+3.5¢)* |
 | **SEA @ CBJ** (12/17 ⏳) | **5.5** | `62¢` | `56/57¢` | - | ⏳ **Poly Take O5.5** @57¢ *(+5.2¢)* |
-| **SEA @ CBJ** (12/17 ⏳) | **6.5** | `51¢` | `45/46¢` | - | ⏳ **Poly Take O6.5** @46¢ *(+5.5¢)* |
+| **SEA @ CBJ** (12/17 ⏳) | **6.5** | `52¢` | `45/47¢` | - | ⏳ **Poly Take O6.5** @47¢ *(+4.5¢)* |
 | **SEA @ CBJ** (12/17 ⏳) | **7.5** | `30¢` | `25/27¢` | - | ⏳ **Poly Take O7.5** @27¢ *(+3.5¢)* |
 | **TOR @ NJD** (12/17 ⏳) | **4.5** | `84¢` | `80/81¢` | `80/82¢` | ⏳ **Poly Take O4.5** @81¢ *(+3.5¢)* |
 | **TOR @ NJD** (12/17 ⏳) | **5.5** | `65¢` | `58/59¢` | `59/60¢` | ⏳ **Poly Take O5.5** @59¢ *(+6.1¢)* |
