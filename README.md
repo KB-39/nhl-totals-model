@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 17, 2:08 PM CT*
+*Dec 17, 2:23 PM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (104 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (16 pregame lines, 16 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -34,15 +34,15 @@
 | **LAK @ PIT**<br>6:00pm CT | 🟡 Kuemper / 🟢 Murashov | **6.52** vs 6.5<br>*(+0.02)* | *Pass · O6.5 51%* `+102` *(EV +2.9%)*<br>🏦 O6.5 Poly `47/48¢` |
 | **DET @ WSH**<br>6:00pm CT | 🟢 Postava / 🟡 Thompson<br>🏥 *-0.12* | **6.17** vs 6.5<br>*(-0.33)* | *Pass · U6.5 54%* `-125` *(EV -2.4%)* |
 | **SEA @ CBJ**<br>6:00pm CT | ⚪ Grubauer / 🟢 Talbot | **6.61** vs 6.5<br>*(+0.11)* | *⏳ Pending · O6.5 52%* `-102` *(EV +3.5%)* |
-| **TOR @ NJD**<br>6:30pm CT | ⚪ Stolarz / 🟡 Hellebuyck<br>🏥 *+0.10* | **6.82** vs 6.5<br>*(+0.32)* | *⏳ Pending · O6.5 55%* `+102` *(EV +11.5%)*<br>🏦 O6.5 Poly `46/47¢` |
-| **DAL @ EDM**<br>7:00pm CT | 🟢 DeSmith / 🟢 Levi | **5.89** vs 5.5<br>*(+0.39)* | *Pass · U5.5 50%* `+102` *(EV +1.1%)*<br>🏦 U5.5 Poly `47/48¢` · Kalshi `47/48¢` |
+| **TOR @ NJD**<br>6:30pm CT | ⚪ Stolarz / 🟡 Hellebuyck<br>🏥 *+0.10* | **6.82** vs 6.5<br>*(+0.32)* | *⏳ Pending · O6.5 55%* `+105` *(EV +13.2%)*<br>🏦 O6.5 Poly `46/47¢` |
+| **DAL @ EDM**<br>7:00pm CT | 🟢 DeSmith / 🟢 Levi | **5.89** vs 5.5<br>*(+0.39)* | *Pass · U5.5 50%* `+102` *(EV +1.1%)*<br>🏦 U5.5 Poly `47/48¢` · Kalshi `46/47¢` |
 | **CAR @ UTA**<br>8:00pm CT | 🟡 Bussi / 🟡 Vejmelka<br>🏥 *-0.24* | **6.04** vs 6.5<br>*(-0.46)* | *💡 Lean · U6.5 56%* `-112` *(EV +6.3%)*<br>🏦 U6.5 Poly `49/50¢` · Kalshi `49/50¢` |
 
 ---
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (45 Lines · 3 Verified Edges · 29 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (45 Lines · 3 Verified Edges · 30 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
@@ -61,7 +61,7 @@
 | **TOR @ NJD** (12/17 ⏳) | **5.5** | `65¢` | `57/58¢` | - | ⏳ **Poly Take O5.5** @58¢ *(+7.1¢)* |
 | **TOR @ NJD** (12/17 ⏳) | **6.5** | `55¢` | `46/47¢` | - | ⏳ **Poly Take O6.5** @47¢ *(+7.6¢)* |
 | **TOR @ NJD** (12/17 ⏳) | **7.5** | `34¢` | `28/29¢` | `27/28¢` | ⏳ **Poly Take O7.5** @29¢ *(+4.5¢)* |
-| **DAL @ EDM** (12/17) | **5.5** | `51¢` | `52/53¢` | `52/53¢` | ➖ Fair |
+| **DAL @ EDM** (12/17) | **5.5** | `51¢` | `52/53¢` | `53/54¢` | ➖ Fair |
 | **DAL @ EDM** (12/17) | **6.5** | `40¢` | `41/42¢` | `41/42¢` | ➖ Fair |
 | **CAR @ UTA** (12/17) | **5.5** | `55¢` | `62/63¢` | `62/63¢` | 🔥 **Poly Take U5.5** @38¢ *(+7.0¢)* |
 | **CAR @ UTA** (12/17) | **6.5** | `44¢` | `50/51¢` | `50/51¢` | 🔥 **Poly Take U6.5** @50¢ *(+6.2¢)* |
@@ -85,8 +85,8 @@
 | **ANA @ MIN** (12/18 ⏳) | **5.5** | `55¢` | `63/64¢` | `63/65¢` | ⏳ **Poly Take U5.5** @37¢ *(+8.1¢)* |
 | **ANA @ MIN** (12/18 ⏳) | **6.5** | `44¢` | `52/53¢` | `52/54¢` | ⏳ **Poly Take U6.5** @48¢ *(+8.1¢)* |
 | **ANA @ MIN** (12/18 ⏳) | **7.5** | `24¢` | `31/32¢` | `31/33¢` | ⏳ **Poly Take U7.5** @69¢ *(+7.1¢)* |
-| **CAR @ COL** (12/18 ⏳) | **5.5** | `59¢` | `60/62¢` | `60/62¢` | ➖ Fair |
-| **CAR @ COL** (12/18 ⏳) | **6.5** | `48¢` | `51/52¢` | `50/52¢` | ⏳ **Poly Take U6.5** @49¢ *(+2.9¢)* |
+| **CAR @ COL** (12/18 ⏳) | **5.5** | `59¢` | `61/62¢` | `61/63¢` | ⏳ **Kalshi Bid U5.5** @37¢ *(+4.1¢)* |
+| **CAR @ COL** (12/18 ⏳) | **6.5** | `48¢` | `50/52¢` | `50/52¢` | ⏳ **Poly Bid U6.5** @48¢ *(+3.9¢)* |
 | **NYI @ VGK** (12/18 ⏳) | **4.5** | `83¢` | `77/80¢` | `77/80¢` | ⏳ **Poly Take O4.5** @80¢ *(+3.1¢)* |
 | **NYI @ VGK** (12/18 ⏳) | **5.5** | `63¢` | `56/57¢` | `56/57¢` | ⏳ **Poly Take O5.5** @57¢ *(+6.1¢)* |
 | **NYI @ VGK** (12/18 ⏳) | **6.5** | `52¢` | `45/46¢` | `44/46¢` | ⏳ **Poly Take O6.5** @46¢ *(+6.4¢)* |
