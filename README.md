@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 17, 7:38 PM CT*
+*Dec 17, 7:53 PM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (100 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (9 pregame lines, 9 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -28,7 +28,7 @@
 ## 📋 Active Slate (Thu, Dec 17 · 1 Game)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **CAR @ UTA**<br>8:00pm CT | 🟡 Bussi / 🟢 Vejmelka | **6.28** vs 6.5<br>*(-0.22)* | *Pass · U6.5 53%* `-112` *(EV -0.5%)*<br>🏦 U6.5 Poly `49/50¢` |
+| **CAR @ UTA**<br>8:00pm CT | 🟢 Bussi / 🟢 Vejmelka | **6.28** vs 6.5<br>*(-0.22)* | *Pass · U6.5 53%* `-112` *(EV -0.5%)*<br>🏦 U6.5 Poly `49/50¢` |
 
 <details>
 <summary>🔒 Started Games (7 Games) — Tap to expand</summary>
@@ -58,9 +58,9 @@
 | **CHI @ OTT** (12/18 ⏳) | **4.5** | `78¢` | `73/74¢` | - | ⏳ **Poly Take O4.5** @74¢ *(+4.4¢)* |
 | **CHI @ OTT** (12/18 ⏳) | **5.5** | `56¢` | `51/52¢` | - | ⏳ **Poly Take O5.5** @52¢ *(+4.3¢)* |
 | **CHI @ OTT** (12/18 ⏳) | **6.5** | `45¢` | `39/40¢` | `39/40¢` | ⏳ **Poly Take O6.5** @40¢ *(+5.2¢)* |
-| **CHI @ OTT** (12/18 ⏳) | **7.5** | `25¢` | `20/22¢` | `20/21¢` | ⏳ **Poly Take O7.5** @22¢ *(+2.9¢)* |
+| **CHI @ OTT** (12/18 ⏳) | **7.5** | `25¢` | `20/22¢` | `20/22¢` | ⏳ **Poly Take O7.5** @22¢ *(+3.0¢)* |
 | **NSH @ NYR** (12/18 ⏳) | **5.5** | `60¢` | `58/59¢` | `58/59¢` | ➖ Fair |
-| **NSH @ NYR** (12/18 ⏳) | **6.5** | `50¢` | `47/49¢` | `48/49¢` | ➖ Fair |
+| **NSH @ NYR** (12/18 ⏳) | **6.5** | `50¢` | `47/49¢` | `47/49¢` | ➖ Fair |
 | **DET @ PHI** (12/18 ⏳) | **4.5** | `81¢` | `74/76¢` | `74/75¢` | ⏳ **Poly Take O4.5** @76¢ *(+4.8¢)* |
 | **DET @ PHI** (12/18 ⏳) | **5.5** | `60¢` | `53/55¢` | `53/54¢` | ⏳ **Poly Take O5.5** @55¢ *(+5.0¢)* |
 | **DET @ PHI** (12/18 ⏳) | **6.5** | `49¢` | `42/44¢` | `42/44¢` | ⏳ **Poly Take O6.5** @44¢ *(+5.2¢)* |
@@ -68,12 +68,12 @@
 | **SEA @ PIT** (12/18 ⏳) | **5.5** | `63¢` | `60/62¢` | `60/62¢` | ➖ Fair |
 | **SEA @ PIT** (12/18 ⏳) | **6.5** | `52¢` | `49/50¢` | `49/50¢` | ➖ Fair |
 | **MTL @ BUF** (12/18 ⏳) | **5.5** | `63¢` | `59/60¢` | `60/61¢` | ⏳ **Poly Take O5.5** @60¢ *(+3.5¢)* |
-| **MTL @ BUF** (12/18 ⏳) | **6.5** | `53¢` | `48/49¢` | `49/50¢` | ⏳ **Poly Take O6.5** @49¢ *(+3.9¢)* |
+| **MTL @ BUF** (12/18 ⏳) | **6.5** | `53¢` | `48/49¢` | `48/50¢` | ⏳ **Poly Take O6.5** @49¢ *(+3.8¢)* |
 | **MTL @ BUF** (12/18 ⏳) | **7.5** | `32¢` | `28/29¢` | `28/29¢` | ⏳ **Poly Take O7.5** @29¢ *(+2.6¢)* |
 | **ANA @ MIN** (12/18 ⏳) | **4.5** | `77¢` | `80/82¢` | `82/83¢` | ⏳ **Poly Take U4.5** @20¢ *(+2.7¢)* |
 | **ANA @ MIN** (12/18 ⏳) | **5.5** | `55¢` | `63/64¢` | `64/65¢` | ⏳ **Poly Take U5.5** @37¢ *(+8.1¢)* |
 | **ANA @ MIN** (12/18 ⏳) | **6.5** | `44¢` | `52/53¢` | `52/54¢` | ⏳ **Poly Take U6.5** @48¢ *(+8.1¢)* |
-| **ANA @ MIN** (12/18 ⏳) | **7.5** | `24¢` | `31/32¢` | `31/32¢` | ⏳ **Poly Take U7.5** @69¢ *(+7.1¢)* |
+| **ANA @ MIN** (12/18 ⏳) | **7.5** | `24¢` | `31/32¢` | `31/33¢` | ⏳ **Poly Take U7.5** @69¢ *(+7.1¢)* |
 | **CAR @ COL** (12/18 ⏳) | **5.5** | `59¢` | `61/64¢` | `62/63¢` | ⏳ **Poly Bid U5.5** @36¢ *(+4.9¢)* |
 | **CAR @ COL** (12/18 ⏳) | **6.5** | `48¢` | `50/52¢` | `50/52¢` | ⏳ **Poly Bid U6.5** @48¢ *(+3.9¢)* |
 | **CAR @ COL** (12/18 ⏳) | **7.5** | `27¢` | `30/32¢` | `30/31¢` | ⏳ **Poly Take U7.5** @70¢ *(+2.6¢)* |
