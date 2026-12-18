@@ -35,7 +35,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 17, 9:38 PM CT*
+*Dec 17, 9:53 PM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (104 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (8 pregame lines, 8 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -89,7 +89,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **CHI @ OTT** (12/18 ⏳) | **6.5** | `45¢` | `39/40¢` | - | ⏳ **Poly Take O6.5** @40¢ *(+5.2¢)* |
 | **CHI @ OTT** (12/18 ⏳) | **7.5** | `25¢` | `20/21¢` | - | ⏳ **Poly Take O7.5** @21¢ *(+3.9¢)* |
 | **NSH @ NYR** (12/18 ⏳) | **5.5** | `60¢` | `58/59¢` | `58/59¢` | ➖ Fair |
-| **NSH @ NYR** (12/18 ⏳) | **6.5** | `50¢` | `47/49¢` | `47/49¢` | ➖ Fair |
+| **NSH @ NYR** (12/18 ⏳) | **6.5** | `50¢` | `47/49¢` | `48/49¢` | ➖ Fair |
 | **DET @ PHI** (12/18 ⏳) | **4.5** | `81¢` | `76/78¢` | - | ⏳ **Poly Take O4.5** @78¢ *(+3.2¢)* |
 | **DET @ PHI** (12/18 ⏳) | **5.5** | `60¢` | `54/55¢` | - | ⏳ **Poly Take O5.5** @55¢ *(+5.1¢)* |
 | **DET @ PHI** (12/18 ⏳) | **6.5** | `49¢` | `43/44¢` | - | ⏳ **Poly Take O6.5** @44¢ *(+5.3¢)* |
@@ -5968,7 +5968,7 @@ jobs:
 --- START OF FILE reports/daily_signals.md ---
 # [TRUNCATED to first 120 of 152 lines]
 # 🏒 NHL Totals Command Center
-*Dec 17, 9:38 PM CT*
+*Dec 17, 9:53 PM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (104 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (8 pregame lines, 8 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -6022,7 +6022,7 @@ jobs:
 | **CHI @ OTT** (12/18 ⏳) | **6.5** | `45¢` | `39/40¢` | - | ⏳ **Poly Take O6.5** @40¢ *(+5.2¢)* |
 | **CHI @ OTT** (12/18 ⏳) | **7.5** | `25¢` | `20/21¢` | - | ⏳ **Poly Take O7.5** @21¢ *(+3.9¢)* |
 | **NSH @ NYR** (12/18 ⏳) | **5.5** | `60¢` | `58/59¢` | `58/59¢` | ➖ Fair |
-| **NSH @ NYR** (12/18 ⏳) | **6.5** | `50¢` | `47/49¢` | `47/49¢` | ➖ Fair |
+| **NSH @ NYR** (12/18 ⏳) | **6.5** | `50¢` | `47/49¢` | `48/49¢` | ➖ Fair |
 | **DET @ PHI** (12/18 ⏳) | **4.5** | `81¢` | `76/78¢` | - | ⏳ **Poly Take O4.5** @78¢ *(+3.2¢)* |
 | **DET @ PHI** (12/18 ⏳) | **5.5** | `60¢` | `54/55¢` | - | ⏳ **Poly Take O5.5** @55¢ *(+5.1¢)* |
 | **DET @ PHI** (12/18 ⏳) | **6.5** | `49¢` | `43/44¢` | - | ⏳ **Poly Take O6.5** @44¢ *(+5.3¢)* |
@@ -6284,7 +6284,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3765
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-18T03:38:31.973160+00:00
+### Run Time: 2026-12-18T03:53:45.683516+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (16 new rows)
 
@@ -6440,7 +6440,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 20505 lines]
+# [TRUNCATED to first 4 of 20521 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
