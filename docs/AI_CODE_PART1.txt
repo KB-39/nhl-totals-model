@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 18, 2:08 PM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (92 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (16 pregame lines, 16 w/ vig)*
+*Dec 18, 2:23 PM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (106 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (16 pregame lines, 16 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -115,11 +115,11 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **BOS @ NJD** (12/19 ⏳) | **5.5** | `69¢` | `58/60¢` | `59/60¢` | ⏳ **Poly Take O5.5** @60¢ *(+9.0¢)* |
 | **BOS @ NJD** (12/19 ⏳) | **6.5** | `59¢` | `47/49¢` | `47/49¢` | ⏳ **Poly Take O6.5** @49¢ *(+9.9¢)* |
 | **BOS @ NJD** (12/19 ⏳) | **7.5** | `38¢` | `27/28¢` | `27/28¢` | ⏳ **Poly Take O7.5** @28¢ *(+9.5¢)* |
-| **CGY @ FLA** (12/19 ⏳) | **4.5** | `84¢` | `77/79¢` | `77/78¢` | ⏳ **Poly Take O4.5** @79¢ *(+4.7¢)* |
-| **CGY @ FLA** (12/19 ⏳) | **5.5** | `64¢` | `55/56¢` | `55/56¢` | ⏳ **Poly Take O5.5** @56¢ *(+8.0¢)* |
-| **CGY @ FLA** (12/19 ⏳) | **6.5** | `53¢` | `44/45¢` | `43/44¢` | ⏳ **Poly Take O6.5** @45¢ *(+8.4¢)* |
-| **CGY @ FLA** (12/19 ⏳) | **7.5** | `32¢` | `24/25¢` | `24/25¢` | ⏳ **Poly Take O7.5** @25¢ *(+7.2¢)* |
-| **UTA @ EDM** (12/19 ⏳) | **5.5** | `57¢` | `57/58¢` | `57/59¢` | ➖ Fair |
+| **CGY @ FLA** (12/19 ⏳) | **4.5** | `83¢` | `77/79¢` | `77/78¢` | ⏳ **Poly Take O4.5** @79¢ *(+4.4¢)* |
+| **CGY @ FLA** (12/19 ⏳) | **5.5** | `63¢` | `55/56¢` | `55/56¢` | ⏳ **Poly Take O5.5** @56¢ *(+7.5¢)* |
+| **CGY @ FLA** (12/19 ⏳) | **6.5** | `53¢` | `44/45¢` | `43/44¢` | ⏳ **Poly Take O6.5** @45¢ *(+7.8¢)* |
+| **CGY @ FLA** (12/19 ⏳) | **7.5** | `32¢` | `24/25¢` | `24/25¢` | ⏳ **Poly Take O7.5** @25¢ *(+6.7¢)* |
+| **UTA @ EDM** (12/19 ⏳) | **5.5** | `57¢` | `57/58¢` | `57/58¢` | ➖ Fair |
 | **UTA @ EDM** (12/19 ⏳) | **6.5** | `46¢` | `46/48¢` | `46/48¢` | ➖ Fair |
 | **TBL @ TOR** (12/19 ⏳) | **5.5** | `56¢` | `55/56¢` | `56/57¢` | ➖ Fair |
 | **TBL @ TOR** (12/19 ⏳) | **6.5** | `45¢` | `43/44¢` | `44/45¢` | ➖ Fair |
@@ -127,7 +127,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **STL @ WSH** (12/19 ⏳) | **6.5** | `49¢` | `50/51¢` | `49/51¢` | ➖ Fair |
 | **LAK @ CBJ** (12/19 ⏳) | **4.5** | `81¢` | `76/78¢` | `76/78¢` | ⏳ **Poly Take O4.5** @78¢ *(+3.3¢)* |
 | **LAK @ CBJ** (12/19 ⏳) | **5.5** | `60¢` | `52/53¢` | `53/54¢` | ⏳ **Poly Take O5.5** @53¢ *(+7.0¢)* |
-| **LAK @ CBJ** (12/19 ⏳) | **6.5** | `49¢` | `42/43¢` | `42/43¢` | ⏳ **Poly Take O6.5** @43¢ *(+6.3¢)* |
+| **LAK @ CBJ** (12/19 ⏳) | **6.5** | `49¢` | `41/43¢` | `42/43¢` | ⏳ **Poly Take O6.5** @43¢ *(+6.3¢)* |
 | **LAK @ CBJ** (12/19 ⏳) | **7.5** | `28¢` | `22/24¢` | `22/24¢` | ⏳ **Poly Take O7.5** @24¢ *(+4.4¢)* |
 | **MTL @ MIN** (12/19 ⏳) | **5.5** | `56¢` | `53/55¢` | `53/55¢` | ➖ Fair |
 | **MTL @ MIN** (12/19 ⏳) | **6.5** | `45¢` | `42/44¢` | `42/44¢` | ➖ Fair |
@@ -142,7 +142,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 </details>
 
 <details>
-<summary>🏥 Star Injury Impacts (10 Games — TOI>=17.5m, Active 1.00x) — Tap to expand</summary>
+<summary>🏥 Star Injury Impacts (11 Games — TOI>=17.5m, Active 1.00x) — Tap to expand</summary>
 
 | Date | Matchup | Adj | Missing Star Skaters |
 |:---|:---|---:|:---|
@@ -154,6 +154,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | 12/18 | **CAR @ COL** | `-0.14` | COL:MacKinnon(-0.14) |
 | 12/18 | **CHI @ OTT** | `-0.12` | CHI:Kane(-0.06), CHI:Bedard(-0.05) |
 | 12/19 | **STL @ WSH** | `-0.12` | WSH:Chychrun(-0.12) |
+| 12/19 | **CGY @ FLA** | `-0.05` | CGY:Parekh(-0.04) |
 | 12/18 | **MTL @ BUF** | `+0.05` | MTL:Guhle(+0.05), BUF:Samuelsson(-0.06), BUF:Ostlund(+0.05) |
 | 12/19 | **SJS @ VAN** | `+0.04` | VAN:Buium(+0.05) |
 
@@ -165,7 +166,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
 | **BOS @ NJD**<br>12/19 · 11:00am CT | **7.12** vs 6.5<br>*(🏥+0.42)* | ⚡ 🔥 **O6.5 (59%)** `-105` *(EV +15.9%)* |
-| **CGY @ FLA**<br>12/19 · 12:00pm CT | **6.76** vs 5.5 | 🔥🔥 🔥 **O5.5 (63%)** `-130` *(EV +10.7%)* |
+| **CGY @ FLA**<br>12/19 · 12:00pm CT | **6.72** vs 5.5<br>*(🏥-0.05)* | 🔥🔥 🔥 **O5.5 (62%)** `-130` *(EV +9.7%)* |
 | **UTA @ EDM**<br>12/19 · 2:30pm CT | **6.23** vs 6.5 | ➖ Pass · U6.5 53% `-122` *(EV -3.0%)* |
 | **TBL @ TOR**<br>12/19 · 6:00pm CT | **6.17** vs 6.5<br>*(🏥-0.21)* | ➖ Pass · U6.5 54% `-130` *(EV -4.1%)* |
 | **STL @ WSH**<br>12/19 · 6:00pm CT | **6.38** vs 6.5<br>*(🏥-0.12)* | ➖ Pass · U6.5 51% `-108` *(EV -1.6%)* |
