@@ -35,7 +35,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 18, 12:53 PM CT*
+*Dec 18, 12:58 PM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (93 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (16 pregame lines, 16 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -68,7 +68,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **MTL @ BUF**<br>6:30pm CT | 🟢 Dobes / 🟡 Ellis<br>🏥 *+0.05* | **6.55** vs 6.5<br>*(+0.05)* | *Pass · O6.5 51%* `-112` *(EV -2.7%)* |
 | **ANA @ MIN**<br>7:00pm CT | ⚪ Husso / 🟡 Gustavsson<br>🏥 *-0.35* | **6.01** vs 6.5<br>*(-0.49)* | *⏳ Pending · U6.5 57%* `-105` *(EV +10.5%)* |
 | **CAR @ COL** 🔋<br>8:00pm CT | ⚪ Kochetkov / 🟢 Wedgewood<br>🏥 *-0.14* | **6.31** vs 6.5<br>*(-0.19)* | *⏳ Pending · U6.5 52%* `-115` *(EV -2.5%)* |
-| **NYI @ VGK**<br>9:00pm CT | ⚪ Sorokin / ⚪ Hart | **6.67** vs 6.5<br>*(+0.17)* | *⏳ Pending · O6.5 53%* `+110` *(EV +11.6%)*<br>🏦 O6.5 Poly `44/45¢` · Kalshi `44/45¢` |
+| **NYI @ VGK**<br>9:00pm CT | 🟡 Sorokin / ⚪ Hart | **6.67** vs 6.5<br>*(+0.17)* | *⏳ Pending · O6.5 53%* `+110` *(EV +11.6%)*<br>🏦 O6.5 Poly `44/45¢` · Kalshi `44/45¢` |
 
 <details>
 <summary>🔒 Started Games (1 Game) — Tap to expand</summary>
@@ -106,7 +106,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **NYI @ VGK** (12/18 ⏳) | **4.5** | `83¢` | `77/79¢` | `77/79¢` | ⏳ **Poly Take O4.5** @79¢ *(+4.0¢)* |
 | **NYI @ VGK** (12/18 ⏳) | **5.5** | `63¢` | `56/57¢` | `56/57¢` | ⏳ **Poly Take O5.5** @57¢ *(+6.0¢)* |
 | **NYI @ VGK** (12/18 ⏳) | **6.5** | `52¢` | `44/45¢` | `44/45¢` | ⏳ **Poly Take O6.5** @45¢ *(+7.2¢)* |
-| **NYI @ VGK** (12/18 ⏳) | **7.5** | `31¢` | `25/27¢` | `25/26¢` | ⏳ **Poly Take O7.5** @27¢ *(+4.2¢)* |
+| **NYI @ VGK** (12/18 ⏳) | **7.5** | `31¢` | `25/27¢` | `24/26¢` | ⏳ **Poly Take O7.5** @27¢ *(+4.2¢)* |
 | **BOS @ NJD** (12/19 ⏳) | **4.5** | `87¢` | `79/80¢` | `79/81¢` | ⏳ **Poly Take O4.5** @80¢ *(+6.6¢)* |
 | **BOS @ NJD** (12/19 ⏳) | **5.5** | `69¢` | `58/60¢` | `58/60¢` | ⏳ **Poly Take O5.5** @60¢ *(+8.9¢)* |
 | **BOS @ NJD** (12/19 ⏳) | **6.5** | `59¢` | `47/49¢` | `47/48¢` | ⏳ **Poly Take O6.5** @49¢ *(+9.9¢)* |
@@ -6000,7 +6000,7 @@ jobs:
 --- START OF FILE reports/daily_signals.md ---
 # [TRUNCATED to first 120 of 184 lines]
 # 🏒 NHL Totals Command Center
-*Dec 18, 12:53 PM CT*
+*Dec 18, 12:58 PM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (93 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (16 pregame lines, 16 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -6033,7 +6033,7 @@ jobs:
 | **MTL @ BUF**<br>6:30pm CT | 🟢 Dobes / 🟡 Ellis<br>🏥 *+0.05* | **6.55** vs 6.5<br>*(+0.05)* | *Pass · O6.5 51%* `-112` *(EV -2.7%)* |
 | **ANA @ MIN**<br>7:00pm CT | ⚪ Husso / 🟡 Gustavsson<br>🏥 *-0.35* | **6.01** vs 6.5<br>*(-0.49)* | *⏳ Pending · U6.5 57%* `-105` *(EV +10.5%)* |
 | **CAR @ COL** 🔋<br>8:00pm CT | ⚪ Kochetkov / 🟢 Wedgewood<br>🏥 *-0.14* | **6.31** vs 6.5<br>*(-0.19)* | *⏳ Pending · U6.5 52%* `-115` *(EV -2.5%)* |
-| **NYI @ VGK**<br>9:00pm CT | ⚪ Sorokin / ⚪ Hart | **6.67** vs 6.5<br>*(+0.17)* | *⏳ Pending · O6.5 53%* `+110` *(EV +11.6%)*<br>🏦 O6.5 Poly `44/45¢` · Kalshi `44/45¢` |
+| **NYI @ VGK**<br>9:00pm CT | 🟡 Sorokin / ⚪ Hart | **6.67** vs 6.5<br>*(+0.17)* | *⏳ Pending · O6.5 53%* `+110` *(EV +11.6%)*<br>🏦 O6.5 Poly `44/45¢` · Kalshi `44/45¢` |
 
 <details>
 <summary>🔒 Started Games (1 Game) — Tap to expand</summary>
@@ -6071,7 +6071,7 @@ jobs:
 | **NYI @ VGK** (12/18 ⏳) | **4.5** | `83¢` | `77/79¢` | `77/79¢` | ⏳ **Poly Take O4.5** @79¢ *(+4.0¢)* |
 | **NYI @ VGK** (12/18 ⏳) | **5.5** | `63¢` | `56/57¢` | `56/57¢` | ⏳ **Poly Take O5.5** @57¢ *(+6.0¢)* |
 | **NYI @ VGK** (12/18 ⏳) | **6.5** | `52¢` | `44/45¢` | `44/45¢` | ⏳ **Poly Take O6.5** @45¢ *(+7.2¢)* |
-| **NYI @ VGK** (12/18 ⏳) | **7.5** | `31¢` | `25/27¢` | `25/26¢` | ⏳ **Poly Take O7.5** @27¢ *(+4.2¢)* |
+| **NYI @ VGK** (12/18 ⏳) | **7.5** | `31¢` | `25/27¢` | `24/26¢` | ⏳ **Poly Take O7.5** @27¢ *(+4.2¢)* |
 | **BOS @ NJD** (12/19 ⏳) | **4.5** | `87¢` | `79/80¢` | `79/81¢` | ⏳ **Poly Take O4.5** @80¢ *(+6.6¢)* |
 | **BOS @ NJD** (12/19 ⏳) | **5.5** | `69¢` | `58/60¢` | `58/60¢` | ⏳ **Poly Take O5.5** @60¢ *(+8.9¢)* |
 | **BOS @ NJD** (12/19 ⏳) | **6.5** | `59¢` | `47/49¢` | `47/48¢` | ⏳ **Poly Take O6.5** @49¢ *(+9.9¢)* |
@@ -6123,7 +6123,7 @@ jobs:
 --- START OF FILE reports/exchange_scorecard.md ---
 # Prediction Market Exchange Scorecard (Risk-1u)
 
-*Updated: 2026-12-18T16:02:50.307265+00:00*
+*Updated: 2026-12-18T18:58:44.923554+00:00*
 
 - **Exchange Record:** **15-15 (50.0%)** across 30 plays
 - **Net Units (Risk 1u):** **`+4.42u` (+14.7% ROI)**
@@ -6165,7 +6165,7 @@ jobs:
 --- START OF FILE reports/forward_scorecard.md ---
 # Official Action & Shadow Scorecard
 
-*Updated: 2026-12-18T16:02:49.799860+00:00*
+*Updated: 2026-12-18T18:58:44.541090+00:00*
 
 - **Total Games Graded in Database:** 328
 
@@ -6316,7 +6316,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3771
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-18T18:53:38.819779+00:00
+### Run Time: 2026-12-18T18:58:45.743385+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (16 new rows)
 
@@ -6472,7 +6472,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 20777 lines]
+# [TRUNCATED to first 4 of 20793 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -6547,9 +6547,9 @@ gameId,season,game_date,away_team,home_team,away_goals,home_goals,actual_total_g
 --- START OF FILE data/holdout_predictions.csv ---
 # [TRUNCATED to first 4 of 3183 lines]
 gameId,season,game_date,away_team,home_team,away_goals,home_goals,actual_total_goals,sportsbook_total_goals,away_5v5_fxGF,home_5v5_fxGF,away_5v5_fxGA,home_5v5_fxGA,away_sp_fxGF,home_sp_fxGF,away_sp_fxGA,home_sp_fxGA,away_5v5_hdGF,home_5v5_hdGF,away_5v5_hdGA,home_5v5_hdGA,away_proj_fxGF,away_proj_fxGA,away_post_proj_fxGF,away_post_proj_fxGA,away_post_ewm_fxGF,away_post_ewm_fxGA,away_proj_sp_fxGF,away_proj_sp_fxGA,away_post_proj_sp_fxGF,away_post_proj_sp_fxGA,away_post_ewm_sp_fxGF,away_post_ewm_sp_fxGA,away_proj_hdGF,away_proj_hdGA,away_post_proj_hdGF,away_post_proj_hdGA,away_post_ewm_hdGF,away_post_ewm_hdGA,home_proj_fxGF,home_proj_fxGA,home_post_proj_fxGF,home_post_proj_fxGA,home_post_ewm_fxGF,home_post_ewm_fxGA,home_proj_sp_fxGF,home_proj_sp_fxGA,home_post_proj_sp_fxGF,home_post_proj_sp_fxGA,home_post_ewm_sp_fxGF,home_post_ewm_sp_fxGA,home_proj_hdGF,home_proj_hdGA,home_post_proj_hdGF,home_post_proj_hdGA,home_post_ewm_hdGF,home_post_ewm_hdGA,baseline_pred,model_pred,scaled_ridgecv_pred
-2024020001,2024,2024-10-04,NJD,BUF,4.0,1.0,5.0,5.0,1.787,2.164,2.164,1.787,1.152,0.9170000000000004,0.9170000000000004,1.152,0.0,0.701,0.701,0.0,2.0833036654064294,2.1560440621834744,2.06284999044318,2.1565932560852907,2.0699230671212105,2.1564033395746574,0.8650452591380806,1.072676145575282,0.8848535831110643,1.0619299090184016,0.878003674985707,1.0656460605316938,0.7481865754177138,0.6662317409689954,0.709534189813307,0.668027918819567,0.7277273741674943,0.6671824808405815,1.950486374681376,2.245477104978776,1.9652250998554368,2.2138286889172853,1.9601283075440372,2.224773014274139,1.0233329911528737,0.9633964326713884,1.0159928847254769,0.9764156305870044,1.018531163821002,0.9719134672687224,0.5587320430287418,0.6542782589210316,0.566081808598826,0.6204773108857418,0.5626223677936676,0.6363869855238378,6.225609756097561,6.281621818717067,6.289906596558113
-2024020002,2024,2024-10-05,BUF,NJD,1.0,3.0,4.0,4.0,1.44,2.573,2.573,1.44,0.619,2.853,2.853,0.619,0.0,1.178,1.178,0.0,1.9779875998554368,2.2251411889172856,1.929908140043831,2.237473467103398,1.936640147414559,2.2404983864246293,1.017005384725477,0.9675281305870044,0.9888645284112886,1.1041423020929535,1.0004889772750407,1.0568603179925828,0.5683318085988259,0.6338523108857418,0.5374005580813589,0.648087550792535,0.5472374295593252,0.651197421886879,2.06229999044318,2.155368256085291,2.0970091537936995,2.107949128115932,2.092641214519684,2.1240517138062445,0.8756410831110643,1.0615674090184015,1.0189567742408656,1.0316024287774337,0.9671913413061743,1.045476240818351,0.722209189813307,0.667815418819567,0.7324880976597079,0.6340164237755743,0.7400401027996926,0.648938340816394,6.225609756097561,6.303219372354322,6.31027016394005
-2024020003,2024,2024-10-08,STL,SEA,3.0,2.0,5.0,5.0,1.87,3.095,3.095,1.87,0.7369999999999999,0.2909999999999999,0.2909999999999999,0.7369999999999999,0.502,0.289,0.289,0.502,1.7411714756864258,2.1207287989259465,1.7500644360846391,2.187982190629655,1.7469891652150145,2.164725323722723,0.9938698733592434,1.028660785047275,0.9761382908277402,0.9777404769579484,0.9822700418746052,0.9953492071363572,0.4819992442871483,0.5654526257424637,0.4830325118538125,0.5511706887996862,0.4825461660039102,0.5578930141535243,1.7891135807588183,1.8066641451263323,1.8792588188853308,1.8110362142706384,1.8480859680875188,1.80952432232886,0.92764804890864,0.7031810387827908,0.8837002835241151,0.7055155590497894,0.8988977266914001,0.7047082656920917,0.4537257387582052,0.487189446996924,0.445211106312341,0.4879550007961774,0.4492165192947087,0.487594872611464,6.225609756097561,5.98952328134908,6.055064316442912
+2024020001,2024,2024-10-04,NJD,BUF,4.0,1.0,5.0,5.0,1.787,2.164,2.164,1.787,1.152,0.9170000000000004,0.9170000000000004,1.152,0.0,0.701,0.701,0.0,2.0833036654064263,2.156044062183474,2.062849990443177,2.1565932560852903,2.0699230671212074,2.156403339574657,0.8650452591380808,1.0726761455752822,0.8848535831110645,1.0619299090184018,0.8780036749857072,1.065646060531694,0.7481865754177138,0.6662317409689954,0.709534189813307,0.668027918819567,0.7277273741674943,0.6671824808405815,1.9504863746813763,2.245477104978775,1.9652250998554368,2.2138286889172845,1.9601283075440377,2.224773014274138,1.023332991152873,0.963396432671388,1.0159928847254764,0.9764156305870038,1.0185311638210015,0.9719134672687216,0.5587320430287418,0.6542782589210316,0.566081808598826,0.6204773108857418,0.5626223677936676,0.6363869855238378,6.225609756097561,6.281621818717063,6.289906596558111
+2024020002,2024,2024-10-05,BUF,NJD,1.0,3.0,4.0,4.0,1.44,2.573,2.573,1.44,0.619,2.853,2.853,0.619,0.0,1.178,1.178,0.0,1.9779875998554368,2.2251411889172847,1.9299081400438312,2.237473467103397,1.9366401474145591,2.2404983864246284,1.0170053847254763,0.9675281305870036,0.9888645284112884,1.104142302092953,1.0004889772750405,1.0568603179925822,0.5683318085988259,0.6338523108857418,0.5374005580813589,0.648087550792535,0.5472374295593252,0.651197421886879,2.0622999904431776,2.15536825608529,2.097009153793697,2.107949128115932,2.092641214519681,2.124051713806244,0.8756410831110645,1.0615674090184015,1.0189567742408656,1.031602428777434,0.9671913413061743,1.0454762408183516,0.722209189813307,0.667815418819567,0.7324880976597079,0.6340164237755743,0.7400401027996926,0.648938340816394,6.225609756097561,6.303219372354319,6.310270163940048
+2024020003,2024,2024-10-08,STL,SEA,3.0,2.0,5.0,5.0,1.87,3.095,3.095,1.87,0.7369999999999999,0.2909999999999999,0.2909999999999999,0.7369999999999999,0.502,0.289,0.289,0.502,1.7411714756864258,2.1207287989259465,1.7500644360846394,2.187982190629655,1.746989165215015,2.164725323722723,0.993869873359243,1.028660785047275,0.97613829082774,0.9777404769579484,0.9822700418746052,0.9953492071363572,0.4819992442871483,0.5654526257424637,0.4830325118538125,0.5511706887996862,0.4825461660039102,0.5578930141535243,1.7891135807588183,1.806664145126333,1.8792588188853303,1.8110362142706395,1.8480859680875183,1.8095243223288608,0.92764804890864,0.7031810387827913,0.8837002835241152,0.7055155590497897,0.8988977266914002,0.704708265692092,0.4537257387582052,0.487189446996924,0.445211106312341,0.4879550007961774,0.4492165192947087,0.487594872611464,6.225609756097561,5.98952328134908,6.055064316442912
 
 --- START OF FILE data/live_goalies.csv ---
 # [TRUNCATED to first 4 of 82 lines]
@@ -6570,7 +6570,7 @@ retrieved_at_utc,game_date,away_team,home_team,book_line,over_odds,under_odds
 gameId,season,game_date,away_team,home_team,away_goals,home_goals,actual_total_goals,sportsbook_total_goals,away_5v5_fxGF,home_5v5_fxGF,away_5v5_fxGA,home_5v5_fxGA,away_sp_fxGF,home_sp_fxGF,away_sp_fxGA,home_sp_fxGA,away_5v5_hdGF,home_5v5_hdGF,away_5v5_hdGA,home_5v5_hdGA,away_proj_fxGF,away_proj_fxGA,away_post_proj_fxGF,away_post_proj_fxGA,away_post_ewm_fxGF,away_post_ewm_fxGA,away_proj_sp_fxGF,away_proj_sp_fxGA,away_post_proj_sp_fxGF,away_post_proj_sp_fxGA,away_post_ewm_sp_fxGF,away_post_ewm_sp_fxGA,away_proj_hdGF,away_proj_hdGA,away_post_proj_hdGF,away_post_proj_hdGA,away_post_ewm_hdGF,away_post_ewm_hdGA,home_proj_fxGF,home_proj_fxGA,home_post_proj_fxGF,home_post_proj_fxGA,home_post_ewm_fxGF,home_post_ewm_fxGA,home_proj_sp_fxGF,home_proj_sp_fxGA,home_post_proj_sp_fxGF,home_post_proj_sp_fxGA,home_post_ewm_sp_fxGF,home_post_ewm_sp_fxGA,home_proj_hdGF,home_proj_hdGA,home_post_proj_hdGF,home_post_proj_hdGA,home_post_ewm_hdGF,home_post_ewm_hdGA
 2008020001,2008,2008-10-04,NYR,TBL,2.0,1.0,3.0,3.0,1.764,1.559,1.559,1.764,0.5930000000000002,0.891,0.891,0.5930000000000002,0.0,0.606,0.606,0.0,2.0,2.0,1.764,1.559,1.764,1.559,0.5,0.5,0.5930000000000002,0.891,0.5930000000000002,0.891,0.8,0.8,0.0,0.606,0.0,0.606,2.0,2.0,1.559,1.764,1.559,1.764,0.5,0.5,0.891,0.5930000000000002,0.891,0.5930000000000002,0.8,0.8,0.606,0.0,0.606,0.0
 2008020002,2008,2008-10-04,PIT,OTT,4.0,3.0,7.0,7.0,1.218,1.168,1.168,1.218,1.1890000000000005,1.345,1.345,1.1890000000000005,0.0,0.0,0.0,0.0,2.0,2.0,1.218,1.1679999999999997,1.218,1.168,0.5,0.5,1.1890000000000005,1.345,1.1890000000000005,1.345,0.8,0.8,0.0,0.0,0.0,0.0,2.0,2.0,1.1679999999999997,1.218,1.168,1.218,0.5,0.5,1.345,1.1890000000000005,1.345,1.1890000000000005,0.8,0.8,0.0,0.0,0.0,0.0
-2008020003,2008,2008-10-05,TBL,NYR,1.0,2.0,3.0,3.0,0.803,1.102,1.102,0.803,0.1129999999999999,0.6020000000000001,0.6020000000000001,0.1129999999999999,0.0,0.0,0.0,0.0,1.559,1.764,1.1727045043427915,1.425735954861016,1.1722678993082016,1.4253536366958064,0.891,0.5930000000000002,0.4934631010300155,0.5975987559006813,0.49301379055791106,0.5976039535796646,0.606,0.0,0.29900980729158994,0.0,0.29879979714904203,0.0,1.764,1.559,1.425735954861016,1.1727045043427915,1.4253536366958064,1.1722678993082016,0.5930000000000002,0.891,0.5975987559006813,0.4934631010300155,0.5976039535796646,0.49301379055791106,0.0,0.606,0.0,0.29900980729158994,0.0,0.29879979714904203
+2008020003,2008,2008-10-05,TBL,NYR,1.0,2.0,3.0,3.0,0.803,1.102,1.102,0.803,0.1129999999999999,0.6020000000000001,0.6020000000000001,0.1129999999999999,0.0,0.0,0.0,0.0,1.559,1.764,1.1727045043427915,1.4257359548610158,1.1722678993082016,1.4253536366958062,0.891,0.5930000000000002,0.4934631010300155,0.5975987559006812,0.49301379055791106,0.5976039535796644,0.606,0.0,0.29900980729158994,0.0,0.29879979714904203,0.0,1.764,1.559,1.4257359548610158,1.1727045043427915,1.4253536366958062,1.1722678993082016,0.5930000000000002,0.891,0.5975987559006812,0.4934631010300155,0.5976039535796644,0.49301379055791106,0.0,0.606,0.0,0.29900980729158994,0.0,0.29879979714904203
 
 --- START OF FILE data/predictions_log.csv ---
 # [TRUNCATED to first 4 of 337 lines]
@@ -6583,8 +6583,8 @@ game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,ov
 # [TRUNCATED to first 4 of 43 lines]
 date,game_id,away,home,away_goalie,home_goalie,goalies_verified,away_gsax,home_gsax,net_goalie_delta,skater_delta,skater_notes,fair_total,fair_total_goalie,fair_total_final,book_line,over_odds,under_odds,market_edge,book_over_pct,book_under_pct,over_55_pct,under_55_pct,over_65_pct,under_65_pct,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,official_pick,call_display,pick_prob,ex_venue,ex_pick,ex_line,ex_price,ex_fee,ex_eff_cost,ex_fair_prob,ex_edge,expected_score,projection_timestamp
 2026-12-18,2026020560,CHI,OTT,Drew Commesso (CONFIRMED),Linus Ullmark (CONFIRMED),True,0.0247,0.199,0.22,-0.116,"CHI:Kane(-0.06), CHI:Bedard(-0.05)",6.35,6.13,6.01,5.5,-120.0,100.0,0.51,0.5177,0.4823,0.5897,0.4103,0.4807,0.5193,0.5523,0.4477,0.4423,0.5577,0.5314,0.4686,0.4212,0.5788,PASS,➖ Pass (6.01 vs 5.5),0.0,,,,,,,,,CHI 2.20 - OTT 3.81,2026-12-18T17:53:40.220859+00:00
-2026-12-18,2026020561,NSH,NYR,Juuse Saros (CONFIRMED),Joonas Korpisalo (CONFIRMED),True,0.028,-0.0348,-0.01,0.0,,6.44,6.45,6.45,6.5,102.0,-122.0,-0.05,0.4992,0.5008,0.6045,0.3955,0.4963,0.5037,0.6061,0.3939,0.498,0.502,0.6061,0.3939,0.498,0.502,PASS,➖ Pass (6.45 vs 6.5),0.0,,,,,,,,,NSH 3.21 - NYR 3.23,2026-12-18T18:53:43.003698+00:00
-2026-12-18,2026020562,DET,PHI,Daniil Tarasov (UNKNOWN),Joseph Woll (CONFIRMED),False,0.0,0.0743,0.0,0.0,,6.46,6.46,6.46,5.5,-130.0,110.0,0.96,0.584,0.416,0.6078,0.3922,0.4997,0.5003,0.6078,0.3922,0.4997,0.5003,0.6078,0.3922,0.4997,0.5003,PASS,⏳ Pending (Lean O5.5),0.584,,,,,,,,,DET 3.08 - PHI 3.38,2026-12-18T18:53:43.003698+00:00
+2026-12-18,2026020561,NSH,NYR,Juuse Saros (CONFIRMED),Joonas Korpisalo (CONFIRMED),True,0.028,-0.0348,-0.01,0.0,,6.44,6.45,6.45,6.5,102.0,-122.0,-0.05,0.4992,0.5008,0.6045,0.3955,0.4963,0.5037,0.6061,0.3939,0.498,0.502,0.6061,0.3939,0.498,0.502,PASS,➖ Pass (6.45 vs 6.5),0.0,,,,,,,,,NSH 3.21 - NYR 3.23,2026-12-18T18:58:48.384169+00:00
+2026-12-18,2026020562,DET,PHI,Daniil Tarasov (UNKNOWN),Joseph Woll (CONFIRMED),False,0.0,0.0743,0.0,0.0,,6.46,6.46,6.46,5.5,-130.0,110.0,0.96,0.584,0.416,0.6078,0.3922,0.4997,0.5003,0.6078,0.3922,0.4997,0.5003,0.6078,0.3922,0.4997,0.5003,PASS,⏳ Pending (Lean O5.5),0.584,,,,,,,,,DET 3.08 - PHI 3.38,2026-12-18T18:58:48.384169+00:00
 
 --- START OF FILE data/schedule.csv ---
 # [TRUNCATED to first 4 of 593 lines]

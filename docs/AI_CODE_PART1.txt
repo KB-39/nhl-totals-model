@@ -35,7 +35,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 18, 12:53 PM CT*
+*Dec 18, 12:58 PM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (93 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (16 pregame lines, 16 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -68,7 +68,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **MTL @ BUF**<br>6:30pm CT | 🟢 Dobes / 🟡 Ellis<br>🏥 *+0.05* | **6.55** vs 6.5<br>*(+0.05)* | *Pass · O6.5 51%* `-112` *(EV -2.7%)* |
 | **ANA @ MIN**<br>7:00pm CT | ⚪ Husso / 🟡 Gustavsson<br>🏥 *-0.35* | **6.01** vs 6.5<br>*(-0.49)* | *⏳ Pending · U6.5 57%* `-105` *(EV +10.5%)* |
 | **CAR @ COL** 🔋<br>8:00pm CT | ⚪ Kochetkov / 🟢 Wedgewood<br>🏥 *-0.14* | **6.31** vs 6.5<br>*(-0.19)* | *⏳ Pending · U6.5 52%* `-115` *(EV -2.5%)* |
-| **NYI @ VGK**<br>9:00pm CT | ⚪ Sorokin / ⚪ Hart | **6.67** vs 6.5<br>*(+0.17)* | *⏳ Pending · O6.5 53%* `+110` *(EV +11.6%)*<br>🏦 O6.5 Poly `44/45¢` · Kalshi `44/45¢` |
+| **NYI @ VGK**<br>9:00pm CT | 🟡 Sorokin / ⚪ Hart | **6.67** vs 6.5<br>*(+0.17)* | *⏳ Pending · O6.5 53%* `+110` *(EV +11.6%)*<br>🏦 O6.5 Poly `44/45¢` · Kalshi `44/45¢` |
 
 <details>
 <summary>🔒 Started Games (1 Game) — Tap to expand</summary>
@@ -106,7 +106,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **NYI @ VGK** (12/18 ⏳) | **4.5** | `83¢` | `77/79¢` | `77/79¢` | ⏳ **Poly Take O4.5** @79¢ *(+4.0¢)* |
 | **NYI @ VGK** (12/18 ⏳) | **5.5** | `63¢` | `56/57¢` | `56/57¢` | ⏳ **Poly Take O5.5** @57¢ *(+6.0¢)* |
 | **NYI @ VGK** (12/18 ⏳) | **6.5** | `52¢` | `44/45¢` | `44/45¢` | ⏳ **Poly Take O6.5** @45¢ *(+7.2¢)* |
-| **NYI @ VGK** (12/18 ⏳) | **7.5** | `31¢` | `25/27¢` | `25/26¢` | ⏳ **Poly Take O7.5** @27¢ *(+4.2¢)* |
+| **NYI @ VGK** (12/18 ⏳) | **7.5** | `31¢` | `25/27¢` | `24/26¢` | ⏳ **Poly Take O7.5** @27¢ *(+4.2¢)* |
 | **BOS @ NJD** (12/19 ⏳) | **4.5** | `87¢` | `79/80¢` | `79/81¢` | ⏳ **Poly Take O4.5** @80¢ *(+6.6¢)* |
 | **BOS @ NJD** (12/19 ⏳) | **5.5** | `69¢` | `58/60¢` | `58/60¢` | ⏳ **Poly Take O5.5** @60¢ *(+8.9¢)* |
 | **BOS @ NJD** (12/19 ⏳) | **6.5** | `59¢` | `47/49¢` | `47/48¢` | ⏳ **Poly Take O6.5** @49¢ *(+9.9¢)* |
