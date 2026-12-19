@@ -1,48 +1,56 @@
 # Official Action & Shadow Scorecard
 
-*Updated: 2026-12-18T18:58:44.541090+00:00*
+*Updated: 2026-12-19T16:02:41.721694+00:00*
 
-- **Total Games Graded in Database:** 328
+- **Total Games Graded in Database:** 336
 
 ## 🏆 Official Record (Since 2026-11-24)
-- **Official Plays:** **8-8 (50.0%)** across 16 plays | **-0.71u (-4.4% ROI)**
+- **Official Plays:** **9-8 (52.9%)** across 17 plays | **+0.24u (+1.4% ROI)**
 - **🔥🔥 Tier 1 Plays (60%+):** **3-7 (30.0%)**
 
-- **Closing Line Value (16 plays):** Avg Line CLV `+0.000` goals | Avg Implied Prob CLV `-0.12%` (16 plays)
+- **Closing Line Value (17 plays):** Avg Line CLV `+0.000` goals | Avg Implied Prob CLV `-0.11%` (17 plays)
 
 ## 🔍 Shadow & Missed-Play Audit (Since 2026-11-24)
 *Compares Official Plays against the model's best EV side on skipped games (observational only).*
 
 | Bucket | Record | Win % | Flat 1u | ROI |
 |:---|:---:|:---:|:---:|:---:|
-| **Official Plays** | 8-8 | 50.0% | `-0.71u` | -4.4% |
-| **Missed +3%+ EV Leans (💡)** | 20-18 | 52.6% | `+2.23u` | +5.9% |
-| **Slight +0–3% EV Passes** | 22-22 | 50.0% | `-0.89u` | -2.0% |
-| **Skipped -EV Passes** | 21-37 | 36.2% | `-16.92u` | -29.2% |
+| **Official Plays** | 9-8 | 52.9% | `+0.24u` | +1.4% |
+| **Missed +3%+ EV Leans (💡)** | 20-19 | 51.3% | `+1.23u` | +3.2% |
+| **Slight +0–3% EV Passes** | 23-25 | 47.9% | `-3.12u` | -6.5% |
+| **Skipped -EV Passes** | 22-38 | 36.7% | `-17.02u` | -28.4% |
 | **Unverified Goalies** | 7-11 | 38.9% | `-4.24u` | -23.6% |
 
 ## 📦 Legacy v1 Archive (Pre-2026-11-24)
 - **Verified Plays:** **0-1 (0.0%)** | Straight Priced: **0-0 (0.0%)**
 
-## 📊 Model Layer Accuracy — Since 2026-11-24 (174 Games)
+## 📊 Model Layer Accuracy — Since 2026-11-24 (182 Games)
 | Metric | Base xG | + Goalies | + Skaters (Final) |
 |:---|---:|---:|---:|
-| **RMSE** | 2.4667 | 2.4565 | 2.4517 |
-| **MAE** | 2.0037 | 1.9839 | 1.9684 |
-| **Brier (O5.5)** | 0.24921 | 0.24696 | 0.24647 |
-| **Brier (U6.5)** | 0.25117 | 0.24770 | 0.24587 |
+| **RMSE** | 2.4248 | 2.4138 | 2.4109 |
+| **MAE** | 1.9579 | 1.9378 | 1.9235 |
+| **Brier (O5.5)** | 0.24740 | 0.24535 | 0.24502 |
+| **Brier (U6.5)** | 0.25085 | 0.24736 | 0.24573 |
 
-## 📊 Model Layer Accuracy — All Graded Games w/ Goalies (233 Games)
+## 📊 Model Layer Accuracy — All Graded Games w/ Goalies (241 Games)
 | Metric | Base xG | + Goalies | Goalie Edge |
 |:---|---:|---:|---:|
-| **RMSE** | 2.5088 | 2.4962 | -0.0126 |
-| **MAE** | 1.9848 | 1.9699 | -0.0149 |
-| **Brier (O5.5)** | 0.24396 | 0.24277 | -0.00119 |
-| **Brier (U6.5)** | 0.25302 | 0.25044 | -0.00258 |
+| **RMSE** | 2.4764 | 2.4632 | -0.0132 |
+| **MAE** | 1.9508 | 1.9356 | -0.0152 |
+| **Brier (O5.5)** | 0.24278 | 0.24169 | -0.00109 |
+| **Brier (U6.5)** | 0.25271 | 0.25010 | -0.00261 |
 
 ## 📋 Recent Graded Games (Latest 35 — All Plays, Leans & Passes)
 | Date | Matchup | Fair / Book | Final | Tier | Model Lean / Play | Result |
 |:---|:---|:---:|:---:|:---:|:---|:---:|
+| 12-18 | **NYI @ VGK** | 6.36 / 6.5 | 3-2 (**5**) | +0-3% | OVER 6.5 (49%) `+110` *(+2.1%)* | ❌ `-1.00u` |
+| 12-18 | **CAR @ COL** | 6.12 / 6.5 | 4-3 (**7**) | +0-3% | UNDER 6.5 (55%) `-115` *(+2.7%)* | ❌ `-1.00u` |
+| 12-18 | **ANA @ MIN** | 6.07 / 6.5 | 2-3 (**5**) | Official | **UNDER 6.5 (56%)** `-105` | ✅ `+0.95u` |
+| 12-18 | **MTL @ BUF** | 6.55 / 6.5 | 3-4 (**7**) | -EV Pass | OVER 6.5 (51%) `-112` *(-2.7%)* | ✅ `+0.89u` |
+| 12-18 | **NSH @ NYR** | 6.45 / 6.5 | 5-1 (**6**) | +0-3% | OVER 6.5 (50%) `+102` *(+0.8%)* | ❌ `-1.00u` |
+| 12-18 | **DET @ PHI** | 6.38 / 5.5 | 2-5 (**7**) | +0-3% | OVER 5.5 (57%) `-130` *(+1.3%)* | ✅ `+0.77u` |
+| 12-18 | **SEA @ PIT** | 6.27 / 6.5 | 4-5 (**9**) | 💡 Lean | UNDER 6.5 (53%) `+110` *(+10.7%)* | ❌ `-1.00u` |
+| 12-18 | **CHI @ OTT** | 6.01 / 5.5 | 5-1 (**6**) | -EV Pass | UNDER 5.5 (48%) `+100` *(-3.5%)* | ❌ `-1.00u` |
 | 12-17 | **CAR @ UTA** | 6.28 / 6.5 | 0-1 (**1**) | -EV Pass | UNDER 6.5 (53%) `-112` *(-0.5%)* | ✅ `+0.89u` |
 | 12-17 | **DAL @ EDM** | 5.89 / 5.5 | 1-5 (**6**) | +0-3% | UNDER 5.5 (50%) `+105` *(+2.6%)* | ❌ `-1.00u` |
 | 12-17 | **TOR @ NJD** | 6.35 / 6.5 | 1-2 (**3**) | -EV Pass | OVER 6.5 (48%) `+105` *(-0.7%)* | ❌ `-1.00u` |
@@ -70,11 +78,3 @@
 | 12-14 | **UTA @ COL** | 5.99 / 6.5 | 3-2 (**5**) | Official | **UNDER 6.5 (57%)** `-102` | ✅ `+0.98u` |
 | 12-14 | **EDM @ MTL** | 6.13 / 5.5 | 1-4 (**5**) | -EV Pass | OVER 5.5 (54%) `-118` *(-1.1%)* | ❌ `-1.00u` |
 | 12-14 | **FLA @ PHI** | 6.08 / 5.5 | 3-3 (**7**) | -EV Pass | OVER 5.5 (53%) `-122` *(-3.9%)* | ✅ `+0.82u` |
-| 12-14 | **BUF @ OTT** | 6.40 / 6.5 | 4-3 (**7**) | -EV Pass | OVER 6.5 (49%) `-102` *(-2.6%)* | ✅ `+0.98u` |
-| 12-13 | **TBL @ STL** | 6.03 / 5.5 | 7-2 (**9**) | -EV Pass | UNDER 5.5 (48%) `+105` *(-1.7%)* | ❌ `-1.00u` |
-| 12-13 | **ANA @ TOR** | 6.68 / 6.5 | 4-3 (**7**) | +0-3% | UNDER 6.5 (47%) `+120` *(+2.9%)* | ❌ `-1.00u` |
-| 12-13 | **CBJ @ NYR** | 6.17 / 6.5 | 1-2 (**3**) | -EV Pass | OVER 6.5 (46%) `+114` *(-2.0%)* | ❌ `-1.00u` |
-| 12-13 | **BOS @ CAR** | 6.67 / 6.5 | 1-4 (**5**) | +0-3% | OVER 6.5 (53%) `-108` *(+2.2%)* | ❌ `-1.00u` |
-| 12-12 | **VAN @ LAK** | 6.37 / 6.5 | 3-2 (**5**) | -EV Pass | OVER 6.5 (49%) `-102` *(-3.5%)* | ❌ `-1.00u` |
-| 12-12 | **NSH @ SEA** | 6.55 / 6.5 | 3-2 (**5**) | -EV Pass | OVER 6.5 (51%) `-112` *(-2.8%)* | ❌ `-1.00u` |
-| 12-12 | **WSH @ COL** | 6.16 / 6.5 | 2-0 (**2**) | 💡 Lean | UNDER 6.5 (54%) `+110` *(+14.2%)* | ✅ `+1.10u` |

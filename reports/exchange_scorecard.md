@@ -1,13 +1,17 @@
 # Prediction Market Exchange Scorecard (Risk-1u)
 
-*Updated: 2026-12-18T18:58:44.923554+00:00*
+*Updated: 2026-12-19T16:02:42.177189+00:00*
 
-- **Exchange Record:** **15-15 (50.0%)** across 30 plays
-- **Net Units (Risk 1u):** **`+4.42u` (+14.7% ROI)**
+- **Exchange Record:** **17-17 (50.0%)** across 34 plays
+- **Net Units (Risk 1u):** **`+4.74u` (+14.0% ROI)**
 
 ## 📋 Graded Exchange Plays
 | Date | Matchup | Venue & Play | Cost | Fair | Final | Result |
 |:---|:---|:---|:---:|:---:|:---:|:---:|
+| 12-18 | **CAR @ COL** | Poly UNDER 5.5 | `39¢` | `44¢` | 4-3 (**7**) | ❌ `-1.00u` |
+| 12-18 | **ANA @ MIN** | Poly UNDER 6.5 | `50¢` | `56¢` | 2-3 (**5**) | ✅ `+1.00u` |
+| 12-18 | **DET @ PHI** | Poly OVER 6.5 | `43¢` | `48¢` | 2-5 (**7**) | ✅ `+1.33u` |
+| 12-18 | **SEA @ PIT** | Poly UNDER 5.5 | `36¢` | `41¢` | 4-5 (**9**) | ❌ `-1.00u` |
 | 12-16 | **NYR @ PHI** | Poly OVER 6.5 | `43¢` | `47¢` | 2-4 (**6**) | ❌ `-1.00u` |
 | 12-15 | **SEA @ NSH** | Poly OVER 6.5 | `49¢` | `53¢` | 8-2 (**10**) | ✅ `+1.04u` |
 | 12-15 | **CGY @ BUF** | Poly OVER 7.5 | `28¢` | `33¢` | 3-4 (**7**) | ❌ `-1.00u` |
