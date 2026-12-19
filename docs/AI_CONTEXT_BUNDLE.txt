@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 19, 10:02 AM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (108 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (9 pregame lines, 9 w/ vig)*
+*Dec 19, 10:08 AM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (95 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (9 pregame lines, 9 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -73,7 +73,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **CGY @ FLA**<br>12:00pm CT | ⚪ Cooley / 🟢 Markstrom<br>🏥 *-0.05* | **6.72** vs 6.5<br>*(+0.22)* | *⏳ Pending · O6.5 54%* `+114` *(EV +15.2%)* |
 | **UTA @ EDM**<br>2:30pm CT | ⚪ Vejmelka / 🟢 Jarry | **6.23** vs 6.5<br>*(-0.27)* | *⏳ Pending · U6.5 53%* `-125` |
 | **TBL @ TOR**<br>6:00pm CT | ⚪ Vasilevskiy / 🟡 Stolarz<br>🏥 *-0.21* | **6.17** vs 6.5<br>*(-0.33)* | *⏳ Pending · U6.5 54%* `-130` |
-| **STL @ WSH**<br>6:00pm CT | ⚪ Hofer / ⚪ Thompson<br>🏥 *-0.12* | **6.38** vs 6.5<br>*(-0.12)* | *⏳ Pending · U6.5 51%* `-115` |
+| **STL @ WSH**<br>6:00pm CT | ⚪ Hofer / 🟡 Thompson<br>🏥 *-0.12* | **6.38** vs 6.5<br>*(-0.12)* | *⏳ Pending · U6.5 51%* `-115` |
 | **LAK @ CBJ**<br>6:00pm CT | ⚪ Forsberg / 🟡 Greaves | **6.50** vs 5.5<br>*(+1.00)* | *⏳ Pending · O5.5 59%* `-125` *(EV +6.2%)*<br>🏦 O5.5 Poly `52/53¢` · Kalshi `53/54¢` |
 | **MTL @ MIN** 🔋<br>6:00pm CT | ⚪ Fowler / 🟢 Wallstedt<br>🏥 *-0.27* | **6.17** vs 5.5<br>*(+0.67)* | *⏳ Pending · O5.5 54%* `-130` |
 | **DAL @ WPG**<br>6:00pm CT | ⚪ Oettinger / 🟡 Skinner | **6.53** vs 5.5<br>*(+1.03)* | *⏳ Pending · O5.5 59%* `-118` *(EV +9.8%)* |
@@ -6014,8 +6014,8 @@ jobs:
 --- START OF FILE reports/daily_signals.md ---
 # [TRUNCATED to first 120 of 198 lines]
 # 🏒 NHL Totals Command Center
-*Dec 19, 10:02 AM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (108 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (9 pregame lines, 9 w/ vig)*
+*Dec 19, 10:08 AM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (95 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (9 pregame lines, 9 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -6052,7 +6052,7 @@ jobs:
 | **CGY @ FLA**<br>12:00pm CT | ⚪ Cooley / 🟢 Markstrom<br>🏥 *-0.05* | **6.72** vs 6.5<br>*(+0.22)* | *⏳ Pending · O6.5 54%* `+114` *(EV +15.2%)* |
 | **UTA @ EDM**<br>2:30pm CT | ⚪ Vejmelka / 🟢 Jarry | **6.23** vs 6.5<br>*(-0.27)* | *⏳ Pending · U6.5 53%* `-125` |
 | **TBL @ TOR**<br>6:00pm CT | ⚪ Vasilevskiy / 🟡 Stolarz<br>🏥 *-0.21* | **6.17** vs 6.5<br>*(-0.33)* | *⏳ Pending · U6.5 54%* `-130` |
-| **STL @ WSH**<br>6:00pm CT | ⚪ Hofer / ⚪ Thompson<br>🏥 *-0.12* | **6.38** vs 6.5<br>*(-0.12)* | *⏳ Pending · U6.5 51%* `-115` |
+| **STL @ WSH**<br>6:00pm CT | ⚪ Hofer / 🟡 Thompson<br>🏥 *-0.12* | **6.38** vs 6.5<br>*(-0.12)* | *⏳ Pending · U6.5 51%* `-115` |
 | **LAK @ CBJ**<br>6:00pm CT | ⚪ Forsberg / 🟡 Greaves | **6.50** vs 5.5<br>*(+1.00)* | *⏳ Pending · O5.5 59%* `-125` *(EV +6.2%)*<br>🏦 O5.5 Poly `52/53¢` · Kalshi `53/54¢` |
 | **MTL @ MIN** 🔋<br>6:00pm CT | ⚪ Fowler / 🟢 Wallstedt<br>🏥 *-0.27* | **6.17** vs 5.5<br>*(+0.67)* | *⏳ Pending · O5.5 54%* `-130` |
 | **DAL @ WPG**<br>6:00pm CT | ⚪ Oettinger / 🟡 Skinner | **6.53** vs 5.5<br>*(+1.03)* | *⏳ Pending · O5.5 59%* `-118` *(EV +9.8%)* |
@@ -6334,7 +6334,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3605
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-19T16:02:42.859383+00:00
+### Run Time: 2026-12-19T16:08:48.778007+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (18 new rows)
 
@@ -6490,14 +6490,14 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 21441 lines]
+# [TRUNCATED to first 4 of 21459 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PIT,Sergei Murashov,PROJECTED
 
 --- START OF FILE data/exchange_log.csv ---
-# [TRUNCATED to first 4 of 35 lines]
+# [TRUNCATED to first 4 of 36 lines]
 game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total_final,goalies_verified,ex_venue,ex_pick,ex_line,ex_price,ex_fee,ex_eff_cost,ex_fair_prob,ex_edge,was_triggered,trigger_venue,trigger_pick,trigger_eff_cost,trigger_fair_prob,trigger_edge
 2026020465,2026-12-05,FLA,MTL,2026-12-05T18:00:00Z,2026-12-05T17:53:34.069272+00:00,6.43,True,Poly,OVER 6.5,6.5,0.4,0.0,0.4,0.4801,0.0801,True,Poly,OVER 6.5,0.44,0.4846,0.0446
 2026020470,2026-12-05,COL,NYR,2026-12-06T00:00:00Z,2026-12-05T23:53:35.641080+00:00,5.61,True,Poly,UNDER 5.5,5.5,0.44,0.0,0.44,0.5253,0.0853,True,Poly,UNDER 5.5,0.44,0.5253,0.0853
@@ -6600,9 +6600,9 @@ game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,ov
 --- START OF FILE data/projections.csv ---
 # [TRUNCATED to first 4 of 35 lines]
 date,game_id,away,home,away_goalie,home_goalie,goalies_verified,away_gsax,home_gsax,net_goalie_delta,skater_delta,skater_notes,fair_total,fair_total_goalie,fair_total_final,book_line,over_odds,under_odds,market_edge,book_over_pct,book_under_pct,over_55_pct,under_55_pct,over_65_pct,under_65_pct,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,official_pick,call_display,pick_prob,ex_venue,ex_pick,ex_line,ex_price,ex_fee,ex_eff_cost,ex_fair_prob,ex_edge,expected_score,projection_timestamp
-2026-12-19,2026020567,BOS,NJD,Michael DiPietro (CONFIRMED),Jake Allen (CONFIRMED),True,0.0554,0.0335,0.09,0.42,"BOS:Borgen(+0.21), BOS:Lindholm(+0.10), NJD:Pesce(+0.09)",6.7,6.61,7.03,6.5,-122.0,102.0,0.53,0.5814,0.4186,0.6459,0.3541,0.5404,0.4596,0.6319,0.3681,0.5253,0.4747,0.6947,0.3053,0.5941,0.4059,PASS,➖ Pass (7.03 vs 6.5),0.0,Poly,OVER 7.5,7.5,0.31,0.0,0.31,0.3672,0.0572,BOS 2.99 - NJD 4.04,2026-12-19T16:02:45.645784+00:00
-2026-12-19,2026020568,CGY,FLA,Devin Cooley (UNKNOWN),Jacob Markstrom (CONFIRMED),False,0.0,0.0318,0.0,-0.05,CGY:Parekh(-0.04),6.77,6.77,6.72,6.5,114.0,-135.0,0.22,0.5382,0.4618,0.6566,0.3434,0.552,0.448,0.6566,0.3434,0.552,0.448,0.649,0.351,0.5437,0.4563,PASS,⏳ Pending Goalies,0.0,,,,,,,,,CGY 2.82 - FLA 3.90,2026-12-19T16:02:45.645784+00:00
-2026-12-19,2026020569,UTA,EDM,Karel Vejmelka (UNKNOWN),Tristan Jarry (CONFIRMED),False,0.0,-0.0184,0.0,0.0,,6.23,6.23,6.23,6.5,105.0,-125.0,-0.27,0.467,0.533,0.5696,0.4304,0.4598,0.5402,0.5696,0.4304,0.4598,0.5402,0.5696,0.4304,0.4598,0.5402,PASS,⏳ Pending Goalies,0.0,,,,,,,,,UTA 3.09 - EDM 3.14,2026-12-19T16:02:45.645784+00:00
+2026-12-19,2026020567,BOS,NJD,Michael DiPietro (CONFIRMED),Jake Allen (CONFIRMED),True,0.0554,0.0335,0.09,0.42,"BOS:Borgen(+0.21), BOS:Lindholm(+0.10), NJD:Pesce(+0.09)",6.7,6.61,7.03,6.5,-122.0,102.0,0.53,0.5814,0.4186,0.6459,0.3541,0.5404,0.4596,0.6319,0.3681,0.5253,0.4747,0.6947,0.3053,0.5941,0.4059,PASS,➖ Pass (7.03 vs 6.5),0.0,Poly,OVER 7.5,7.5,0.31,0.0,0.31,0.3672,0.0572,BOS 2.99 - NJD 4.04,2026-12-19T16:08:52.587644+00:00
+2026-12-19,2026020568,CGY,FLA,Devin Cooley (UNKNOWN),Jacob Markstrom (CONFIRMED),False,0.0,0.0318,0.0,-0.05,CGY:Parekh(-0.04),6.77,6.77,6.72,6.5,114.0,-135.0,0.22,0.5382,0.4618,0.6566,0.3434,0.552,0.448,0.6566,0.3434,0.552,0.448,0.649,0.351,0.5437,0.4563,PASS,⏳ Pending Goalies,0.0,,,,,,,,,CGY 2.82 - FLA 3.90,2026-12-19T16:08:52.587644+00:00
+2026-12-19,2026020569,UTA,EDM,Karel Vejmelka (UNKNOWN),Tristan Jarry (CONFIRMED),False,0.0,-0.0184,0.0,0.0,,6.23,6.23,6.23,6.5,105.0,-125.0,-0.27,0.467,0.533,0.5696,0.4304,0.4598,0.5402,0.5696,0.4304,0.4598,0.5402,0.5696,0.4304,0.4598,0.5402,PASS,⏳ Pending Goalies,0.0,,,,,,,,,UTA 3.09 - EDM 3.14,2026-12-19T16:08:52.587644+00:00
 
 --- START OF FILE data/schedule.csv ---
 # [TRUNCATED to first 4 of 593 lines]
@@ -6612,11 +6612,11 @@ game_id,game_date,start_time_utc,away_team,home_team,status
 2026020011,2026-10-01,2026-10-01T23:00:00Z,BUF,CBJ,OFF
 
 --- START OF FILE data/skater_misses.csv ---
-# [TRUNCATED to first 4 of 33 lines]
+# [TRUNCATED to first 4 of 21 lines]
 team,espn_name,status,reason
-BUF,Matt Grzelcyk,Injured Reserve,not_in_2026_skaters
 COL,Mackenzie Blackwood,Out,not_in_2026_skaters
 COL,Trent Miner,Out,not_in_2026_skaters
+DAL,Matt Duchene,Injured Reserve,not_in_2026_skaters
 
 --- START OF FILE data/skaters_season_2023.csv ---
 # [TRUNCATED to first 4 of 809 lines]

@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 19, 10:02 AM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (108 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (9 pregame lines, 9 w/ vig)*
+*Dec 19, 10:08 AM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (95 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (9 pregame lines, 9 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -37,7 +37,7 @@
 | **CGY @ FLA**<br>12:00pm CT | ⚪ Cooley / 🟢 Markstrom<br>🏥 *-0.05* | **6.72** vs 6.5<br>*(+0.22)* | *⏳ Pending · O6.5 54%* `+114` *(EV +15.2%)* |
 | **UTA @ EDM**<br>2:30pm CT | ⚪ Vejmelka / 🟢 Jarry | **6.23** vs 6.5<br>*(-0.27)* | *⏳ Pending · U6.5 53%* `-125` |
 | **TBL @ TOR**<br>6:00pm CT | ⚪ Vasilevskiy / 🟡 Stolarz<br>🏥 *-0.21* | **6.17** vs 6.5<br>*(-0.33)* | *⏳ Pending · U6.5 54%* `-130` |
-| **STL @ WSH**<br>6:00pm CT | ⚪ Hofer / ⚪ Thompson<br>🏥 *-0.12* | **6.38** vs 6.5<br>*(-0.12)* | *⏳ Pending · U6.5 51%* `-115` |
+| **STL @ WSH**<br>6:00pm CT | ⚪ Hofer / 🟡 Thompson<br>🏥 *-0.12* | **6.38** vs 6.5<br>*(-0.12)* | *⏳ Pending · U6.5 51%* `-115` |
 | **LAK @ CBJ**<br>6:00pm CT | ⚪ Forsberg / 🟡 Greaves | **6.50** vs 5.5<br>*(+1.00)* | *⏳ Pending · O5.5 59%* `-125` *(EV +6.2%)*<br>🏦 O5.5 Poly `52/53¢` · Kalshi `53/54¢` |
 | **MTL @ MIN** 🔋<br>6:00pm CT | ⚪ Fowler / 🟢 Wallstedt<br>🏥 *-0.27* | **6.17** vs 5.5<br>*(+0.67)* | *⏳ Pending · O5.5 54%* `-130` |
 | **DAL @ WPG**<br>6:00pm CT | ⚪ Oettinger / 🟡 Skinner | **6.53** vs 5.5<br>*(+1.03)* | *⏳ Pending · O5.5 59%* `-118` *(EV +9.8%)* |
