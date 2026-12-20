@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 20, 1:23 PM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (111 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
+*Dec 20, 1:38 PM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (98 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -52,8 +52,8 @@
 |:---|:---:|:---:|:---:|:---:|:---|
 | **TBL @ DET** (12/20 ⏳) | **5.5** | `58¢` | `56/57¢` | - | ➖ Fair |
 | **TBL @ DET** (12/20 ⏳) | **6.5** | `47¢` | `44/45¢` | - | ➖ Fair |
-| **DAL @ WPG** (12/20 ⏳) | **5.5** | `55¢` | `52/53¢` | `52/53¢` | ➖ Fair |
-| **DAL @ WPG** (12/20 ⏳) | **6.5** | `44¢` | `41/42¢` | `41/42¢` | ➖ Fair |
+| **DAL @ WPG** (12/20 ⏳) | **5.5** | `55¢` | `52/53¢` | `53/54¢` | ➖ Fair |
+| **DAL @ WPG** (12/20 ⏳) | **6.5** | `44¢` | `42/43¢` | `41/42¢` | ➖ Fair |
 | **LAK @ BUF** (12/20 ⏳) | **5.5** | `61¢` | `58/59¢` | `59/60¢` | ➖ Fair |
 | **LAK @ BUF** (12/20 ⏳) | **6.5** | `50¢` | `47/49¢` | `47/49¢` | ➖ Fair |
 | **NSH @ NJD** (12/20) | **5.5** | `59¢` | `58/59¢` | `58/59¢` | ➖ Fair |
@@ -73,8 +73,8 @@
 | **STL @ FLA** (12/21 ⏳) | **5.5** | `61¢` | `58/59¢` | `58/59¢` | ➖ Fair |
 | **STL @ FLA** (12/21 ⏳) | **6.5** | `50¢` | `45/47¢` | `46/48¢` | ⏳ **Poly Take O6.5** @47¢ *(+2.6¢)* |
 | **CBJ @ PHI** (12/21 ⏳) | **5.5** | `59¢` | `53/56¢` | `53/56¢` | ⏳ **Poly Take O5.5** @56¢ *(+2.6¢)* |
-| **CBJ @ PHI** (12/21 ⏳) | **6.5** | `48¢` | `43/45¢` | `43/46¢` | ⏳ **Poly Take O6.5** @45¢ *(+2.8¢)* |
-| **UTA @ VAN** (12/21 ⏳) | **5.5** | `62¢` | `59/60¢` | `60/61¢` | ➖ Fair |
+| **CBJ @ PHI** (12/21 ⏳) | **6.5** | `48¢` | `43/45¢` | `43/45¢` | ⏳ **Poly Take O6.5** @45¢ *(+2.8¢)* |
+| **UTA @ VAN** (12/21 ⏳) | **5.5** | `62¢` | `59/61¢` | `60/61¢` | ➖ Fair |
 | **UTA @ VAN** (12/21 ⏳) | **6.5** | `51¢` | `47/49¢` | `48/49¢` | ⏳ **Poly Bid O6.5** @47¢ *(+4.0¢)* |
 | **CAR @ VGK** (12/21 ⏳) | **5.5** | `60¢` | `59/61¢` | `59/60¢` | ➖ Fair |
 | **CAR @ VGK** (12/21 ⏳) | **6.5** | `49¢` | `48/49¢` | `48/49¢` | ➖ Fair |
