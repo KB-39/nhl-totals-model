@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 20, 5:23 PM CT*
-*🟢 Goalies (82 goalies, EB K=9189m) · 🟢 Stars/Inj (106 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (9 pregame lines, 9 w/ vig)*
+*Dec 20, 5:31 PM CT*
+*🟢 Goalies (82 goalies, EB K=9189m) · 🟢 Stars/Inj (93 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (9 pregame lines, 9 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -91,17 +91,17 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
 | **NSH @ NJD** (12/20) | **5.5** | `59¢` | `58/59¢` | `59/60¢` | ➖ Fair |
-| **NSH @ NJD** (12/20) | **6.5** | `48¢` | `48/49¢` | `47/48¢` | ➖ Fair |
+| **NSH @ NJD** (12/20) | **6.5** | `48¢` | `48/49¢` | `48/49¢` | ➖ Fair |
 | **NYR @ NYI** (12/20) | **5.5** | `52¢` | `55/56¢` | `55/56¢` | 💡 **Poly Take U5.5** @45¢ *(+3.3¢)* |
 | **NYR @ NYI** (12/20) | **6.5** | `41¢` | `43/44¢` | `43/44¢` | ➖ Fair |
 | **ANA @ EDM** (12/20 ⏳) | **5.5** | `57¢` | `60/61¢` | `60/61¢` | ⏳ **Poly Take U5.5** @40¢ *(+3.4¢)* |
 | **ANA @ EDM** (12/20 ⏳) | **6.5** | `45¢` | `48/49¢` | `48/49¢` | ⏳ **Poly Take U6.5** @52¢ *(+2.5¢)* |
-| **ANA @ EDM** (12/20 ⏳) | **7.5** | `25¢` | `29/30¢` | `28/29¢` | ⏳ **Poly Take U7.5** @71¢ *(+3.7¢)* |
+| **ANA @ EDM** (12/20 ⏳) | **7.5** | `25¢` | `28/29¢` | `28/29¢` | ⏳ **Poly Take U7.5** @72¢ *(+2.8¢)* |
 | **SEA @ COL** (12/20 ⏳) | **5.5** | `64¢` | `67/68¢` | `67/68¢` | ⏳ **Poly Take U5.5** @33¢ *(+3.4¢)* |
 | **SEA @ COL** (12/20 ⏳) | **6.5** | `53¢` | `56/57¢` | `56/57¢` | ⏳ **Poly Take U6.5** @44¢ *(+3.2¢)* |
 | **SEA @ COL** (12/20 ⏳) | **7.5** | `32¢` | `35/36¢` | `35/36¢` | ⏳ **Poly Take U7.5** @65¢ *(+3.4¢)* |
 | **WSH @ TOR** (12/21 ⏳) | **5.5** | `60¢` | `59/60¢` | `58/60¢` | ➖ Fair |
-| **WSH @ TOR** (12/21 ⏳) | **6.5** | `49¢` | `48/49¢` | `48/49¢` | ➖ Fair |
+| **WSH @ TOR** (12/21 ⏳) | **6.5** | `49¢` | `48/49¢` | `47/49¢` | ➖ Fair |
 | **STL @ FLA** (12/21 ⏳) | **5.5** | `61¢` | `58/59¢` | `58/59¢` | ➖ Fair |
 | **STL @ FLA** (12/21 ⏳) | **6.5** | `50¢` | `47/48¢` | `47/48¢` | ➖ Fair |
 | **CBJ @ PHI** (12/21 ⏳) | **5.5** | `59¢` | `53/56¢` | `53/56¢` | ⏳ **Poly Take O5.5** @56¢ *(+2.6¢)* |
@@ -5973,8 +5973,8 @@ jobs:
 --- START OF FILE reports/daily_signals.md ---
 # [TRUNCATED to first 120 of 157 lines]
 # 🏒 NHL Totals Command Center
-*Dec 20, 5:23 PM CT*
-*🟢 Goalies (82 goalies, EB K=9189m) · 🟢 Stars/Inj (106 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (9 pregame lines, 9 w/ vig)*
+*Dec 20, 5:31 PM CT*
+*🟢 Goalies (82 goalies, EB K=9189m) · 🟢 Stars/Inj (93 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (9 pregame lines, 9 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -6029,17 +6029,17 @@ jobs:
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
 | **NSH @ NJD** (12/20) | **5.5** | `59¢` | `58/59¢` | `59/60¢` | ➖ Fair |
-| **NSH @ NJD** (12/20) | **6.5** | `48¢` | `48/49¢` | `47/48¢` | ➖ Fair |
+| **NSH @ NJD** (12/20) | **6.5** | `48¢` | `48/49¢` | `48/49¢` | ➖ Fair |
 | **NYR @ NYI** (12/20) | **5.5** | `52¢` | `55/56¢` | `55/56¢` | 💡 **Poly Take U5.5** @45¢ *(+3.3¢)* |
 | **NYR @ NYI** (12/20) | **6.5** | `41¢` | `43/44¢` | `43/44¢` | ➖ Fair |
 | **ANA @ EDM** (12/20 ⏳) | **5.5** | `57¢` | `60/61¢` | `60/61¢` | ⏳ **Poly Take U5.5** @40¢ *(+3.4¢)* |
 | **ANA @ EDM** (12/20 ⏳) | **6.5** | `45¢` | `48/49¢` | `48/49¢` | ⏳ **Poly Take U6.5** @52¢ *(+2.5¢)* |
-| **ANA @ EDM** (12/20 ⏳) | **7.5** | `25¢` | `29/30¢` | `28/29¢` | ⏳ **Poly Take U7.5** @71¢ *(+3.7¢)* |
+| **ANA @ EDM** (12/20 ⏳) | **7.5** | `25¢` | `28/29¢` | `28/29¢` | ⏳ **Poly Take U7.5** @72¢ *(+2.8¢)* |
 | **SEA @ COL** (12/20 ⏳) | **5.5** | `64¢` | `67/68¢` | `67/68¢` | ⏳ **Poly Take U5.5** @33¢ *(+3.4¢)* |
 | **SEA @ COL** (12/20 ⏳) | **6.5** | `53¢` | `56/57¢` | `56/57¢` | ⏳ **Poly Take U6.5** @44¢ *(+3.2¢)* |
 | **SEA @ COL** (12/20 ⏳) | **7.5** | `32¢` | `35/36¢` | `35/36¢` | ⏳ **Poly Take U7.5** @65¢ *(+3.4¢)* |
 | **WSH @ TOR** (12/21 ⏳) | **5.5** | `60¢` | `59/60¢` | `58/60¢` | ➖ Fair |
-| **WSH @ TOR** (12/21 ⏳) | **6.5** | `49¢` | `48/49¢` | `48/49¢` | ➖ Fair |
+| **WSH @ TOR** (12/21 ⏳) | **6.5** | `49¢` | `48/49¢` | `47/49¢` | ➖ Fair |
 | **STL @ FLA** (12/21 ⏳) | **5.5** | `61¢` | `58/59¢` | `58/59¢` | ➖ Fair |
 | **STL @ FLA** (12/21 ⏳) | **6.5** | `50¢` | `47/48¢` | `47/48¢` | ➖ Fair |
 | **CBJ @ PHI** (12/21 ⏳) | **5.5** | `59¢` | `53/56¢` | `53/56¢` | ⏳ **Poly Take O5.5** @56¢ *(+2.6¢)* |
@@ -6298,7 +6298,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3556
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-20T23:23:36.030625+00:00
+### Run Time: 2026-12-20T23:31:22.486748+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (18 new rows)
 
@@ -6454,7 +6454,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 22935 lines]
+# [TRUNCATED to first 4 of 22953 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -6576,11 +6576,11 @@ game_id,game_date,start_time_utc,away_team,home_team,status
 2026020011,2026-10-01,2026-10-01T23:00:00Z,BUF,CBJ,OFF
 
 --- START OF FILE data/skater_misses.csv ---
-# [TRUNCATED to first 4 of 37 lines]
+# [TRUNCATED to first 4 of 25 lines]
 team,espn_name,status,reason
-BUF,Matt Grzelcyk,Injured Reserve,not_in_2026_skaters
 CHI,Spencer Knight,Out,not_in_2026_skaters
 COL,Mackenzie Blackwood,Out,not_in_2026_skaters
+COL,Trent Miner,Out,not_in_2026_skaters
 
 --- START OF FILE data/skaters_season_2023.csv ---
 # [TRUNCATED to first 4 of 809 lines]
