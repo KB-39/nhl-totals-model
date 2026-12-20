@@ -1,4 +1,4 @@
 # Pure Projection Engine
 - Status: GREEN
-- Games Projected: 34
+- Games Projected: 36
 - Error: 
