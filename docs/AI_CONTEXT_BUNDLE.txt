@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 20, 10:02 AM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (111 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (8 pregame lines, 8 w/ vig)*
+*Dec 20, 10:08 AM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (98 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (8 pregame lines, 8 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -62,7 +62,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 ## 📋 Active Slate (Sun, Dec 20 · 8 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **PHI @ BOS** 🔋<br>12:00pm CT | ⚪ Woll / ⚪ Swayman<br>🏥 *+0.10* | **6.52** vs 6.5<br>*(+0.02)* | *⏳ Pending · O6.5 51%* `+110` *(EV +7.0%)*<br>🏦 O6.5 Poly `45/46¢` |
+| **PHI @ BOS** 🔋<br>12:00pm CT | 🟢 Kolosov / ⚪ Swayman<br>🏥 *+0.10* | **6.52** vs 6.5<br>*(+0.02)* | *⏳ Pending · O6.5 51%* `+110` *(EV +7.0%)* |
 | **TBL @ DET** 🔋<br>4:00pm CT | ⚪ Sogaard / ⚪ Postava<br>🏥 *-0.19* | **6.33** vs 6.5<br>*(-0.17)* | *⏳ Pending · U6.5 52%* `-130` |
 | **DAL @ WPG** 🔋<br>4:00pm CT | ⚪ DeSmith / ⚪ Daws | **6.50** vs 5.5<br>*(+1.00)* | *⏳ Pending · O5.5 59%* `-120` *(EV +8.1%)*<br>🏦 O5.5 Poly `52/53¢` · Kalshi `52/53¢` |
 | **LAK @ BUF** 🔋<br>5:00pm CT | ⚪ George / 🟡 Luukkonen | **6.51** vs 6.5<br>*(+0.01)* | *⏳ Pending · O6.5 51%* `+100` *(EV +1.6%)*<br>🏦 O6.5 Poly `47/48¢` · Kalshi `47/48¢` |
@@ -84,13 +84,12 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (35 Lines · 0 Verified Edges · 25 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (34 Lines · 0 Verified Edges · 25 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
 | **PHI @ BOS** (12/20 ⏳) | **5.5** | `61¢` | `57/58¢` | - | ⏳ **Poly Take O5.5** @58¢ *(+3.1¢)* |
-| **PHI @ BOS** (12/20 ⏳) | **6.5** | `50¢` | `45/46¢` | - | ⏳ **Poly Take O6.5** @46¢ *(+4.2¢)* |
-| **PHI @ BOS** (12/20 ⏳) | **7.5** | `29¢` | `25/26¢` | - | ⏳ **Poly Take O7.5** @26¢ *(+3.2¢)* |
+| **PHI @ BOS** (12/20 ⏳) | **6.5** | `50¢` | `46/47¢` | - | ⏳ **Poly Take O6.5** @47¢ *(+3.3¢)* |
 | **TBL @ DET** (12/20 ⏳) | **5.5** | `58¢` | `56/57¢` | - | ➖ Fair |
 | **TBL @ DET** (12/20 ⏳) | **6.5** | `47¢` | `45/46¢` | - | ➖ Fair |
 | **DAL @ WPG** (12/20 ⏳) | **4.5** | `81¢` | `75/77¢` | `75/76¢` | ⏳ **Poly Take O4.5** @77¢ *(+4.2¢)* |
@@ -119,8 +118,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **STL @ FLA** (12/21 ⏳) | **6.5** | `50¢` | `45/48¢` | `45/48¢` | ⏳ **Poly Bid O6.5** @45¢ *(+4.6¢)* |
 | **CBJ @ PHI** (12/21 ⏳) | **5.5** | `59¢` | `54/57¢` | `54/57¢` | ⏳ **Poly Bid O5.5** @54¢ *(+4.7¢)* |
 | **CBJ @ PHI** (12/21 ⏳) | **6.5** | `48¢` | `43/46¢` | `43/46¢` | ⏳ **Poly Bid O6.5** @43¢ *(+4.8¢)* |
-| **UTA @ VAN** (12/21 ⏳) | **5.5** | `62¢` | `59/62¢` | `59/62¢` | ➖ Fair |
-| **UTA @ VAN** (12/21 ⏳) | **6.5** | `51¢` | `48/49¢` | `48/50¢` | ➖ Fair |
+| **UTA @ VAN** (12/21 ⏳) | **5.5** | `62¢` | `59/61¢` | `59/62¢` | ➖ Fair |
+| **UTA @ VAN** (12/21 ⏳) | **6.5** | `51¢` | `48/50¢` | `47/50¢` | ⏳ **Kalshi Bid O6.5** @47¢ *(+4.1¢)* |
 | **CAR @ VGK** (12/21 ⏳) | **5.5** | `60¢` | `59/62¢` | `59/62¢` | ➖ Fair |
 | **CAR @ VGK** (12/21 ⏳) | **6.5** | `49¢` | `48/50¢` | `47/50¢` | ➖ Fair |
 
@@ -5983,10 +5982,10 @@ jobs:
           git push
 
 --- START OF FILE reports/daily_signals.md ---
-# [TRUNCATED to first 120 of 169 lines]
+# [TRUNCATED to first 120 of 168 lines]
 # 🏒 NHL Totals Command Center
-*Dec 20, 10:02 AM CT*
-*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (111 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (8 pregame lines, 8 w/ vig)*
+*Dec 20, 10:08 AM CT*
+*🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (98 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (8 pregame lines, 8 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -6012,7 +6011,7 @@ jobs:
 ## 📋 Active Slate (Sun, Dec 20 · 8 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **PHI @ BOS** 🔋<br>12:00pm CT | ⚪ Woll / ⚪ Swayman<br>🏥 *+0.10* | **6.52** vs 6.5<br>*(+0.02)* | *⏳ Pending · O6.5 51%* `+110` *(EV +7.0%)*<br>🏦 O6.5 Poly `45/46¢` |
+| **PHI @ BOS** 🔋<br>12:00pm CT | 🟢 Kolosov / ⚪ Swayman<br>🏥 *+0.10* | **6.52** vs 6.5<br>*(+0.02)* | *⏳ Pending · O6.5 51%* `+110` *(EV +7.0%)* |
 | **TBL @ DET** 🔋<br>4:00pm CT | ⚪ Sogaard / ⚪ Postava<br>🏥 *-0.19* | **6.33** vs 6.5<br>*(-0.17)* | *⏳ Pending · U6.5 52%* `-130` |
 | **DAL @ WPG** 🔋<br>4:00pm CT | ⚪ DeSmith / ⚪ Daws | **6.50** vs 5.5<br>*(+1.00)* | *⏳ Pending · O5.5 59%* `-120` *(EV +8.1%)*<br>🏦 O5.5 Poly `52/53¢` · Kalshi `52/53¢` |
 | **LAK @ BUF** 🔋<br>5:00pm CT | ⚪ George / 🟡 Luukkonen | **6.51** vs 6.5<br>*(+0.01)* | *⏳ Pending · O6.5 51%* `+100` *(EV +1.6%)*<br>🏦 O6.5 Poly `47/48¢` · Kalshi `47/48¢` |
@@ -6034,13 +6033,12 @@ jobs:
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (35 Lines · 0 Verified Edges · 25 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (34 Lines · 0 Verified Edges · 25 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
 | **PHI @ BOS** (12/20 ⏳) | **5.5** | `61¢` | `57/58¢` | - | ⏳ **Poly Take O5.5** @58¢ *(+3.1¢)* |
-| **PHI @ BOS** (12/20 ⏳) | **6.5** | `50¢` | `45/46¢` | - | ⏳ **Poly Take O6.5** @46¢ *(+4.2¢)* |
-| **PHI @ BOS** (12/20 ⏳) | **7.5** | `29¢` | `25/26¢` | - | ⏳ **Poly Take O7.5** @26¢ *(+3.2¢)* |
+| **PHI @ BOS** (12/20 ⏳) | **6.5** | `50¢` | `46/47¢` | - | ⏳ **Poly Take O6.5** @47¢ *(+3.3¢)* |
 | **TBL @ DET** (12/20 ⏳) | **5.5** | `58¢` | `56/57¢` | - | ➖ Fair |
 | **TBL @ DET** (12/20 ⏳) | **6.5** | `47¢` | `45/46¢` | - | ➖ Fair |
 | **DAL @ WPG** (12/20 ⏳) | **4.5** | `81¢` | `75/77¢` | `75/76¢` | ⏳ **Poly Take O4.5** @77¢ *(+4.2¢)* |
@@ -6069,8 +6067,8 @@ jobs:
 | **STL @ FLA** (12/21 ⏳) | **6.5** | `50¢` | `45/48¢` | `45/48¢` | ⏳ **Poly Bid O6.5** @45¢ *(+4.6¢)* |
 | **CBJ @ PHI** (12/21 ⏳) | **5.5** | `59¢` | `54/57¢` | `54/57¢` | ⏳ **Poly Bid O5.5** @54¢ *(+4.7¢)* |
 | **CBJ @ PHI** (12/21 ⏳) | **6.5** | `48¢` | `43/46¢` | `43/46¢` | ⏳ **Poly Bid O6.5** @43¢ *(+4.8¢)* |
-| **UTA @ VAN** (12/21 ⏳) | **5.5** | `62¢` | `59/62¢` | `59/62¢` | ➖ Fair |
-| **UTA @ VAN** (12/21 ⏳) | **6.5** | `51¢` | `48/49¢` | `48/50¢` | ➖ Fair |
+| **UTA @ VAN** (12/21 ⏳) | **5.5** | `62¢` | `59/61¢` | `59/62¢` | ➖ Fair |
+| **UTA @ VAN** (12/21 ⏳) | **6.5** | `51¢` | `48/50¢` | `47/50¢` | ⏳ **Kalshi Bid O6.5** @47¢ *(+4.1¢)* |
 | **CAR @ VGK** (12/21 ⏳) | **5.5** | `60¢` | `59/62¢` | `59/62¢` | ➖ Fair |
 | **CAR @ VGK** (12/21 ⏳) | **6.5** | `49¢` | `48/50¢` | `47/50¢` | ➖ Fair |
 
@@ -6310,7 +6308,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3556
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-20T16:02:46.819055+00:00
+### Run Time: 2026-12-20T16:08:38.062369+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (18 new rows)
 
@@ -6466,7 +6464,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 22395 lines]
+# [TRUNCATED to first 4 of 22413 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -6577,8 +6575,8 @@ game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,ov
 # [TRUNCATED to first 4 of 37 lines]
 date,game_id,away,home,away_goalie,home_goalie,goalies_verified,away_gsax,home_gsax,net_goalie_delta,skater_delta,skater_notes,fair_total,fair_total_goalie,fair_total_final,book_line,over_odds,under_odds,market_edge,book_over_pct,book_under_pct,over_55_pct,under_55_pct,over_65_pct,under_65_pct,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,official_pick,call_display,pick_prob,ex_venue,ex_pick,ex_line,ex_price,ex_fee,ex_eff_cost,ex_fair_prob,ex_edge,expected_score,projection_timestamp
 2026-12-20,2026020577,OTT,CHI,Linus Ullmark (UNKNOWN),Drew Commesso (UNKNOWN),False,0.0,0.0,0.0,-0.107,"CHI:Kane(-0.06), CHI:Bedard(-0.05)",6.34,6.34,6.23,,,,,,,0.5881,0.4119,0.479,0.521,0.5881,0.4119,0.479,0.521,0.5696,0.4304,0.4598,0.5402,PASS,⏳ Pending Goalies,0.0,,,,,,,,,OTT 3.56 - CHI 2.67,2026-12-20T10:10:33.447559+00:00
-2026-12-20,2026020576,PHI,BOS,Joseph Woll (UNKNOWN),Jeremy Swayman (UNKNOWN),False,0.0,0.0,0.0,0.105,BOS:Lindholm(+0.09),6.41,6.41,6.52,6.5,110.0,-130.0,0.02,0.5094,0.4906,0.5998,0.4002,0.4911,0.5089,0.5998,0.4002,0.4911,0.5089,0.6177,0.3823,0.5099,0.4901,PASS,⏳ Pending Goalies,0.0,,,,,,,,,PHI 3.31 - BOS 3.21,2026-12-20T16:02:49.805592+00:00
-2026-12-20,2026020578,TBL,DET,Mads Sogaard (UNKNOWN),Michal Postava (UNKNOWN),False,0.0,0.0,0.0,-0.191,TBL:Hagel(-0.19),6.52,6.52,6.33,6.5,110.0,-130.0,-0.17,0.4816,0.5184,0.6177,0.3823,0.5099,0.4901,0.6177,0.3823,0.5099,0.4901,0.5866,0.4134,0.4772,0.5228,PASS,⏳ Pending Goalies,0.0,,,,,,,,,TBL 3.40 - DET 2.93,2026-12-20T16:02:49.805592+00:00
+2026-12-20,2026020576,PHI,BOS,Aleksei Kolosov (CONFIRMED),Jeremy Swayman (UNKNOWN),False,-0.0788,0.0,0.0,0.105,BOS:Lindholm(+0.09),6.41,6.41,6.52,6.5,110.0,-130.0,0.02,0.5094,0.4906,0.5998,0.4002,0.4911,0.5089,0.5998,0.4002,0.4911,0.5089,0.6177,0.3823,0.5099,0.4901,PASS,⏳ Pending Goalies,0.0,,,,,,,,,PHI 3.31 - BOS 3.21,2026-12-20T16:08:41.334365+00:00
+2026-12-20,2026020578,TBL,DET,Mads Sogaard (UNKNOWN),Michal Postava (UNKNOWN),False,0.0,0.0,0.0,-0.191,TBL:Hagel(-0.19),6.52,6.52,6.33,6.5,110.0,-130.0,-0.17,0.4816,0.5184,0.6177,0.3823,0.5099,0.4901,0.6177,0.3823,0.5099,0.4901,0.5866,0.4134,0.4772,0.5228,PASS,⏳ Pending Goalies,0.0,,,,,,,,,TBL 3.40 - DET 2.93,2026-12-20T16:08:41.334365+00:00
 
 --- START OF FILE data/schedule.csv ---
 # [TRUNCATED to first 4 of 604 lines]
@@ -6588,11 +6586,11 @@ game_id,game_date,start_time_utc,away_team,home_team,status
 2026020011,2026-10-01,2026-10-01T23:00:00Z,BUF,CBJ,OFF
 
 --- START OF FILE data/skater_misses.csv ---
-# [TRUNCATED to first 4 of 35 lines]
+# [TRUNCATED to first 4 of 23 lines]
 team,espn_name,status,reason
-BUF,Matt Grzelcyk,Injured Reserve,not_in_2026_skaters
 CHI,Spencer Knight,Out,not_in_2026_skaters
 COL,Mackenzie Blackwood,Out,not_in_2026_skaters
+COL,Trent Miner,Out,not_in_2026_skaters
 
 --- START OF FILE data/skaters_season_2023.csv ---
 # [TRUNCATED to first 4 of 809 lines]
