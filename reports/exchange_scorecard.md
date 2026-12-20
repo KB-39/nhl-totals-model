@@ -1,13 +1,18 @@
 # Prediction Market Exchange Scorecard (Risk-1u)
 
-*Updated: 2026-12-19T18:29:43.792379+00:00*
+*Updated: 2026-12-20T16:02:46.318996+00:00*
 
-- **Exchange Record:** **17-17 (50.0%)** across 34 plays
-- **Net Units (Risk 1u):** **`+4.74u` (+14.0% ROI)**
+- **Exchange Record:** **18-21 (46.2%)** across 39 plays
+- **Net Units (Risk 1u):** **`+1.63u` (+4.2% ROI)**
 
 ## 📋 Graded Exchange Plays
 | Date | Matchup | Venue & Play | Cost | Fair | Final | Result |
 |:---|:---|:---|:---:|:---:|:---:|:---:|
+| 12-19 | **DAL @ WPG** | Poly OVER 6.5 | `42¢` | `46¢` | 2-4 (**6**) | ❌ `-1.00u` |
+| 12-19 | **STL @ WSH** | Poly UNDER 5.5 | `41¢` | `46¢` | 5-2 (**7**) | ❌ `-1.00u` |
+| 12-19 | **TBL @ TOR** | Poly UNDER 6.5 | `53¢` | `57¢` | 5-1 (**6**) | ✅ `+0.89u` |
+| 12-19 | **CGY @ FLA** | Poly OVER 6.5 | `46¢` | `52¢` | 1-4 (**5**) | ❌ `-1.00u` |
+| 12-19 | **BOS @ NJD** | Poly OVER 7.5 | `31¢` | `37¢` | 2-5 (**7**) | ❌ `-1.00u` |
 | 12-18 | **CAR @ COL** | Poly UNDER 5.5 | `39¢` | `44¢` | 4-3 (**7**) | ❌ `-1.00u` |
 | 12-18 | **ANA @ MIN** | Poly UNDER 6.5 | `50¢` | `56¢` | 2-3 (**5**) | ✅ `+1.00u` |
 | 12-18 | **DET @ PHI** | Poly OVER 6.5 | `43¢` | `48¢` | 2-5 (**7**) | ✅ `+1.33u` |
