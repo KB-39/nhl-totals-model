@@ -35,7 +35,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 20, 2:08 PM CT*
+*Dec 20, 2:23 PM CT*
 *🟢 Goalies (81 goalies, EB K=9189m) · 🟢 Stars/Inj (111 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -91,7 +91,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **DAL @ WPG** (12/20 ⏳) | **5.5** | `55¢` | `53/54¢` | `53/54¢` | ➖ Fair |
 | **DAL @ WPG** (12/20 ⏳) | **6.5** | `44¢` | `42/43¢` | `42/43¢` | ➖ Fair |
 | **LAK @ BUF** (12/20 ⏳) | **5.5** | `61¢` | `58/59¢` | `59/60¢` | ➖ Fair |
-| **LAK @ BUF** (12/20 ⏳) | **6.5** | `50¢` | `47/49¢` | `47/49¢` | ➖ Fair |
+| **LAK @ BUF** (12/20 ⏳) | **6.5** | `50¢` | `47/49¢` | `47/48¢` | ➖ Fair |
 | **NSH @ NJD** (12/20) | **5.5** | `59¢` | `58/59¢` | `58/59¢` | ➖ Fair |
 | **NSH @ NJD** (12/20) | **6.5** | `48¢` | `47/48¢` | `47/48¢` | ➖ Fair |
 | **NYR @ NYI** (12/20 ⏳) | **4.5** | `83¢` | `77/79¢` | `77/78¢` | ⏳ **Poly Take O4.5** @79¢ *(+3.9¢)* |
