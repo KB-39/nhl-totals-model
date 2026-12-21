@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 20, 7:08 PM CT*
-*🟢 Goalies (82 goalies, EB K=9189m) · 🟢 Stars/Inj (105 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
+*Dec 20, 7:23 PM CT*
+*🟢 Goalies (82 goalies, EB K=9189m) · 🟢 Stars/Inj (105 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (5 pregame lines, 5 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -50,10 +50,10 @@
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **WSH @ TOR** (12/21 ⏳) | **5.5** | `60¢` | `58/60¢` | `58/60¢` | ➖ Fair |
+| **WSH @ TOR** (12/21 ⏳) | **5.5** | `60¢` | `59/60¢` | `59/60¢` | ➖ Fair |
 | **WSH @ TOR** (12/21 ⏳) | **6.5** | `49¢` | `48/49¢` | `48/49¢` | ➖ Fair |
 | **STL @ FLA** (12/21 ⏳) | **5.5** | `61¢` | `58/59¢` | `58/59¢` | ➖ Fair |
-| **STL @ FLA** (12/21 ⏳) | **6.5** | `50¢` | `47/48¢` | `47/48¢` | ➖ Fair |
+| **STL @ FLA** (12/21 ⏳) | **6.5** | `50¢` | `47/49¢` | `47/49¢` | ➖ Fair |
 | **CBJ @ PHI** (12/21 ⏳) | **5.5** | `59¢` | `54/56¢` | `53/55¢` | ⏳ **Poly Take O5.5** @56¢ *(+2.6¢)* |
 | **CBJ @ PHI** (12/21 ⏳) | **6.5** | `48¢` | `43/45¢` | `43/45¢` | ⏳ **Poly Take O6.5** @45¢ *(+2.8¢)* |
 | **CBJ @ PHI** (12/21 ⏳) | **7.5** | `27¢` | `22/24¢` | `22/25¢` | ⏳ **Poly Take O7.5** @24¢ *(+2.9¢)* |
