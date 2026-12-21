@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 21, 4:07 PM CT*
-*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (110 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
+*Dec 21, 4:08 PM CT*
+*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (97 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -5986,8 +5986,8 @@ jobs:
 --- START OF FILE reports/daily_signals.md ---
 # [TRUNCATED to first 120 of 170 lines]
 # 🏒 NHL Totals Command Center
-*Dec 21, 4:07 PM CT*
-*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (110 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
+*Dec 21, 4:08 PM CT*
+*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (97 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (15 pregame lines, 15 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -6312,7 +6312,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3422
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-21T22:06:57.424249+00:00
+### Run Time: 2026-12-21T22:08:42.824019+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (10 new rows)
 
@@ -6468,7 +6468,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 23547 lines]
+# [TRUNCATED to first 4 of 23557 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -6579,8 +6579,8 @@ game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,ov
 # [TRUNCATED to first 4 of 35 lines]
 date,game_id,away,home,away_goalie,home_goalie,goalies_verified,away_gsax,home_gsax,net_goalie_delta,skater_delta,skater_notes,fair_total,fair_total_goalie,fair_total_final,book_line,over_odds,under_odds,market_edge,book_over_pct,book_under_pct,over_55_pct,under_55_pct,over_65_pct,under_65_pct,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,official_pick,call_display,pick_prob,ex_venue,ex_pick,ex_line,ex_price,ex_fee,ex_eff_cost,ex_fair_prob,ex_edge,expected_score,projection_timestamp
 2026-12-21,2026020585,WSH,TOR,Logan Thompson (CONFIRMED),Sergei Bobrovsky (CONFIRMED),True,0.2095,-0.0138,0.2,-0.107,WSH:Chychrun(-0.11),6.54,6.34,6.23,6.5,-105.0,-115.0,-0.27,0.467,0.533,0.6209,0.3791,0.5134,0.4866,0.5882,0.4118,0.479,0.521,0.5697,0.4303,0.4599,0.5401,PASS,➖ Pass (6.23 vs 6.5),0.0,,,,,,,,,WSH 3.44 - TOR 2.79,2026-12-21T18:53:41.343763+00:00
-2026-12-21,2026020586,STL,FLA,Jordan Binnington (CONFIRMED),Jacob Markstrom (CONFIRMED),True,-0.1564,0.0458,-0.11,0.0,,6.47,6.58,6.58,6.5,-122.0,102.0,0.08,0.5182,0.4818,0.6096,0.3904,0.5015,0.4985,0.6272,0.3728,0.5202,0.4798,0.6272,0.3728,0.5202,0.4798,PASS,➖ Pass (6.58 vs 6.5),0.0,,,,,,,,,STL 2.86 - FLA 3.72,2026-12-21T22:07:01.001658+00:00
-2026-12-21,2026020587,CBJ,PHI,Cam Talbot (CONFIRMED),Joseph Woll (CONFIRMED),True,0.0442,0.0733,0.12,0.0,,6.39,6.27,6.27,5.5,-130.0,110.0,0.77,0.5566,0.4434,0.5965,0.4035,0.4877,0.5123,0.5764,0.4236,0.4669,0.5331,0.5764,0.4236,0.4669,0.5331,PASS,➖ Pass (6.27 vs 5.5),0.0,,,,,,,,,CBJ 2.81 - PHI 3.46,2026-12-21T22:07:01.001658+00:00
+2026-12-21,2026020586,STL,FLA,Jordan Binnington (CONFIRMED),Jacob Markstrom (CONFIRMED),True,-0.1564,0.0458,-0.11,0.0,,6.47,6.58,6.58,6.5,-122.0,102.0,0.08,0.5182,0.4818,0.6096,0.3904,0.5015,0.4985,0.6272,0.3728,0.5202,0.4798,0.6272,0.3728,0.5202,0.4798,PASS,➖ Pass (6.58 vs 6.5),0.0,,,,,,,,,STL 2.86 - FLA 3.72,2026-12-21T22:08:46.189300+00:00
+2026-12-21,2026020587,CBJ,PHI,Cam Talbot (CONFIRMED),Joseph Woll (CONFIRMED),True,0.0442,0.0733,0.12,0.0,,6.39,6.27,6.27,5.5,-130.0,110.0,0.77,0.5566,0.4434,0.5965,0.4035,0.4877,0.5123,0.5764,0.4236,0.4669,0.5331,0.5764,0.4236,0.4669,0.5331,PASS,➖ Pass (6.27 vs 5.5),0.0,,,,,,,,,CBJ 2.81 - PHI 3.46,2026-12-21T22:08:46.189300+00:00
 
 --- START OF FILE data/schedule.csv ---
 # [TRUNCATED to first 4 of 611 lines]
@@ -6590,11 +6590,11 @@ game_id,game_date,start_time_utc,away_team,home_team,status
 2026020011,2026-10-01,2026-10-01T23:00:00Z,BUF,CBJ,OFF
 
 --- START OF FILE data/skater_misses.csv ---
-# [TRUNCATED to first 4 of 34 lines]
+# [TRUNCATED to first 4 of 22 lines]
 team,espn_name,status,reason
-BUF,Matt Grzelcyk,Injured Reserve,not_in_2026_skaters
 CHI,Spencer Knight,Out,not_in_2026_skaters
 COL,Mackenzie Blackwood,Out,not_in_2026_skaters
+COL,Trent Miner,Out,not_in_2026_skaters
 
 --- START OF FILE data/skaters_season_2023.csv ---
 # [TRUNCATED to first 4 of 809 lines]
