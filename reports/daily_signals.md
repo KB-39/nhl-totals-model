@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 21, 7:23 PM CT*
-*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (110 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (13 pregame lines, 13 w/ vig)*
+*Dec 21, 7:38 PM CT*
+*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (97 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (13 pregame lines, 13 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -24,7 +24,7 @@
 ## 📋 Active Slate (Mon, Dec 21 · 2 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **UTA @ VAN**<br>8:00pm CT | ⚪ Vejmelka / 🟢 Merilainen | **6.55** vs 6.5<br>*(+0.05)* | *⏳ Pending · O6.5 51%* `-110` *(EV -1.9%)* |
+| **UTA @ VAN**<br>8:00pm CT | 🟢 Vejmelka / 🟢 Merilainen | **6.49** vs 6.5<br>*(-0.01)* | *Pass · O6.5 51%* `-110` |
 | **CAR @ VGK**<br>9:00pm CT | 🟡 Bussi / 🟢 Hill | **6.34** vs 6.5<br>*(-0.16)* | *Pass · U6.5 52%* `-122` |
 
 <details>
@@ -42,15 +42,15 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (37 Lines · 0 Verified Edges · 25 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (37 Lines · 0 Verified Edges · 26 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **UTA @ VAN** (12/21 ⏳) | **5.5** | `62¢` | `62/63¢` | `62/63¢` | ➖ Fair |
-| **UTA @ VAN** (12/21 ⏳) | **6.5** | `51¢` | `50/51¢` | `51/52¢` | ➖ Fair |
+| **UTA @ VAN** (12/21) | **5.5** | `61¢` | `62/63¢` | `62/63¢` | ➖ Fair |
+| **UTA @ VAN** (12/21) | **6.5** | `51¢` | `50/51¢` | `51/52¢` | ➖ Fair |
 | **CAR @ VGK** (12/21) | **5.5** | `59¢` | `58/59¢` | `58/59¢` | ➖ Fair |
 | **CAR @ VGK** (12/21) | **6.5** | `48¢` | `46/47¢` | `46/47¢` | ➖ Fair |
-| **STL @ TBL** (12/22 ⏳) | **5.5** | `58¢` | `56/57¢` | `55/57¢` | ➖ Fair |
+| **STL @ TBL** (12/22 ⏳) | **5.5** | `58¢` | `54/56¢` | `55/57¢` | ⏳ **Poly Bid O5.5** @54¢ *(+3.6¢)* |
 | **STL @ TBL** (12/22 ⏳) | **6.5** | `47¢` | `44/46¢` | `45/46¢` | ➖ Fair |
 | **BOS @ NYI** (12/22 ⏳) | **4.5** | `84¢` | `78/81¢` | `78/81¢` | ⏳ **Poly Take O4.5** @81¢ *(+2.6¢)* |
 | **BOS @ NYI** (12/22 ⏳) | **5.5** | `64¢` | `57/59¢` | `58/59¢` | ⏳ **Poly Take O5.5** @59¢ *(+4.8¢)* |
@@ -76,13 +76,13 @@
 | **CGY @ DAL** (12/22 ⏳) | **4.5** | `80¢` | `74/76¢` | `75/76¢` | ⏳ **Poly Take O4.5** @76¢ *(+3.8¢)* |
 | **CGY @ DAL** (12/22 ⏳) | **5.5** | `58¢` | `51/52¢` | `51/52¢` | ⏳ **Poly Take O5.5** @52¢ *(+5.9¢)* |
 | **CGY @ DAL** (12/22 ⏳) | **6.5** | `47¢` | `41/42¢` | `41/42¢` | ⏳ **Poly Take O6.5** @42¢ *(+5.1¢)* |
-| **CGY @ DAL** (12/22 ⏳) | **7.5** | `27¢` | `22/23¢` | `22/23¢` | ⏳ **Poly Take O7.5** @23¢ *(+3.5¢)* |
+| **CGY @ DAL** (12/22 ⏳) | **7.5** | `26¢` | `22/23¢` | `21/23¢` | ⏳ **Poly Take O7.5** @23¢ *(+3.5¢)* |
 | **LAK @ MIN** (12/22 ⏳) | **5.5** | `59¢` | `54/55¢` | `54/55¢` | ⏳ **Poly Take O5.5** @55¢ *(+3.6¢)* |
 | **LAK @ MIN** (12/22 ⏳) | **6.5** | `48¢` | `43/44¢` | `42/44¢` | ⏳ **Poly Take O6.5** @44¢ *(+3.6¢)* |
 | **VGK @ ANA** (12/22 ⏳) | **5.5** | `63¢` | `62/64¢` | `63/64¢` | ➖ Fair |
 | **VGK @ ANA** (12/22 ⏳) | **6.5** | `52¢` | `52/54¢` | `52/54¢` | ➖ Fair |
 | **SJS @ SEA** (12/22 ⏳) | **5.5** | `64¢` | `63/65¢` | `64/65¢` | ➖ Fair |
-| **SJS @ SEA** (12/22 ⏳) | **6.5** | `53¢` | `52/54¢` | `52/54¢` | ➖ Fair |
+| **SJS @ SEA** (12/22 ⏳) | **6.5** | `53¢` | `52/54¢` | `53/54¢` | ➖ Fair |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid; filters require spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ⏳ = unverified goalies.*
 </details>
