@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 22, 11:38 AM CT*
-*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (110 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (11 pregame lines, 11 w/ vig)*
+*Dec 22, 11:53 AM CT*
+*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (96 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (11 pregame lines, 11 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -33,7 +33,7 @@
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
 | **STL @ TBL** 🔋<br>6:00pm CT | 🟢 Hofer / 🟢 Vasilevskiy<br>🏥 *-0.18* | **5.91** vs 5.5<br>*(+0.41)* | *Pass · O5.5 50%* `-130` |
-| **BOS @ NYI**<br>6:00pm CT | ⚪ DiPietro / 🟢 Varlamov<br>🏥 *-0.09* | **6.71** vs 6.5<br>*(+0.21)* | *⏳ Pending · O6.5 54%* `+105` *(EV +10.0%)*<br>🏦 O6.5 Poly `46/47¢` · Kalshi `46/47¢` |
+| **BOS @ NYI**<br>6:00pm CT | ⚪ DiPietro / 🟢 Varlamov<br>🏥 *-0.09* | **6.71** vs 6.5<br>*(+0.21)* | *⏳ Pending · O6.5 54%* `+105` *(EV +10.0%)* |
 | **NJD @ NYR**<br>6:00pm CT | 🟢 Hellebuyck / 🟢 Korpisalo<br>🏥 *+0.08* | **6.25** vs 6.5<br>*(-0.25)* | *Pass · U6.5 53%* `-115` *(EV -0.9%)*<br>🏦 U6.5 Poly `50/51¢` · Kalshi `50/51¢` |
 | **BUF @ PIT**<br>6:00pm CT | 🟡 Ellis / 🟢 Murashov<br>🏥 *-0.25* | **6.33** vs 6.5<br>*(-0.17)* | *💡 Lean · U6.5 52%* `+105` *(EV +6.3%)*<br>🏦 U6.5 Poly `46/47¢` · Kalshi `46/47¢` |
 | **MTL @ CBJ** 🔋<br>6:00pm CT | 🟢 Fowler / ⚪ Greaves<br>🏥 *+0.05* | **6.70** vs 6.5<br>*(+0.20)* | *⏳ Pending · O6.5 54%* `+114` *(EV +14.6%)* |
@@ -55,8 +55,8 @@
 | **STL @ TBL** (12/22) | **5.5** | `52¢` | `54/55¢` | `54/55¢` | ➖ Fair |
 | **STL @ TBL** (12/22) | **6.5** | `41¢` | `42/43¢` | `42/43¢` | ➖ Fair |
 | **BOS @ NYI** (12/22 ⏳) | **4.5** | `84¢` | `79/80¢` | `79/80¢` | ⏳ **Poly Take O4.5** @80¢ *(+3.6¢)* |
-| **BOS @ NYI** (12/22 ⏳) | **5.5** | `64¢` | `57/58¢` | `58/59¢` | ⏳ **Poly Take O5.5** @58¢ *(+5.7¢)* |
-| **BOS @ NYI** (12/22 ⏳) | **6.5** | `53¢` | `46/47¢` | `46/47¢` | ⏳ **Poly Take O6.5** @47¢ *(+6.0¢)* |
+| **BOS @ NYI** (12/22 ⏳) | **5.5** | `64¢` | `57/58¢` | `57/58¢` | ⏳ **Poly Take O5.5** @58¢ *(+5.7¢)* |
+| **BOS @ NYI** (12/22 ⏳) | **6.5** | `53¢` | `46/48¢` | `46/47¢` | ⏳ **Poly Take O6.5** @48¢ *(+5.1¢)* |
 | **BOS @ NYI** (12/22 ⏳) | **7.5** | `32¢` | `25/27¢` | `26/27¢` | ⏳ **Poly Take O7.5** @27¢ *(+4.8¢)* |
 | **NJD @ NYR** (12/22) | **5.5** | `58¢` | `60/61¢` | `60/61¢` | ➖ Fair |
 | **NJD @ NYR** (12/22) | **6.5** | `47¢` | `49/50¢` | `49/50¢` | ➖ Fair |
