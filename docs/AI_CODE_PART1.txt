@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 22, 5:38 PM CT*
-*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (108 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (11 pregame lines, 11 w/ vig)*
+*Dec 22, 5:53 PM CT*
+*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (95 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (11 pregame lines, 11 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -59,7 +59,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 🏦 **Exchange:** O5.5 Poly `53/54¢` · Kalshi `52/53¢`
 
 ### 💎 Official Exchange Plays (Poly / Kalshi · T-90m Take)
-- **BUF @ PIT** (6:00pm CT) — **Poly Take UNDER 6.5** @ **`45¢`** *(Fair `51¢` · +6.3¢ Edge)* | Model `6.33` | 🟢 Ellis / 🟢 Murashov | 🏥 `BUF:Samuelsson(-0.05), BUF:Ostlund(+0.05), PIT:Girard(+0.18), PIT:Malkin(-0.19), PIT:Rakell(-0.27), PIT:Riemsdyk(+0.03)`
+- **BUF @ PIT** (6:00pm CT) — **Poly Take UNDER 6.5** @ **`45¢`** *(Fair `51¢` · +6.2¢ Edge)* | Model `6.33` | 🟢 Ellis / 🟢 Murashov | 🏥 `BUF:Samuelsson(-0.05), BUF:Ostlund(+0.05), PIT:Girard(+0.18), PIT:Malkin(-0.19), PIT:Rakell(-0.27), PIT:Riemsdyk(+0.03)`
 - **MTL @ CBJ** (6:00pm CT) — **Poly Take OVER 6.5** @ **`45¢`** *(Fair `49¢` · +4.1¢ Edge)* | Model `6.45` | 🟢 Fowler / 🟢 Greaves | 🏥 `MTL:Guhle(+0.05)`
 - **TOR @ DET** (6:00pm CT) — **Poly Take OVER 6.5** @ **`43¢`** *(Fair `54¢` · +10.8¢ Edge)* | Model `6.81` | 🟢 Bobrovsky / 🟢 Postava | 🏥 `DET:Chiarot(+0.13)`
 - **WPG @ NSH** (7:00pm CT) — **Poly Take OVER 6.5** @ **`46¢`** *(Fair `53¢` · +6.8¢ Edge)* | Model `6.70` | 🟡 Skinner / 🟢 Saros
@@ -78,8 +78,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **STL @ TBL** 🔋<br>6:00pm CT | 🟢 Hofer / 🟢 Vasilevskiy<br>🏥 *-0.18* | **5.91** vs 5.5<br>*(+0.41)* | *Pass · O5.5 50%* `-125` |
 | **BOS @ NYI**<br>6:00pm CT | 🟢 Swayman / 🟢 Varlamov<br>🏥 *-0.09* | **6.43** vs 6.5<br>*(-0.07)* | *Pass · U6.5 50%* `-125` |
 | **NJD @ NYR**<br>6:00pm CT | 🟢 Hellebuyck / 🟢 Korpisalo<br>🏥 *+0.08* | **6.25** vs 6.5<br>*(-0.25)* | *Pass · U6.5 53%* `-112` *(EV +0.4%)*<br>🏦 U6.5 Poly `49/50¢` · Kalshi `50/51¢` |
-| **BUF @ PIT**<br>6:00pm CT | 🟢 Ellis / 🟢 Murashov<br>🏥 *-0.25* | **6.33** vs 6.5<br>*(-0.17)* | *💡 Lean · U6.5 52%* `+105` *(EV +6.3%)*<br>🏦 U6.5 Poly `44/45¢` · Kalshi `46/47¢`<br>💎 **Poly UNDER 6.5** @45¢ *(+6.3¢)* |
-| **MTL @ CBJ** 🔋<br>6:00pm CT | 🟢 Fowler / 🟢 Greaves<br>🏥 *+0.05* | **6.45** vs 6.5<br>*(-0.05)* | *Pass · U6.5 50%* `-135`<br>💎 **Poly OVER 6.5** @45¢ *(+4.1¢)* |
+| **BUF @ PIT**<br>6:00pm CT | 🟢 Ellis / 🟢 Murashov<br>🏥 *-0.25* | **6.33** vs 6.5<br>*(-0.17)* | *💡 Lean · U6.5 52%* `+105` *(EV +6.3%)*<br>🏦 U6.5 Poly `44/45¢` · Kalshi `45/46¢`<br>💎 **Poly UNDER 6.5** @45¢ *(+6.2¢)* |
+| **MTL @ CBJ** 🔋<br>6:00pm CT | 🟢 Fowler / 🟢 Greaves<br>🏥 *+0.05* | **6.45** vs 5.5<br>*(+0.95)* | *Pass · O5.5 58%* `-135` *(EV +1.5%)*<br>💎 **Poly OVER 6.5** @45¢ *(+4.1¢)* |
 | **TOR @ DET** 🔋<br>6:00pm CT | 🟢 Bobrovsky / 🟢 Postava<br>🏥 *+0.13* | **6.81** vs 5.5<br>*(+1.31)* | 🔥🔥 🔥 **OVER 5.5 (63%)** `-118`<br>*EV +16.8%*<br>💎 **Poly OVER 6.5** @43¢ *(+10.8¢)* |
 | **WPG @ NSH**<br>7:00pm CT | 🟡 Skinner / 🟢 Saros<br>🏥 *+0.05* | **6.70** vs 6.5<br>*(+0.20)* | *💡 Lean · O6.5 54%* `+105` *(EV +9.7%)*<br>🏦 O6.5 Poly `45/46¢` · Kalshi `45/46¢`<br>💎 **Poly OVER 6.5** @46¢ *(+6.8¢)* |
 | **CGY @ DAL**<br>7:00pm CT | 🟢 Wolf / 🟢 Oettinger<br>🏥 *-0.39* | **6.17** vs 5.5<br>*(+0.67)* | *Pass · O5.5 54%* `-118` *(EV +0.1%)* |
@@ -97,12 +97,12 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 |:---|:---:|:---:|:---:|:---:|:---|
 | **STL @ TBL** (12/22) | **5.5** | `52¢` | `54/55¢` | `54/55¢` | ➖ Fair |
 | **STL @ TBL** (12/22) | **6.5** | `41¢` | `42/43¢` | `42/43¢` | ➖ Fair |
-| **BOS @ NYI** (12/22) | **5.5** | `60¢` | `57/58¢` | `57/58¢` | ➖ Fair |
+| **BOS @ NYI** (12/22) | **5.5** | `60¢` | `57/58¢` | `58/59¢` | ➖ Fair |
 | **BOS @ NYI** (12/22) | **6.5** | `49¢` | `46/47¢` | `46/47¢` | ➖ Fair |
 | **NJD @ NYR** (12/22) | **5.5** | `58¢` | `60/61¢` | `60/61¢` | ➖ Fair |
 | **NJD @ NYR** (12/22) | **6.5** | `47¢` | `50/51¢` | `49/50¢` | 💡 **Poly Take U6.5** @50¢ *(+3.1¢)* |
-| **BUF @ PIT** (12/22) | **5.5** | `60¢` | `65/66¢` | `64/65¢` | 🔥 **Poly Take U5.5** @35¢ *(+5.4¢)* |
-| **BUF @ PIT** (12/22) | **6.5** | `49¢` | `55/56¢` | `53/54¢` | 🔥 **Poly Take U6.5** @45¢ *(+6.3¢)* |
+| **BUF @ PIT** (12/22) | **5.5** | `60¢` | `64/65¢` | `65/66¢` | 🔥 **Poly Take U5.5** @36¢ *(+4.4¢)* |
+| **BUF @ PIT** (12/22) | **6.5** | `49¢` | `55/56¢` | `54/55¢` | 🔥 **Poly Take U6.5** @45¢ *(+6.2¢)* |
 | **BUF @ PIT** (12/22) | **7.5** | `28¢` | `32/33¢` | `32/33¢` | 🔥 **Poly Take U7.5** @68¢ *(+4.2¢)* |
 | **MTL @ CBJ** (12/22) | **4.5** | `81¢` | `77/79¢` | `78/79¢` | ⚖️ **Poly Bid O4.5** @77¢ *(+4.1¢)* |
 | **MTL @ CBJ** (12/22) | **5.5** | `60¢` | `55/56¢` | `55/56¢` | 💡 **Poly Take O5.5** @56¢ *(+3.9¢)* |
