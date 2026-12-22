@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 22, 12:38 PM CT*
+*Dec 22, 12:53 PM CT*
 *🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (109 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (11 pregame lines, 11 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -40,7 +40,7 @@
 | **TOR @ DET** 🔋<br>6:00pm CT | 🟡 Stolarz / 🟢 Postava<br>🏥 *+0.13* | **6.63** vs 5.5<br>*(+1.13)* | *⏰ Early · O5.5 61%* `-118` *(EV +12.3%)* |
 | **WPG @ NSH**<br>7:00pm CT | 🟡 Skinner / 🟢 Saros<br>🏥 *+0.05* | **6.70** vs 6.5<br>*(+0.20)* | *💡 Lean · O6.5 54%* `+114` *(EV +14.6%)* |
 | **CGY @ DAL**<br>7:00pm CT | 🟢 Wolf / 🟢 Oettinger<br>🏥 *-0.35* | **6.20** vs 5.5<br>*(+0.70)* | *Pass · O5.5 55%* `-115` *(EV +2.2%)* |
-| **LAK @ MIN**<br>7:00pm CT | 🟢 Forsberg / 🟢 Wallstedt | **6.27** vs 5.5<br>*(+0.77)* | *Pass · O5.5 56%* `-135` *(EV -3.1%)* |
+| **LAK @ MIN**<br>7:00pm CT | 🟢 Forsberg / 🟢 Wallstedt | **6.27** vs 6.5<br>*(-0.23)* | *Pass · U6.5 53%* `-135` |
 | **VGK @ ANA** 🔋<br>8:30pm CT | ⚪ Hart / 🟢 Husso | **6.61** vs 6.5<br>*(+0.11)* | *⏳ Pending · O6.5 52%* `-130` |
 | **SJS @ SEA**<br>8:40pm CT | ⚪ Nedeljkovic / 🟡 Grubauer | **6.65** vs 6.5<br>*(+0.15)* | *⏳ Pending · O6.5 53%* `-135` |
 
