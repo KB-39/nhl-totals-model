@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 22, 6:38 PM CT*
+*Dec 22, 6:53 PM CT*
 *🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (108 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (5 pregame lines, 5 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -38,7 +38,7 @@
 ## 📋 Active Slate (Tue, Dec 22 · 5 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **WPG @ NSH**<br>7:00pm CT | 🟢 Skinner / 🟢 Saros<br>🏥 *+0.05* | **6.70** vs 6.5<br>*(+0.20)* | *💡 Lean · O6.5 54%* `+105` *(EV +9.7%)*<br>🏦 O6.5 Poly `45/46¢` · Kalshi `45/46¢`<br>💎 **Poly OVER 6.5** @46¢ *(+6.8¢)* |
+| **WPG @ NSH**<br>7:00pm CT | 🟢 Skinner / 🟢 Saros<br>🏥 *+0.05* | **6.70** vs 6.5<br>*(+0.20)* | *💡 Lean · O6.5 54%* `+102` *(EV +8.1%)*<br>🏦 O6.5 Poly `45/46¢` · Kalshi `45/46¢`<br>💎 **Poly OVER 6.5** @46¢ *(+6.8¢)* |
 | **CGY @ DAL**<br>7:00pm CT | 🟢 Wolf / 🟢 Oettinger<br>🏥 *-0.39* | **6.17** vs 5.5<br>*(+0.67)* | *Pass · O5.5 54%* `-118` *(EV +0.1%)* |
 | **LAK @ MIN**<br>7:00pm CT | 🟢 Forsberg / 🟢 Wallstedt | **6.27** vs 6.5<br>*(-0.23)* | *Pass · U6.5 53%* `-135` |
 | **VGK @ ANA** 🔋<br>8:30pm CT | ⚪ Hart / 🟢 Husso | **6.61** vs 6.5<br>*(+0.11)* | *⏳ Pending · O6.5 52%* `-125` |
@@ -76,7 +76,7 @@
 | **LAK @ MIN** (12/22) | **6.5** | `46¢` | `44/45¢` | `43/44¢` | ➖ Fair |
 | **VGK @ ANA** (12/22 ⏳) | **5.5** | `63¢` | `64/66¢` | `65/66¢` | ➖ Fair |
 | **VGK @ ANA** (12/22 ⏳) | **6.5** | `53¢` | `53/54¢` | `53/54¢` | ➖ Fair |
-| **SJS @ SEA** (12/22) | **5.5** | `66¢` | `66/67¢` | `66/67¢` | ➖ Fair |
+| **SJS @ SEA** (12/22) | **5.5** | `66¢` | `66/67¢` | `66/68¢` | ➖ Fair |
 | **SJS @ SEA** (12/22) | **6.5** | `55¢` | `55/56¢` | `56/57¢` | ➖ Fair |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid; filters require spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ⏳ = unverified goalies.*
