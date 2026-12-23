@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 22, 8:38 PM CT*
-*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (110 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (2 pregame lines, 2 w/ vig)*
+*Dec 22, 8:53 PM CT*
+*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (111 listed, TOI>=17.5m, K=1500m) · 🟡 Cached ESPN Lines (254 cached, no live pregame feed)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -65,13 +65,11 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 ---
 
-## 📋 Active Slate (Tue, Dec 22 · 1 Game)
-| Matchup | Goalies | Fair / Book | Call |
-|:---|:---|:---:|:---|
-| **SJS @ SEA**<br>8:40pm CT | 🟢 Nedeljkovic / 🟢 Grubauer | **6.77** vs 6.5<br>*(+0.27)* | *Pass · O6.5 55%* `-142` |
+## 📋 Active Slate (Tue, Dec 22)
+*All 11 scheduled games have started — expand Started Games below to review.*
 
 <details>
-<summary>🔒 Started Games (10 Games) — Tap to expand</summary>
+<summary>🔒 Started Games (11 Games) — Tap to expand</summary>
 
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
@@ -85,23 +83,13 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **CGY @ DAL**<br>🔒 7:00pm CT | 🟢 Wolf / 🟢 Oettinger<br>🏥 *-0.39* | **6.17** vs 5.5<br>*(+0.67)* | *Pass · O5.5 54%* `-118` |
 | **LAK @ MIN**<br>🔒 7:00pm CT | 🟢 Forsberg / 🟢 Wallstedt | **6.27** vs 6.5<br>*(-0.23)* | *Pass · U6.5 53%* `-135` |
 | **VGK @ ANA** 🔋<br>🔒 8:30pm CT | 🟢 Hart / 🟢 Husso | **6.76** vs 6.5<br>*(+0.26)* | *Pass · O6.5 54%* `-125` |
+| **SJS @ SEA**<br>🔒 8:40pm CT | 🟢 Nedeljkovic / 🟢 Grubauer | **6.77** vs 6.5<br>*(+0.27)* | *Pass · O6.5 55%* `-142` |
 
 </details>
 
 ---
 
 ## 📂 Deep Dives (Tap to Expand)
-<details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (2 Lines · 0 Verified Edges) — Tap to expand</summary>
-
-| Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
-|:---|:---:|:---:|:---:|:---:|:---|
-| **SJS @ SEA** (12/22) | **5.5** | `66¢` | `67/68¢` | `67/68¢` | ➖ Fair |
-| **SJS @ SEA** (12/22) | **6.5** | `55¢` | `56/57¢` | `57/58¢` | ➖ Fair |
-
-*Note: Fair O blends 85% Model + 15% Exchange Mid; filters require spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ⏳ = unverified goalies.*
-</details>
-
 <details>
 <summary>🏥 Star Injury Impacts (7 Games — TOI>=17.5m, Active 1.00x) — Tap to expand</summary>
 
@@ -5940,10 +5928,9 @@ jobs:
           git push
 
 --- START OF FILE reports/daily_signals.md ---
-# [TRUNCATED to first 120 of 126 lines]
 # 🏒 NHL Totals Command Center
-*Dec 22, 8:38 PM CT*
-*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (110 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (2 pregame lines, 2 w/ vig)*
+*Dec 22, 8:53 PM CT*
+*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (111 listed, TOI>=17.5m, K=1500m) · 🟡 Cached ESPN Lines (254 cached, no live pregame feed)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -5972,13 +5959,11 @@ jobs:
 
 ---
 
-## 📋 Active Slate (Tue, Dec 22 · 1 Game)
-| Matchup | Goalies | Fair / Book | Call |
-|:---|:---|:---:|:---|
-| **SJS @ SEA**<br>8:40pm CT | 🟢 Nedeljkovic / 🟢 Grubauer | **6.77** vs 6.5<br>*(+0.27)* | *Pass · O6.5 55%* `-142` |
+## 📋 Active Slate (Tue, Dec 22)
+*All 11 scheduled games have started — expand Started Games below to review.*
 
 <details>
-<summary>🔒 Started Games (10 Games) — Tap to expand</summary>
+<summary>🔒 Started Games (11 Games) — Tap to expand</summary>
 
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
@@ -5992,23 +5977,13 @@ jobs:
 | **CGY @ DAL**<br>🔒 7:00pm CT | 🟢 Wolf / 🟢 Oettinger<br>🏥 *-0.39* | **6.17** vs 5.5<br>*(+0.67)* | *Pass · O5.5 54%* `-118` |
 | **LAK @ MIN**<br>🔒 7:00pm CT | 🟢 Forsberg / 🟢 Wallstedt | **6.27** vs 6.5<br>*(-0.23)* | *Pass · U6.5 53%* `-135` |
 | **VGK @ ANA** 🔋<br>🔒 8:30pm CT | 🟢 Hart / 🟢 Husso | **6.76** vs 6.5<br>*(+0.26)* | *Pass · O6.5 54%* `-125` |
+| **SJS @ SEA**<br>🔒 8:40pm CT | 🟢 Nedeljkovic / 🟢 Grubauer | **6.77** vs 6.5<br>*(+0.27)* | *Pass · O6.5 55%* `-142` |
 
 </details>
 
 ---
 
 ## 📂 Deep Dives (Tap to Expand)
-<details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (2 Lines · 0 Verified Edges) — Tap to expand</summary>
-
-| Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
-|:---|:---:|:---:|:---:|:---:|:---|
-| **SJS @ SEA** (12/22) | **5.5** | `66¢` | `67/68¢` | `67/68¢` | ➖ Fair |
-| **SJS @ SEA** (12/22) | **6.5** | `55¢` | `56/57¢` | `57/58¢` | ➖ Fair |
-
-*Note: Fair O blends 85% Model + 15% Exchange Mid; filters require spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ⏳ = unverified goalies.*
-</details>
-
 <details>
 <summary>🏥 Star Injury Impacts (7 Games — TOI>=17.5m, Active 1.00x) — Tap to expand</summary>
 
@@ -6061,6 +6036,12 @@ jobs:
 | RMSE | 2.4507 | **2.4382** | -0.0125 |
 | MAE | 1.9224 | **1.9093** | -0.0131 |
 | Brier (O5.5) | 0.24252 | **0.24195** | -0.00057 |
+| Brier (U6.5) | 0.25221 | **0.25001** | -0.00220 |
+
+</details>
+
+---
+*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over / Take | 🧊 Under | 💎 Exchange Play | ⚖️ Maker Bid | 💡 +3%+ EV Lean | 🏦 +EV Exchange Beat | ⏰ Locks at T-90m | ⏳ Pending | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Star Inj | 🔋 Back-to-Back*
 
 --- START OF FILE reports/exchange_scorecard.md ---
 # Prediction Market Exchange Scorecard (Risk-1u)
@@ -6268,7 +6249,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3507
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-23T02:38:31.094281+00:00
+### Run Time: 2026-12-23T02:53:34.196250+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (22 new rows)
 
@@ -6424,7 +6405,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 24739 lines]
+# [TRUNCATED to first 4 of 24761 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
