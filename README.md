@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 22, 7:23 PM CT*
+*Dec 22, 7:38 PM CT*
 *🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (108 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (2 pregame lines, 2 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -63,7 +63,7 @@
 | **VGK @ ANA** (12/22 ⏳) | **5.5** | `64¢` | `65/66¢` | `65/66¢` | ➖ Fair |
 | **VGK @ ANA** (12/22 ⏳) | **6.5** | `53¢` | `53/54¢` | `53/54¢` | ➖ Fair |
 | **SJS @ SEA** (12/22) | **5.5** | `66¢` | `66/67¢` | `67/68¢` | ➖ Fair |
-| **SJS @ SEA** (12/22) | **6.5** | `55¢` | `55/56¢` | `56/57¢` | ➖ Fair |
+| **SJS @ SEA** (12/22) | **6.5** | `55¢` | `56/57¢` | `56/57¢` | ➖ Fair |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid; filters require spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ⏳ = unverified goalies.*
 </details>
