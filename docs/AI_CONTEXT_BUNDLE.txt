@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 22, 9:53 PM CT*
-*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (111 listed, TOI>=17.5m, K=1500m) · 🟡 Cached ESPN Lines (254 cached, no live pregame feed)*
+*Dec 23, 2:48 AM CT*
+*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (113 listed, TOI>=17.5m, K=1500m) · 🟡 Cached ESPN Lines (254 cached, no live pregame feed)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -5929,8 +5929,8 @@ jobs:
 
 --- START OF FILE reports/daily_signals.md ---
 # 🏒 NHL Totals Command Center
-*Dec 22, 9:53 PM CT*
-*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (111 listed, TOI>=17.5m, K=1500m) · 🟡 Cached ESPN Lines (254 cached, no live pregame feed)*
+*Dec 23, 2:48 AM CT*
+*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (113 listed, TOI>=17.5m, K=1500m) · 🟡 Cached ESPN Lines (254 cached, no live pregame feed)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -6249,9 +6249,12 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3507
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-23T03:53:34.059285+00:00
+### Run Time: 2026-12-23T08:48:36.940408+00:00
 - NHL Schedule: GREEN (0 new games)
-- DFO Goalies: GREEN (22 new rows)
+- DFO Goalies: YELLOW (0 new rows)
+**DFO Discovery:** 
+**Errors:**
+- DFO: Schema changed or no games today
 
 --- START OF FILE reports/model_evaluation.md ---
 # Sportsbook-Settled Walk-Forward Model Evaluation (v4.0 — 12-Feature HD Core)
@@ -6453,8 +6456,8 @@ connor ingram,1778.2333333333333,1.6599999999999966
 # [TRUNCATED to first 4 of 85 lines]
 name_clean,icetime_mins,raw_gsax
 igor shesterkin,267.68333333333334,4.960000000000001
-yaroslav askarov,1486.1333333333334,-2.700000000000003
-karel vejmelka,1574.3333333333333,-4.659999999999997
+daniil tarasov,854.15,3.1199999999999974
+juuse saros,1666.1833333333334,8.870000000000005
 
 --- START OF FILE data/graded_exchange.csv ---
 # [TRUNCATED to first 4 of 41 lines]
@@ -6488,8 +6491,8 @@ gameId,season,game_date,away_team,home_team,away_goals,home_goals,actual_total_g
 # [TRUNCATED to first 4 of 85 lines]
 name_clean,icetime_mins,raw_gsax
 igor shesterkin,267.68333333333334,4.960000000000001
-yaroslav askarov,1486.1333333333334,-2.700000000000003
-karel vejmelka,1574.3333333333333,-4.659999999999997
+daniil tarasov,854.15,3.1199999999999974
+juuse saros,1666.1833333333334,8.870000000000005
 
 --- START OF FILE data/market_lines.csv ---
 # [TRUNCATED to first 4 of 255 lines]
@@ -6555,8 +6558,8 @@ pid,name,name_norm,team_norm,pos_group,gp,icetime_mins,toi_pg,on_off_xg60,toi_pe
 8475790,Erik Gudbranson,erik gudbranson,CBJ,D,37,657.5333333333333,17.77117117117117,-0.10179557648535997,0.29618618618618614
 
 --- START OF FILE data/skaters_season_2026.csv ---
-# [TRUNCATED to first 4 of 733 lines]
+# [TRUNCATED to first 4 of 734 lines]
 pid,name,name_norm,team_norm,pos_group,gp,icetime_mins,toi_pg,on_off_xg60,toi_per_game_hrs
-8478472,Mathieu Joseph,mathieu joseph,EDM,F,39,503.6,12.912820512820513,-1.7068516829124354,0.2152136752136752
-8477942,Kevin Fiala,kevin fiala,LAK,F,18,298.8833333333333,16.604629629629628,0.9046058407001834,0.2767438271604938
-8483524,Shane Wright,shane wright,NSH,F,36,511.56666666666666,14.210185185185185,-0.9286710076669067,0.23683641975308642
+8478104,Sammy Blais,sammy blais,OTT,F,9,67.51666666666667,7.5018518518518515,-2.9737361742304302,0.12503086419753087
+8478042,Viktor Arvidsson,viktor arvidsson,DET,F,37,658.2166666666667,17.789639639639642,1.76798256088371,0.296493993993994
+8484262,Travis Mitchell,travis mitchell,ANA,D,14,194.11666666666667,13.86547619047619,-1.7693812734253616,0.23109126984126985
