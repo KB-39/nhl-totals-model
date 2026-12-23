@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 22, 6:23 PM CT*
-*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (95 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (5 pregame lines, 5 w/ vig)*
+*Dec 22, 6:38 PM CT*
+*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (108 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (5 pregame lines, 5 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -22,7 +22,7 @@
 🟢 Bobrovsky / 🟢 Postava | Proj: `TOR 3.28 - DET 3.53` | 🏥 `DET:Chiarot(+0.13)`
 
 ### 💎 Official Exchange Plays (Poly / Kalshi · T-90m Take)
-- **WPG @ NSH** (7:00pm CT) — **Poly Take OVER 6.5** @ **`46¢`** *(Fair `53¢` · +6.8¢ Edge)* | Model `6.70` | 🟡 Skinner / 🟢 Saros
+- **WPG @ NSH** (7:00pm CT) — **Poly Take OVER 6.5** @ **`46¢`** *(Fair `53¢` · +6.8¢ Edge)* | Model `6.70` | 🟢 Skinner / 🟢 Saros
 - **BUF @ PIT** (🔒 Started · 6:00pm CT) — **Poly Take UNDER 6.5** @ **`45¢`** *(Fair `51¢` · +6.2¢ Edge)* | Model `6.33` | 🟢 Ellis / 🟢 Murashov | 🏥 `BUF:Samuelsson(-0.05), BUF:Ostlund(+0.05), PIT:Girard(+0.18), PIT:Malkin(-0.19), PIT:Rakell(-0.27), PIT:Riemsdyk(+0.03)`
 - **MTL @ CBJ** (🔒 Started · 6:00pm CT) — **Poly Take OVER 6.5** @ **`45¢`** *(Fair `49¢` · +4.1¢ Edge)* | Model `6.45` | 🟢 Fowler / 🟢 Greaves | 🏥 `MTL:Guhle(+0.05)`
 - **TOR @ DET** (🔒 Started · 6:00pm CT) — **Poly Take OVER 6.5** @ **`43¢`** *(Fair `54¢` · +10.8¢ Edge)* | Model `6.81` | 🟢 Bobrovsky / 🟢 Postava | 🏥 `DET:Chiarot(+0.13)`
@@ -38,7 +38,7 @@
 ## 📋 Active Slate (Tue, Dec 22 · 5 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **WPG @ NSH**<br>7:00pm CT | 🟡 Skinner / 🟢 Saros<br>🏥 *+0.05* | **6.70** vs 6.5<br>*(+0.20)* | *💡 Lean · O6.5 54%* `+105` *(EV +9.7%)*<br>🏦 O6.5 Poly `45/46¢` · Kalshi `45/46¢`<br>💎 **Poly OVER 6.5** @46¢ *(+6.8¢)* |
+| **WPG @ NSH**<br>7:00pm CT | 🟢 Skinner / 🟢 Saros<br>🏥 *+0.05* | **6.70** vs 6.5<br>*(+0.20)* | *💡 Lean · O6.5 54%* `+105` *(EV +9.7%)*<br>🏦 O6.5 Poly `45/46¢` · Kalshi `45/46¢`<br>💎 **Poly OVER 6.5** @46¢ *(+6.8¢)* |
 | **CGY @ DAL**<br>7:00pm CT | 🟢 Wolf / 🟢 Oettinger<br>🏥 *-0.39* | **6.17** vs 5.5<br>*(+0.67)* | *Pass · O5.5 54%* `-118` *(EV +0.1%)* |
 | **LAK @ MIN**<br>7:00pm CT | 🟢 Forsberg / 🟢 Wallstedt | **6.27** vs 6.5<br>*(-0.23)* | *Pass · U6.5 53%* `-135` |
 | **VGK @ ANA** 🔋<br>8:30pm CT | ⚪ Hart / 🟢 Husso | **6.61** vs 6.5<br>*(+0.11)* | *⏳ Pending · O6.5 52%* `-125` |
@@ -74,7 +74,7 @@
 | **CGY @ DAL** (12/22) | **6.5** | `44¢` | `40/41¢` | `40/41¢` | 💡 **Poly Take O6.5** @41¢ *(+3.3¢)* |
 | **LAK @ MIN** (12/22) | **5.5** | `57¢` | `55/56¢` | `55/56¢` | ➖ Fair |
 | **LAK @ MIN** (12/22) | **6.5** | `46¢` | `44/45¢` | `43/44¢` | ➖ Fair |
-| **VGK @ ANA** (12/22 ⏳) | **5.5** | `64¢` | `65/66¢` | `65/66¢` | ➖ Fair |
+| **VGK @ ANA** (12/22 ⏳) | **5.5** | `63¢` | `64/66¢` | `65/66¢` | ➖ Fair |
 | **VGK @ ANA** (12/22 ⏳) | **6.5** | `53¢` | `53/54¢` | `53/54¢` | ➖ Fair |
 | **SJS @ SEA** (12/22) | **5.5** | `66¢` | `66/67¢` | `66/67¢` | ➖ Fair |
 | **SJS @ SEA** (12/22) | **6.5** | `55¢` | `55/56¢` | `56/57¢` | ➖ Fair |
