@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 25, 2:38 PM CT*
+*Dec 25, 2:53 PM CT*
 *🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (114 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (11 pregame lines, 11 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -46,7 +46,7 @@
 | **WPG @ MIN** (12/26 ⏳) | **6.5** | `52¢` | `45/47¢` | `46/47¢` | ⏳ **Poly Take O6.5** @47¢ *(+4.7¢)* |
 | **WPG @ MIN** (12/26 ⏳) | **7.5** | `30¢` | `24/26¢` | `24/26¢` | ⏳ **Poly Take O7.5** @26¢ *(+4.4¢)* |
 | **CBJ @ WSH** (12/26 ⏳) | **5.5** | `59¢` | `57/58¢` | `57/58¢` | ➖ Fair |
-| **CBJ @ WSH** (12/26 ⏳) | **6.5** | `48¢` | `46/47¢` | `45/47¢` | ➖ Fair |
+| **CBJ @ WSH** (12/26 ⏳) | **6.5** | `48¢` | `46/47¢` | `46/47¢` | ➖ Fair |
 | **VAN @ CGY** (12/26 ⏳) | **4.5** | `84¢` | `79/81¢` | `79/81¢` | ⏳ **Poly Take O4.5** @81¢ *(+2.9¢)* |
 | **VAN @ CGY** (12/26 ⏳) | **5.5** | `65¢` | `60/61¢` | `60/61¢` | ⏳ **Poly Take O5.5** @61¢ *(+3.5¢)* |
 | **VAN @ CGY** (12/26 ⏳) | **6.5** | `54¢` | `49/50¢` | `49/50¢` | ⏳ **Poly Take O6.5** @50¢ *(+3.9¢)* |
