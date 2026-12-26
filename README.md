@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 26, 5:37 PM CT*
+*Dec 26, 5:38 PM CT*
 *🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (96 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (17 pregame lines, 17 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -24,8 +24,8 @@
 **💎 Best Exchange Spots (Poly / Kalshi):**
 - **CBJ @ WSH** Poly Take U5.5 `43¢` *(+5.8¢)*
 - **DET @ NSH** Poly Take O5.5 `56¢` *(+4.9¢)*
-- **PIT @ CAR** Poly Take O6.5 `48¢` *(+4.9¢)*
 - **DET @ NSH** Poly Take O7.5 `24¢` *(+4.8¢)*
+- **CBJ @ WSH** Poly Take U7.5 `75¢` *(+4.2¢)*
 
 ---
 
@@ -35,7 +35,7 @@
 | **NYI @ BOS**<br>6:00pm CT | 🟢 Varlamov / 🟢 DiPietro<br>🏥 *-0.09* | **6.41** vs 6.5<br>*(-0.09)* | *Pass · U6.5 51%* `-118` |
 | **NJD @ BUF**<br>6:00pm CT | 🟢 Hellebuyck / 🟢 Ellis<br>🏥 *+0.07* | **6.37** vs 6.5<br>*(-0.13)* | *Pass · U6.5 51%* `-102` *(EV +1.1%)* |
 | **TOR @ MTL**<br>6:00pm CT | 🟡 Stolarz / 🟢 Dobes<br>🏥 *+0.04* | **6.45** vs 6.5<br>*(-0.05)* | *Pass · U6.5 51%* `-130` |
-| **PIT @ CAR**<br>6:00pm CT | 🟢 Silovs / 🟢 Kochetkov<br>🏥 *-0.05* | **6.68** vs 6.5<br>*(+0.18)* | *💡 Lean · O6.5 53%* `-102` *(EV +4.7%)*<br>🏦 O6.5 Poly `47/48¢` · Kalshi `48/49¢`<br>💎 **Poly OVER 6.5** @48¢ *(+4.9¢)* |
+| **PIT @ CAR**<br>6:00pm CT | 🟢 Silovs / 🟢 Kochetkov<br>🏥 *-0.05* | **6.68** vs 6.5<br>*(+0.18)* | *💡 Lean · O6.5 53%* `-102` *(EV +4.7%)*<br>💎 **Poly OVER 6.5** @48¢ *(+4.9¢)* |
 | **DET @ NSH**<br>6:00pm CT | 🟢 Postava / 🟢 Saros | **6.52** vs 6.5<br>*(+0.02)* | *💡 Lean · O6.5 50%* `+114` *(EV +7.2%)*<br>💎 **Poly OVER 5.5** @56¢ *(+4.9¢)* |
 | **WPG @ MIN**<br>6:00pm CT | 🟢 Skinner / 🟢 Wallstedt<br>🏥 *-0.28* | **6.20** vs 6.5<br>*(-0.30)* | *Pass · U6.5 54%* `-130` |
 | **CBJ @ WSH**<br>7:00pm CT | 🟢 Greaves / 🟢 Thompson<br>🏥 *-0.24* | **5.84** vs 6.5<br>*(-0.66)* | *💡 Lean · U6.5 60%* `-130` *(EV +5.9%)* |
@@ -67,7 +67,7 @@
 | **TOR @ MTL** (12/26) | **5.5** | `60¢` | `58/59¢` | - | ➖ Fair |
 | **TOR @ MTL** (12/26) | **6.5** | `49¢` | `45/46¢` | - | 💡 **Poly Take O6.5** @46¢ *(+3.2¢)* |
 | **PIT @ CAR** (12/26) | **5.5** | `64¢` | `62/63¢` | `62/63¢` | ➖ Fair |
-| **PIT @ CAR** (12/26) | **6.5** | `53¢` | `47/48¢` | `48/49¢` | 🔥 **Poly Take O6.5** @48¢ *(+4.9¢)* |
+| **PIT @ CAR** (12/26) | **6.5** | `53¢` | `48/49¢` | `48/49¢` | 💡 **Poly Take O6.5** @49¢ *(+3.9¢)* |
 | **DET @ NSH** (12/26) | **4.5** | `82¢` | `78/79¢` | `78/79¢` | 💡 **Poly Take O4.5** @79¢ *(+2.8¢)* |
 | **DET @ NSH** (12/26) | **5.5** | `61¢` | `55/56¢` | `56/57¢` | 🔥 **Poly Take O5.5** @56¢ *(+4.9¢)* |
 | **DET @ NSH** (12/26) | **6.5** | `50¢` | `45/46¢` | `45/46¢` | 🔥 **Poly Take O6.5** @46¢ *(+4.2¢)* |
