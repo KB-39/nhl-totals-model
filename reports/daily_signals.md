@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 26, 2:38 PM CT*
-*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (98 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (18 pregame lines, 18 w/ vig)*
+*Dec 26, 2:53 PM CT*
+*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (110 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (18 pregame lines, 18 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -46,7 +46,7 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (39 Lines · 7 Verified Edges · 14 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (40 Lines · 8 Verified Edges · 13 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
@@ -68,6 +68,7 @@
 | **WPG @ MIN** (12/26) | **6.5** | `45¢` | `45/46¢` | `45/46¢` | ➖ Fair |
 | **CBJ @ WSH** (12/26) | **5.5** | `53¢` | `57/58¢` | `57/58¢` | 💡 **Poly Take U5.5** @43¢ *(+3.6¢)* |
 | **CBJ @ WSH** (12/26) | **6.5** | `42¢` | `45/46¢` | `45/46¢` | 💡 **Poly Take U6.5** @55¢ *(+2.8¢)* |
+| **CBJ @ WSH** (12/26) | **7.5** | `22¢` | `25/26¢` | `25/26¢` | 💡 **Poly Take U7.5** @75¢ *(+2.5¢)* |
 | **VAN @ CGY** (12/26) | **5.5** | `64¢` | `60/61¢` | `60/61¢` | 💡 **Poly Take O5.5** @61¢ *(+3.4¢)* |
 | **VAN @ CGY** (12/26) | **6.5** | `54¢` | `49/50¢` | `49/50¢` | 💡 **Poly Take O6.5** @50¢ *(+3.8¢)* |
 | **VAN @ CGY** (12/26) | **7.5** | `32¢` | `28/30¢` | `29/30¢` | ⚖️ **Poly Bid O7.5** @28¢ *(+4.5¢)* |
@@ -75,7 +76,7 @@
 | **UTA @ LAK** (12/26 ⏳) | **6.5** | `48¢` | `45/46¢` | `45/46¢` | ➖ Fair |
 | **VGK @ SJS** (12/26) | **5.5** | `61¢` | `60/61¢` | `60/61¢` | ➖ Fair |
 | **VGK @ SJS** (12/26) | **6.5** | `50¢` | `48/49¢` | `48/49¢` | ➖ Fair |
-| **PHI @ CHI** (12/27 ⏳) | **5.5** | `58¢` | - | `54/56¢` | ⏳ **Kalshi Bid O5.5** @54¢ *(+4.1¢)* |
+| **PHI @ CHI** (12/27 ⏳) | **5.5** | `58¢` | - | `55/56¢` | ➖ Fair |
 | **PHI @ CHI** (12/27 ⏳) | **6.5** | `47¢` | - | `42/44¢` | ⏳ **Kalshi Bid O6.5** @42¢ *(+5.0¢)* |
 | **NYR @ STL** (12/27 ⏳) | **5.5** | `63¢` | - | `57/59¢` | ⏳ **Kalshi Bid O5.5** @57¢ *(+5.7¢)* |
 | **NYR @ STL** (12/27 ⏳) | **6.5** | `52¢` | - | `46/47¢` | ⏳ **Kalshi Take O6.5** @47¢ *(+3.2¢)* |
