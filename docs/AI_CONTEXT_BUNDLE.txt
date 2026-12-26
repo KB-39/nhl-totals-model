@@ -35,7 +35,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 26, 12:38 PM CT*
+*Dec 26, 12:53 PM CT*
 *🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (102 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (18 pregame lines, 18 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -66,7 +66,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 ## 📋 Active Slate (Sat, Dec 26 · 11 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **TBL @ FLA**<br>5:00pm CT | ⚪ Vasilevskiy / 🟢 Markstrom | **6.42** vs 6.5<br>*(-0.08)* | *⏳ Pending · U6.5 50%* `-135` |
+| **TBL @ FLA**<br>5:00pm CT | 🟡 Vasilevskiy / 🟢 Markstrom | **6.13** vs 6.5<br>*(-0.37)* | *Pass · U6.5 55%* `-135` |
 | **NYI @ BOS**<br>6:00pm CT | 🟢 Varlamov / 🟢 DiPietro<br>🏥 *-0.09* | **6.41** vs 6.5<br>*(-0.09)* | *Pass · U6.5 51%* `-122` |
 | **NJD @ BUF**<br>6:00pm CT | 🟢 Hellebuyck / 🟡 Ellis<br>🏥 *+0.07* | **6.37** vs 6.5<br>*(-0.13)* | *Pass · U6.5 51%* `-108` *(EV -1.3%)*<br>🏦 U6.5 Poly `48/49¢` |
 | **TOR @ MTL**<br>6:00pm CT | 🟡 Stolarz / 🟢 Dobes<br>🏥 *+0.04* | **6.45** vs 6.5<br>*(-0.05)* | *Pass · U6.5 50%* `-130` |
@@ -82,13 +82,12 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (42 Lines · 9 Verified Edges · 14 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (41 Lines · 9 Verified Edges · 11 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **TBL @ FLA** (12/26 ⏳) | **5.5** | `60¢` | `56/57¢` | - | ⏳ **Poly Take O5.5** @57¢ *(+2.6¢)* |
-| **TBL @ FLA** (12/26 ⏳) | **6.5** | `49¢` | `44/45¢` | - | ⏳ **Poly Take O6.5** @45¢ *(+3.6¢)* |
-| **TBL @ FLA** (12/26 ⏳) | **7.5** | `28¢` | `23/25¢` | - | ⏳ **Poly Take O7.5** @25¢ *(+2.6¢)* |
+| **TBL @ FLA** (12/26) | **5.5** | `55¢` | `56/57¢` | - | ➖ Fair |
+| **TBL @ FLA** (12/26) | **6.5** | `44¢` | `44/45¢` | - | ➖ Fair |
 | **NYI @ BOS** (12/26) | **5.5** | `60¢` | `58/59¢` | `58/59¢` | ➖ Fair |
 | **NYI @ BOS** (12/26) | **6.5** | `49¢` | `46/47¢` | `47/48¢` | ➖ Fair |
 | **NJD @ BUF** (12/26) | **5.5** | `60¢` | `62/63¢` | - | ➖ Fair |
@@ -118,14 +117,14 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **PHI @ CHI** (12/27 ⏳) | **6.5** | `46¢` | - | `42/45¢` | ⏳ **Kalshi Bid O6.5** @42¢ *(+4.2¢)* |
 | **NYR @ STL** (12/27 ⏳) | **5.5** | `63¢` | - | `58/60¢` | ⏳ **Kalshi Bid O5.5** @58¢ *(+4.8¢)* |
 | **NYR @ STL** (12/27 ⏳) | **6.5** | `52¢` | - | `46/49¢` | ⏳ **Kalshi Bid O6.5** @46¢ *(+6.1¢)* |
-| **EDM @ CBJ** (12/27 ⏳) | **5.5** | `58¢` | - | `56/57¢` | ➖ Fair |
+| **EDM @ CBJ** (12/27 ⏳) | **5.5** | `58¢` | - | `55/56¢` | ➖ Fair |
 | **EDM @ CBJ** (12/27 ⏳) | **6.5** | `47¢` | - | `44/45¢` | ➖ Fair |
 | **DAL @ MTL** (12/27 ⏳) | **5.5** | `47¢` | - | `50/54¢` | ➖ Fair |
 | **DAL @ MTL** (12/27 ⏳) | **6.5** | `36¢` | - | `40/44¢` | ➖ Fair |
 | **BOS @ NJD** (12/27 ⏳) | **5.5** | `68¢` | - | `61/64¢` | ⏳ **Kalshi Take O5.5** @64¢ *(+2.8¢)* |
 | **BOS @ NJD** (12/27 ⏳) | **6.5** | `58¢` | - | `51/53¢` | ⏳ **Kalshi Take O6.5** @53¢ *(+3.6¢)* |
 | **OTT @ NYI** (12/27 ⏳) | **5.5** | `54¢` | - | `52/55¢` | ➖ Fair |
-| **OTT @ NYI** (12/27 ⏳) | **6.5** | `43¢` | - | `41/45¢` | ➖ Fair |
+| **OTT @ NYI** (12/27 ⏳) | **6.5** | `43¢` | - | `42/45¢` | ➖ Fair |
 | **COL @ ANA** (12/27 ⏳) | **5.5** | `63¢` | - | `65/68¢` | ⏳ **Kalshi Bid U5.5** @32¢ *(+5.0¢)* |
 | **COL @ ANA** (12/27 ⏳) | **6.5** | `52¢` | - | `55/58¢` | ⏳ **Kalshi Bid U6.5** @42¢ *(+5.6¢)* |
 
@@ -159,7 +158,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **PHI @ CHI**<br>12/27 · 2:00pm CT | **6.27** vs 5.5<br>*(🏥-0.10)* | ➖ Pass · O5.5 56% `-130` *(EV -1.5%)* |
 | **NYR @ STL**<br>12/27 · 4:00pm CT | **6.63** vs 6.5 | 💡 Lean · O6.5 53% `+105` *(EV +7.7%)* |
 | **EDM @ CBJ**<br>12/27 · 5:00pm CT | **6.31** vs 6.5 | ➖ Pass · U6.5 52% `-135` *(EV -9.3%)* |
-| **DAL @ MTL**<br>12/27 · 6:00pm CT | **5.62** vs 5.5<br>*(🏥-0.66)* | 💡 Lean · U5.5 54% `+102` *(EV +9.5%)* |
+| **DAL @ MTL**<br>12/27 · 6:00pm CT | **5.62** vs 5.5<br>*(🏥-0.66)* | 💡 Lean · U5.5 54% `-102` *(EV +7.4%)* |
 | **BOS @ NJD**<br>12/27 · 6:00pm CT | **7.03** vs 6.5<br>*(🏥+0.34)* | 💡 Lean · O6.5 58% `-122` *(EV +5.8%)* |
 | **OTT @ NYI**<br>12/27 · 6:00pm CT | **6.04** vs 5.5<br>*(🏥-0.35)* | ➖ Pass · O5.5 52% `-130` *(EV -7.6%)* |
 | **COL @ ANA**<br>12/27 · 7:00pm CT | **6.56** vs 6.5 | ➖ Pass · O6.5 52% `-142` *(EV -12.2%)* |
@@ -5998,9 +5997,9 @@ jobs:
           git push
 
 --- START OF FILE reports/daily_signals.md ---
-# [TRUNCATED to first 120 of 184 lines]
+# [TRUNCATED to first 120 of 183 lines]
 # 🏒 NHL Totals Command Center
-*Dec 26, 12:38 PM CT*
+*Dec 26, 12:53 PM CT*
 *🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (102 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (18 pregame lines, 18 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -6031,7 +6030,7 @@ jobs:
 ## 📋 Active Slate (Sat, Dec 26 · 11 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **TBL @ FLA**<br>5:00pm CT | ⚪ Vasilevskiy / 🟢 Markstrom | **6.42** vs 6.5<br>*(-0.08)* | *⏳ Pending · U6.5 50%* `-135` |
+| **TBL @ FLA**<br>5:00pm CT | 🟡 Vasilevskiy / 🟢 Markstrom | **6.13** vs 6.5<br>*(-0.37)* | *Pass · U6.5 55%* `-135` |
 | **NYI @ BOS**<br>6:00pm CT | 🟢 Varlamov / 🟢 DiPietro<br>🏥 *-0.09* | **6.41** vs 6.5<br>*(-0.09)* | *Pass · U6.5 51%* `-122` |
 | **NJD @ BUF**<br>6:00pm CT | 🟢 Hellebuyck / 🟡 Ellis<br>🏥 *+0.07* | **6.37** vs 6.5<br>*(-0.13)* | *Pass · U6.5 51%* `-108` *(EV -1.3%)*<br>🏦 U6.5 Poly `48/49¢` |
 | **TOR @ MTL**<br>6:00pm CT | 🟡 Stolarz / 🟢 Dobes<br>🏥 *+0.04* | **6.45** vs 6.5<br>*(-0.05)* | *Pass · U6.5 50%* `-130` |
@@ -6047,13 +6046,12 @@ jobs:
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (42 Lines · 9 Verified Edges · 14 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (41 Lines · 9 Verified Edges · 11 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **TBL @ FLA** (12/26 ⏳) | **5.5** | `60¢` | `56/57¢` | - | ⏳ **Poly Take O5.5** @57¢ *(+2.6¢)* |
-| **TBL @ FLA** (12/26 ⏳) | **6.5** | `49¢` | `44/45¢` | - | ⏳ **Poly Take O6.5** @45¢ *(+3.6¢)* |
-| **TBL @ FLA** (12/26 ⏳) | **7.5** | `28¢` | `23/25¢` | - | ⏳ **Poly Take O7.5** @25¢ *(+2.6¢)* |
+| **TBL @ FLA** (12/26) | **5.5** | `55¢` | `56/57¢` | - | ➖ Fair |
+| **TBL @ FLA** (12/26) | **6.5** | `44¢` | `44/45¢` | - | ➖ Fair |
 | **NYI @ BOS** (12/26) | **5.5** | `60¢` | `58/59¢` | `58/59¢` | ➖ Fair |
 | **NYI @ BOS** (12/26) | **6.5** | `49¢` | `46/47¢` | `47/48¢` | ➖ Fair |
 | **NJD @ BUF** (12/26) | **5.5** | `60¢` | `62/63¢` | - | ➖ Fair |
@@ -6083,14 +6081,14 @@ jobs:
 | **PHI @ CHI** (12/27 ⏳) | **6.5** | `46¢` | - | `42/45¢` | ⏳ **Kalshi Bid O6.5** @42¢ *(+4.2¢)* |
 | **NYR @ STL** (12/27 ⏳) | **5.5** | `63¢` | - | `58/60¢` | ⏳ **Kalshi Bid O5.5** @58¢ *(+4.8¢)* |
 | **NYR @ STL** (12/27 ⏳) | **6.5** | `52¢` | - | `46/49¢` | ⏳ **Kalshi Bid O6.5** @46¢ *(+6.1¢)* |
-| **EDM @ CBJ** (12/27 ⏳) | **5.5** | `58¢` | - | `56/57¢` | ➖ Fair |
+| **EDM @ CBJ** (12/27 ⏳) | **5.5** | `58¢` | - | `55/56¢` | ➖ Fair |
 | **EDM @ CBJ** (12/27 ⏳) | **6.5** | `47¢` | - | `44/45¢` | ➖ Fair |
 | **DAL @ MTL** (12/27 ⏳) | **5.5** | `47¢` | - | `50/54¢` | ➖ Fair |
 | **DAL @ MTL** (12/27 ⏳) | **6.5** | `36¢` | - | `40/44¢` | ➖ Fair |
 | **BOS @ NJD** (12/27 ⏳) | **5.5** | `68¢` | - | `61/64¢` | ⏳ **Kalshi Take O5.5** @64¢ *(+2.8¢)* |
 | **BOS @ NJD** (12/27 ⏳) | **6.5** | `58¢` | - | `51/53¢` | ⏳ **Kalshi Take O6.5** @53¢ *(+3.6¢)* |
 | **OTT @ NYI** (12/27 ⏳) | **5.5** | `54¢` | - | `52/55¢` | ➖ Fair |
-| **OTT @ NYI** (12/27 ⏳) | **6.5** | `43¢` | - | `41/45¢` | ➖ Fair |
+| **OTT @ NYI** (12/27 ⏳) | **6.5** | `43¢` | - | `42/45¢` | ➖ Fair |
 | **COL @ ANA** (12/27 ⏳) | **5.5** | `63¢` | - | `65/68¢` | ⏳ **Kalshi Bid U5.5** @32¢ *(+5.0¢)* |
 | **COL @ ANA** (12/27 ⏳) | **6.5** | `52¢` | - | `55/58¢` | ⏳ **Kalshi Bid U6.5** @42¢ *(+5.6¢)* |
 
@@ -6118,6 +6116,8 @@ jobs:
 
 <details>
 <summary>🔮 Tomorrow's Market Lookahead (Sun, Dec 27 — 7 Games · 3 Leans) — Tap to expand</summary>
+
+| Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 
 --- START OF FILE reports/exchange_scorecard.md ---
 # Prediction Market Exchange Scorecard (Risk-1u)
@@ -6329,7 +6329,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3507
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-26T18:38:39.134684+00:00
+### Run Time: 2026-12-26T18:53:37.908013+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (22 new rows)
 
@@ -6485,7 +6485,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 25157 lines]
+# [TRUNCATED to first 4 of 25179 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -6595,9 +6595,9 @@ game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,ov
 --- START OF FILE data/projections.csv ---
 # [TRUNCATED to first 4 of 55 lines]
 date,game_id,away,home,away_goalie,home_goalie,goalies_verified,away_gsax,home_gsax,net_goalie_delta,skater_delta,skater_notes,fair_total,fair_total_goalie,fair_total_final,book_line,over_odds,under_odds,market_edge,book_over_pct,book_under_pct,over_55_pct,under_55_pct,over_65_pct,under_65_pct,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,official_pick,call_display,pick_prob,ex_venue,ex_pick,ex_line,ex_price,ex_fee,ex_eff_cost,ex_fair_prob,ex_edge,expected_score,projection_timestamp
-2026-12-26,2026020601,TBL,FLA,Andrei Vasilevskiy (UNKNOWN),Jacob Markstrom (CONFIRMED),False,0.0,0.0366,0.0,0.0,,6.42,6.42,6.42,6.5,114.0,-135.0,-0.08,0.495,0.505,0.6014,0.3986,0.4929,0.5071,0.6014,0.3986,0.4929,0.5071,0.6014,0.3986,0.4929,0.5071,PASS,⏳ Pending Goalies,0.0,,,,,,,,,TBL 3.19 - FLA 3.23,2026-12-26T18:38:42.726242+00:00
-2026-12-26,2026020602,NYI,BOS,Semyon Varlamov (CONFIRMED),Michael DiPietro (CONFIRMED),True,0.1048,0.0598,0.16,-0.087,"NYI:Horvat(-0.35), BOS:Borgen(+0.17), BOS:Lindholm(+0.08)",6.66,6.5,6.41,6.5,102.0,-122.0,-0.09,0.4936,0.5064,0.6398,0.3602,0.5338,0.4662,0.6144,0.3856,0.5067,0.4933,0.5997,0.4003,0.4912,0.5088,PASS,➖ Pass (6.41 vs 6.5),0.0,,,,,,,,,NYI 3.08 - BOS 3.33,2026-12-26T18:38:42.726242+00:00
-2026-12-26,2026020603,NJD,BUF,Connor Hellebuyck (CONFIRMED),Colten Ellis (PROJECTED),True,0.3054,0.0214,0.33,0.068,"NJD:Pesce(+0.07), BUF:Samuelsson(-0.05), BUF:Ostlund(+0.04)",6.63,6.3,6.37,6.5,-112.0,-108.0,-0.13,0.4876,0.5124,0.6351,0.3649,0.5287,0.4713,0.5815,0.4185,0.4722,0.5278,0.5931,0.4069,0.4843,0.5157,PASS,➖ Pass (6.37 vs 6.5),0.0,,,,,,,,,NJD 3.54 - BUF 2.83,2026-12-26T18:38:42.726242+00:00
+2026-12-26,2026020601,TBL,FLA,Andrei Vasilevskiy (PROJECTED),Jacob Markstrom (CONFIRMED),True,0.2532,0.0366,0.29,0.0,,6.42,6.13,6.13,6.5,114.0,-135.0,-0.37,0.4521,0.5479,0.6014,0.3986,0.4929,0.5071,0.5525,0.4475,0.4424,0.5576,0.5525,0.4475,0.4424,0.5576,PASS,➖ Pass (6.13 vs 6.5),0.0,,,,,,,,,TBL 3.15 - FLA 2.98,2026-12-26T18:53:41.063773+00:00
+2026-12-26,2026020602,NYI,BOS,Semyon Varlamov (CONFIRMED),Michael DiPietro (CONFIRMED),True,0.1048,0.0598,0.16,-0.087,"NYI:Horvat(-0.35), BOS:Borgen(+0.17), BOS:Lindholm(+0.08)",6.66,6.5,6.41,6.5,102.0,-122.0,-0.09,0.4936,0.5064,0.6398,0.3602,0.5338,0.4662,0.6144,0.3856,0.5067,0.4933,0.5997,0.4003,0.4912,0.5088,PASS,➖ Pass (6.41 vs 6.5),0.0,,,,,,,,,NYI 3.08 - BOS 3.33,2026-12-26T18:53:41.063773+00:00
+2026-12-26,2026020603,NJD,BUF,Connor Hellebuyck (CONFIRMED),Colten Ellis (PROJECTED),True,0.3054,0.0214,0.33,0.068,"NJD:Pesce(+0.07), BUF:Samuelsson(-0.05), BUF:Ostlund(+0.04)",6.63,6.3,6.37,6.5,-112.0,-108.0,-0.13,0.4876,0.5124,0.6351,0.3649,0.5287,0.4713,0.5815,0.4185,0.4722,0.5278,0.5931,0.4069,0.4843,0.5157,PASS,➖ Pass (6.37 vs 6.5),0.0,,,,,,,,,NJD 3.54 - BUF 2.83,2026-12-26T18:53:41.063773+00:00
 
 --- START OF FILE data/schedule.csv ---
 # [TRUNCATED to first 4 of 647 lines]
