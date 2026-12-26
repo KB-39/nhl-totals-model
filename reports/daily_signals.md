@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 26, 4:53 PM CT*
-*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (108 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (18 pregame lines, 18 w/ vig)*
+*Dec 26, 5:08 PM CT*
+*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (109 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (17 pregame lines, 17 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -29,10 +29,9 @@
 
 ---
 
-## 📋 Active Slate (Sat, Dec 26 · 11 Games)
+## 📋 Active Slate (Sat, Dec 26 · 10 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **TBL @ FLA**<br>5:00pm CT | 🟢 Vasilevskiy / 🟢 Markstrom | **6.13** vs 6.5<br>*(-0.37)* | *Pass · U6.5 55%* `-135` |
 | **NYI @ BOS**<br>6:00pm CT | 🟢 Varlamov / 🟢 DiPietro<br>🏥 *-0.09* | **6.41** vs 6.5<br>*(-0.09)* | *Pass · U6.5 51%* `-118` |
 | **NJD @ BUF**<br>6:00pm CT | 🟢 Hellebuyck / 🟡 Ellis<br>🏥 *+0.07* | **6.37** vs 6.5<br>*(-0.13)* | *Pass · U6.5 51%* `-102` *(EV +1.5%)* |
 | **TOR @ MTL**<br>6:00pm CT | 🟡 Stolarz / 🟢 Dobes<br>🏥 *+0.04* | **6.45** vs 6.5<br>*(-0.05)* | *Pass · U6.5 50%* `-130` |
@@ -44,17 +43,24 @@
 | **UTA @ LAK**<br>9:00pm CT | ⚪ Vejmelka / ⚪ Forsberg | **6.40** vs 6.5<br>*(-0.10)* | *⏳ Pending · U6.5 51%* `-130` |
 | **VGK @ SJS**<br>9:00pm CT | 🟡 Hill / 🟢 Nedeljkovic | **6.50** vs 6.5<br>*(+0.00)* | *Pass · O6.5 51%* `-105` *(EV -1.1%)*<br>🏦 O6.5 Poly `47/48¢` · Kalshi `47/48¢` |
 
+<details>
+<summary>🔒 Started Games (1 Game) — Tap to expand</summary>
+
+| Matchup | Goalies | Fair / Book | Call |
+|:---|:---|:---:|:---|
+| **TBL @ FLA**<br>🔒 5:00pm CT | 🟢 Vasilevskiy / 🟢 Markstrom | **6.13** vs 6.5<br>*(-0.37)* | *Pass · U6.5 55%* `-135` |
+
+</details>
+
 ---
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (41 Lines · 13 Verified Edges · 9 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Polymarket & Kalshi (39 Lines · 13 Verified Edges · 9 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **TBL @ FLA** (12/26) | **5.5** | `56¢` | `57/58¢` | - | ➖ Fair |
-| **TBL @ FLA** (12/26) | **6.5** | `44¢` | `45/46¢` | - | ➖ Fair |
-| **NYI @ BOS** (12/26) | **5.5** | `60¢` | `58/59¢` | `59/60¢` | ➖ Fair |
+| **NYI @ BOS** (12/26) | **5.5** | `60¢` | `59/60¢` | `59/60¢` | ➖ Fair |
 | **NYI @ BOS** (12/26) | **6.5** | `49¢` | `46/47¢` | `47/48¢` | ➖ Fair |
 | **NJD @ BUF** (12/26) | **5.5** | `60¢` | `61/63¢` | - | ➖ Fair |
 | **NJD @ BUF** (12/26) | **6.5** | `49¢` | `51/52¢` | - | ➖ Fair |
@@ -77,7 +83,7 @@
 | **VAN @ CGY** (12/26) | **7.5** | `32¢` | `28/30¢` | `29/30¢` | ⚖️ **Poly Bid O7.5** @28¢ *(+4.5¢)* |
 | **UTA @ LAK** (12/26 ⏳) | **5.5** | `59¢` | `56/57¢` | `56/57¢` | ➖ Fair |
 | **UTA @ LAK** (12/26 ⏳) | **6.5** | `48¢` | `45/46¢` | `45/46¢` | ➖ Fair |
-| **VGK @ SJS** (12/26) | **5.5** | `61¢` | `60/61¢` | `59/60¢` | ➖ Fair |
+| **VGK @ SJS** (12/26) | **5.5** | `61¢` | `60/61¢` | `60/61¢` | ➖ Fair |
 | **VGK @ SJS** (12/26) | **6.5** | `50¢` | `47/48¢` | `47/48¢` | ➖ Fair |
 | **PHI @ CHI** (12/27 ⏳) | **5.5** | `58¢` | - | `54/55¢` | ⏳ **Kalshi Bid O5.5** @54¢ *(+4.0¢)* |
 | **PHI @ CHI** (12/27 ⏳) | **6.5** | `47¢` | - | `42/44¢` | ⏳ **Kalshi Bid O6.5** @42¢ *(+5.0¢)* |
@@ -85,7 +91,7 @@
 | **NYR @ STL** (12/27 ⏳) | **6.5** | `52¢` | - | `46/47¢` | ⏳ **Kalshi Take O6.5** @47¢ *(+3.2¢)* |
 | **EDM @ CBJ** (12/27 ⏳) | **5.5** | `56¢` | - | `53/57¢` | ➖ Fair |
 | **EDM @ CBJ** (12/27 ⏳) | **6.5** | `45¢` | - | `43/45¢` | ➖ Fair |
-| **DAL @ MTL** (12/27 ⏳) | **5.5** | `47¢` | - | `51/52¢` | ⏳ **Kalshi Bid U5.5** @48¢ *(+5.1¢)* |
+| **DAL @ MTL** (12/27 ⏳) | **5.5** | `47¢` | - | `51/53¢` | ⏳ **Kalshi Bid U5.5** @47¢ *(+6.0¢)* |
 | **DAL @ MTL** (12/27 ⏳) | **6.5** | `36¢` | - | `39/42¢` | ⏳ **Kalshi Bid U6.5** @58¢ *(+6.0¢)* |
 | **BOS @ NJD** (12/27 ⏳) | **5.5** | `68¢` | - | `61/65¢` | ➖ Fair |
 | **BOS @ NJD** (12/27 ⏳) | **6.5** | `58¢` | - | `52/54¢` | ⏳ **Kalshi Take O6.5** @54¢ *(+2.7¢)* |
