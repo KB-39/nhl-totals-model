@@ -198,7 +198,12 @@ from goalies import (
     write_goalie_misses,
 )
 from market_lines import american_to_implied_prob, fetch_market_quotes
-from prediction_markets import ALLOWED_TOTAL_LINES, fetch_prediction_market_books, select_best_exchange_play
+from prediction_markets import (
+    ALLOWED_TOTAL_LINES,
+    CORE_EXCHANGE_LINES,
+    fetch_prediction_market_books,
+    select_best_exchange_play,
+)
 from skaters import fetch_and_build_skater_data, get_game_skater_delta
 
 MAX_GOALS = 15
@@ -209,7 +214,9 @@ MIN_STRAIGHT_EDGE = 0.30
 MIN_STRAIGHT_PROB = 0.555
 MIN_EV_PROB_BUFFER = 0.04
 MIN_EXCHANGE_TAKE_EDGE = 0.04
+EXCHANGE_MIN_COST = 0.45
 PRE_DROP_LOCK_MINS = 90.0
+CONFIRMED_LOCK_MINS = 180.0
 
 
 def _is_verified_starter(goalie_str):
@@ -438,7 +445,6 @@ def generate_projections():
                 continue
 
             mins_to_start = (scheduled_start - now_utc).total_seconds() / 60.0 if pd.notna(scheduled_start) else 999.0
-            within_lock_window = (0.0 < mins_to_start <= PRE_DROP_LOCK_MINS)
 
             dfo = dfo_full[dfo_full["retrieved_dt"] < scheduled_start].copy() if not dfo_full.empty else dfo_full
 
@@ -478,6 +484,11 @@ def generate_projections():
             a_ok, a_name, a_status = _is_verified_starter(g_away)
             h_ok, h_name, h_status = _is_verified_starter(g_home)
             goalies_verified = a_ok and h_ok
+
+            # v4.3: CONFIRMED/CONFIRMED goalies switched 0/322 (0.0%) at T-180m; PROJECTED stays at T-90m.
+            both_confirmed = goalies_verified and a_status == "CONFIRMED" and h_status == "CONFIRMED"
+            lock_limit = CONFIRMED_LOCK_MINS if both_confirmed else PRE_DROP_LOCK_MINS
+            within_lock_window = (0.0 < mins_to_start <= lock_limit)
 
             if goalie_ratings:
                 if a_ok and not is_goalie_matched(a_name, goalie_ratings):
@@ -534,12 +545,24 @@ def generate_projections():
 
             if pd.notna(book_line):
                 bk_f = float(book_line)
-                fair_post = round(MARKET_MODEL_ALPHA * fair_total_final + (1.0 - MARKET_MODEL_ALPHA) * bk_f, 3)
-                pmf_post = tilt_pmf_to_mean(base_pmf, fair_post)
-                b_over, b_under, _ = get_nhl_empirical_probs(pmf_post, bk_f)
-                decisive = b_over + b_under
-                book_over_pct = round(b_over / decisive, 4) if decisive > 0 else 0.5
-                book_under_pct = round(b_under / decisive, 4) if decisive > 0 else 0.5
+                p_o_mod, p_u_mod, _ = get_nhl_empirical_probs(pmf_final, bk_f)
+                dec_mod = p_o_mod + p_u_mod
+                m_over = (p_o_mod / dec_mod) if dec_mod > 0 else 0.5
+
+                # v4.3: De-vigged probability-space blend (strictly beat mean-space blend on Brier & LogLoss)
+                imp_o = american_to_implied_prob(over_odds)
+                imp_u = american_to_implied_prob(under_odds)
+                if imp_o is not None and imp_u is not None and (imp_o + imp_u) > 0:
+                    mkt_over = imp_o / (imp_o + imp_u)
+                    book_over_pct = round(MARKET_MODEL_ALPHA * m_over + (1.0 - MARKET_MODEL_ALPHA) * mkt_over, 4)
+                    book_under_pct = round(1.0 - book_over_pct, 4)
+                else:
+                    fair_post = round(MARKET_MODEL_ALPHA * fair_total_final + (1.0 - MARKET_MODEL_ALPHA) * bk_f, 3)
+                    pmf_post = tilt_pmf_to_mean(base_pmf, fair_post)
+                    b_over, b_under, _ = get_nhl_empirical_probs(pmf_post, bk_f)
+                    decisive = b_over + b_under
+                    book_over_pct = round(b_over / decisive, 4) if decisive > 0 else 0.5
+                    book_under_pct = round(b_under / decisive, 4) if decisive > 0 else 0.5
                 market_edge = round(fair_total_final - bk_f, 2)
             else:
                 book_over_pct, book_under_pct, market_edge = np.nan, np.nan, np.nan
@@ -549,7 +572,7 @@ def generate_projections():
                 over_odds, under_odds, goalies_verified, within_lock_window=within_lock_window
             )
 
-            # Evaluate Polymarket / Kalshi Official Exchange Take Play (strict T-90m + verified goalies)
+            # v4.3: Official Exchange Take Play (core 5.5/6.5 lines, cost >= 0.45, T-180m if both CONFIRMED else T-90m)
             ex_best = None
             if goalies_verified and within_lock_window:
                 m_probs = {lv: get_nhl_empirical_probs(pmf_final, lv)[0] for lv in ALLOWED_TOTAL_LINES}
@@ -558,6 +581,8 @@ def generate_projections():
                     exchange_books.get((date, away, home)),
                     market_alpha=MARKET_MODEL_ALPHA,
                     min_take_edge=MIN_EXCHANGE_TAKE_EDGE,
+                    min_cost=EXCHANGE_MIN_COST,
+                    allowed_lines=CORE_EXCHANGE_LINES,
                 )
 
             expected_score_str = f"{away} {final_away_score:.2f} - {home} {final_home_score:.2f}"
@@ -2345,7 +2370,6 @@ def test_prediction_markets_helpers_and_selector():
     model_probs = {4.5: 0.68, 5.5: 0.42, 6.5: 0.31, 7.5: 0.15}
     books = {
         "poly": {
-            # Spread 0.05 > 0.03 -> rejected; liq 1000 < 2500 -> rejected; 5.5 valid +9.6c edge
             4.5: {"bid": 0.72, "ask": 0.77, "mid": 0.745, "liq": 5000.0},
             5.5: {"bid": 0.53, "ask": 0.54, "mid": 0.535, "liq": 15000.0},
             6.5: {"bid": 0.41, "ask": 0.42, "mid": 0.415, "liq": 1000.0},
@@ -2360,6 +2384,22 @@ def test_prediction_markets_helpers_and_selector():
     assert best["ex_pick"] == "UNDER 5.5"
     assert best["ex_price"] == pytest.approx(0.47, abs=1e-4)
     assert best["ex_edge"] >= 0.09
+
+
+def test_exchange_v43_core_lines_and_min_cost():
+    model_probs = {4.5: 0.90, 5.5: 0.57, 6.5: 0.54, 7.5: 0.38}
+    books = {
+        "poly": {
+            # U5.5 @36c (<45c) and O7.5 @31c (alt line & <45c) must be skipped; O6.5 @48c selected
+            5.5: {"bid": 0.64, "ask": 0.65, "mid": 0.645, "liq": 10000.0},
+            6.5: {"bid": 0.47, "ask": 0.48, "mid": 0.475, "liq": 10000.0},
+            7.5: {"bid": 0.30, "ask": 0.31, "mid": 0.305, "liq": 10000.0},
+        }
+    }
+    best = select_best_exchange_play(model_probs, books, market_alpha=0.85, min_take_edge=0.04)
+    assert best is not None
+    assert best["ex_pick"] == "OVER 6.5"
+    assert best["ex_price"] == pytest.approx(0.48, abs=1e-4)
 
 
 def test_exchange_log_and_risk1u_grading(tmp_path, monkeypatch):
@@ -2388,7 +2428,6 @@ def test_exchange_log_and_risk1u_grading(tmp_path, monkeypatch):
     proj1.to_csv(tmp_path / "projections.csv", index=False)
     assert exchange_log.log_exchange_plays(now=t1)["logged"] == 1
 
-    # Risk 1u at 0.47 on win (3 goals < 5.5) earns (1 - 0.47)/0.47 = +1.1277u -> +1.13u
     df_g = pd.DataFrame([
         {"trigger_pick": "UNDER 5.5", "trigger_eff_cost": 0.47, "settlement_total_goals": 3.0},
         {"trigger_pick": "OVER 6.5", "trigger_eff_cost": 0.50, "settlement_total_goals": 5.0},
