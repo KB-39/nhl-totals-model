@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 25, 7:53 PM CT*
-*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (114 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (11 pregame lines, 11 w/ vig)*
+*Dec 25, 8:08 PM CT*
+*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (101 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (11 pregame lines, 11 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -69,7 +69,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **NJD @ BUF** (12/26 ⏳) | **6.5** | `54¢` | `50/51¢` | `50/51¢` | ⏳ **Poly Take O6.5** @51¢ *(+2.5¢)* |
 | **TOR @ MTL** (12/26 ⏳) | **4.5** | `83¢` | `78/80¢` | `78/80¢` | ⏳ **Poly Take O4.5** @80¢ *(+3.5¢)* |
 | **TOR @ MTL** (12/26 ⏳) | **5.5** | `64¢` | `57/58¢` | `57/58¢` | ⏳ **Poly Take O5.5** @58¢ *(+5.7¢)* |
-| **TOR @ MTL** (12/26 ⏳) | **6.5** | `53¢` | `45/46¢` | `45/47¢` | ⏳ **Poly Take O6.5** @46¢ *(+6.9¢)* |
+| **TOR @ MTL** (12/26 ⏳) | **6.5** | `53¢` | `45/46¢` | `45/46¢` | ⏳ **Poly Take O6.5** @46¢ *(+6.9¢)* |
 | **TOR @ MTL** (12/26 ⏳) | **7.5** | `32¢` | `24/26¢` | `24/26¢` | ⏳ **Poly Take O7.5** @26¢ *(+5.6¢)* |
 | **PIT @ CAR** (12/26 ⏳) | **5.5** | `62¢` | `63/64¢` | `63/64¢` | ➖ Fair |
 | **PIT @ CAR** (12/26 ⏳) | **6.5** | `51¢` | `51/53¢` | `52/53¢` | ➖ Fair |
@@ -5961,8 +5961,8 @@ jobs:
 --- START OF FILE reports/daily_signals.md ---
 # [TRUNCATED to first 120 of 145 lines]
 # 🏒 NHL Totals Command Center
-*Dec 25, 7:53 PM CT*
-*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (114 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (11 pregame lines, 11 w/ vig)*
+*Dec 25, 8:08 PM CT*
+*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (101 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (11 pregame lines, 11 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -5995,7 +5995,7 @@ jobs:
 | **NJD @ BUF** (12/26 ⏳) | **6.5** | `54¢` | `50/51¢` | `50/51¢` | ⏳ **Poly Take O6.5** @51¢ *(+2.5¢)* |
 | **TOR @ MTL** (12/26 ⏳) | **4.5** | `83¢` | `78/80¢` | `78/80¢` | ⏳ **Poly Take O4.5** @80¢ *(+3.5¢)* |
 | **TOR @ MTL** (12/26 ⏳) | **5.5** | `64¢` | `57/58¢` | `57/58¢` | ⏳ **Poly Take O5.5** @58¢ *(+5.7¢)* |
-| **TOR @ MTL** (12/26 ⏳) | **6.5** | `53¢` | `45/46¢` | `45/47¢` | ⏳ **Poly Take O6.5** @46¢ *(+6.9¢)* |
+| **TOR @ MTL** (12/26 ⏳) | **6.5** | `53¢` | `45/46¢` | `45/46¢` | ⏳ **Poly Take O6.5** @46¢ *(+6.9¢)* |
 | **TOR @ MTL** (12/26 ⏳) | **7.5** | `32¢` | `24/26¢` | `24/26¢` | ⏳ **Poly Take O7.5** @26¢ *(+5.6¢)* |
 | **PIT @ CAR** (12/26 ⏳) | **5.5** | `62¢` | `63/64¢` | `63/64¢` | ➖ Fair |
 | **PIT @ CAR** (12/26 ⏳) | **6.5** | `51¢` | `51/53¢` | `52/53¢` | ➖ Fair |
@@ -6290,7 +6290,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3507
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-26T01:53:29.025257+00:00
+### Run Time: 2026-12-26T02:08:37.837011+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: YELLOW (0 new rows)
 **DFO Discovery:** 
@@ -6559,9 +6559,9 @@ game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,ov
 --- START OF FILE data/projections.csv ---
 # [TRUNCATED to first 4 of 50 lines]
 date,game_id,away,home,away_goalie,home_goalie,goalies_verified,away_gsax,home_gsax,net_goalie_delta,skater_delta,skater_notes,fair_total,fair_total_goalie,fair_total_final,book_line,over_odds,under_odds,market_edge,book_over_pct,book_under_pct,over_55_pct,under_55_pct,over_65_pct,under_65_pct,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,official_pick,call_display,pick_prob,ex_venue,ex_pick,ex_line,ex_price,ex_fee,ex_eff_cost,ex_fair_prob,ex_edge,expected_score,projection_timestamp
-2026-12-26,2026020601,TBL,FLA,UNKNOWN,UNKNOWN,False,0.0,0.0,0.0,-0.165,TBL:Hagel(-0.16),6.42,6.42,6.25,5.5,-125.0,105.0,0.75,0.5539,0.4461,0.6014,0.3986,0.4929,0.5071,0.6014,0.3986,0.4929,0.5071,0.573,0.427,0.4634,0.5366,PASS,⏳ Pending (Lean O5.5),0.5539,,,,,,,,,TBL 3.10 - FLA 3.15,2026-12-26T01:53:31.893302+00:00
-2026-12-26,2026020602,NYI,BOS,UNKNOWN,UNKNOWN,False,0.0,0.0,0.0,-0.258,"NYI:Horvat(-0.35), BOS:Lindholm(+0.08)",6.66,6.66,6.4,6.5,110.0,-130.0,-0.1,0.4921,0.5079,0.6398,0.3602,0.5338,0.4662,0.6398,0.3602,0.5338,0.4662,0.5981,0.4019,0.4895,0.5105,PASS,⏳ Pending Goalies,0.0,,,,,,,,,NYI 3.06 - BOS 3.34,2026-12-26T01:53:31.893302+00:00
-2026-12-26,2026020603,NJD,BUF,UNKNOWN,UNKNOWN,False,0.0,0.0,0.0,0.068,"NJD:Pesce(+0.07), BUF:Samuelsson(-0.05), BUF:Ostlund(+0.04)",6.63,6.63,6.7,6.5,-112.0,-108.0,0.2,0.5355,0.4645,0.6351,0.3649,0.5287,0.4713,0.6351,0.3649,0.5287,0.4713,0.6459,0.3541,0.5405,0.4595,PASS,⏳ Pending Goalies,0.0,,,,,,,,,NJD 3.56 - BUF 3.14,2026-12-26T01:53:31.893302+00:00
+2026-12-26,2026020601,TBL,FLA,UNKNOWN,UNKNOWN,False,0.0,0.0,0.0,-0.165,TBL:Hagel(-0.16),6.42,6.42,6.25,5.5,-125.0,105.0,0.75,0.5539,0.4461,0.6014,0.3986,0.4929,0.5071,0.6014,0.3986,0.4929,0.5071,0.573,0.427,0.4634,0.5366,PASS,⏳ Pending (Lean O5.5),0.5539,,,,,,,,,TBL 3.10 - FLA 3.15,2026-12-26T02:08:41.033790+00:00
+2026-12-26,2026020602,NYI,BOS,UNKNOWN,UNKNOWN,False,0.0,0.0,0.0,-0.258,"NYI:Horvat(-0.35), BOS:Lindholm(+0.08)",6.66,6.66,6.4,6.5,110.0,-130.0,-0.1,0.4921,0.5079,0.6398,0.3602,0.5338,0.4662,0.6398,0.3602,0.5338,0.4662,0.5981,0.4019,0.4895,0.5105,PASS,⏳ Pending Goalies,0.0,,,,,,,,,NYI 3.06 - BOS 3.34,2026-12-26T02:08:41.033790+00:00
+2026-12-26,2026020603,NJD,BUF,UNKNOWN,UNKNOWN,False,0.0,0.0,0.0,0.068,"NJD:Pesce(+0.07), BUF:Samuelsson(-0.05), BUF:Ostlund(+0.04)",6.63,6.63,6.7,6.5,-112.0,-108.0,0.2,0.5355,0.4645,0.6351,0.3649,0.5287,0.4713,0.6351,0.3649,0.5287,0.4713,0.6459,0.3541,0.5405,0.4595,PASS,⏳ Pending Goalies,0.0,,,,,,,,,NJD 3.56 - BUF 3.14,2026-12-26T02:08:41.033790+00:00
 
 --- START OF FILE data/schedule.csv ---
 # [TRUNCATED to first 4 of 642 lines]
@@ -6571,11 +6571,11 @@ game_id,game_date,start_time_utc,away_team,home_team,status
 2026020011,2026-10-01,2026-10-01T23:00:00Z,BUF,CBJ,OFF
 
 --- START OF FILE data/skater_misses.csv ---
-# [TRUNCATED to first 4 of 32 lines]
+# [TRUNCATED to first 4 of 20 lines]
 team,espn_name,status,reason
-BUF,Matt Grzelcyk,Injured Reserve,not_in_2026_skaters
 COL,Mackenzie Blackwood,Out,not_in_2026_skaters
 COL,Trent Miner,Out,not_in_2026_skaters
+DAL,Matt Duchene,Injured Reserve,not_in_2026_skaters
 
 --- START OF FILE data/skaters_season_2023.csv ---
 # [TRUNCATED to first 4 of 809 lines]
