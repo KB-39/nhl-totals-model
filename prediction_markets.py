@@ -8,6 +8,7 @@ import config
 from teams import normalize_team
 
 ALLOWED_TOTAL_LINES = (4.5, 5.5, 6.5, 7.5)
+CORE_EXCHANGE_LINES = (5.5, 6.5)
 KALSHI_CODE_MAP = {
     "LAK": "LA",
     "NJD": "NJ",
@@ -173,12 +174,13 @@ def fetch_prediction_market_books(scheduled_games):
 
 def select_best_exchange_play(
     model_over_probs, books_for_game, market_alpha=0.85,
-    min_take_edge=0.04, max_spread=0.03, min_poly_liq=2500.0
+    min_take_edge=0.04, max_spread=0.03, min_poly_liq=2500.0,
+    min_cost=0.45, max_cost=0.85, allowed_lines=CORE_EXCHANGE_LINES
 ):
     """
-    Selects at most ONE highest-edge fillable Taker ('Take') play across
-    4.5/5.5/6.5/7.5 on Polymarket or Kalshi:
-    - Requires spread <= 3c, Poly liquidity >= $2,500, and contract cost in [0.20, 0.85].
+    v4.3: Selects at most ONE highest-edge fillable Taker ('Take') play across
+    core lines (5.5 / 6.5) on Polymarket or Kalshi:
+    - Requires spread <= 3c, Poly liquidity >= $2,500, and contract cost in [0.45, 0.85].
     - Subtracts Kalshi taker fee 0.07*P*(1-P) before testing edge >= 4.0c.
     """
     if not books_for_game or not model_over_probs:
@@ -189,7 +191,7 @@ def select_best_exchange_play(
     best = None
 
     for lv in sorted(set(poly_map.keys()) | set(kalshi_map.keys())):
-        if lv not in model_over_probs:
+        if lv not in model_over_probs or lv not in allowed_lines:
             continue
         m_over = float(model_over_probs[lv])
         p_info = poly_map.get(lv)
@@ -218,7 +220,7 @@ def select_best_exchange_play(
                 ("OVER", blend_over, o_ask),
                 ("UNDER", blend_under, u_ask),
             ):
-                if ask_price < 0.20 or ask_price > 0.85:
+                if ask_price < min_cost or ask_price > max_cost:
                     continue
                 fee = round(kalshi_taker_fee(ask_price), 4) if venue == "Kalshi" else 0.0
                 eff_cost = round(ask_price + fee, 4)
