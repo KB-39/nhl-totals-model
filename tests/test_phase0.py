@@ -94,7 +94,6 @@ def test_prediction_markets_helpers_and_selector():
     model_probs = {4.5: 0.68, 5.5: 0.42, 6.5: 0.31, 7.5: 0.15}
     books = {
         "poly": {
-            # Spread 0.05 > 0.03 -> rejected; liq 1000 < 2500 -> rejected; 5.5 valid +9.6c edge
             4.5: {"bid": 0.72, "ask": 0.77, "mid": 0.745, "liq": 5000.0},
             5.5: {"bid": 0.53, "ask": 0.54, "mid": 0.535, "liq": 15000.0},
             6.5: {"bid": 0.41, "ask": 0.42, "mid": 0.415, "liq": 1000.0},
@@ -109,6 +108,22 @@ def test_prediction_markets_helpers_and_selector():
     assert best["ex_pick"] == "UNDER 5.5"
     assert best["ex_price"] == pytest.approx(0.47, abs=1e-4)
     assert best["ex_edge"] >= 0.09
+
+
+def test_exchange_v43_core_lines_and_min_cost():
+    model_probs = {4.5: 0.90, 5.5: 0.57, 6.5: 0.54, 7.5: 0.38}
+    books = {
+        "poly": {
+            # U5.5 @36c (<45c) and O7.5 @31c (alt line & <45c) must be skipped; O6.5 @48c selected
+            5.5: {"bid": 0.64, "ask": 0.65, "mid": 0.645, "liq": 10000.0},
+            6.5: {"bid": 0.47, "ask": 0.48, "mid": 0.475, "liq": 10000.0},
+            7.5: {"bid": 0.30, "ask": 0.31, "mid": 0.305, "liq": 10000.0},
+        }
+    }
+    best = select_best_exchange_play(model_probs, books, market_alpha=0.85, min_take_edge=0.04)
+    assert best is not None
+    assert best["ex_pick"] == "OVER 6.5"
+    assert best["ex_price"] == pytest.approx(0.48, abs=1e-4)
 
 
 def test_exchange_log_and_risk1u_grading(tmp_path, monkeypatch):
@@ -137,7 +152,6 @@ def test_exchange_log_and_risk1u_grading(tmp_path, monkeypatch):
     proj1.to_csv(tmp_path / "projections.csv", index=False)
     assert exchange_log.log_exchange_plays(now=t1)["logged"] == 1
 
-    # Risk 1u at 0.47 on win (3 goals < 5.5) earns (1 - 0.47)/0.47 = +1.1277u -> +1.13u
     df_g = pd.DataFrame([
         {"trigger_pick": "UNDER 5.5", "trigger_eff_cost": 0.47, "settlement_total_goals": 3.0},
         {"trigger_pick": "OVER 6.5", "trigger_eff_cost": 0.50, "settlement_total_goals": 5.0},
