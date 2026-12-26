@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 26, 4:08 PM CT*
+*Dec 26, 4:23 PM CT*
 *🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (108 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (18 pregame lines, 18 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -23,7 +23,7 @@
 - **CBJ @ WSH** Poly Take U5.5 `43¢` *(+5.8¢)*
 - **PIT @ CAR** Poly Take O6.5 `48¢` *(+4.9¢)*
 - **CBJ @ WSH** Poly Take U7.5 `75¢` *(+4.2¢)*
-- **TOR @ MTL** Poly Take O6.5 `45¢` *(+4.0¢)*
+- **CBJ @ WSH** Poly Take U6.5 `56¢` *(+4.0¢)*
 
 ---
 
@@ -50,14 +50,14 @@
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **TBL @ FLA** (12/26) | **5.5** | `55¢` | `56/57¢` | - | ➖ Fair |
+| **TBL @ FLA** (12/26) | **5.5** | `56¢` | `57/58¢` | - | ➖ Fair |
 | **TBL @ FLA** (12/26) | **6.5** | `44¢` | `45/46¢` | - | ➖ Fair |
-| **NYI @ BOS** (12/26) | **5.5** | `60¢` | `58/59¢` | `58/59¢` | ➖ Fair |
+| **NYI @ BOS** (12/26) | **5.5** | `60¢` | `58/59¢` | `59/60¢` | ➖ Fair |
 | **NYI @ BOS** (12/26) | **6.5** | `49¢` | `46/47¢` | `47/48¢` | ➖ Fair |
 | **NJD @ BUF** (12/26) | **5.5** | `60¢` | `61/62¢` | - | ➖ Fair |
 | **NJD @ BUF** (12/26) | **6.5** | `49¢` | `51/52¢` | - | ➖ Fair |
 | **TOR @ MTL** (12/26) | **5.5** | `60¢` | `57/58¢` | - | ➖ Fair |
-| **TOR @ MTL** (12/26) | **6.5** | `49¢` | `44/45¢` | - | 🔥 **Poly Take O6.5** @45¢ *(+4.0¢)* |
+| **TOR @ MTL** (12/26) | **6.5** | `49¢` | `45/46¢` | - | 💡 **Poly Take O6.5** @46¢ *(+3.2¢)* |
 | **PIT @ CAR** (12/26) | **5.5** | `64¢` | `62/63¢` | `62/63¢` | ➖ Fair |
 | **PIT @ CAR** (12/26) | **6.5** | `53¢` | `47/48¢` | `48/49¢` | 🔥 **Poly Take O6.5** @48¢ *(+4.9¢)* |
 | **DET @ NSH** (12/26 ⏳) | **4.5** | `83¢` | `78/79¢` | `78/79¢` | ⏳ **Poly Take O4.5** @79¢ *(+3.7¢)* |
