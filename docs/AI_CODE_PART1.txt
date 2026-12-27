@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 26, 6:01 PM CT · v4.3 Dual-Track*
-*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (111 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (17 pregame lines, 17 w/ vig)*
+*Dec 26, 6:08 PM CT · v4.3 Dual-Track*
+*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (111 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (13 pregame lines, 13 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -112,11 +112,11 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **DAL @ MTL** (12/27 ⏳) | **5.5** | `47¢` | - | `51/53¢` | ⏳ **Kalshi Bid U5.5** @47¢ *(+6.0¢)* |
 | **DAL @ MTL** (12/27 ⏳) | **6.5** | `36¢` | - | `40/42¢` | ⏳ **Kalshi Bid U6.5** @58¢ *(+5.9¢)* |
 | **BOS @ NJD** (12/27 ⏳) | **5.5** | `68¢` | - | `61/64¢` | ⏳ **Kalshi Take O5.5** @64¢ *(+2.8¢)* |
-| **BOS @ NJD** (12/27 ⏳) | **6.5** | `58¢` | - | `51/54¢` | ⏳ **Kalshi Take O6.5** @54¢ *(+2.6¢)* |
+| **BOS @ NJD** (12/27 ⏳) | **6.5** | `58¢` | - | `51/53¢` | ⏳ **Kalshi Take O6.5** @53¢ *(+3.6¢)* |
 | **OTT @ NYI** (12/27 ⏳) | **5.5** | `54¢` | - | `52/55¢` | ➖ Fair |
 | **OTT @ NYI** (12/27 ⏳) | **6.5** | `43¢` | - | `42/45¢` | ➖ Fair |
 | **COL @ ANA** (12/27 ⏳) | **5.5** | `63¢` | - | `64/67¢` | ➖ Fair |
-| **COL @ ANA** (12/27 ⏳) | **6.5** | `52¢` | - | `54/57¢` | ➖ Fair |
+| **COL @ ANA** (12/27 ⏳) | **6.5** | `52¢` | - | `54/56¢` | ➖ Fair |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid. v4.3 official plays require core 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ▫️ = filtered <45¢; ⏳ = unverified goalies.*
 </details>
