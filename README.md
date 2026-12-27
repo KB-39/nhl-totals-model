@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 26, 9:38 PM CT · v4.3 Dual-Track*
-*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (101 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
+*Dec 26, 9:53 PM CT · v4.3 Dual-Track*
+*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (115 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -49,7 +49,7 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Core 5.5/6.5 (12 Lines · 0 Verified Edges · 5 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Core 5.5/6.5 (12 Lines · 0 Verified Edges · 4 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
@@ -58,7 +58,7 @@
 | **EDM @ CBJ** (12/27 ⏳) | **5.5** | `56¢` | - | `53/57¢` | ➖ Fair |
 | **EDM @ CBJ** (12/27 ⏳) | **6.5** | `45¢` | - | `43/45¢` | ➖ Fair |
 | **DAL @ MTL** (12/27 ⏳) | **5.5** | `46¢` | - | `46/48¢` | ➖ Fair |
-| **DAL @ MTL** (12/27 ⏳) | **6.5** | `36¢` | - | `39/40¢` | ⏳ **Kalshi Bid U6.5** @60¢ *(+4.1¢)* |
+| **DAL @ MTL** (12/27 ⏳) | **6.5** | `36¢` | - | `38/39¢` | ➖ Fair |
 | **BOS @ NJD** (12/27 ⏳) | **5.5** | `69¢` | - | `62/65¢` | ⏳ **Kalshi Bid O5.5** @62¢ *(+6.6¢)* |
 | **BOS @ NJD** (12/27 ⏳) | **6.5** | `59¢` | - | `53/54¢` | ⏳ **Kalshi Take O6.5** @54¢ *(+2.8¢)* |
 | **OTT @ NYI** (12/27 ⏳) | **5.5** | `54¢` | - | `53/54¢` | ➖ Fair |
