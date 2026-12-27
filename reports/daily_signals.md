@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 27, 1:23 PM CT · v4.3 Dual-Track*
+*Dec 27, 1:38 PM CT · v4.3 Dual-Track*
 *🟢 Goalies (85 goalies, EB K=9189m) · 🟢 Stars/Inj (118 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -24,7 +24,7 @@
 ## 📋 Active Slate (Sun, Dec 27 · 7 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **PHI @ CHI**<br>2:00pm CT | 🟢 Woll / ⚪ Knight<br>🏥 *-0.04* | **6.32** vs 5.5<br>*(+0.82)* | *⏳ Pending · O5.5 58%* `-130` *(EV +2.3%)* |
+| **PHI @ CHI**<br>2:00pm CT | 🟢 Woll / 🟢 Knight<br>🏥 *-0.04* | **6.23** vs 5.5<br>*(+0.73)* | *Pass · O5.5 56%* `-125` *(EV +1.5%)* |
 | **NYR @ STL**<br>4:00pm CT | ⚪ Garand / ⚪ Hofer | **6.62** vs 6.5<br>*(+0.12)* | *⏳ Pending · O6.5 52%* `-102` *(EV +3.0%)* |
 | **EDM @ CBJ** 🔋<br>5:00pm CT | 🟢 Levi / ⚪ Greaves | **6.33** vs 6.5<br>*(-0.17)* | *⏳ Pending · U6.5 53%* `-135` |
 | **DAL @ MTL** 🔋<br>6:00pm CT | 🟢 Oettinger / ⚪ Fowler<br>🏥 *-0.75* | **5.56** vs 5.5<br>*(+0.06)* | *⏳ Pending · U5.5 55%* `-130` *(EV -2.9%)* |
@@ -47,7 +47,7 @@
 | **OTT @ NYI** (12/27 ⏳) | **5.5** | `54¢` | - | `50/51¢` | ⏳ **Kalshi Bid O5.5** @50¢ *(+3.8¢)* |
 | **OTT @ NYI** (12/27 ⏳) | **6.5** | `43¢` | - | `39/40¢` | ➖ Fair |
 | **COL @ ANA** (12/27 ⏳) | **5.5** | `63¢` | - | `66/67¢` | ➖ Fair |
-| **COL @ ANA** (12/27 ⏳) | **6.5** | `52¢` | - | `54/56¢` | ➖ Fair |
+| **COL @ ANA** (12/27 ⏳) | **6.5** | `52¢` | - | `55/56¢` | ➖ Fair |
 | **VGK @ MIN** (12/28 ⏳) | **5.5** | `61¢` | - | `59/60¢` | ➖ Fair |
 | **VGK @ MIN** (12/28 ⏳) | **6.5** | `50¢` | - | `47/48¢` | ➖ Fair |
 | **DET @ BUF** (12/28 ⏳) | **5.5** | `62¢` | - | `59/60¢` | ➖ Fair |
