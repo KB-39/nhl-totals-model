@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 26, 5:53 PM CT*
-*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (97 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (17 pregame lines, 17 w/ vig)*
+*Dec 26, 6:01 PM CT · v4.3 Dual-Track*
+*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (111 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (17 pregame lines, 17 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -53,38 +53,37 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 ---
 
 ## 🎯 Today's Official Plays (Sat, Dec 26)
-### 💎 Official Exchange Plays (Poly / Kalshi · T-90m Take)
-- **PIT @ CAR** (6:00pm CT) — **Poly Take OVER 6.5** @ **`48¢`** *(Fair `53¢` · +4.9¢ Edge)* | Model `6.51` | 🟢 Silovs / 🟢 Kochetkov | 🏥 `PIT:Malkin(-0.17), PIT:Girard(+0.17), PIT:Rakell(-0.25), PIT:Riemsdyk(+0.03)`
-- **DET @ NSH** (6:00pm CT) — **Poly Take OVER 5.5** @ **`56¢`** *(Fair `61¢` · +4.9¢ Edge)* | Model `6.52` | 🟢 Postava / 🟢 Saros
+### 💎 Official Exchange Plays (Poly / Kalshi · Core 5.5/6.5 · ≥45¢)
+- **PIT @ CAR** (🔒 Started · 6:00pm CT) — **Poly Take OVER 6.5** @ **`48¢`** *(Fair `53¢` · +4.9¢ Edge)* *(Locked pre-drop; later shifted off)* | Model `6.51` | 🟢 Silovs / 🟢 Kochetkov | 🏥 `PIT:Malkin(-0.17), PIT:Girard(+0.17), PIT:Rakell(-0.25), PIT:Riemsdyk(+0.03)`
+- **DET @ NSH** (🔒 Started · 6:00pm CT) — **Poly Take OVER 5.5** @ **`56¢`** *(Fair `61¢` · +4.9¢ Edge)* | Model `6.52` | 🟢 Postava / 🟢 Saros
 
-**💎 Best Exchange Spots (Poly / Kalshi):**
-- **CBJ @ WSH** Poly Take U5.5 `43¢` *(+5.8¢)*
-- **DET @ NSH** Poly Take O7.5 `24¢` *(+4.9¢)*
-- **DET @ NSH** Poly Take O5.5 `56¢` *(+4.9¢)*
-- **DET @ NSH** Poly Take O6.5 `46¢` *(+4.2¢)*
+**💎 Best Exchange Spots (v4.3 Core 5.5/6.5 · ≥45¢):**
+- **CBJ @ WSH** Poly Take U6.5 `56¢` *(+3.99¢)*
+- **VAN @ CGY** Poly Take O6.5 `50¢` *(+3.8¢)*
+- **VAN @ CGY** Poly Take O5.5 `61¢` *(+3.4¢)*
 
 ---
 
-## 📋 Active Slate (Sat, Dec 26 · 10 Games)
+## 📋 Active Slate (Sat, Dec 26 · 4 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **NYI @ BOS**<br>6:00pm CT | 🟢 Varlamov / 🟢 DiPietro<br>🏥 *-0.09* | **6.41** vs 6.5<br>*(-0.09)* | *Pass · U6.5 51%* `-118` |
-| **NJD @ BUF**<br>6:00pm CT | 🟢 Hellebuyck / 🟢 Ellis<br>🏥 *+0.07* | **6.37** vs 6.5<br>*(-0.13)* | *Pass · U6.5 51%* `-102` *(EV +1.1%)* |
-| **TOR @ MTL**<br>6:00pm CT | 🟢 Stolarz / 🟢 Dobes<br>🏥 *+0.04* | **6.45** vs 6.5<br>*(-0.05)* | *Pass · U6.5 51%* `-130` |
-| **PIT @ CAR**<br>6:00pm CT | 🟢 Silovs / 🟢 Kochetkov<br>🏥 *-0.22* | **6.51** vs 6.5<br>*(+0.01)* | *Pass · O6.5 50%* `-102` *(EV -0.1%)*<br>💎 **Poly OVER 6.5** @48¢ *(+4.9¢)* |
-| **DET @ NSH**<br>6:00pm CT | 🟢 Postava / 🟢 Saros | **6.52** vs 6.5<br>*(+0.02)* | *💡 Lean · O6.5 50%* `+114` *(EV +7.2%)*<br>💎 **Poly OVER 5.5** @56¢ *(+4.9¢)* |
-| **WPG @ MIN**<br>6:00pm CT | 🟢 Skinner / 🟢 Wallstedt<br>🏥 *-0.28* | **6.20** vs 6.5<br>*(-0.30)* | *Pass · U6.5 54%* `-130` |
 | **CBJ @ WSH**<br>7:00pm CT | 🟢 Greaves / 🟢 Thompson<br>🏥 *-0.24* | **5.84** vs 6.5<br>*(-0.66)* | *💡 Lean · U6.5 60%* `-130` *(EV +5.9%)* |
 | **VAN @ CGY**<br>9:00pm CT | 🟡 Merilainen / 🟢 Wolf<br>🏥 *-0.14* | **6.73** vs 6.5<br>*(+0.23)* | *💡 Lean · O6.5 54%* `-105` *(EV +4.8%)* |
 | **UTA @ LAK**<br>9:00pm CT | ⚪ Vejmelka / ⚪ Forsberg | **6.40** vs 6.5<br>*(-0.10)* | *⏳ Pending · U6.5 52%* `-130` |
 | **VGK @ SJS**<br>9:00pm CT | 🟡 Hill / 🟢 Nedeljkovic | **6.50** vs 6.5<br>*(+0.00)* | *Pass · O6.5 50%* `-105` *(EV -1.6%)*<br>🏦 O6.5 Poly `47/48¢` · Kalshi `48/49¢` |
 
 <details>
-<summary>🔒 Started Games (1 Game) — Tap to expand</summary>
+<summary>🔒 Started Games (7 Games) — Tap to expand</summary>
 
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
 | **TBL @ FLA**<br>🔒 5:00pm CT | 🟢 Vasilevskiy / 🟢 Markstrom | **6.13** vs 6.5<br>*(-0.37)* | *Pass · U6.5 55%* `-135` |
+| **NYI @ BOS**<br>🔒 6:00pm CT | 🟢 Varlamov / 🟢 DiPietro<br>🏥 *-0.09* | **6.41** vs 6.5<br>*(-0.09)* | *Pass · U6.5 51%* `-118` |
+| **NJD @ BUF**<br>🔒 6:00pm CT | 🟢 Hellebuyck / 🟢 Ellis<br>🏥 *+0.07* | **6.37** vs 6.5<br>*(-0.13)* | *Pass · U6.5 51%* `-102` |
+| **TOR @ MTL**<br>🔒 6:00pm CT | 🟢 Stolarz / 🟢 Dobes<br>🏥 *+0.04* | **6.45** vs 6.5<br>*(-0.05)* | *Pass · U6.5 51%* `-130` |
+| **PIT @ CAR**<br>🔒 6:00pm CT | 🟢 Silovs / 🟢 Kochetkov<br>🏥 *-0.22* | **6.51** vs 6.5<br>*(+0.01)* | *Pass · O6.5 50%* `-102`<br>💎 **Poly OVER 6.5** @48¢ *(+4.9¢)* |
+| **DET @ NSH**<br>🔒 6:00pm CT | 🟢 Postava / 🟢 Saros | **6.52** vs 6.5<br>*(+0.02)* | *Pass · O6.5 50%* `+114`<br>💎 **Poly OVER 5.5** @56¢ *(+4.9¢)* |
+| **WPG @ MIN**<br>🔒 6:00pm CT | 🟢 Skinner / 🟢 Wallstedt<br>🏥 *-0.28* | **6.20** vs 6.5<br>*(-0.30)* | *Pass · U6.5 54%* `-130` |
 
 </details>
 
@@ -92,37 +91,20 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (39 Lines · 11 Verified Edges · 10 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Core 5.5/6.5 (22 Lines · 3 Verified Edges · 7 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **NYI @ BOS** (12/26) | **5.5** | `60¢` | `59/60¢` | `59/60¢` | ➖ Fair |
-| **NYI @ BOS** (12/26) | **6.5** | `49¢` | `47/48¢` | `47/48¢` | ➖ Fair |
-| **NJD @ BUF** (12/26) | **5.5** | `60¢` | `62/63¢` | - | ➖ Fair |
-| **NJD @ BUF** (12/26) | **6.5** | `49¢` | `51/52¢` | - | ➖ Fair |
-| **TOR @ MTL** (12/26) | **5.5** | `60¢` | `58/59¢` | - | ➖ Fair |
-| **TOR @ MTL** (12/26) | **6.5** | `49¢` | `46/47¢` | - | ➖ Fair |
-| **PIT @ CAR** (12/26) | **5.5** | `62¢` | `62/63¢` | `62/63¢` | ➖ Fair |
-| **PIT @ CAR** (12/26) | **6.5** | `50¢` | `48/49¢` | `48/49¢` | ➖ Fair |
-| **DET @ NSH** (12/26) | **4.5** | `82¢` | `78/79¢` | `78/79¢` | 💡 **Poly Take O4.5** @79¢ *(+2.8¢)* |
-| **DET @ NSH** (12/26) | **5.5** | `61¢` | `55/56¢` | `56/57¢` | 🔥 **Poly Take O5.5** @56¢ *(+4.9¢)* |
-| **DET @ NSH** (12/26) | **6.5** | `50¢` | `45/46¢` | `45/46¢` | 🔥 **Poly Take O6.5** @46¢ *(+4.2¢)* |
-| **DET @ NSH** (12/26) | **7.5** | `29¢` | `23/24¢` | `24/25¢` | 🔥 **Poly Take O7.5** @24¢ *(+4.9¢)* |
-| **WPG @ MIN** (12/26) | **5.5** | `57¢` | `57/58¢` | `57/58¢` | ➖ Fair |
-| **WPG @ MIN** (12/26) | **6.5** | `45¢` | `45/46¢` | `45/46¢` | ➖ Fair |
-| **CBJ @ WSH** (12/26) | **4.5** | `75¢` | `78/79¢` | `78/79¢` | 💡 **Poly Take U4.5** @22¢ *(+3.2¢)* |
-| **CBJ @ WSH** (12/26) | **5.5** | `51¢` | `57/58¢` | `57/58¢` | 🔥 **Poly Take U5.5** @43¢ *(+5.8¢)* |
-| **CBJ @ WSH** (12/26) | **6.5** | `40¢` | `44/45¢` | `45/46¢` | 💡 **Poly Take U6.5** @56¢ *(+4.0¢)* |
-| **CBJ @ WSH** (12/26) | **7.5** | `21¢` | `25/26¢` | `25/26¢` | 🔥 **Poly Take U7.5** @75¢ *(+4.1¢)* |
+| **CBJ @ WSH** (12/26) | **5.5** | `51¢` | `57/58¢` | `57/58¢` | ▫️ Poly U5.5 @43¢ *(+5.8¢ · <45¢)* |
+| **CBJ @ WSH** (12/26) | **6.5** | `40¢` | `44/45¢` | `45/46¢` | 💡 **Poly Take U6.5** @56¢ *(+3.99¢)* |
 | **VAN @ CGY** (12/26) | **5.5** | `64¢` | `60/61¢` | `61/62¢` | 💡 **Poly Take O5.5** @61¢ *(+3.4¢)* |
 | **VAN @ CGY** (12/26) | **6.5** | `54¢` | `49/50¢` | `49/50¢` | 💡 **Poly Take O6.5** @50¢ *(+3.8¢)* |
-| **VAN @ CGY** (12/26) | **7.5** | `32¢` | `28/30¢` | `29/30¢` | ⚖️ **Poly Bid O7.5** @28¢ *(+4.5¢)* |
 | **UTA @ LAK** (12/26 ⏳) | **5.5** | `59¢` | `56/57¢` | `57/58¢` | ➖ Fair |
 | **UTA @ LAK** (12/26 ⏳) | **6.5** | `48¢` | `45/46¢` | `45/46¢` | ➖ Fair |
 | **VGK @ SJS** (12/26) | **5.5** | `61¢` | `60/61¢` | `60/61¢` | ➖ Fair |
 | **VGK @ SJS** (12/26) | **6.5** | `50¢` | `47/48¢` | `48/49¢` | ➖ Fair |
 | **PHI @ CHI** (12/27 ⏳) | **5.5** | `58¢` | - | `53/55¢` | ⏳ **Kalshi Bid O5.5** @53¢ *(+5.0¢)* |
-| **PHI @ CHI** (12/27 ⏳) | **6.5** | `47¢` | - | `42/44¢` | ⏳ **Kalshi Bid O6.5** @42¢ *(+5.0¢)* |
+| **PHI @ CHI** (12/27 ⏳) | **6.5** | `47¢` | - | `42/44¢` | ➖ Fair |
 | **NYR @ STL** (12/27 ⏳) | **5.5** | `63¢` | - | `57/59¢` | ⏳ **Kalshi Bid O5.5** @57¢ *(+5.7¢)* |
 | **NYR @ STL** (12/27 ⏳) | **6.5** | `52¢` | - | `46/47¢` | ⏳ **Kalshi Take O6.5** @47¢ *(+3.2¢)* |
 | **EDM @ CBJ** (12/27 ⏳) | **5.5** | `56¢` | - | `54/57¢` | ➖ Fair |
@@ -132,11 +114,11 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **BOS @ NJD** (12/27 ⏳) | **5.5** | `68¢` | - | `61/64¢` | ⏳ **Kalshi Take O5.5** @64¢ *(+2.8¢)* |
 | **BOS @ NJD** (12/27 ⏳) | **6.5** | `58¢` | - | `51/54¢` | ⏳ **Kalshi Take O6.5** @54¢ *(+2.6¢)* |
 | **OTT @ NYI** (12/27 ⏳) | **5.5** | `54¢` | - | `52/55¢` | ➖ Fair |
-| **OTT @ NYI** (12/27 ⏳) | **6.5** | `43¢` | - | `41/45¢` | ➖ Fair |
-| **COL @ ANA** (12/27 ⏳) | **5.5** | `63¢` | - | `64/67¢` | ⏳ **Kalshi Bid U5.5** @33¢ *(+4.1¢)* |
-| **COL @ ANA** (12/27 ⏳) | **6.5** | `52¢` | - | `54/57¢` | ⏳ **Kalshi Bid U6.5** @43¢ *(+4.7¢)* |
+| **OTT @ NYI** (12/27 ⏳) | **6.5** | `43¢` | - | `42/45¢` | ➖ Fair |
+| **COL @ ANA** (12/27 ⏳) | **5.5** | `63¢` | - | `64/67¢` | ➖ Fair |
+| **COL @ ANA** (12/27 ⏳) | **6.5** | `52¢` | - | `54/57¢` | ➖ Fair |
 
-*Note: Fair O blends 85% Model + 15% Exchange Mid; filters require spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ⏳ = unverified goalies.*
+*Note: Fair O blends 85% Model + 15% Exchange Mid. v4.3 official plays require core 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ▫️ = filtered <45¢; ⏳ = unverified goalies.*
 </details>
 
 <details>
@@ -225,7 +207,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 </details>
 
 ---
-*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over / Take | 🧊 Under | 💎 Exchange Play | ⚖️ Maker Bid | 💡 +3%+ EV Lean | 🏦 +EV Exchange Beat | ⏰ Locks at T-90m | ⏳ Pending | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Star Inj | 🔋 Back-to-Back*
+*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over / Take | 🧊 Under | 💎 Exchange Play | ⚖️ Maker Bid | 💡 +EV Lean | ▫️ Filtered <45¢ | 🏦 +EV Exchange Beat | ⏰ T-180m (🟢/🟢) / T-90m (🟡) | ⏳ Pending | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Star Inj | 🔋 Back-to-Back*
 
 --- START OF FILE requirements.txt ---
 requests==2.31.0
@@ -4139,16 +4121,28 @@ from forward_log import (
     _resolve_row_pick,
 )
 from market_lines import american_to_implied_prob
-from prediction_markets import fetch_prediction_market_books, kalshi_taker_fee
-from project import MARKET_MODEL_ALPHA, build_base_pmf, get_nhl_empirical_probs, tilt_pmf_to_mean
+from prediction_markets import (
+    CORE_EXCHANGE_LINES,
+    fetch_prediction_market_books,
+    kalshi_taker_fee,
+)
+from project import (
+    CONFIRMED_LOCK_MINS,
+    EXCHANGE_MIN_COST,
+    MARKET_MODEL_ALPHA,
+    MIN_EV_PROB_BUFFER,
+    MIN_EXCHANGE_TAKE_EDGE,
+    MIN_STRAIGHT_EDGE,
+    MIN_STRAIGHT_PROB,
+    PRE_DROP_LOCK_MINS,
+    build_base_pmf,
+    get_nhl_empirical_probs,
+    tilt_pmf_to_mean,
+)
 
-MIN_STRAIGHT_EDGE = 0.30
-MIN_STRAIGHT_PROB = 0.555
-MIN_EV_PROB_BUFFER = 0.04
 LEAN_MIN_EV_PCT = 3.0
 EX_MAX_SPREAD = 0.03
 EX_MIN_POLY_LIQ = 2500.0
-EX_MIN_COST = 0.20
 EX_MAX_COST = 0.85
 
 
@@ -4188,6 +4182,13 @@ def _format_short_md(date_str):
         return f"{dt.month}/{dt.day}"
     except Exception:
         return str(date_str)
+
+
+def _fmt_cent_edge(edge_val):
+    e_r = round(float(edge_val), 4)
+    if 0.0395 <= e_r < MIN_EXCHANGE_TAKE_EDGE:
+        return f"{e_r * 100:+.2f}¢"
+    return f"{e_r * 100:+.1f}¢"
 
 
 def _tier_badge(prob):
@@ -4270,6 +4271,8 @@ def _format_exchange_quote_for_line(
     if not books_for_game or pd.isna(line_val):
         return ""
     lv = float(line_val)
+    if only_if_beats and lv not in CORE_EXCHANGE_LINES:
+        return ""
     p_info = books_for_game.get("poly", {}).get(lv)
     k_info = books_for_game.get("kalshi", {}).get(lv)
     if not p_info and not k_info:
@@ -4292,7 +4295,9 @@ def _format_exchange_quote_for_line(
 
         bid = info["bid"] if is_over_side else round(1.0 - info["ask"], 3)
         ask = info["ask"] if is_over_side else round(1.0 - info["bid"], 3)
-        if ask < EX_MIN_COST or ask > EX_MAX_COST:
+        if only_if_beats and (ask < EXCHANGE_MIN_COST or ask > EX_MAX_COST):
+            continue
+        if (not only_if_beats) and (ask < 0.20 or ask > EX_MAX_COST):
             continue
 
         fee = kalshi_taker_fee(ask) if lbl == "Kalshi" else 0.0
@@ -4334,7 +4339,8 @@ def _compute_exchange_opportunities(df_scope, books, base_pmf):
 
         poly_map = b.get("poly", {})
         kalshi_map = b.get("kalshi", {})
-        all_lines = sorted(set(poly_map.keys()) | set(kalshi_map.keys()))
+        # v4.3: Focus Deep Dive strictly on core tradeable lines (5.5 / 6.5)
+        all_lines = sorted(lv for lv in (set(poly_map.keys()) | set(kalshi_map.keys())) if lv in CORE_EXCHANGE_LINES)
 
         for lv in all_lines:
             m_over, _, _ = get_nhl_empirical_probs(pmf_m, lv)
@@ -4348,6 +4354,7 @@ def _compute_exchange_opportunities(df_scope, books, base_pmf):
 
             best_take_edge, best_take_txt, best_take_short = -99.0, "", ""
             best_bid_edge, best_bid_txt, best_bid_short = -99.0, "", ""
+            best_filt_edge, best_filt_txt = -99.0, ""
 
             for ex_name, info in (("Poly", p_info), ("Kalshi", k_info)):
                 if not info:
@@ -4365,39 +4372,43 @@ def _compute_exchange_opportunities(df_scope, books, base_pmf):
                     ("O", blend_over, o_bid, o_ask),
                     ("U", blend_under, u_bid, u_ask),
                 ):
-                    if EX_MIN_COST <= s_ask <= EX_MAX_COST:
-                        fee = kalshi_taker_fee(s_ask) if ex_name == "Kalshi" else 0.0
-                        take_edge = p_est - (s_ask + fee)
-                        if take_edge >= 0.025 and take_edge > best_take_edge:
-                            best_take_edge = take_edge
-                            icon = "🔥" if (is_verified and take_edge >= 0.04) else ("💡" if is_verified else "⏳")
-                            best_take_txt = f"{icon} **{ex_name} Take {side_lbl}{lv:.1f}** @{round(s_ask*100)}¢ *({take_edge*100:+.1f}¢)*"
-                            best_take_short = f"**{r['away']} @ {r['home']}** {ex_name} Take {side_lbl}{lv:.1f} `{round(s_ask*100)}¢` *({take_edge*100:+.1f}¢)*"
+                    fee = kalshi_taker_fee(s_ask) if ex_name == "Kalshi" else 0.0
+                    take_edge_r = round(p_est - (s_ask + fee), 4)
+                    if EXCHANGE_MIN_COST <= s_ask <= EX_MAX_COST:
+                        if take_edge_r >= 0.025 and take_edge_r > best_take_edge:
+                            best_take_edge = take_edge_r
+                            is_official_edge = is_verified and take_edge_r >= MIN_EXCHANGE_TAKE_EDGE
+                            icon = "🔥" if is_official_edge else ("💡" if is_verified else "⏳")
+                            best_take_txt = f"{icon} **{ex_name} Take {side_lbl}{lv:.1f}** @{round(s_ask*100)}¢ *({_fmt_cent_edge(take_edge_r)})*"
+                            best_take_short = f"**{r['away']} @ {r['home']}** {ex_name} Take {side_lbl}{lv:.1f} `{round(s_ask*100)}¢` *({_fmt_cent_edge(take_edge_r)})*"
+                    elif 0.20 <= s_ask < EXCHANGE_MIN_COST:
+                        if take_edge_r >= MIN_EXCHANGE_TAKE_EDGE and take_edge_r > best_filt_edge:
+                            best_filt_edge = take_edge_r
+                            best_filt_txt = f"▫️ {ex_name} {side_lbl}{lv:.1f} @{round(s_ask*100)}¢ *({_fmt_cent_edge(take_edge_r)} · <45¢)*"
 
-                    if EX_MIN_COST <= s_bid <= EX_MAX_COST:
-                        make_edge = p_est - s_bid
-                        if make_edge >= 0.035 and make_edge > best_bid_edge:
-                            best_bid_edge = make_edge
+                    if EXCHANGE_MIN_COST <= s_bid <= EX_MAX_COST:
+                        make_edge_r = round(p_est - s_bid, 4)
+                        if make_edge_r >= 0.035 and make_edge_r > best_bid_edge:
+                            best_bid_edge = make_edge_r
                             icon = "⚖️" if is_verified else "⏳"
-                            best_bid_txt = f"{icon} **{ex_name} Bid {side_lbl}{lv:.1f}** @{round(s_bid*100)}¢ *({make_edge*100:+.1f}¢)*"
-                            best_bid_short = f"**{r['away']} @ {r['home']}** {ex_name} Bid {side_lbl}{lv:.1f} `{round(s_bid*100)}¢` *({make_edge*100:+.1f}¢)*"
+                            best_bid_txt = f"{icon} **{ex_name} Bid {side_lbl}{lv:.1f}** @{round(s_bid*100)}¢ *({_fmt_cent_edge(make_edge_r)})*"
+                            best_bid_short = f"**{r['away']} @ {r['home']}** {ex_name} Bid {side_lbl}{lv:.1f} `{round(s_bid*100)}¢` *({_fmt_cent_edge(make_edge_r)})*"
 
             if best_take_txt:
-                edge_val, status_txt, short_txt, is_take = best_take_edge, best_take_txt, best_take_short, True
+                edge_val, status_txt, short_txt, is_take, is_eligible = best_take_edge, best_take_txt, best_take_short, True, True
             elif best_bid_txt:
-                edge_val, status_txt, short_txt, is_take = best_bid_edge, best_bid_txt, best_bid_short, False
+                edge_val, status_txt, short_txt, is_take, is_eligible = best_bid_edge, best_bid_txt, best_bid_short, False, True
+            elif best_filt_txt:
+                edge_val, status_txt, short_txt, is_take, is_eligible = -99.0, best_filt_txt, "", False, False
             else:
-                edge_val, status_txt, short_txt, is_take = -99.0, "➖ Fair", "", False
+                edge_val, status_txt, short_txt, is_take, is_eligible = -99.0, "➖ Fair", "", False, False
 
-            if lv not in (5.5, 6.5):
-                if not (is_take or (is_verified and edge_val >= 0.04)):
-                    continue
-
-            if is_verified and (is_take or edge_val >= 0.035):
+            if is_eligible and is_verified and (is_take or edge_val >= 0.035):
                 verified_edge_count += 1
                 if r.get("_is_today", False) and short_txt:
-                    today_top_spots.append((1 if is_take else 0, edge_val, short_txt))
-            elif (not is_verified) and (is_take or edge_val >= 0.035):
+                    rank_off = 1 if (is_take and edge_val >= MIN_EXCHANGE_TAKE_EDGE) else 0
+                    today_top_spots.append((rank_off, 1 if is_take else 0, edge_val, short_txt))
+            elif is_eligible and (not is_verified) and (is_take or edge_val >= 0.035):
                 watch_count += 1
 
             p_str = f"`{round(p_info['bid']*100)}/{round(p_info['ask']*100)}¢`" if p_info else "-"
@@ -4406,8 +4417,8 @@ def _compute_exchange_opportunities(df_scope, books, base_pmf):
                 f"| {match_lbl} | **{lv:.1f}** | `{round(blend_over*100)}¢` | {p_str} | {k_str} | {status_txt} |"
             )
 
-    today_top_spots.sort(key=lambda x: (x[0], x[1]), reverse=True)
-    return drawer_rows, [x[2] for x in today_top_spots[:4]], verified_edge_count, watch_count
+    today_top_spots.sort(key=lambda x: (x[0], x[1], x[2]), reverse=True)
+    return drawer_rows, [x[3] for x in today_top_spots[:4]], verified_edge_count, watch_count
 
 
 def _check_on_deck(r):
@@ -4430,7 +4441,10 @@ def _check_on_deck(r):
     be_u = american_to_implied_prob(pd.to_numeric(u_odds, errors="coerce"))
     req_o = max(MIN_STRAIGHT_PROB, be_o + MIN_EV_PROB_BUFFER) if be_o is not None else MIN_STRAIGHT_PROB
     req_u = max(MIN_STRAIGHT_PROB, be_u + MIN_EV_PROB_BUFFER) if be_u is not None else MIN_STRAIGHT_PROB
-    tag = " [T-90m]" if is_early else ""
+
+    both_conf = "(CONFIRMED)" in str(r.get("away_goalie", "")).upper() and "(CONFIRMED)" in str(r.get("home_goalie", "")).upper()
+    lock_mins = int(CONFIRMED_LOCK_MINS if both_conf else PRE_DROP_LOCK_MINS)
+    tag = f" [T-{lock_mins}m]" if is_early else ""
 
     if bo_f >= req_o and (fair - bk_f) >= MIN_STRAIGHT_EDGE:
         ev_pct, _, _ = _calc_ev_and_fair_odds(bo_f, o_odds)
@@ -5138,7 +5152,7 @@ def generate_signals_report():
 
         report = [
             "# 🏒 NHL Totals Command Center",
-            f"*{now_ct}*",
+            f"*{now_ct} · v4.3 Dual-Track*",
             f"*{feed_status}*",
             "",
         ]
@@ -5243,7 +5257,7 @@ def generate_signals_report():
                 report.append("*No ESPN or Exchange official plays active right now.*\n")
 
             if not ex_plays.empty:
-                report.append("### 💎 Official Exchange Plays (Poly / Kalshi · T-90m Take)")
+                report.append("### 💎 Official Exchange Plays (Poly / Kalshi · Core 5.5/6.5 · ≥45¢)")
                 for _, exr in ex_plays.iterrows():
                     gid = str(exr["game_id"])
                     cur_ep = str(exr.get("ex_pick", "")).upper()
@@ -5254,12 +5268,14 @@ def generate_signals_report():
                         e_cost = _safe_float(t_ex.get("trigger_eff_cost"), 0.5)
                         e_fair_p = _safe_float(t_ex.get("trigger_fair_prob"), 0.5)
                         e_edge = _safe_float(t_ex.get("trigger_edge"), 0.0)
+                        ex_revert = " *(Locked pre-drop; later shifted off)*"
                     else:
                         e_pick = cur_ep
                         e_venue = str(exr.get("ex_venue", ""))
                         e_cost = _safe_float(exr.get("ex_eff_cost"), 0.5)
                         e_fair_p = _safe_float(exr.get("ex_fair_prob"), 0.5)
                         e_edge = _safe_float(exr.get("ex_edge"), 0.0)
+                        ex_revert = ""
 
                     tm = _format_ct_time(exr.get("start_time_utc", ""))
                     lock_tag = "🔒 Started · " if exr["_started"] else ""
@@ -5269,7 +5285,7 @@ def generate_signals_report():
                     sk_n = str(exr.get("skater_notes", "")).strip()
                     inj_str = f" | 🏥 `{sk_n}`" if sk_n and sk_n.lower() != "nan" else ""
                     report.append(
-                        f"- **{exr['away']} @ {exr['home']}** ({lock_tag}{tm}) — **{e_venue} Take {e_pick}** @ **`{round(e_cost * 100)}¢`** *(Fair `{round(e_fair_p * 100)}¢` · {e_edge * 100:+.1f}¢ Edge)* | Model `{fair:.2f}` | {g_a} / {g_h}{inj_str}"
+                        f"- **{exr['away']} @ {exr['home']}** ({lock_tag}{tm}) — **{e_venue} Take {e_pick}** @ **`{round(e_cost * 100)}¢`** *(Fair `{round(e_fair_p * 100)}¢` · {_fmt_cent_edge(e_edge)} Edge)*{ex_revert} | Model `{fair:.2f}` | {g_a} / {g_h}{inj_str}"
                     )
                 report.append("")
 
@@ -5277,7 +5293,7 @@ def generate_signals_report():
                 report.append("**👀 On Deck (ESPN):** " + " · ".join(on_deck_items) + "\n")
 
             if today_ex_spots:
-                report.append("**💎 Best Exchange Spots (Poly / Kalshi):**\n" + "\n".join(f"- {s}" for s in today_ex_spots) + "\n")
+                report.append("**💎 Best Exchange Spots (v4.3 Core 5.5/6.5 · ≥45¢):**\n" + "\n".join(f"- {s}" for s in today_ex_spots) + "\n")
 
             report.append("---\n")
 
@@ -5317,13 +5333,13 @@ def generate_signals_report():
             w_tag = f" · {ex_watch_count} Pre-Goalie" if ex_watch_count > 0 else ""
             report += [
                 "<details>",
-                f"<summary>💎 Prediction Markets: Polymarket & Kalshi ({len(drawer_rows)} Lines · {ex_edge_count} {e_word}{w_tag}) — Tap to expand</summary>",
+                f"<summary>💎 Prediction Markets: Core 5.5/6.5 ({len(drawer_rows)} Lines · {ex_edge_count} {e_word}{w_tag}) — Tap to expand</summary>",
                 "",
                 "| Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |",
                 "|:---|:---:|:---:|:---:|:---:|:---|",
             ] + drawer_rows + [
                 "",
-                "*Note: Fair O blends 85% Model + 15% Exchange Mid; filters require spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ⏳ = unverified goalies.*",
+                "*Note: Fair O blends 85% Model + 15% Exchange Mid. v4.3 official plays require core 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ▫️ = filtered <45¢; ⏳ = unverified goalies.*",
                 "</details>",
                 "",
             ]
@@ -5332,7 +5348,7 @@ def generate_signals_report():
         report.extend(_build_latest_slate_drawer())
         report.extend(_build_accuracy_drawer())
 
-        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over / Take | 🧊 Under | 💎 Exchange Play | ⚖️ Maker Bid | 💡 +3%+ EV Lean | 🏦 +EV Exchange Beat | ⏰ Locks at T-90m | ⏳ Pending | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Star Inj | 🔋 Back-to-Back*\n")
+        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over / Take | 🧊 Under | 💎 Exchange Play | ⚖️ Maker Bid | 💡 +EV Lean | ▫️ Filtered <45¢ | 🏦 +EV Exchange Beat | ⏰ T-180m (🟢/🟢) / T-90m (🟡) | ⏳ Pending | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Star Inj | 🔋 Back-to-Back*\n")
 
         full_output = "\n".join(report)
 
@@ -6375,10 +6391,10 @@ jobs:
           git push
 
 --- START OF FILE reports/daily_signals.md ---
-# [TRUNCATED to first 120 of 192 lines]
+# [TRUNCATED to first 120 of 174 lines]
 # 🏒 NHL Totals Command Center
-*Dec 26, 5:53 PM CT*
-*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (97 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (17 pregame lines, 17 w/ vig)*
+*Dec 26, 6:01 PM CT · v4.3 Dual-Track*
+*🟢 Goalies (84 goalies, EB K=9189m) · 🟢 Stars/Inj (111 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (17 pregame lines, 17 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -6395,38 +6411,37 @@ jobs:
 ---
 
 ## 🎯 Today's Official Plays (Sat, Dec 26)
-### 💎 Official Exchange Plays (Poly / Kalshi · T-90m Take)
-- **PIT @ CAR** (6:00pm CT) — **Poly Take OVER 6.5** @ **`48¢`** *(Fair `53¢` · +4.9¢ Edge)* | Model `6.51` | 🟢 Silovs / 🟢 Kochetkov | 🏥 `PIT:Malkin(-0.17), PIT:Girard(+0.17), PIT:Rakell(-0.25), PIT:Riemsdyk(+0.03)`
-- **DET @ NSH** (6:00pm CT) — **Poly Take OVER 5.5** @ **`56¢`** *(Fair `61¢` · +4.9¢ Edge)* | Model `6.52` | 🟢 Postava / 🟢 Saros
+### 💎 Official Exchange Plays (Poly / Kalshi · Core 5.5/6.5 · ≥45¢)
+- **PIT @ CAR** (🔒 Started · 6:00pm CT) — **Poly Take OVER 6.5** @ **`48¢`** *(Fair `53¢` · +4.9¢ Edge)* *(Locked pre-drop; later shifted off)* | Model `6.51` | 🟢 Silovs / 🟢 Kochetkov | 🏥 `PIT:Malkin(-0.17), PIT:Girard(+0.17), PIT:Rakell(-0.25), PIT:Riemsdyk(+0.03)`
+- **DET @ NSH** (🔒 Started · 6:00pm CT) — **Poly Take OVER 5.5** @ **`56¢`** *(Fair `61¢` · +4.9¢ Edge)* | Model `6.52` | 🟢 Postava / 🟢 Saros
 
-**💎 Best Exchange Spots (Poly / Kalshi):**
-- **CBJ @ WSH** Poly Take U5.5 `43¢` *(+5.8¢)*
-- **DET @ NSH** Poly Take O7.5 `24¢` *(+4.9¢)*
-- **DET @ NSH** Poly Take O5.5 `56¢` *(+4.9¢)*
-- **DET @ NSH** Poly Take O6.5 `46¢` *(+4.2¢)*
+**💎 Best Exchange Spots (v4.3 Core 5.5/6.5 · ≥45¢):**
+- **CBJ @ WSH** Poly Take U6.5 `56¢` *(+3.99¢)*
+- **VAN @ CGY** Poly Take O6.5 `50¢` *(+3.8¢)*
+- **VAN @ CGY** Poly Take O5.5 `61¢` *(+3.4¢)*
 
 ---
 
-## 📋 Active Slate (Sat, Dec 26 · 10 Games)
+## 📋 Active Slate (Sat, Dec 26 · 4 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **NYI @ BOS**<br>6:00pm CT | 🟢 Varlamov / 🟢 DiPietro<br>🏥 *-0.09* | **6.41** vs 6.5<br>*(-0.09)* | *Pass · U6.5 51%* `-118` |
-| **NJD @ BUF**<br>6:00pm CT | 🟢 Hellebuyck / 🟢 Ellis<br>🏥 *+0.07* | **6.37** vs 6.5<br>*(-0.13)* | *Pass · U6.5 51%* `-102` *(EV +1.1%)* |
-| **TOR @ MTL**<br>6:00pm CT | 🟢 Stolarz / 🟢 Dobes<br>🏥 *+0.04* | **6.45** vs 6.5<br>*(-0.05)* | *Pass · U6.5 51%* `-130` |
-| **PIT @ CAR**<br>6:00pm CT | 🟢 Silovs / 🟢 Kochetkov<br>🏥 *-0.22* | **6.51** vs 6.5<br>*(+0.01)* | *Pass · O6.5 50%* `-102` *(EV -0.1%)*<br>💎 **Poly OVER 6.5** @48¢ *(+4.9¢)* |
-| **DET @ NSH**<br>6:00pm CT | 🟢 Postava / 🟢 Saros | **6.52** vs 6.5<br>*(+0.02)* | *💡 Lean · O6.5 50%* `+114` *(EV +7.2%)*<br>💎 **Poly OVER 5.5** @56¢ *(+4.9¢)* |
-| **WPG @ MIN**<br>6:00pm CT | 🟢 Skinner / 🟢 Wallstedt<br>🏥 *-0.28* | **6.20** vs 6.5<br>*(-0.30)* | *Pass · U6.5 54%* `-130` |
 | **CBJ @ WSH**<br>7:00pm CT | 🟢 Greaves / 🟢 Thompson<br>🏥 *-0.24* | **5.84** vs 6.5<br>*(-0.66)* | *💡 Lean · U6.5 60%* `-130` *(EV +5.9%)* |
 | **VAN @ CGY**<br>9:00pm CT | 🟡 Merilainen / 🟢 Wolf<br>🏥 *-0.14* | **6.73** vs 6.5<br>*(+0.23)* | *💡 Lean · O6.5 54%* `-105` *(EV +4.8%)* |
 | **UTA @ LAK**<br>9:00pm CT | ⚪ Vejmelka / ⚪ Forsberg | **6.40** vs 6.5<br>*(-0.10)* | *⏳ Pending · U6.5 52%* `-130` |
 | **VGK @ SJS**<br>9:00pm CT | 🟡 Hill / 🟢 Nedeljkovic | **6.50** vs 6.5<br>*(+0.00)* | *Pass · O6.5 50%* `-105` *(EV -1.6%)*<br>🏦 O6.5 Poly `47/48¢` · Kalshi `48/49¢` |
 
 <details>
-<summary>🔒 Started Games (1 Game) — Tap to expand</summary>
+<summary>🔒 Started Games (7 Games) — Tap to expand</summary>
 
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
 | **TBL @ FLA**<br>🔒 5:00pm CT | 🟢 Vasilevskiy / 🟢 Markstrom | **6.13** vs 6.5<br>*(-0.37)* | *Pass · U6.5 55%* `-135` |
+| **NYI @ BOS**<br>🔒 6:00pm CT | 🟢 Varlamov / 🟢 DiPietro<br>🏥 *-0.09* | **6.41** vs 6.5<br>*(-0.09)* | *Pass · U6.5 51%* `-118` |
+| **NJD @ BUF**<br>🔒 6:00pm CT | 🟢 Hellebuyck / 🟢 Ellis<br>🏥 *+0.07* | **6.37** vs 6.5<br>*(-0.13)* | *Pass · U6.5 51%* `-102` |
+| **TOR @ MTL**<br>🔒 6:00pm CT | 🟢 Stolarz / 🟢 Dobes<br>🏥 *+0.04* | **6.45** vs 6.5<br>*(-0.05)* | *Pass · U6.5 51%* `-130` |
+| **PIT @ CAR**<br>🔒 6:00pm CT | 🟢 Silovs / 🟢 Kochetkov<br>🏥 *-0.22* | **6.51** vs 6.5<br>*(+0.01)* | *Pass · O6.5 50%* `-102`<br>💎 **Poly OVER 6.5** @48¢ *(+4.9¢)* |
+| **DET @ NSH**<br>🔒 6:00pm CT | 🟢 Postava / 🟢 Saros | **6.52** vs 6.5<br>*(+0.02)* | *Pass · O6.5 50%* `+114`<br>💎 **Poly OVER 5.5** @56¢ *(+4.9¢)* |
+| **WPG @ MIN**<br>🔒 6:00pm CT | 🟢 Skinner / 🟢 Wallstedt<br>🏥 *-0.28* | **6.20** vs 6.5<br>*(-0.30)* | *Pass · U6.5 54%* `-130` |
 
 </details>
 
@@ -6434,37 +6449,20 @@ jobs:
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Polymarket & Kalshi (39 Lines · 11 Verified Edges · 10 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Core 5.5/6.5 (22 Lines · 3 Verified Edges · 7 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **NYI @ BOS** (12/26) | **5.5** | `60¢` | `59/60¢` | `59/60¢` | ➖ Fair |
-| **NYI @ BOS** (12/26) | **6.5** | `49¢` | `47/48¢` | `47/48¢` | ➖ Fair |
-| **NJD @ BUF** (12/26) | **5.5** | `60¢` | `62/63¢` | - | ➖ Fair |
-| **NJD @ BUF** (12/26) | **6.5** | `49¢` | `51/52¢` | - | ➖ Fair |
-| **TOR @ MTL** (12/26) | **5.5** | `60¢` | `58/59¢` | - | ➖ Fair |
-| **TOR @ MTL** (12/26) | **6.5** | `49¢` | `46/47¢` | - | ➖ Fair |
-| **PIT @ CAR** (12/26) | **5.5** | `62¢` | `62/63¢` | `62/63¢` | ➖ Fair |
-| **PIT @ CAR** (12/26) | **6.5** | `50¢` | `48/49¢` | `48/49¢` | ➖ Fair |
-| **DET @ NSH** (12/26) | **4.5** | `82¢` | `78/79¢` | `78/79¢` | 💡 **Poly Take O4.5** @79¢ *(+2.8¢)* |
-| **DET @ NSH** (12/26) | **5.5** | `61¢` | `55/56¢` | `56/57¢` | 🔥 **Poly Take O5.5** @56¢ *(+4.9¢)* |
-| **DET @ NSH** (12/26) | **6.5** | `50¢` | `45/46¢` | `45/46¢` | 🔥 **Poly Take O6.5** @46¢ *(+4.2¢)* |
-| **DET @ NSH** (12/26) | **7.5** | `29¢` | `23/24¢` | `24/25¢` | 🔥 **Poly Take O7.5** @24¢ *(+4.9¢)* |
-| **WPG @ MIN** (12/26) | **5.5** | `57¢` | `57/58¢` | `57/58¢` | ➖ Fair |
-| **WPG @ MIN** (12/26) | **6.5** | `45¢` | `45/46¢` | `45/46¢` | ➖ Fair |
-| **CBJ @ WSH** (12/26) | **4.5** | `75¢` | `78/79¢` | `78/79¢` | 💡 **Poly Take U4.5** @22¢ *(+3.2¢)* |
-| **CBJ @ WSH** (12/26) | **5.5** | `51¢` | `57/58¢` | `57/58¢` | 🔥 **Poly Take U5.5** @43¢ *(+5.8¢)* |
-| **CBJ @ WSH** (12/26) | **6.5** | `40¢` | `44/45¢` | `45/46¢` | 💡 **Poly Take U6.5** @56¢ *(+4.0¢)* |
-| **CBJ @ WSH** (12/26) | **7.5** | `21¢` | `25/26¢` | `25/26¢` | 🔥 **Poly Take U7.5** @75¢ *(+4.1¢)* |
+| **CBJ @ WSH** (12/26) | **5.5** | `51¢` | `57/58¢` | `57/58¢` | ▫️ Poly U5.5 @43¢ *(+5.8¢ · <45¢)* |
+| **CBJ @ WSH** (12/26) | **6.5** | `40¢` | `44/45¢` | `45/46¢` | 💡 **Poly Take U6.5** @56¢ *(+3.99¢)* |
 | **VAN @ CGY** (12/26) | **5.5** | `64¢` | `60/61¢` | `61/62¢` | 💡 **Poly Take O5.5** @61¢ *(+3.4¢)* |
 | **VAN @ CGY** (12/26) | **6.5** | `54¢` | `49/50¢` | `49/50¢` | 💡 **Poly Take O6.5** @50¢ *(+3.8¢)* |
-| **VAN @ CGY** (12/26) | **7.5** | `32¢` | `28/30¢` | `29/30¢` | ⚖️ **Poly Bid O7.5** @28¢ *(+4.5¢)* |
 | **UTA @ LAK** (12/26 ⏳) | **5.5** | `59¢` | `56/57¢` | `57/58¢` | ➖ Fair |
 | **UTA @ LAK** (12/26 ⏳) | **6.5** | `48¢` | `45/46¢` | `45/46¢` | ➖ Fair |
 | **VGK @ SJS** (12/26) | **5.5** | `61¢` | `60/61¢` | `60/61¢` | ➖ Fair |
 | **VGK @ SJS** (12/26) | **6.5** | `50¢` | `47/48¢` | `48/49¢` | ➖ Fair |
 | **PHI @ CHI** (12/27 ⏳) | **5.5** | `58¢` | - | `53/55¢` | ⏳ **Kalshi Bid O5.5** @53¢ *(+5.0¢)* |
-| **PHI @ CHI** (12/27 ⏳) | **6.5** | `47¢` | - | `42/44¢` | ⏳ **Kalshi Bid O6.5** @42¢ *(+5.0¢)* |
+| **PHI @ CHI** (12/27 ⏳) | **6.5** | `47¢` | - | `42/44¢` | ➖ Fair |
 | **NYR @ STL** (12/27 ⏳) | **5.5** | `63¢` | - | `57/59¢` | ⏳ **Kalshi Bid O5.5** @57¢ *(+5.7¢)* |
 | **NYR @ STL** (12/27 ⏳) | **6.5** | `52¢` | - | `46/47¢` | ⏳ **Kalshi Take O6.5** @47¢ *(+3.2¢)* |
 | **EDM @ CBJ** (12/27 ⏳) | **5.5** | `56¢` | - | `54/57¢` | ➖ Fair |
@@ -6474,11 +6472,11 @@ jobs:
 | **BOS @ NJD** (12/27 ⏳) | **5.5** | `68¢` | - | `61/64¢` | ⏳ **Kalshi Take O5.5** @64¢ *(+2.8¢)* |
 | **BOS @ NJD** (12/27 ⏳) | **6.5** | `58¢` | - | `51/54¢` | ⏳ **Kalshi Take O6.5** @54¢ *(+2.6¢)* |
 | **OTT @ NYI** (12/27 ⏳) | **5.5** | `54¢` | - | `52/55¢` | ➖ Fair |
-| **OTT @ NYI** (12/27 ⏳) | **6.5** | `43¢` | - | `41/45¢` | ➖ Fair |
-| **COL @ ANA** (12/27 ⏳) | **5.5** | `63¢` | - | `64/67¢` | ⏳ **Kalshi Bid U5.5** @33¢ *(+4.1¢)* |
-| **COL @ ANA** (12/27 ⏳) | **6.5** | `52¢` | - | `54/57¢` | ⏳ **Kalshi Bid U6.5** @43¢ *(+4.7¢)* |
+| **OTT @ NYI** (12/27 ⏳) | **6.5** | `43¢` | - | `42/45¢` | ➖ Fair |
+| **COL @ ANA** (12/27 ⏳) | **5.5** | `63¢` | - | `64/67¢` | ➖ Fair |
+| **COL @ ANA** (12/27 ⏳) | **6.5** | `52¢` | - | `54/57¢` | ➖ Fair |
 
-*Note: Fair O blends 85% Model + 15% Exchange Mid; filters require spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ⏳ = unverified goalies.*
+*Note: Fair O blends 85% Model + 15% Exchange Mid. v4.3 official plays require core 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ▫️ = filtered <45¢; ⏳ = unverified goalies.*
 </details>
 
 <details>
@@ -6496,6 +6494,23 @@ jobs:
 | 12/27 | **EDM @ CBJ** | `-0.14` | CBJ:Fantilli(-0.14) |
 | 12/26 | **NYI @ BOS** | `-0.09` | NYI:Horvat(-0.35), BOS:Borgen(+0.17), BOS:Lindholm(+0.08) |
 | 12/26 | **NJD @ BUF** | `+0.07` | NJD:Pesce(+0.07), BUF:Samuelsson(-0.05), BUF:Ostlund(+0.04) |
+| 12/26 | **TOR @ MTL** | `+0.04` | MTL:Guhle(+0.04) |
+| 12/27 | **PHI @ CHI** | `-0.04` | CHI:Bedard(-0.04) |
+
+</details>
+
+<details>
+<summary>🔮 Tomorrow's Market Lookahead (Sun, Dec 27 — 7 Games · 3 Leans) — Tap to expand</summary>
+
+| Matchup | Fair / Book | Market Lean (Unverified Goalies) |
+|:---|:---:|:---|
+| **PHI @ CHI**<br>12/27 · 2:00pm CT | **6.33** vs 5.5<br>*(🏥-0.04)* | ➖ Pass · O5.5 58% `-130` *(EV +2.6%)* |
+| **NYR @ STL**<br>12/27 · 4:00pm CT | **6.63** vs 6.5 | 💡 Lean · O6.5 52% `+110` *(EV +8.8%)* |
+| **EDM @ CBJ**<br>12/27 · 5:00pm CT | **6.17** vs 6.5<br>*(🏥-0.14)* | ➖ Pass · U6.5 55% `-135` *(EV -4.1%)* |
+| **DAL @ MTL**<br>12/27 · 6:00pm CT | **5.62** vs 5.5<br>*(🏥-0.66)* | 💡 Lean · U5.5 53% `-102` *(EV +5.0%)* |
+| **BOS @ NJD**<br>12/27 · 6:00pm CT | **7.03** vs 6.5<br>*(🏥+0.34)* | 💡 Lean · O6.5 58% `-122` *(EV +6.3%)* |
+| **OTT @ NYI**<br>12/27 · 6:00pm CT | **6.04** vs 5.5<br>*(🏥-0.35)* | ➖ Pass · O5.5 54% `-130` *(EV -4.9%)* |
+| **COL @ ANA**<br>12/27 · 7:00pm CT | **6.56** vs 6.5 | ➖ Pass · O6.5 52% `-130` *(EV -7.9%)* |
 
 --- START OF FILE reports/exchange_scorecard.md ---
 # Prediction Market Exchange Scorecard (Risk-1u)
@@ -6707,7 +6722,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3507
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-26T23:53:35.578698+00:00
+### Run Time: 2026-12-27T00:01:50.085909+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (22 new rows)
 
@@ -6967,7 +6982,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 25663 lines]
+# [TRUNCATED to first 4 of 25685 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -7089,11 +7104,11 @@ game_id,game_date,start_time_utc,away_team,home_team,status
 2026020011,2026-10-01,2026-10-01T23:00:00Z,BUF,CBJ,OFF
 
 --- START OF FILE data/skater_misses.csv ---
-# [TRUNCATED to first 4 of 23 lines]
+# [TRUNCATED to first 4 of 35 lines]
 team,espn_name,status,reason
 BOS,Jeremy Swayman,Out,not_in_2026_skaters
 BUF,Ukko-Pekka Luukkonen,Out,not_in_2026_skaters
-COL,Mackenzie Blackwood,Out,not_in_2026_skaters
+BUF,Matt Grzelcyk,Injured Reserve,not_in_2026_skaters
 
 --- START OF FILE data/skaters_season_2023.csv ---
 # [TRUNCATED to first 4 of 809 lines]
