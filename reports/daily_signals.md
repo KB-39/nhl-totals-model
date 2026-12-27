@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 27, 10:38 AM CT · v4.3 Dual-Track*
-*🟢 Goalies (85 goalies, EB K=9189m) · 🟢 Stars/Inj (117 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
+*Dec 27, 10:53 AM CT · v4.3 Dual-Track*
+*🟢 Goalies (85 goalies, EB K=9189m) · 🟢 Stars/Inj (105 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -27,7 +27,7 @@
 | **PHI @ CHI**<br>2:00pm CT | ⚪ Woll / ⚪ Knight<br>🏥 *-0.04* | **6.32** vs 5.5<br>*(+0.82)* | *⏳ Pending · O5.5 58%* `-130` *(EV +2.3%)* |
 | **NYR @ STL**<br>4:00pm CT | ⚪ Garand / ⚪ Hofer | **6.62** vs 6.5<br>*(+0.12)* | *⏳ Pending · O6.5 52%* `-102` *(EV +3.0%)* |
 | **EDM @ CBJ** 🔋<br>5:00pm CT | 🟢 Levi / ⚪ Greaves | **6.33** vs 6.5<br>*(-0.17)* | *⏳ Pending · U6.5 53%* `-135` |
-| **DAL @ MTL** 🔋<br>6:00pm CT | ⚪ Oettinger / ⚪ Fowler<br>🏥 *-0.66* | **5.65** vs 5.5<br>*(+0.15)* | *⏳ Pending · U5.5 53%* `-122` |
+| **DAL @ MTL** 🔋<br>6:00pm CT | ⚪ Oettinger / ⚪ Fowler<br>🏥 *-0.75* | **5.56** vs 5.5<br>*(+0.06)* | *⏳ Pending · U5.5 55%* `-122` *(EV -0.6%)* |
 | **BOS @ NJD** 🔋<br>6:00pm CT | ⚪ DiPietro / ⚪ Allen<br>🏥 *+0.31* | **6.96** vs 6.5<br>*(+0.46)* | *⏳ Pending · O6.5 58%* `-130` *(EV +2.1%)*<br>🏦 O6.5 Kalshi `52/53¢` |
 | **OTT @ NYI** 🔋<br>6:00pm CT | ⚪ Ullmark / ⚪ Varlamov<br>🏥 *-0.32* | **6.08** vs 5.5<br>*(+0.58)* | *⏳ Pending · O5.5 54%* `-118` *(EV -0.3%)* |
 | **COL @ ANA**<br>7:00pm CT | ⚪ Wedgewood / ⚪ Husso | **6.55** vs 6.5<br>*(+0.05)* | *⏳ Pending · O6.5 52%* `-130` |
@@ -40,8 +40,8 @@
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **DAL @ MTL** (12/27 ⏳) | **5.5** | `47¢` | - | `46/47¢` | ➖ Fair |
-| **DAL @ MTL** (12/27 ⏳) | **6.5** | `36¢` | - | `36/37¢` | ➖ Fair |
+| **DAL @ MTL** (12/27 ⏳) | **5.5** | `45¢` | - | `46/47¢` | ➖ Fair |
+| **DAL @ MTL** (12/27 ⏳) | **6.5** | `35¢` | - | `36/37¢` | ➖ Fair |
 | **BOS @ NJD** (12/27 ⏳) | **5.5** | `68¢` | - | `64/65¢` | ⏳ **Kalshi Bid O5.5** @64¢ *(+3.9¢)* |
 | **BOS @ NJD** (12/27 ⏳) | **6.5** | `57¢` | - | `52/53¢` | ⏳ **Kalshi Take O6.5** @53¢ *(+2.7¢)* |
 | **OTT @ NYI** (12/27 ⏳) | **5.5** | `54¢` | - | `50/51¢` | ⏳ **Kalshi Bid O5.5** @50¢ *(+3.8¢)* |
@@ -71,7 +71,7 @@
 
 | Date | Matchup | Adj | Missing Star Skaters |
 |:---|:---|---:|:---|
-| 12/27 | **DAL @ MTL** | `-0.66` | DAL:Robertson(-0.39), DAL:Rantanen(-0.31), MTL:Guhle(+0.04) |
+| 12/27 | **DAL @ MTL** | `-0.75` | DAL:Robertson(-0.39), DAL:Rantanen(-0.31), MTL:Larkin(-0.09), MTL:Guhle(+0.04) |
 | 12/27 | **OTT @ NYI** | `-0.32` | NYI:Horvat(-0.32) |
 | 12/27 | **BOS @ NJD** | `+0.31` | BOS:Borgen(+0.16), BOS:Lindholm(+0.07), NJD:Pesce(+0.07) |
 | 12/28 | **SJS @ WPG** | `-0.26` | WPG:Vilardi(-0.28) |
