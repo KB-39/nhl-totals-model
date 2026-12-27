@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 27, 11:38 AM CT · v4.3 Dual-Track*
-*🟢 Goalies (85 goalies, EB K=9189m) · 🟢 Stars/Inj (104 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
+*Dec 27, 11:53 AM CT · v4.3 Dual-Track*
+*🟢 Goalies (85 goalies, EB K=9189m) · 🟢 Stars/Inj (105 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -87,15 +87,15 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **VGK @ MIN** (12/28 ⏳) | **5.5** | `61¢` | - | `58/60¢` | ➖ Fair |
 | **VGK @ MIN** (12/28 ⏳) | **6.5** | `50¢` | - | `44/48¢` | ➖ Fair |
 | **DET @ BUF** (12/28 ⏳) | **5.5** | `62¢` | - | `59/61¢` | ➖ Fair |
-| **DET @ BUF** (12/28 ⏳) | **6.5** | `51¢` | - | `46/50¢` | ➖ Fair |
+| **DET @ BUF** (12/28 ⏳) | **6.5** | `51¢` | - | `47/51¢` | ➖ Fair |
 | **NSH @ FLA** (12/28 ⏳) | **5.5** | `60¢` | - | `58/60¢` | ➖ Fair |
-| **NSH @ FLA** (12/28 ⏳) | **6.5** | `49¢` | - | `46/48¢` | ➖ Fair |
+| **NSH @ FLA** (12/28 ⏳) | **6.5** | `49¢` | - | `46/49¢` | ➖ Fair |
 | **EDM @ WSH** (12/28 ⏳) | **5.5** | `57¢` | - | `57/59¢` | ➖ Fair |
 | **EDM @ WSH** (12/28 ⏳) | **6.5** | `46¢` | - | `45/47¢` | ➖ Fair |
 | **TBL @ CAR** (12/28 ⏳) | **5.5** | `62¢` | - | `55/58¢` | ⏳ **Kalshi Bid O5.5** @55¢ *(+6.9¢)* |
-| **TBL @ CAR** (12/28 ⏳) | **6.5** | `51¢` | - | `44/46¢` | ⏳ **Kalshi Take O6.5** @46¢ *(+3.4¢)* |
-| **SJS @ WPG** (12/28 ⏳) | **5.5** | `61¢` | - | `59/62¢` | ➖ Fair |
-| **SJS @ WPG** (12/28 ⏳) | **6.5** | `51¢` | - | `50/52¢` | ➖ Fair |
+| **TBL @ CAR** (12/28 ⏳) | **6.5** | `51¢` | - | `43/46¢` | ⏳ **Kalshi Take O6.5** @46¢ *(+3.3¢)* |
+| **SJS @ WPG** (12/28 ⏳) | **5.5** | `62¢` | - | `61/63¢` | ➖ Fair |
+| **SJS @ WPG** (12/28 ⏳) | **6.5** | `51¢` | - | `51/53¢` | ➖ Fair |
 | **LAK @ VAN** (12/28 ⏳) | **5.5** | `60¢` | - | `59/62¢` | ➖ Fair |
 | **LAK @ VAN** (12/28 ⏳) | **6.5** | `49¢` | - | `47/51¢` | ➖ Fair |
 
@@ -6364,8 +6364,8 @@ jobs:
 --- START OF FILE reports/daily_signals.md ---
 # [TRUNCATED to first 120 of 145 lines]
 # 🏒 NHL Totals Command Center
-*Dec 27, 11:38 AM CT · v4.3 Dual-Track*
-*🟢 Goalies (85 goalies, EB K=9189m) · 🟢 Stars/Inj (104 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
+*Dec 27, 11:53 AM CT · v4.3 Dual-Track*
+*🟢 Goalies (85 goalies, EB K=9189m) · 🟢 Stars/Inj (105 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -6416,15 +6416,15 @@ jobs:
 | **VGK @ MIN** (12/28 ⏳) | **5.5** | `61¢` | - | `58/60¢` | ➖ Fair |
 | **VGK @ MIN** (12/28 ⏳) | **6.5** | `50¢` | - | `44/48¢` | ➖ Fair |
 | **DET @ BUF** (12/28 ⏳) | **5.5** | `62¢` | - | `59/61¢` | ➖ Fair |
-| **DET @ BUF** (12/28 ⏳) | **6.5** | `51¢` | - | `46/50¢` | ➖ Fair |
+| **DET @ BUF** (12/28 ⏳) | **6.5** | `51¢` | - | `47/51¢` | ➖ Fair |
 | **NSH @ FLA** (12/28 ⏳) | **5.5** | `60¢` | - | `58/60¢` | ➖ Fair |
-| **NSH @ FLA** (12/28 ⏳) | **6.5** | `49¢` | - | `46/48¢` | ➖ Fair |
+| **NSH @ FLA** (12/28 ⏳) | **6.5** | `49¢` | - | `46/49¢` | ➖ Fair |
 | **EDM @ WSH** (12/28 ⏳) | **5.5** | `57¢` | - | `57/59¢` | ➖ Fair |
 | **EDM @ WSH** (12/28 ⏳) | **6.5** | `46¢` | - | `45/47¢` | ➖ Fair |
 | **TBL @ CAR** (12/28 ⏳) | **5.5** | `62¢` | - | `55/58¢` | ⏳ **Kalshi Bid O5.5** @55¢ *(+6.9¢)* |
-| **TBL @ CAR** (12/28 ⏳) | **6.5** | `51¢` | - | `44/46¢` | ⏳ **Kalshi Take O6.5** @46¢ *(+3.4¢)* |
-| **SJS @ WPG** (12/28 ⏳) | **5.5** | `61¢` | - | `59/62¢` | ➖ Fair |
-| **SJS @ WPG** (12/28 ⏳) | **6.5** | `51¢` | - | `50/52¢` | ➖ Fair |
+| **TBL @ CAR** (12/28 ⏳) | **6.5** | `51¢` | - | `43/46¢` | ⏳ **Kalshi Take O6.5** @46¢ *(+3.3¢)* |
+| **SJS @ WPG** (12/28 ⏳) | **5.5** | `62¢` | - | `61/63¢` | ➖ Fair |
+| **SJS @ WPG** (12/28 ⏳) | **6.5** | `51¢` | - | `51/53¢` | ➖ Fair |
 | **LAK @ VAN** (12/28 ⏳) | **5.5** | `60¢` | - | `59/62¢` | ➖ Fair |
 | **LAK @ VAN** (12/28 ⏳) | **6.5** | `49¢` | - | `47/51¢` | ➖ Fair |
 
@@ -6695,7 +6695,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3495
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-27T17:38:36.910875+00:00
+### Run Time: 2026-12-27T17:53:34.481167+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (14 new rows)
 
@@ -6955,7 +6955,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 26185 lines]
+# [TRUNCATED to first 4 of 26199 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -7065,9 +7065,9 @@ game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,ov
 --- START OF FILE data/projections.csv ---
 # [TRUNCATED to first 4 of 58 lines]
 date,game_id,away,home,away_goalie,home_goalie,goalies_verified,away_gsax,home_gsax,net_goalie_delta,skater_delta,skater_notes,fair_total,fair_total_goalie,fair_total_final,book_line,over_odds,under_odds,market_edge,book_over_pct,book_under_pct,over_55_pct,under_55_pct,over_65_pct,under_65_pct,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,official_pick,call_display,pick_prob,ex_venue,ex_pick,ex_line,ex_price,ex_fee,ex_eff_cost,ex_fair_prob,ex_edge,expected_score,projection_timestamp
-2026-12-27,2026020612,PHI,CHI,Joseph Woll (UNKNOWN),Spencer Knight (UNKNOWN),False,0.0,0.0,0.0,-0.044,CHI:Bedard(-0.04),6.36,6.36,6.32,5.5,-130.0,110.0,0.82,0.5784,0.4216,0.5914,0.4086,0.4825,0.5175,0.5914,0.4086,0.4825,0.5175,0.5847,0.4153,0.4755,0.5245,PASS,⏳ Pending (Lean O5.5),0.5784,,,,,,,,,PHI 3.43 - CHI 2.89,2026-12-27T17:38:40.564931+00:00
-2026-12-27,2026020614,NYR,STL,Dylan Garand (UNKNOWN),Joel Hofer (UNKNOWN),False,0.0,0.0,0.0,0.0,,6.62,6.62,6.62,6.5,-102.0,-118.0,0.12,0.5203,0.4797,0.6334,0.3666,0.527,0.473,0.6334,0.3666,0.527,0.473,0.6334,0.3666,0.527,0.473,PASS,⏳ Pending Goalies,0.0,,,,,,,,,NYR 3.21 - STL 3.41,2026-12-27T17:38:40.564931+00:00
-2026-12-27,2026020613,EDM,CBJ,Devon Levi (CONFIRMED),Jet Greaves (UNKNOWN),False,0.0635,0.0,0.0,0.0,,6.33,6.33,6.33,5.5,-135.0,114.0,0.83,0.5812,0.4188,0.5864,0.4136,0.4773,0.5227,0.5864,0.4136,0.4773,0.5227,0.5864,0.4136,0.4773,0.5227,PASS,⏳ Pending (Lean O5.5),0.5812,,,,,,,,,EDM 3.43 - CBJ 2.90,2026-12-27T17:38:40.564931+00:00
+2026-12-27,2026020612,PHI,CHI,Joseph Woll (UNKNOWN),Spencer Knight (UNKNOWN),False,0.0,0.0,0.0,-0.044,CHI:Bedard(-0.04),6.36,6.36,6.32,5.5,-130.0,110.0,0.82,0.5784,0.4216,0.5914,0.4086,0.4825,0.5175,0.5914,0.4086,0.4825,0.5175,0.5847,0.4153,0.4755,0.5245,PASS,⏳ Pending (Lean O5.5),0.5784,,,,,,,,,PHI 3.43 - CHI 2.89,2026-12-27T17:53:37.689725+00:00
+2026-12-27,2026020614,NYR,STL,Dylan Garand (UNKNOWN),Joel Hofer (UNKNOWN),False,0.0,0.0,0.0,0.0,,6.62,6.62,6.62,6.5,-102.0,-118.0,0.12,0.5203,0.4797,0.6334,0.3666,0.527,0.473,0.6334,0.3666,0.527,0.473,0.6334,0.3666,0.527,0.473,PASS,⏳ Pending Goalies,0.0,,,,,,,,,NYR 3.21 - STL 3.41,2026-12-27T17:53:37.689725+00:00
+2026-12-27,2026020613,EDM,CBJ,Devon Levi (CONFIRMED),Jet Greaves (UNKNOWN),False,0.0635,0.0,0.0,0.0,,6.33,6.33,6.33,5.5,-135.0,114.0,0.83,0.5812,0.4188,0.5864,0.4136,0.4773,0.5227,0.5864,0.4136,0.4773,0.5227,0.5864,0.4136,0.4773,0.5227,PASS,⏳ Pending (Lean O5.5),0.5812,,,,,,,,,EDM 3.43 - CBJ 2.90,2026-12-27T17:53:37.689725+00:00
 
 --- START OF FILE data/schedule.csv ---
 # [TRUNCATED to first 4 of 661 lines]
@@ -7077,7 +7077,7 @@ game_id,game_date,start_time_utc,away_team,home_team,status
 2026020011,2026-10-01,2026-10-01T23:00:00Z,BUF,CBJ,OFF
 
 --- START OF FILE data/skater_misses.csv ---
-# [TRUNCATED to first 4 of 22 lines]
+# [TRUNCATED to first 4 of 23 lines]
 team,espn_name,status,reason
 BOS,Jeremy Swayman,Out,not_in_2026_skaters
 COL,Mackenzie Blackwood,Out,not_in_2026_skaters
