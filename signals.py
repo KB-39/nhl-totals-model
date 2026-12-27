@@ -20,16 +20,28 @@ from forward_log import (
     _resolve_row_pick,
 )
 from market_lines import american_to_implied_prob
-from prediction_markets import fetch_prediction_market_books, kalshi_taker_fee
-from project import MARKET_MODEL_ALPHA, build_base_pmf, get_nhl_empirical_probs, tilt_pmf_to_mean
+from prediction_markets import (
+    CORE_EXCHANGE_LINES,
+    fetch_prediction_market_books,
+    kalshi_taker_fee,
+)
+from project import (
+    CONFIRMED_LOCK_MINS,
+    EXCHANGE_MIN_COST,
+    MARKET_MODEL_ALPHA,
+    MIN_EV_PROB_BUFFER,
+    MIN_EXCHANGE_TAKE_EDGE,
+    MIN_STRAIGHT_EDGE,
+    MIN_STRAIGHT_PROB,
+    PRE_DROP_LOCK_MINS,
+    build_base_pmf,
+    get_nhl_empirical_probs,
+    tilt_pmf_to_mean,
+)
 
-MIN_STRAIGHT_EDGE = 0.30
-MIN_STRAIGHT_PROB = 0.555
-MIN_EV_PROB_BUFFER = 0.04
 LEAN_MIN_EV_PCT = 3.0
 EX_MAX_SPREAD = 0.03
 EX_MIN_POLY_LIQ = 2500.0
-EX_MIN_COST = 0.20
 EX_MAX_COST = 0.85
 
 
@@ -69,6 +81,13 @@ def _format_short_md(date_str):
         return f"{dt.month}/{dt.day}"
     except Exception:
         return str(date_str)
+
+
+def _fmt_cent_edge(edge_val):
+    e_r = round(float(edge_val), 4)
+    if 0.0395 <= e_r < MIN_EXCHANGE_TAKE_EDGE:
+        return f"{e_r * 100:+.2f}¢"
+    return f"{e_r * 100:+.1f}¢"
 
 
 def _tier_badge(prob):
@@ -151,6 +170,8 @@ def _format_exchange_quote_for_line(
     if not books_for_game or pd.isna(line_val):
         return ""
     lv = float(line_val)
+    if only_if_beats and lv not in CORE_EXCHANGE_LINES:
+        return ""
     p_info = books_for_game.get("poly", {}).get(lv)
     k_info = books_for_game.get("kalshi", {}).get(lv)
     if not p_info and not k_info:
@@ -173,7 +194,9 @@ def _format_exchange_quote_for_line(
 
         bid = info["bid"] if is_over_side else round(1.0 - info["ask"], 3)
         ask = info["ask"] if is_over_side else round(1.0 - info["bid"], 3)
-        if ask < EX_MIN_COST or ask > EX_MAX_COST:
+        if only_if_beats and (ask < EXCHANGE_MIN_COST or ask > EX_MAX_COST):
+            continue
+        if (not only_if_beats) and (ask < 0.20 or ask > EX_MAX_COST):
             continue
 
         fee = kalshi_taker_fee(ask) if lbl == "Kalshi" else 0.0
@@ -215,7 +238,8 @@ def _compute_exchange_opportunities(df_scope, books, base_pmf):
 
         poly_map = b.get("poly", {})
         kalshi_map = b.get("kalshi", {})
-        all_lines = sorted(set(poly_map.keys()) | set(kalshi_map.keys()))
+        # v4.3: Focus Deep Dive strictly on core tradeable lines (5.5 / 6.5)
+        all_lines = sorted(lv for lv in (set(poly_map.keys()) | set(kalshi_map.keys())) if lv in CORE_EXCHANGE_LINES)
 
         for lv in all_lines:
             m_over, _, _ = get_nhl_empirical_probs(pmf_m, lv)
@@ -229,6 +253,7 @@ def _compute_exchange_opportunities(df_scope, books, base_pmf):
 
             best_take_edge, best_take_txt, best_take_short = -99.0, "", ""
             best_bid_edge, best_bid_txt, best_bid_short = -99.0, "", ""
+            best_filt_edge, best_filt_txt = -99.0, ""
 
             for ex_name, info in (("Poly", p_info), ("Kalshi", k_info)):
                 if not info:
@@ -246,39 +271,43 @@ def _compute_exchange_opportunities(df_scope, books, base_pmf):
                     ("O", blend_over, o_bid, o_ask),
                     ("U", blend_under, u_bid, u_ask),
                 ):
-                    if EX_MIN_COST <= s_ask <= EX_MAX_COST:
-                        fee = kalshi_taker_fee(s_ask) if ex_name == "Kalshi" else 0.0
-                        take_edge = p_est - (s_ask + fee)
-                        if take_edge >= 0.025 and take_edge > best_take_edge:
-                            best_take_edge = take_edge
-                            icon = "🔥" if (is_verified and take_edge >= 0.04) else ("💡" if is_verified else "⏳")
-                            best_take_txt = f"{icon} **{ex_name} Take {side_lbl}{lv:.1f}** @{round(s_ask*100)}¢ *({take_edge*100:+.1f}¢)*"
-                            best_take_short = f"**{r['away']} @ {r['home']}** {ex_name} Take {side_lbl}{lv:.1f} `{round(s_ask*100)}¢` *({take_edge*100:+.1f}¢)*"
+                    fee = kalshi_taker_fee(s_ask) if ex_name == "Kalshi" else 0.0
+                    take_edge_r = round(p_est - (s_ask + fee), 4)
+                    if EXCHANGE_MIN_COST <= s_ask <= EX_MAX_COST:
+                        if take_edge_r >= 0.025 and take_edge_r > best_take_edge:
+                            best_take_edge = take_edge_r
+                            is_official_edge = is_verified and take_edge_r >= MIN_EXCHANGE_TAKE_EDGE
+                            icon = "🔥" if is_official_edge else ("💡" if is_verified else "⏳")
+                            best_take_txt = f"{icon} **{ex_name} Take {side_lbl}{lv:.1f}** @{round(s_ask*100)}¢ *({_fmt_cent_edge(take_edge_r)})*"
+                            best_take_short = f"**{r['away']} @ {r['home']}** {ex_name} Take {side_lbl}{lv:.1f} `{round(s_ask*100)}¢` *({_fmt_cent_edge(take_edge_r)})*"
+                    elif 0.20 <= s_ask < EXCHANGE_MIN_COST:
+                        if take_edge_r >= MIN_EXCHANGE_TAKE_EDGE and take_edge_r > best_filt_edge:
+                            best_filt_edge = take_edge_r
+                            best_filt_txt = f"▫️ {ex_name} {side_lbl}{lv:.1f} @{round(s_ask*100)}¢ *({_fmt_cent_edge(take_edge_r)} · <45¢)*"
 
-                    if EX_MIN_COST <= s_bid <= EX_MAX_COST:
-                        make_edge = p_est - s_bid
-                        if make_edge >= 0.035 and make_edge > best_bid_edge:
-                            best_bid_edge = make_edge
+                    if EXCHANGE_MIN_COST <= s_bid <= EX_MAX_COST:
+                        make_edge_r = round(p_est - s_bid, 4)
+                        if make_edge_r >= 0.035 and make_edge_r > best_bid_edge:
+                            best_bid_edge = make_edge_r
                             icon = "⚖️" if is_verified else "⏳"
-                            best_bid_txt = f"{icon} **{ex_name} Bid {side_lbl}{lv:.1f}** @{round(s_bid*100)}¢ *({make_edge*100:+.1f}¢)*"
-                            best_bid_short = f"**{r['away']} @ {r['home']}** {ex_name} Bid {side_lbl}{lv:.1f} `{round(s_bid*100)}¢` *({make_edge*100:+.1f}¢)*"
+                            best_bid_txt = f"{icon} **{ex_name} Bid {side_lbl}{lv:.1f}** @{round(s_bid*100)}¢ *({_fmt_cent_edge(make_edge_r)})*"
+                            best_bid_short = f"**{r['away']} @ {r['home']}** {ex_name} Bid {side_lbl}{lv:.1f} `{round(s_bid*100)}¢` *({_fmt_cent_edge(make_edge_r)})*"
 
             if best_take_txt:
-                edge_val, status_txt, short_txt, is_take = best_take_edge, best_take_txt, best_take_short, True
+                edge_val, status_txt, short_txt, is_take, is_eligible = best_take_edge, best_take_txt, best_take_short, True, True
             elif best_bid_txt:
-                edge_val, status_txt, short_txt, is_take = best_bid_edge, best_bid_txt, best_bid_short, False
+                edge_val, status_txt, short_txt, is_take, is_eligible = best_bid_edge, best_bid_txt, best_bid_short, False, True
+            elif best_filt_txt:
+                edge_val, status_txt, short_txt, is_take, is_eligible = -99.0, best_filt_txt, "", False, False
             else:
-                edge_val, status_txt, short_txt, is_take = -99.0, "➖ Fair", "", False
+                edge_val, status_txt, short_txt, is_take, is_eligible = -99.0, "➖ Fair", "", False, False
 
-            if lv not in (5.5, 6.5):
-                if not (is_take or (is_verified and edge_val >= 0.04)):
-                    continue
-
-            if is_verified and (is_take or edge_val >= 0.035):
+            if is_eligible and is_verified and (is_take or edge_val >= 0.035):
                 verified_edge_count += 1
                 if r.get("_is_today", False) and short_txt:
-                    today_top_spots.append((1 if is_take else 0, edge_val, short_txt))
-            elif (not is_verified) and (is_take or edge_val >= 0.035):
+                    rank_off = 1 if (is_take and edge_val >= MIN_EXCHANGE_TAKE_EDGE) else 0
+                    today_top_spots.append((rank_off, 1 if is_take else 0, edge_val, short_txt))
+            elif is_eligible and (not is_verified) and (is_take or edge_val >= 0.035):
                 watch_count += 1
 
             p_str = f"`{round(p_info['bid']*100)}/{round(p_info['ask']*100)}¢`" if p_info else "-"
@@ -287,8 +316,8 @@ def _compute_exchange_opportunities(df_scope, books, base_pmf):
                 f"| {match_lbl} | **{lv:.1f}** | `{round(blend_over*100)}¢` | {p_str} | {k_str} | {status_txt} |"
             )
 
-    today_top_spots.sort(key=lambda x: (x[0], x[1]), reverse=True)
-    return drawer_rows, [x[2] for x in today_top_spots[:4]], verified_edge_count, watch_count
+    today_top_spots.sort(key=lambda x: (x[0], x[1], x[2]), reverse=True)
+    return drawer_rows, [x[3] for x in today_top_spots[:4]], verified_edge_count, watch_count
 
 
 def _check_on_deck(r):
@@ -311,7 +340,10 @@ def _check_on_deck(r):
     be_u = american_to_implied_prob(pd.to_numeric(u_odds, errors="coerce"))
     req_o = max(MIN_STRAIGHT_PROB, be_o + MIN_EV_PROB_BUFFER) if be_o is not None else MIN_STRAIGHT_PROB
     req_u = max(MIN_STRAIGHT_PROB, be_u + MIN_EV_PROB_BUFFER) if be_u is not None else MIN_STRAIGHT_PROB
-    tag = " [T-90m]" if is_early else ""
+
+    both_conf = "(CONFIRMED)" in str(r.get("away_goalie", "")).upper() and "(CONFIRMED)" in str(r.get("home_goalie", "")).upper()
+    lock_mins = int(CONFIRMED_LOCK_MINS if both_conf else PRE_DROP_LOCK_MINS)
+    tag = f" [T-{lock_mins}m]" if is_early else ""
 
     if bo_f >= req_o and (fair - bk_f) >= MIN_STRAIGHT_EDGE:
         ev_pct, _, _ = _calc_ev_and_fair_odds(bo_f, o_odds)
@@ -1019,7 +1051,7 @@ def generate_signals_report():
 
         report = [
             "# 🏒 NHL Totals Command Center",
-            f"*{now_ct}*",
+            f"*{now_ct} · v4.3 Dual-Track*",
             f"*{feed_status}*",
             "",
         ]
@@ -1124,7 +1156,7 @@ def generate_signals_report():
                 report.append("*No ESPN or Exchange official plays active right now.*\n")
 
             if not ex_plays.empty:
-                report.append("### 💎 Official Exchange Plays (Poly / Kalshi · T-90m Take)")
+                report.append("### 💎 Official Exchange Plays (Poly / Kalshi · Core 5.5/6.5 · ≥45¢)")
                 for _, exr in ex_plays.iterrows():
                     gid = str(exr["game_id"])
                     cur_ep = str(exr.get("ex_pick", "")).upper()
@@ -1135,12 +1167,14 @@ def generate_signals_report():
                         e_cost = _safe_float(t_ex.get("trigger_eff_cost"), 0.5)
                         e_fair_p = _safe_float(t_ex.get("trigger_fair_prob"), 0.5)
                         e_edge = _safe_float(t_ex.get("trigger_edge"), 0.0)
+                        ex_revert = " *(Locked pre-drop; later shifted off)*"
                     else:
                         e_pick = cur_ep
                         e_venue = str(exr.get("ex_venue", ""))
                         e_cost = _safe_float(exr.get("ex_eff_cost"), 0.5)
                         e_fair_p = _safe_float(exr.get("ex_fair_prob"), 0.5)
                         e_edge = _safe_float(exr.get("ex_edge"), 0.0)
+                        ex_revert = ""
 
                     tm = _format_ct_time(exr.get("start_time_utc", ""))
                     lock_tag = "🔒 Started · " if exr["_started"] else ""
@@ -1150,7 +1184,7 @@ def generate_signals_report():
                     sk_n = str(exr.get("skater_notes", "")).strip()
                     inj_str = f" | 🏥 `{sk_n}`" if sk_n and sk_n.lower() != "nan" else ""
                     report.append(
-                        f"- **{exr['away']} @ {exr['home']}** ({lock_tag}{tm}) — **{e_venue} Take {e_pick}** @ **`{round(e_cost * 100)}¢`** *(Fair `{round(e_fair_p * 100)}¢` · {e_edge * 100:+.1f}¢ Edge)* | Model `{fair:.2f}` | {g_a} / {g_h}{inj_str}"
+                        f"- **{exr['away']} @ {exr['home']}** ({lock_tag}{tm}) — **{e_venue} Take {e_pick}** @ **`{round(e_cost * 100)}¢`** *(Fair `{round(e_fair_p * 100)}¢` · {_fmt_cent_edge(e_edge)} Edge)*{ex_revert} | Model `{fair:.2f}` | {g_a} / {g_h}{inj_str}"
                     )
                 report.append("")
 
@@ -1158,7 +1192,7 @@ def generate_signals_report():
                 report.append("**👀 On Deck (ESPN):** " + " · ".join(on_deck_items) + "\n")
 
             if today_ex_spots:
-                report.append("**💎 Best Exchange Spots (Poly / Kalshi):**\n" + "\n".join(f"- {s}" for s in today_ex_spots) + "\n")
+                report.append("**💎 Best Exchange Spots (v4.3 Core 5.5/6.5 · ≥45¢):**\n" + "\n".join(f"- {s}" for s in today_ex_spots) + "\n")
 
             report.append("---\n")
 
@@ -1198,13 +1232,13 @@ def generate_signals_report():
             w_tag = f" · {ex_watch_count} Pre-Goalie" if ex_watch_count > 0 else ""
             report += [
                 "<details>",
-                f"<summary>💎 Prediction Markets: Polymarket & Kalshi ({len(drawer_rows)} Lines · {ex_edge_count} {e_word}{w_tag}) — Tap to expand</summary>",
+                f"<summary>💎 Prediction Markets: Core 5.5/6.5 ({len(drawer_rows)} Lines · {ex_edge_count} {e_word}{w_tag}) — Tap to expand</summary>",
                 "",
                 "| Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |",
                 "|:---|:---:|:---:|:---:|:---:|:---|",
             ] + drawer_rows + [
                 "",
-                "*Note: Fair O blends 85% Model + 15% Exchange Mid; filters require spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ⏳ = unverified goalies.*",
+                "*Note: Fair O blends 85% Model + 15% Exchange Mid. v4.3 official plays require core 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ▫️ = filtered <45¢; ⏳ = unverified goalies.*",
                 "</details>",
                 "",
             ]
@@ -1213,7 +1247,7 @@ def generate_signals_report():
         report.extend(_build_latest_slate_drawer())
         report.extend(_build_accuracy_drawer())
 
-        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over / Take | 🧊 Under | 💎 Exchange Play | ⚖️ Maker Bid | 💡 +3%+ EV Lean | 🏦 +EV Exchange Beat | ⏰ Locks at T-90m | ⏳ Pending | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Star Inj | 🔋 Back-to-Back*\n")
+        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over / Take | 🧊 Under | 💎 Exchange Play | ⚖️ Maker Bid | 💡 +EV Lean | ▫️ Filtered <45¢ | 🏦 +EV Exchange Beat | ⏰ T-180m (🟢/🟢) / T-90m (🟡) | ⏳ Pending | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Star Inj | 🔋 Back-to-Back*\n")
 
         full_output = "\n".join(report)
 
