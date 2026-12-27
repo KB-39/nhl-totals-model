@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 27, 3:53 PM CT · v4.3 Dual-Track*
-*🟢 Goalies (85 goalies, EB K=9189m) · 🟢 Stars/Inj (118 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (13 pregame lines, 13 w/ vig)*
+*Dec 27, 4:08 PM CT · v4.3 Dual-Track*
+*🟢 Goalies (85 goalies, EB K=9189m) · 🟢 Stars/Inj (105 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -57,22 +57,22 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 ---
 
-## 📋 Active Slate (Sun, Dec 27 · 6 Games)
+## 📋 Active Slate (Sun, Dec 27 · 5 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **NYR @ STL**<br>4:00pm CT | 🟢 Korpisalo / 🟢 Hofer | **6.48** vs 6.5<br>*(-0.02)* | *Pass · O6.5 50%* `-108` |
 | **EDM @ CBJ** 🔋<br>5:00pm CT | 🟢 Levi / 🟢 Talbot<br>🏥 *-0.13* | **6.10** vs 6.5<br>*(-0.40)* | *Pass · U6.5 56%* `-135` *(EV -2.3%)* |
 | **DAL @ MTL** 🔋<br>6:00pm CT | 🟢 Oettinger / ⚪ Fowler<br>🏥 *-0.75* | **5.56** vs 5.5<br>*(+0.06)* | *⏳ Pending · U5.5 55%* `-130` *(EV -2.9%)* |
-| **BOS @ NJD** 🔋<br>6:00pm CT | ⚪ DiPietro / ⚪ Allen<br>🏥 *+0.31* | **6.96** vs 6.5<br>*(+0.46)* | *⏳ Pending · O6.5 58%* `-125` *(EV +3.6%)* |
+| **BOS @ NJD** 🔋<br>6:00pm CT | ⚪ DiPietro / 🟢 Allen<br>🏥 *+0.31* | **6.96** vs 6.5<br>*(+0.46)* | *⏳ Pending · O6.5 58%* `-125` *(EV +3.6%)* |
 | **OTT @ NYI** 🔋<br>6:00pm CT | 🟢 Ullmark / ⚪ Varlamov<br>🏥 *-0.32* | **6.08** vs 5.5<br>*(+0.58)* | *⏳ Pending · O5.5 54%* `-118` *(EV -0.3%)* |
 | **COL @ ANA**<br>7:00pm CT | ⚪ Wedgewood / ⚪ Husso | **6.55** vs 6.5<br>*(+0.05)* | *⏳ Pending · O6.5 52%* `-130` |
 
 <details>
-<summary>🔒 Started Games (1 Game) — Tap to expand</summary>
+<summary>🔒 Started Games (2 Games) — Tap to expand</summary>
 
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
 | **PHI @ CHI**<br>🔒 2:00pm CT | 🟢 Woll / 🟢 Knight<br>🏥 *-0.04* | **6.23** vs 5.5<br>*(+0.73)* | *Pass · O5.5 56%* `-125` |
+| **NYR @ STL**<br>🔒 4:00pm CT | 🟢 Korpisalo / 🟢 Hofer | **6.48** vs 6.5<br>*(-0.02)* | *Pass · O6.5 50%* `-108` |
 
 </details>
 
@@ -104,7 +104,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **TBL @ CAR** (12/28 ⏳) | **6.5** | `51¢` | - | `45/46¢` | ⏳ **Kalshi Take O6.5** @46¢ *(+3.5¢)* |
 | **SJS @ WPG** (12/28 ⏳) | **5.5** | `62¢` | - | `62/63¢` | ➖ Fair |
 | **SJS @ WPG** (12/28 ⏳) | **6.5** | `51¢` | - | `51/52¢` | ➖ Fair |
-| **LAK @ VAN** (12/28 ⏳) | **5.5** | `60¢` | - | `58/59¢` | ➖ Fair |
+| **LAK @ VAN** (12/28 ⏳) | **5.5** | `60¢` | - | `57/59¢` | ➖ Fair |
 | **LAK @ VAN** (12/28 ⏳) | **6.5** | `49¢` | - | `46/47¢` | ➖ Fair |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid. v4.3 official plays require core 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ▫️ = filtered <45¢; ⏳ = unverified goalies.*
