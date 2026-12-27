@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 27, 2:39 PM CT · v4.3 Dual-Track*
+*Dec 27, 2:53 PM CT · v4.3 Dual-Track*
 *🟢 Goalies (85 goalies, EB K=9189m) · 🟢 Stars/Inj (105 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (13 pregame lines, 13 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -24,8 +24,8 @@
 ## 📋 Active Slate (Sun, Dec 27 · 6 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **NYR @ STL**<br>4:00pm CT | 🟢 Korpisalo / ⚪ Hofer | **6.62** vs 6.5<br>*(+0.12)* | *⏳ Pending · O6.5 52%* `-108` *(EV +0.6%)* |
-| **EDM @ CBJ** 🔋<br>5:00pm CT | 🟢 Levi / 🟢 Talbot | **6.23** vs 6.5<br>*(-0.27)* | *Pass · U6.5 54%* `-135` |
+| **NYR @ STL**<br>4:00pm CT | 🟢 Korpisalo / 🟢 Hofer | **6.48** vs 6.5<br>*(-0.02)* | *Pass · O6.5 50%* `-108` |
+| **EDM @ CBJ** 🔋<br>5:00pm CT | 🟢 Levi / 🟢 Talbot<br>🏥 *-0.13* | **6.10** vs 6.5<br>*(-0.40)* | *Pass · U6.5 56%* `-135` *(EV -2.3%)* |
 | **DAL @ MTL** 🔋<br>6:00pm CT | 🟢 Oettinger / ⚪ Fowler<br>🏥 *-0.75* | **5.56** vs 5.5<br>*(+0.06)* | *⏳ Pending · U5.5 55%* `-130` *(EV -2.9%)* |
 | **BOS @ NJD** 🔋<br>6:00pm CT | ⚪ DiPietro / ⚪ Allen<br>🏥 *+0.31* | **6.96** vs 6.5<br>*(+0.46)* | *⏳ Pending · O6.5 58%* `-125` *(EV +3.6%)* |
 | **OTT @ NYI** 🔋<br>6:00pm CT | 🟢 Ullmark / ⚪ Varlamov<br>🏥 *-0.32* | **6.08** vs 5.5<br>*(+0.58)* | *⏳ Pending · O5.5 54%* `-118` *(EV -0.3%)* |
@@ -63,7 +63,7 @@
 | **NSH @ FLA** (12/28 ⏳) | **5.5** | `60¢` | - | `58/59¢` | ➖ Fair |
 | **NSH @ FLA** (12/28 ⏳) | **6.5** | `49¢` | - | `47/48¢` | ➖ Fair |
 | **EDM @ WSH** (12/28 ⏳) | **5.5** | `57¢` | - | `56/59¢` | ➖ Fair |
-| **EDM @ WSH** (12/28 ⏳) | **6.5** | `46¢` | - | `45/48¢` | ➖ Fair |
+| **EDM @ WSH** (12/28 ⏳) | **6.5** | `46¢` | - | `46/48¢` | ➖ Fair |
 | **TBL @ CAR** (12/28 ⏳) | **5.5** | `62¢` | - | `56/58¢` | ⏳ **Kalshi Bid O5.5** @56¢ *(+6.0¢)* |
 | **TBL @ CAR** (12/28 ⏳) | **6.5** | `51¢` | - | `45/46¢` | ⏳ **Kalshi Take O6.5** @46¢ *(+3.5¢)* |
 | **SJS @ WPG** (12/28 ⏳) | **5.5** | `62¢` | - | `62/63¢` | ➖ Fair |
@@ -75,7 +75,7 @@
 </details>
 
 <details>
-<summary>🏥 Star Injury Impacts (7 Games — TOI>=17.5m, Active 1.00x) — Tap to expand</summary>
+<summary>🏥 Star Injury Impacts (8 Games — TOI>=17.5m, Active 1.00x) — Tap to expand</summary>
 
 | Date | Matchup | Adj | Missing Star Skaters |
 |:---|:---|---:|:---|
@@ -83,6 +83,7 @@
 | 12/27 | **OTT @ NYI** | `-0.32` | NYI:Horvat(-0.32) |
 | 12/27 | **BOS @ NJD** | `+0.31` | BOS:Borgen(+0.16), BOS:Lindholm(+0.07), NJD:Pesce(+0.07) |
 | 12/28 | **SJS @ WPG** | `-0.26` | WPG:Vilardi(-0.28) |
+| 12/27 | **EDM @ CBJ** | `-0.13` | CBJ:Fantilli(-0.13) |
 | 12/28 | **LAK @ VAN** | `-0.09` | VAN:Pettersson(-0.12), VAN:Buium(+0.04) |
 | 12/28 | **EDM @ WSH** | `-0.09` | WSH:Chychrun(-0.09) |
 | 12/27 | **PHI @ CHI** | `-0.04` | CHI:Bedard(-0.04) |
