@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 27, 1:53 PM CT · v4.3 Dual-Track*
-*🟢 Goalies (85 goalies, EB K=9189m) · 🟢 Stars/Inj (105 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
+*Dec 27, 2:08 PM CT · v4.3 Dual-Track*
+*🟢 Goalies (85 goalies, EB K=9189m) · 🟢 Stars/Inj (118 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -21,16 +21,24 @@
 
 ---
 
-## 📋 Active Slate (Sun, Dec 27 · 7 Games)
+## 📋 Active Slate (Sun, Dec 27 · 6 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **PHI @ CHI**<br>2:00pm CT | 🟢 Woll / 🟢 Knight<br>🏥 *-0.04* | **6.23** vs 5.5<br>*(+0.73)* | *Pass · O5.5 56%* `-125` *(EV +1.5%)* |
-| **NYR @ STL**<br>4:00pm CT | 🟢 Korpisalo / ⚪ Hofer | **6.62** vs 6.5<br>*(+0.12)* | *⏳ Pending · O6.5 52%* `-102` *(EV +3.0%)* |
+| **NYR @ STL**<br>4:00pm CT | 🟢 Korpisalo / ⚪ Hofer | **6.62** vs 6.5<br>*(+0.12)* | *⏳ Pending · O6.5 52%* `-108` *(EV +0.6%)* |
 | **EDM @ CBJ** 🔋<br>5:00pm CT | 🟢 Levi / ⚪ Greaves | **6.33** vs 6.5<br>*(-0.17)* | *⏳ Pending · U6.5 53%* `-135` |
 | **DAL @ MTL** 🔋<br>6:00pm CT | 🟢 Oettinger / ⚪ Fowler<br>🏥 *-0.75* | **5.56** vs 5.5<br>*(+0.06)* | *⏳ Pending · U5.5 55%* `-130` *(EV -2.9%)* |
 | **BOS @ NJD** 🔋<br>6:00pm CT | ⚪ DiPietro / ⚪ Allen<br>🏥 *+0.31* | **6.96** vs 6.5<br>*(+0.46)* | *⏳ Pending · O6.5 58%* `-125` *(EV +3.6%)* |
 | **OTT @ NYI** 🔋<br>6:00pm CT | 🟢 Ullmark / ⚪ Varlamov<br>🏥 *-0.32* | **6.08** vs 5.5<br>*(+0.58)* | *⏳ Pending · O5.5 54%* `-118` *(EV -0.3%)* |
 | **COL @ ANA**<br>7:00pm CT | ⚪ Wedgewood / ⚪ Husso | **6.55** vs 6.5<br>*(+0.05)* | *⏳ Pending · O6.5 52%* `-130` |
+
+<details>
+<summary>🔒 Started Games (1 Game) — Tap to expand</summary>
+
+| Matchup | Goalies | Fair / Book | Call |
+|:---|:---|:---:|:---|
+| **PHI @ CHI**<br>🔒 2:00pm CT | 🟢 Woll / 🟢 Knight<br>🏥 *-0.04* | **6.23** vs 5.5<br>*(+0.73)* | *Pass · O5.5 56%* `-125` |
+
+</details>
 
 ---
 
@@ -49,13 +57,13 @@
 | **COL @ ANA** (12/27 ⏳) | **5.5** | `63¢` | - | `66/67¢` | ➖ Fair |
 | **COL @ ANA** (12/27 ⏳) | **6.5** | `52¢` | - | `55/56¢` | ➖ Fair |
 | **VGK @ MIN** (12/28 ⏳) | **5.5** | `61¢` | - | `59/60¢` | ➖ Fair |
-| **VGK @ MIN** (12/28 ⏳) | **6.5** | `50¢` | - | `47/49¢` | ➖ Fair |
+| **VGK @ MIN** (12/28 ⏳) | **6.5** | `50¢` | - | `47/48¢` | ➖ Fair |
 | **DET @ BUF** (12/28 ⏳) | **5.5** | `62¢` | - | `59/60¢` | ➖ Fair |
 | **DET @ BUF** (12/28 ⏳) | **6.5** | `51¢` | - | `47/49¢` | ⏳ **Kalshi Bid O6.5** @47¢ *(+3.98¢)* |
 | **NSH @ FLA** (12/28 ⏳) | **5.5** | `60¢` | - | `58/59¢` | ➖ Fair |
 | **NSH @ FLA** (12/28 ⏳) | **6.5** | `49¢` | - | `47/48¢` | ➖ Fair |
 | **EDM @ WSH** (12/28 ⏳) | **5.5** | `57¢` | - | `55/59¢` | ➖ Fair |
-| **EDM @ WSH** (12/28 ⏳) | **6.5** | `46¢` | - | `45/47¢` | ➖ Fair |
+| **EDM @ WSH** (12/28 ⏳) | **6.5** | `46¢` | - | `45/48¢` | ➖ Fair |
 | **TBL @ CAR** (12/28 ⏳) | **5.5** | `62¢` | - | `56/58¢` | ⏳ **Kalshi Bid O5.5** @56¢ *(+6.0¢)* |
 | **TBL @ CAR** (12/28 ⏳) | **6.5** | `51¢` | - | `45/46¢` | ⏳ **Kalshi Take O6.5** @46¢ *(+3.5¢)* |
 | **SJS @ WPG** (12/28 ⏳) | **5.5** | `62¢` | - | `63/64¢` | ➖ Fair |
