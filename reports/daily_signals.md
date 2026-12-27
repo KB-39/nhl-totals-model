@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 27, 3:08 PM CT · v4.3 Dual-Track*
+*Dec 27, 3:23 PM CT · v4.3 Dual-Track*
 *🟢 Goalies (85 goalies, EB K=9189m) · 🟢 Stars/Inj (118 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (13 pregame lines, 13 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -44,13 +44,13 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Core 5.5/6.5 (22 Lines · 0 Verified Edges · 6 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Core 5.5/6.5 (22 Lines · 0 Verified Edges · 5 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
 | **DAL @ MTL** (12/27 ⏳) | **5.5** | `45¢` | - | `46/47¢` | ➖ Fair |
 | **DAL @ MTL** (12/27 ⏳) | **6.5** | `35¢` | - | `36/37¢` | ➖ Fair |
-| **BOS @ NJD** (12/27 ⏳) | **5.5** | `68¢` | - | `64/65¢` | ⏳ **Kalshi Bid O5.5** @64¢ *(+3.9¢)* |
+| **BOS @ NJD** (12/27 ⏳) | **5.5** | `68¢` | - | `65/66¢` | ➖ Fair |
 | **BOS @ NJD** (12/27 ⏳) | **6.5** | `57¢` | - | `52/53¢` | ⏳ **Kalshi Take O6.5** @53¢ *(+2.7¢)* |
 | **OTT @ NYI** (12/27 ⏳) | **5.5** | `54¢` | - | `50/51¢` | ⏳ **Kalshi Bid O5.5** @50¢ *(+3.8¢)* |
 | **OTT @ NYI** (12/27 ⏳) | **6.5** | `43¢` | - | `39/40¢` | ➖ Fair |
@@ -62,7 +62,7 @@
 | **DET @ BUF** (12/28 ⏳) | **6.5** | `51¢` | - | `47/49¢` | ⏳ **Kalshi Bid O6.5** @47¢ *(+3.98¢)* |
 | **NSH @ FLA** (12/28 ⏳) | **5.5** | `60¢` | - | `58/59¢` | ➖ Fair |
 | **NSH @ FLA** (12/28 ⏳) | **6.5** | `49¢` | - | `47/48¢` | ➖ Fair |
-| **EDM @ WSH** (12/28 ⏳) | **5.5** | `57¢` | - | `55/59¢` | ➖ Fair |
+| **EDM @ WSH** (12/28 ⏳) | **5.5** | `57¢` | - | `56/59¢` | ➖ Fair |
 | **EDM @ WSH** (12/28 ⏳) | **6.5** | `46¢` | - | `46/47¢` | ➖ Fair |
 | **TBL @ CAR** (12/28 ⏳) | **5.5** | `62¢` | - | `56/58¢` | ⏳ **Kalshi Bid O5.5** @56¢ *(+6.0¢)* |
 | **TBL @ CAR** (12/28 ⏳) | **6.5** | `51¢` | - | `45/46¢` | ⏳ **Kalshi Take O6.5** @46¢ *(+3.5¢)* |
