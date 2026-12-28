@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 27, 7:53 PM CT · v4.3 Dual-Track*
+*Dec 27, 8:02 PM CT · v4.3 Dual-Track*
 *🟢 Goalies (85 goalies, EB K=9189m) · 🟢 Stars/Inj (119 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -55,7 +55,7 @@
 | **NSH @ FLA** (12/28 ⏳) | **6.5** | `49¢` | `47/48¢` | `47/48¢` | ➖ Fair |
 | **EDM @ WSH** (12/28 ⏳) | **5.5** | `57¢` | `56/59¢` | `57/58¢` | ➖ Fair |
 | **EDM @ WSH** (12/28 ⏳) | **6.5** | `46¢` | `46/48¢` | `46/47¢` | ➖ Fair |
-| **TBL @ CAR** (12/28 ⏳) | **5.5** | `62¢` | `57/58¢` | `57/58¢` | ⏳ **Poly Take O5.5** @58¢ *(+4.1¢)* |
+| **TBL @ CAR** (12/28 ⏳) | **5.5** | `62¢` | `56/58¢` | `57/58¢` | ⏳ **Poly Take O5.5** @58¢ *(+4.0¢)* |
 | **TBL @ CAR** (12/28 ⏳) | **6.5** | `51¢` | `46/47¢` | `45/46¢` | ⏳ **Poly Take O6.5** @47¢ *(+4.3¢)* |
 | **SJS @ WPG** (12/28 ⏳) | **5.5** | `61¢` | `61/62¢` | `61/62¢` | ➖ Fair |
 | **SJS @ WPG** (12/28 ⏳) | **6.5** | `51¢` | `51/52¢` | `51/52¢` | ➖ Fair |
@@ -89,7 +89,7 @@
 | **VGK @ MIN**<br>12/28 · 1:00pm CT | **6.47** vs 6.5 | ➖ Pass · U6.5 50% `-115` *(EV -6.4%)* |
 | **DET @ BUF**<br>12/28 · 6:00pm CT | **6.55** vs 6.5 | ➖ Pass · O6.5 51% `-102` *(EV +1.0%)* |
 | **NSH @ FLA**<br>12/28 · 6:00pm CT | **6.43** vs 6.5 | ➖ Pass · U6.5 51% `-125` *(EV -8.3%)* |
-| **EDM @ WSH**<br>12/28 · 6:00pm CT | **6.23** vs 6.5<br>*(🏥-0.09)* | ➖ Pass · U6.5 54% `-125` *(EV -3.0%)* |
+| **EDM @ WSH**<br>12/28 · 6:00pm CT | **6.23** vs 6.5<br>*(🏥-0.09)* | ➖ Pass · U6.5 54% `-130` *(EV -4.4%)* |
 | **TBL @ CAR**<br>12/28 · 6:00pm CT | **6.59** vs 6.5 | 💡 Lean · O6.5 51% `+110` *(EV +7.6%)* |
 | **SJS @ WPG**<br>12/28 · 6:00pm CT | **6.50** vs 6.5<br>*(🏥-0.26)* | ➖ Pass · O6.5 51% `-112` *(EV -4.2%)* |
 | **LAK @ VAN**<br>12/28 · 8:30pm CT | **6.55** vs 6.5<br>*(🏥+0.06)* | ➖ Pass · O6.5 51% `+102` *(EV +2.8%)* |
