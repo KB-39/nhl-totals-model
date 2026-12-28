@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 28, 3:23 PM CT · v4.3 Dual-Track*
-*🟢 Goalies (85 goalies, EB K=9189m) · 🟢 Stars/Inj (118 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (17 pregame lines, 17 w/ vig)*
+*Dec 28, 3:38 PM CT · v4.3 Dual-Track*
+*🟢 Goalies (85 goalies, EB K=9189m) · 🟢 Stars/Inj (105 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (17 pregame lines, 17 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -73,13 +73,13 @@
 | **DET @ NYR** (12/29 ⏳) | **5.5** | `56¢` | `57/58¢` | `55/57¢` | ➖ Fair |
 | **DET @ NYR** (12/29 ⏳) | **6.5** | `45¢` | `44/45¢` | `44/45¢` | ➖ Fair |
 | **CAR @ PIT** (12/29 ⏳) | **5.5** | `61¢` | `60/62¢` | `59/62¢` | ➖ Fair |
-| **CAR @ PIT** (12/29 ⏳) | **6.5** | `50¢` | `48/51¢` | `49/50¢` | ➖ Fair |
+| **CAR @ PIT** (12/29 ⏳) | **6.5** | `50¢` | `49/51¢` | `49/50¢` | ➖ Fair |
 | **VGK @ CHI** (12/29 ⏳) | **5.5** | `62¢` | `57/58¢` | `57/59¢` | ⏳ **Poly Take O5.5** @58¢ *(+4.4¢)* |
 | **VGK @ CHI** (12/29 ⏳) | **6.5** | `52¢` | `46/48¢` | `46/47¢` | ⏳ **Poly Take O6.5** @48¢ *(+3.7¢)* |
 | **SJS @ CGY** (12/29 ⏳) | **5.5** | `65¢` | `61/62¢` | `60/61¢` | ⏳ **Poly Take O5.5** @62¢ *(+3.3¢)* |
-| **SJS @ CGY** (12/29 ⏳) | **6.5** | `55¢` | `49/51¢` | `49/51¢` | ⏳ **Poly Take O6.5** @51¢ *(+3.9¢)* |
-| **STL @ COL** (12/29 ⏳) | **5.5** | `62¢` | `62/65¢` | `61/64¢` | ➖ Fair |
-| **STL @ COL** (12/29 ⏳) | **6.5** | `51¢` | `51/53¢` | `52/53¢` | ➖ Fair |
+| **SJS @ CGY** (12/29 ⏳) | **6.5** | `55¢` | `49/50¢` | `49/51¢` | ⏳ **Poly Take O6.5** @50¢ *(+4.8¢)* |
+| **STL @ COL** (12/29 ⏳) | **5.5** | `62¢` | `61/65¢` | `61/64¢` | ➖ Fair |
+| **STL @ COL** (12/29 ⏳) | **6.5** | `51¢` | `51/53¢` | `51/52¢` | ➖ Fair |
 | **NJD @ UTA** (12/29 ⏳) | **5.5** | `61¢` | `59/60¢` | `59/60¢` | ➖ Fair |
 | **NJD @ UTA** (12/29 ⏳) | **6.5** | `50¢` | `48/50¢` | `48/50¢` | ➖ Fair |
 | **PHI @ SEA** (12/29 ⏳) | **5.5** | `61¢` | `59/60¢` | `59/60¢` | ➖ Fair |
@@ -121,7 +121,7 @@
 | **CAR @ PIT**<br>12/29 · 6:00pm CT | **6.49** vs 6.5<br>*(🏥-0.04)* | ➖ Pass · O6.5 50% `-105` *(EV -1.9%)* |
 | **VGK @ CHI**<br>12/29 · 7:00pm CT | **6.61** vs 6.5 | ➖ Pass · O6.5 52% `-102` *(EV +2.8%)* |
 | **SJS @ CGY**<br>12/29 · 7:00pm CT | **6.80** vs 6.5 | ➖ Pass · O6.5 55% `-115` *(EV +2.8%)* |
-| **STL @ COL**<br>12/29 · 8:00pm CT | **6.54** vs 6.5 | ➖ Pass · O6.5 51% `-120` *(EV -5.6%)* |
+| **STL @ COL**<br>12/29 · 8:00pm CT | **6.54** vs 6.5 | ➖ Pass · O6.5 51% `-115` *(EV -4.1%)* |
 | **NJD @ UTA**<br>12/29 · 8:00pm CT | **6.48** vs 6.5<br>*(🏥+0.06)* | ➖ Pass · O6.5 50% `-112` *(EV -4.7%)* |
 | **PHI @ SEA**<br>12/29 · 8:40pm CT | **6.52** vs 6.5<br>*(🏥+0.18)* | ➖ Pass · O6.5 51% `-105` *(EV -1.0%)* |
 | **TOR @ ANA**<br>12/29 · 9:00pm CT | **6.80** vs 6.5 | ➖ Pass · O6.5 55% `-118` *(EV +1.8%)* |
