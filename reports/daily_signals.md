@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 28, 2:08 PM CT · v4.3 Dual-Track*
-*🟢 Goalies (85 goalies, EB K=9189m) · 🟢 Stars/Inj (106 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (17 pregame lines, 17 w/ vig)*
+*Dec 28, 2:23 PM CT · v4.3 Dual-Track*
+*🟢 Goalies (85 goalies, EB K=9189m) · 🟢 Stars/Inj (105 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (17 pregame lines, 17 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -28,7 +28,7 @@
 ## 📋 Active Slate (Mon, Dec 28 · 6 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **DET @ BUF**<br>6:00pm CT | 🟢 Postava / 🟡 Ellis<br>🏥 *-0.17* | **6.30** vs 6.5<br>*(-0.20)* | *Pass · U6.5 53%* `-125` |
+| **DET @ BUF**<br>6:00pm CT | 🟢 Postava / 🟢 Ellis<br>🏥 *-0.17* | **6.30** vs 6.5<br>*(-0.20)* | *Pass · U6.5 53%* `-125` |
 | **NSH @ FLA**<br>6:00pm CT | ⚪ Saros / 🟢 Schmid | **6.43** vs 6.5<br>*(-0.07)* | *⏳ Pending · U6.5 51%* `-118` |
 | **EDM @ WSH** 🔋<br>6:00pm CT | 🟢 Jarry / 🟡 Thompson | **6.10** vs 6.5<br>*(-0.40)* | *Pass · U6.5 56%* `-125` *(EV +0.5%)* |
 | **TBL @ CAR**<br>6:00pm CT | ⚪ Vasilevskiy / ⚪ Kochetkov<br>🏥 *-0.16* | **6.43** vs 5.5<br>*(+0.93)* | *⏳ Pending · O5.5 59%* `-130` *(EV +5.1%)* |
@@ -76,15 +76,15 @@
 | **CAR @ PIT** (12/29 ⏳) | **6.5** | `50¢` | `48/51¢` | `49/51¢` | ➖ Fair |
 | **VGK @ CHI** (12/29 ⏳) | **5.5** | `62¢` | `57/59¢` | `57/59¢` | ⏳ **Poly Take O5.5** @59¢ *(+3.4¢)* |
 | **VGK @ CHI** (12/29 ⏳) | **6.5** | `52¢` | `46/48¢` | `47/48¢` | ⏳ **Poly Take O6.5** @48¢ *(+3.7¢)* |
-| **SJS @ CGY** (12/29 ⏳) | **5.5** | `65¢` | `61/62¢` | `61/62¢` | ⏳ **Poly Take O5.5** @62¢ *(+3.4¢)* |
+| **SJS @ CGY** (12/29 ⏳) | **5.5** | `65¢` | `61/62¢` | `60/62¢` | ⏳ **Poly Take O5.5** @62¢ *(+3.4¢)* |
 | **SJS @ CGY** (12/29 ⏳) | **6.5** | `55¢` | `49/51¢` | `49/51¢` | ⏳ **Poly Take O6.5** @51¢ *(+3.9¢)* |
 | **STL @ COL** (12/29 ⏳) | **5.5** | `62¢` | `62/64¢` | `62/64¢` | ➖ Fair |
 | **STL @ COL** (12/29 ⏳) | **6.5** | `52¢` | `52/53¢` | `52/53¢` | ➖ Fair |
 | **NJD @ UTA** (12/29 ⏳) | **5.5** | `61¢` | `59/60¢` | `59/60¢` | ➖ Fair |
-| **NJD @ UTA** (12/29 ⏳) | **6.5** | `50¢` | `49/50¢` | `49/50¢` | ➖ Fair |
+| **NJD @ UTA** (12/29 ⏳) | **6.5** | `50¢` | `49/51¢` | `49/50¢` | ➖ Fair |
 | **PHI @ SEA** (12/29 ⏳) | **5.5** | `61¢` | `59/60¢` | `59/60¢` | ➖ Fair |
 | **PHI @ SEA** (12/29 ⏳) | **6.5** | `51¢` | `48/50¢` | `49/50¢` | ➖ Fair |
-| **TOR @ ANA** (12/29 ⏳) | **5.5** | `65¢` | `61/63¢` | `61/63¢` | ⏳ **Poly Bid O5.5** @61¢ *(+4.5¢)* |
+| **TOR @ ANA** (12/29 ⏳) | **5.5** | `65¢` | `61/62¢` | `61/63¢` | ⏳ **Poly Take O5.5** @62¢ *(+3.5¢)* |
 | **TOR @ ANA** (12/29 ⏳) | **6.5** | `55¢` | `52/53¢` | `52/53¢` | ➖ Fair |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid. v4.3 official plays require core 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ▫️ = filtered <45¢; ⏳ = unverified goalies.*
@@ -117,7 +117,7 @@
 | **CBJ @ MTL**<br>12/29 · 6:00pm CT | **6.35** vs 5.5<br>*(🏥-0.05)* | 💡 Lean · O5.5 58% `-125` *(EV +4.6%)* |
 | **DAL @ OTT**<br>12/29 · 6:00pm CT | **5.46** vs 5.5<br>*(🏥-0.65)* | 💡 Lean · U5.5 56% `-112` *(EV +5.8%)* |
 | **NSH @ TBL**<br>12/29 · 6:00pm CT | **6.25** vs 5.5<br>*(🏥-0.16)* | ➖ Pass · O5.5 57% `-135` *(EV -0.8%)* |
-| **DET @ NYR**<br>12/29 · 6:00pm CT | **6.19** vs 5.5<br>*(🏥-0.17)* | ➖ Pass · O5.5 56% `-135` *(EV -2.3%)* |
+| **DET @ NYR**<br>12/29 · 6:00pm CT | **6.19** vs 5.5<br>*(🏥-0.17)* | ➖ Pass · O5.5 56% `-125` *(EV +0.5%)* |
 | **CAR @ PIT**<br>12/29 · 6:00pm CT | **6.49** vs 6.5<br>*(🏥-0.04)* | ➖ Pass · O6.5 50% `-105` *(EV -1.9%)* |
 | **VGK @ CHI**<br>12/29 · 7:00pm CT | **6.61** vs 6.5 | ➖ Pass · O6.5 52% `-102` *(EV +2.8%)* |
 | **SJS @ CGY**<br>12/29 · 7:00pm CT | **6.80** vs 6.5 | ➖ Pass · O6.5 55% `-115` *(EV +2.8%)* |
