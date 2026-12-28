@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 28, 10:23 AM CT · v4.3 Dual-Track*
-*🟢 Goalies (85 goalies, EB K=9189m) · 🟢 Stars/Inj (108 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
+*Dec 28, 10:38 AM CT · v4.3 Dual-Track*
+*🟢 Goalies (85 goalies, EB K=9189m) · 🟢 Stars/Inj (121 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -29,7 +29,7 @@
 | **NSH @ FLA**<br>6:00pm CT | ⚪ Saros / 🟢 Schmid | **6.43** vs 6.5<br>*(-0.07)* | *⏳ Pending · U6.5 51%* `-118` |
 | **EDM @ WSH** 🔋<br>6:00pm CT | 🟢 Jarry / 🟡 Thompson<br>🏥 *-0.09* | **6.01** vs 6.5<br>*(-0.49)* | *Pass · U6.5 57%* `-130` *(EV +1.4%)*<br>🏦 U6.5 Poly `54/55¢` · Kalshi `54/55¢` |
 | **TBL @ CAR**<br>6:00pm CT | ⚪ Vasilevskiy / ⚪ Kochetkov<br>🏥 *-0.16* | **6.43** vs 6.5<br>*(-0.07)* | *⏳ Pending · U6.5 51%* `-130` |
-| **SJS @ WPG**<br>6:00pm CT | ⚪ Nedeljkovic / 🟢 Skinner<br>🏥 *-0.26* | **6.49** vs 6.5<br>*(-0.01)* | *⏳ Pending · O6.5 50%* `-112` |
+| **SJS @ WPG**<br>6:00pm CT | ⚪ Nedeljkovic / 🟢 Skinner<br>🏥 *-0.28* | **6.47** vs 6.5<br>*(-0.03)* | *⏳ Pending · O6.5 50%* `-112` |
 | **LAK @ VAN**<br>8:30pm CT | ⚪ Forsberg / ⚪ Merilainen<br>🏥 *+0.06* | **6.55** vs 6.5<br>*(+0.05)* | *⏳ Pending · O6.5 51%* `+105` *(EV +4.1%)*<br>🏦 O6.5 Poly `45/46¢` · Kalshi `45/46¢` |
 
 ---
@@ -40,7 +40,7 @@
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **VGK @ MIN** (12/28 ⏳) | **5.5** | `60¢` | `57/58¢` | - | ➖ Fair |
+| **VGK @ MIN** (12/28 ⏳) | **5.5** | `61¢` | `58/59¢` | - | ➖ Fair |
 | **VGK @ MIN** (12/28 ⏳) | **6.5** | `50¢` | `46/47¢` | - | ⏳ **Poly Take O6.5** @47¢ *(+2.6¢)* |
 | **DET @ BUF** (12/28 ⏳) | **5.5** | `62¢` | `58/59¢` | `58/59¢` | ⏳ **Poly Take O5.5** @59¢ *(+2.7¢)* |
 | **DET @ BUF** (12/28 ⏳) | **6.5** | `51¢` | `46/47¢` | `46/47¢` | ⏳ **Poly Take O6.5** @47¢ *(+3.8¢)* |
@@ -59,17 +59,17 @@
 | **DAL @ OTT** (12/29 ⏳) | **5.5** | `44¢` | `46/48¢` | `46/48¢` | ⏳ **Poly Bid U5.5** @52¢ *(+4.3¢)* |
 | **DAL @ OTT** (12/29 ⏳) | **6.5** | `33¢` | `35/38¢` | `36/38¢` | ⏳ **Poly Bid U6.5** @62¢ *(+4.9¢)* |
 | **NSH @ TBL** (12/29 ⏳) | **5.5** | `57¢` | `55/57¢` | `54/57¢` | ➖ Fair |
-| **NSH @ TBL** (12/29 ⏳) | **6.5** | `46¢` | `43/46¢` | `43/46¢` | ➖ Fair |
+| **NSH @ TBL** (12/29 ⏳) | **6.5** | `46¢` | `44/45¢` | `44/45¢` | ➖ Fair |
 | **DET @ NYR** (12/29 ⏳) | **5.5** | `59¢` | `57/58¢` | `56/58¢` | ➖ Fair |
 | **DET @ NYR** (12/29 ⏳) | **6.5** | `48¢` | `44/46¢` | `44/46¢` | ➖ Fair |
-| **CAR @ PIT** (12/29 ⏳) | **5.5** | `61¢` | `60/63¢` | `60/64¢` | ➖ Fair |
+| **CAR @ PIT** (12/29 ⏳) | **5.5** | `61¢` | `60/62¢` | `60/63¢` | ➖ Fair |
 | **CAR @ PIT** (12/29 ⏳) | **6.5** | `50¢` | `48/51¢` | `49/51¢` | ➖ Fair |
 | **VGK @ CHI** (12/29 ⏳) | **5.5** | `62¢` | `57/59¢` | `56/59¢` | ⏳ **Poly Take O5.5** @59¢ *(+2.6¢)* |
 | **VGK @ CHI** (12/29 ⏳) | **6.5** | `51¢` | `45/47¢` | `45/48¢` | ⏳ **Poly Take O6.5** @47¢ *(+3.7¢)* |
 | **SJS @ CGY** (12/29 ⏳) | **5.5** | `65¢` | `61/62¢` | `60/62¢` | ⏳ **Poly Take O5.5** @62¢ *(+3.4¢)* |
 | **SJS @ CGY** (12/29 ⏳) | **6.5** | `55¢` | `49/51¢` | `49/51¢` | ⏳ **Poly Take O6.5** @51¢ *(+3.9¢)* |
-| **STL @ COL** (12/29 ⏳) | **5.5** | `62¢` | `63/65¢` | `63/64¢` | ➖ Fair |
-| **STL @ COL** (12/29 ⏳) | **6.5** | `52¢` | `52/53¢` | `52/53¢` | ➖ Fair |
+| **STL @ COL** (12/29 ⏳) | **5.5** | `62¢` | `63/64¢` | `63/64¢` | ➖ Fair |
+| **STL @ COL** (12/29 ⏳) | **6.5** | `52¢` | `52/54¢` | `52/53¢` | ➖ Fair |
 | **NJD @ UTA** (12/29 ⏳) | **5.5** | `61¢` | `59/61¢` | `59/61¢` | ➖ Fair |
 | **NJD @ UTA** (12/29 ⏳) | **6.5** | `50¢` | `48/49¢` | `48/49¢` | ➖ Fair |
 | **PHI @ SEA** (12/29 ⏳) | **5.5** | `61¢` | `58/59¢` | `58/59¢` | ➖ Fair |
@@ -86,10 +86,10 @@
 | Date | Matchup | Adj | Missing Star Skaters |
 |:---|:---|---:|:---|
 | 12/29 | **DAL @ OTT** | `-0.65` | DAL:Robertson(-0.36), DAL:Rantanen(-0.29) |
-| 12/28 | **SJS @ WPG** | `-0.26` | WPG:Vilardi(-0.28) |
+| 12/28 | **SJS @ WPG** | `-0.28` | WPG:Vilardi(-0.28) |
 | 12/29 | **PHI @ SEA** | `+0.18` | SEA:Evans(+0.18) |
-| 12/29 | **NSH @ TBL** | `-0.16` | TBL:Hagel(-0.16) |
 | 12/28 | **TBL @ CAR** | `-0.16` | TBL:Hagel(-0.16) |
+| 12/29 | **NSH @ TBL** | `-0.16` | TBL:Hagel(-0.16) |
 | 12/28 | **EDM @ WSH** | `-0.09` | WSH:Chychrun(-0.09) |
 | 12/29 | **NJD @ UTA** | `+0.06` | NJD:Pesce(+0.06) |
 | 12/28 | **LAK @ VAN** | `+0.06` | LAK:Anderson(+0.15), VAN:Pettersson(-0.12), VAN:Buium(+0.04) |
