@@ -1,3 +1,6 @@
-### Run Time: 2026-12-28T17:53:35.447564+00:00
+### Run Time: 2026-12-28T18:08:46.978075+00:00
 - NHL Schedule: GREEN (0 new games)
-- DFO Goalies: GREEN (14 new rows)
+- DFO Goalies: RED (0 new rows)
+**DFO Discovery:** 
+**Errors:**
+- DFO: 403 Client Error: Forbidden for url: https://www.dailyfaceoff.com/starting-goalies?bypass=0.1023126662771382
