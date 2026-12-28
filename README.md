@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 28, 5:23 PM CT · v4.3 Dual-Track*
+*Dec 28, 5:38 PM CT · v4.3 Dual-Track*
 *🟢 Goalies (85 goalies, EB K=9189m) · 🟢 Stars/Inj (105 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (17 pregame lines, 17 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -29,9 +29,9 @@
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
 | **DET @ BUF**<br>6:00pm CT | 🟢 Postava / 🟢 Ellis<br>🏥 *-0.17* | **6.30** vs 6.5<br>*(-0.20)* | *Pass · U6.5 53%* `-120` |
-| **NSH @ FLA**<br>6:00pm CT | ⚪ Saros / 🟢 Schmid | **6.43** vs 6.5<br>*(-0.07)* | *⏳ Pending · U6.5 51%* `-118` |
+| **NSH @ FLA**<br>6:00pm CT | 🟢 Annunen / 🟢 Schmid | **6.37** vs 6.5<br>*(-0.13)* | *Pass · U6.5 52%* `-118` |
 | **EDM @ WSH** 🔋<br>6:00pm CT | 🟢 Jarry / 🟢 Thompson | **6.10** vs 6.5<br>*(-0.40)* | *Pass · U6.5 56%* `-125` *(EV +0.5%)* |
-| **TBL @ CAR**<br>6:00pm CT | ⚪ Vasilevskiy / 🟢 Kochetkov<br>🏥 *-0.16* | **6.43** vs 6.5<br>*(-0.07)* | *⏳ Pending · U6.5 51%* `-135` |
+| **TBL @ CAR**<br>6:00pm CT | 🟢 Vasilevskiy / 🟢 Kochetkov<br>🏥 *-0.16* | **6.06** vs 6.5<br>*(-0.44)* | *Pass · U6.5 57%* `-135` *(EV -1.3%)* |
 | **SJS @ WPG**<br>6:00pm CT | 🟢 Nedeljkovic / 🟢 Skinner<br>🏥 *-0.28* | **6.45** vs 6.5<br>*(-0.05)* | *Pass · U6.5 50%* `-112` |
 | **LAK @ VAN**<br>8:30pm CT | 🟡 Forsberg / 🟢 Lankinen<br>🏥 *+0.06* | **6.63** vs 6.5<br>*(+0.13)* | *💡 Lean · O6.5 52%* `+102` *(EV +5.1%)*<br>🏦 O6.5 Poly `46/47¢` |
 
@@ -48,18 +48,18 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Core 5.5/6.5 (34 Lines · 2 Verified Edges · 11 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Core 5.5/6.5 (34 Lines · 2 Verified Edges · 9 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
 | **DET @ BUF** (12/28) | **5.5** | `58¢` | `58/59¢` | - | ➖ Fair |
 | **DET @ BUF** (12/28) | **6.5** | `47¢` | `46/47¢` | - | ➖ Fair |
-| **NSH @ FLA** (12/28 ⏳) | **5.5** | `60¢` | `59/60¢` | - | ➖ Fair |
-| **NSH @ FLA** (12/28 ⏳) | **6.5** | `49¢` | `48/49¢` | - | ➖ Fair |
+| **NSH @ FLA** (12/28) | **5.5** | `59¢` | `59/60¢` | - | ➖ Fair |
+| **NSH @ FLA** (12/28) | **6.5** | `48¢` | `48/49¢` | - | ➖ Fair |
 | **EDM @ WSH** (12/28) | **5.5** | `55¢` | `57/58¢` | - | ➖ Fair |
 | **EDM @ WSH** (12/28) | **6.5** | `44¢` | `45/46¢` | - | ➖ Fair |
-| **TBL @ CAR** (12/28 ⏳) | **5.5** | `60¢` | `56/57¢` | - | ⏳ **Poly Take O5.5** @57¢ *(+2.7¢)* |
-| **TBL @ CAR** (12/28 ⏳) | **6.5** | `49¢` | `43/44¢` | - | ▫️ Poly O6.5 @44¢ *(+4.6¢ · <45¢)* |
+| **TBL @ CAR** (12/28) | **5.5** | `54¢` | `56/57¢` | - | ➖ Fair |
+| **TBL @ CAR** (12/28) | **6.5** | `43¢` | `43/44¢` | - | ➖ Fair |
 | **SJS @ WPG** (12/28) | **5.5** | `61¢` | `61/62¢` | - | ➖ Fair |
 | **SJS @ WPG** (12/28) | **6.5** | `50¢` | `49/50¢` | - | ➖ Fair |
 | **LAK @ VAN** (12/28) | **5.5** | `63¢` | `58/59¢` | - | 💡 **Poly Take O5.5** @59¢ *(+3.8¢)* |
@@ -84,7 +84,7 @@
 | **NJD @ UTA** (12/29 ⏳) | **6.5** | `50¢` | `48/49¢` | `48/49¢` | ➖ Fair |
 | **PHI @ SEA** (12/29 ⏳) | **5.5** | `61¢` | `58/60¢` | `59/60¢` | ➖ Fair |
 | **PHI @ SEA** (12/29 ⏳) | **6.5** | `51¢` | `47/49¢` | `48/49¢` | ⏳ **Poly Bid O6.5** @47¢ *(+3.6¢)* |
-| **TOR @ ANA** (12/29 ⏳) | **5.5** | `66¢` | `62/64¢` | `63/64¢` | ⏳ **Poly Bid O5.5** @62¢ *(+3.7¢)* |
+| **TOR @ ANA** (12/29 ⏳) | **5.5** | `66¢` | `63/64¢` | `63/64¢` | ➖ Fair |
 | **TOR @ ANA** (12/29 ⏳) | **6.5** | `55¢` | `52/53¢` | `51/52¢` | ⏳ **Kalshi Bid O6.5** @51¢ *(+4.1¢)* |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid. v4.3 official plays require core 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ▫️ = filtered <45¢; ⏳ = unverified goalies.*
