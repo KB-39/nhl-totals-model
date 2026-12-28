@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 28, 3:38 PM CT · v4.3 Dual-Track*
-*🟢 Goalies (85 goalies, EB K=9189m) · 🟢 Stars/Inj (105 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (17 pregame lines, 17 w/ vig)*
+*Dec 28, 3:53 PM CT · v4.3 Dual-Track*
+*🟢 Goalies (85 goalies, EB K=9189m) · 🟢 Stars/Inj (118 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (17 pregame lines, 17 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -114,10 +114,10 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **VGK @ CHI** (12/29 ⏳) | **6.5** | `52¢` | `46/48¢` | `46/47¢` | ⏳ **Poly Take O6.5** @48¢ *(+3.7¢)* |
 | **SJS @ CGY** (12/29 ⏳) | **5.5** | `65¢` | `61/62¢` | `60/61¢` | ⏳ **Poly Take O5.5** @62¢ *(+3.3¢)* |
 | **SJS @ CGY** (12/29 ⏳) | **6.5** | `55¢` | `49/50¢` | `49/51¢` | ⏳ **Poly Take O6.5** @50¢ *(+4.8¢)* |
-| **STL @ COL** (12/29 ⏳) | **5.5** | `62¢` | `61/65¢` | `61/64¢` | ➖ Fair |
+| **STL @ COL** (12/29 ⏳) | **5.5** | `62¢` | `61/64¢` | `61/64¢` | ➖ Fair |
 | **STL @ COL** (12/29 ⏳) | **6.5** | `51¢` | `51/53¢` | `51/52¢` | ➖ Fair |
 | **NJD @ UTA** (12/29 ⏳) | **5.5** | `61¢` | `59/60¢` | `59/60¢` | ➖ Fair |
-| **NJD @ UTA** (12/29 ⏳) | **6.5** | `50¢` | `48/50¢` | `48/50¢` | ➖ Fair |
+| **NJD @ UTA** (12/29 ⏳) | **6.5** | `50¢` | `48/49¢` | `48/49¢` | ➖ Fair |
 | **PHI @ SEA** (12/29 ⏳) | **5.5** | `61¢` | `59/60¢` | `59/60¢` | ➖ Fair |
 | **PHI @ SEA** (12/29 ⏳) | **6.5** | `51¢` | `48/50¢` | `48/49¢` | ➖ Fair |
 | **TOR @ ANA** (12/29 ⏳) | **5.5** | `66¢` | `62/63¢` | `62/63¢` | ⏳ **Poly Take O5.5** @63¢ *(+2.6¢)* |
