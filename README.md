@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 28, 8:08 PM CT · v4.3 Dual-Track*
-*🟢 Goalies (85 goalies, EB K=9189m) · 🟢 Stars/Inj (105 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
+*Dec 28, 8:46 PM CT · v4.3 Dual-Track*
+*🟢 Goalies (85 goalies, EB K=9189m) · 🟢 Stars/Inj (119 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (11 pregame lines, 11 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -18,21 +18,15 @@
 
 ## 🎯 Today's Official Plays (Mon, Dec 28)
 ### 💎 Official Exchange Plays (Poly / Kalshi · Core 5.5/6.5 · ≥45¢)
-- **LAK @ VAN** (8:30pm CT) — **Poly Take OVER 6.5** @ **`46¢`** *(Fair `52¢` · +5.8¢ Edge)* | Model `6.63` | 🟢 Forsberg / 🟢 Lankinen | 🏥 `LAK:Anderson(+0.15), VAN:Pettersson(-0.12), VAN:Buium(+0.04)`
-
-**💎 Best Exchange Spots (v4.3 Core 5.5/6.5 · ≥45¢):**
-- **LAK @ VAN** Poly Take O6.5 `46¢` *(+5.8¢)*
-- **LAK @ VAN** Poly Take O5.5 `59¢` *(+3.8¢)*
+- **LAK @ VAN** (🔒 Started · 8:30pm CT) — **Poly Take OVER 6.5** @ **`46¢`** *(Fair `52¢` · +5.8¢ Edge)* | Model `6.63` | 🟢 Forsberg / 🟢 Lankinen | 🏥 `LAK:Anderson(+0.15), VAN:Pettersson(-0.12), VAN:Buium(+0.04)`
 
 ---
 
-## 📋 Active Slate (Mon, Dec 28 · 1 Game)
-| Matchup | Goalies | Fair / Book | Call |
-|:---|:---|:---:|:---|
-| **LAK @ VAN**<br>8:30pm CT | 🟢 Forsberg / 🟢 Lankinen<br>🏥 *+0.06* | **6.63** vs 6.5<br>*(+0.13)* | *💡 Lean · O6.5 52%* `+110` *(EV +8.8%)*<br>🏦 O6.5 Poly `45/46¢`<br>💎 **Poly OVER 6.5** @46¢ *(+5.8¢)* |
+## 📋 Active Slate (Mon, Dec 28)
+*All 7 scheduled games have started — expand Started Games below to review.*
 
 <details>
-<summary>🔒 Started Games (6 Games) — Tap to expand</summary>
+<summary>🔒 Started Games (7 Games) — Tap to expand</summary>
 
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
@@ -42,6 +36,7 @@
 | **EDM @ WSH** 🔋<br>🔒 6:00pm CT | 🟢 Jarry / 🟢 Thompson | **6.10** vs 6.5<br>*(-0.40)* | *Pass · U6.5 56%* `-125` |
 | **TBL @ CAR**<br>🔒 6:00pm CT | 🟢 Vasilevskiy / 🟢 Kochetkov<br>🏥 *-0.16* | **6.06** vs 6.5<br>*(-0.44)* | *Pass · U6.5 57%* `-135` |
 | **SJS @ WPG**<br>🔒 6:00pm CT | 🟢 Nedeljkovic / 🟢 Skinner<br>🏥 *-0.28* | **6.45** vs 6.5<br>*(-0.05)* | *Pass · U6.5 50%* `-112` |
+| **LAK @ VAN**<br>🔒 8:30pm CT | 🟢 Forsberg / 🟢 Lankinen<br>🏥 *+0.06* | **6.63** vs 6.5<br>*(+0.13)* | *Pass · O6.5 52%* `+110`<br>💎 **Poly OVER 6.5** @46¢ *(+5.8¢)* |
 
 </details>
 
@@ -49,33 +44,31 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Core 5.5/6.5 (24 Lines · 2 Verified Edges · 11 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Core 5.5/6.5 (22 Lines · 0 Verified Edges · 12 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **LAK @ VAN** (12/28) | **5.5** | `63¢` | `58/59¢` | - | 💡 **Poly Take O5.5** @59¢ *(+3.8¢)* |
-| **LAK @ VAN** (12/28) | **6.5** | `52¢` | `45/46¢` | - | 🔥 **Poly Take O6.5** @46¢ *(+5.8¢)* |
 | **CBJ @ MTL** (12/29 ⏳) | **5.5** | `58¢` | `53/54¢` | - | ⏳ **Poly Take O5.5** @54¢ *(+4.2¢)* |
 | **CBJ @ MTL** (12/29 ⏳) | **6.5** | `47¢` | `42/43¢` | - | ▫️ Poly O6.5 @43¢ *(+4.2¢ · <45¢)* |
 | **DAL @ OTT** (12/29 ⏳) | **5.5** | `44¢` | `47/48¢` | `47/48¢` | ⏳ **Poly Take U5.5** @53¢ *(+3.2¢)* |
-| **DAL @ OTT** (12/29 ⏳) | **6.5** | `33¢` | `36/37¢` | `36/37¢` | ⏳ **Poly Take U6.5** @64¢ *(+2.9¢)* |
+| **DAL @ OTT** (12/29 ⏳) | **6.5** | `33¢` | `36/37¢` | `35/37¢` | ⏳ **Poly Take U6.5** @64¢ *(+3.0¢)* |
 | **NSH @ TBL** (12/29 ⏳) | **5.5** | `50¢` | `55/57¢` | - | ⏳ **Poly Take U5.5** @45¢ *(+4.6¢)* |
 | **NSH @ TBL** (12/29 ⏳) | **6.5** | `40¢` | `45/47¢` | - | ⏳ **Poly Take U6.5** @55¢ *(+5.5¢)* |
 | **DET @ NYR** (12/29 ⏳) | **5.5** | `56¢` | `57/58¢` | `55/56¢` | ➖ Fair |
 | **DET @ NYR** (12/29 ⏳) | **6.5** | `45¢` | `44/45¢` | `43/44¢` | ➖ Fair |
 | **CAR @ PIT** (12/29 ⏳) | **5.5** | `61¢` | `60/62¢` | `60/62¢` | ➖ Fair |
 | **CAR @ PIT** (12/29 ⏳) | **6.5** | `50¢` | `49/51¢` | `49/50¢` | ➖ Fair |
-| **VGK @ CHI** (12/29 ⏳) | **5.5** | `62¢` | `57/58¢` | `57/59¢` | ⏳ **Poly Take O5.5** @58¢ *(+4.4¢)* |
+| **VGK @ CHI** (12/29 ⏳) | **5.5** | `62¢` | `57/59¢` | `57/59¢` | ⏳ **Poly Take O5.5** @59¢ *(+3.4¢)* |
 | **VGK @ CHI** (12/29 ⏳) | **6.5** | `52¢` | `46/48¢` | `46/47¢` | ⏳ **Poly Take O6.5** @48¢ *(+3.7¢)* |
-| **SJS @ CGY** (12/29 ⏳) | **5.5** | `65¢` | `61/62¢` | `60/61¢` | ⏳ **Poly Take O5.5** @62¢ *(+3.3¢)* |
-| **SJS @ CGY** (12/29 ⏳) | **6.5** | `55¢` | `48/50¢` | `49/50¢` | ⏳ **Poly Take O6.5** @50¢ *(+4.7¢)* |
+| **SJS @ CGY** (12/29 ⏳) | **5.5** | `65¢` | `61/62¢` | `59/61¢` | ⏳ **Poly Take O5.5** @62¢ *(+3.3¢)* |
+| **SJS @ CGY** (12/29 ⏳) | **6.5** | `55¢` | `49/50¢` | `49/50¢` | ⏳ **Poly Take O6.5** @50¢ *(+4.8¢)* |
 | **STL @ COL** (12/29 ⏳) | **5.5** | `62¢` | `62/63¢` | `62/63¢` | ➖ Fair |
 | **STL @ COL** (12/29 ⏳) | **6.5** | `51¢` | `51/52¢` | `51/52¢` | ➖ Fair |
 | **NJD @ UTA** (12/29 ⏳) | **5.5** | `61¢` | `59/60¢` | `59/60¢` | ➖ Fair |
 | **NJD @ UTA** (12/29 ⏳) | **6.5** | `50¢` | `48/49¢` | `48/49¢` | ➖ Fair |
 | **PHI @ SEA** (12/29 ⏳) | **5.5** | `61¢` | `58/60¢` | `59/60¢` | ➖ Fair |
 | **PHI @ SEA** (12/29 ⏳) | **6.5** | `51¢` | `47/49¢` | `48/49¢` | ⏳ **Poly Bid O6.5** @47¢ *(+3.6¢)* |
-| **TOR @ ANA** (12/29 ⏳) | **5.5** | `66¢` | `63/64¢` | `63/64¢` | ➖ Fair |
+| **TOR @ ANA** (12/29 ⏳) | **5.5** | `66¢` | `62/64¢` | `63/64¢` | ⏳ **Poly Bid O5.5** @62¢ *(+3.7¢)* |
 | **TOR @ ANA** (12/29 ⏳) | **6.5** | `55¢` | `52/53¢` | `51/52¢` | ⏳ **Kalshi Bid O6.5** @51¢ *(+4.1¢)* |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid. v4.3 official plays require core 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ▫️ = filtered <45¢; ⏳ = unverified goalies.*
