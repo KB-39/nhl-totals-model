@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 29, 12:38 PM CT · v4.3 Dual-Track*
+*Dec 29, 12:53 PM CT · v4.3 Dual-Track*
 *🟢 Goalies (86 goalies, EB K=9189m) · 🟢 Stars/Inj (98 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (16 pregame lines, 16 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -40,15 +40,15 @@
 | **VGK @ CHI** 🔋<br>7:00pm CT | ⚪ Hill / 🟡 Knight<br>🏥 *-0.10* | **6.46** vs 6.5<br>*(-0.04)* | *⏳ Pending · U6.5 51%* `-125` |
 | **SJS @ CGY** 🔋<br>7:00pm CT | ⚪ Comrie / 🟢 Wolf | **6.80** vs 6.5<br>*(+0.30)* | *⏳ Pending · O6.5 55%* `-110` *(EV +4.7%)* |
 | **STL @ COL**<br>8:00pm CT | ⚪ Hofer / 🟢 Wedgewood | **6.54** vs 6.5<br>*(+0.04)* | *⏳ Pending · O6.5 51%* `-115` |
-| **NJD @ UTA**<br>8:00pm CT | ⚪ Hellebuyck / 🟢 Vejmelka<br>🏥 *+0.06* | **6.48** vs 6.5<br>*(-0.02)* | *⏳ Pending · U6.5 50%* `-125` |
-| **PHI @ SEA**<br>8:40pm CT | 🟢 Vladar / 🟡 Grubauer<br>🏥 *+0.18* | **6.61** vs 6.5<br>*(+0.11)* | *💡 Lean · O6.5 52%* `+100` *(EV +3.6%)*<br>🏦 O6.5 Poly `47/48¢` · Kalshi `47/48¢` |
-| **TOR @ ANA**<br>9:00pm CT | ⚪ Stolarz / ⚪ Dostal | **6.80** vs 6.5<br>*(+0.30)* | *⏳ Pending · O6.5 55%* `-118` *(EV +1.8%)* |
+| **NJD @ UTA**<br>8:00pm CT | 🟡 Hellebuyck / 🟢 Vejmelka<br>🏥 *+0.06* | **6.14** vs 6.5<br>*(-0.36)* | *Pass · U6.5 55%* `-130` *(EV -2.0%)* |
+| **PHI @ SEA**<br>8:40pm CT | 🟢 Vladar / 🟡 Grubauer<br>🏥 *+0.18* | **6.61** vs 6.5<br>*(+0.11)* | *Pass · O6.5 52%* `-105` *(EV +1.5%)*<br>🏦 O6.5 Poly `47/48¢` · Kalshi `47/48¢` |
+| **TOR @ ANA**<br>9:00pm CT | ⚪ Stolarz / 🟢 Dostal | **6.80** vs 6.5<br>*(+0.30)* | *⏳ Pending · O6.5 55%* `-118` *(EV +1.8%)* |
 
 ---
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Core 5.5/6.5 (32 Lines · 4 Verified Edges · 11 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Core 5.5/6.5 (32 Lines · 4 Verified Edges · 9 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
@@ -68,14 +68,14 @@
 | **SJS @ CGY** (12/29 ⏳) | **6.5** | `55¢` | `50/51¢` | `50/51¢` | ⏳ **Poly Take O6.5** @51¢ *(+3.9¢)* |
 | **STL @ COL** (12/29 ⏳) | **5.5** | `62¢` | `62/63¢` | `62/63¢` | ➖ Fair |
 | **STL @ COL** (12/29 ⏳) | **6.5** | `51¢` | `51/52¢` | `51/52¢` | ➖ Fair |
-| **NJD @ UTA** (12/29 ⏳) | **5.5** | `61¢` | `57/58¢` | `57/58¢` | ⏳ **Poly Take O5.5** @58¢ *(+2.6¢)* |
-| **NJD @ UTA** (12/29 ⏳) | **6.5** | `50¢` | `46/47¢` | `46/47¢` | ⏳ **Poly Take O6.5** @47¢ *(+2.7¢)* |
+| **NJD @ UTA** (12/29) | **5.5** | `56¢` | `56/57¢` | `57/58¢` | ➖ Fair |
+| **NJD @ UTA** (12/29) | **6.5** | `45¢` | `46/47¢` | `46/47¢` | ➖ Fair |
 | **PHI @ SEA** (12/29) | **5.5** | `63¢` | `59/60¢` | `58/59¢` | 💡 **Poly Take O5.5** @60¢ *(+2.6¢)* |
 | **PHI @ SEA** (12/29) | **6.5** | `52¢` | `47/48¢` | `47/48¢` | 💡 **Poly Take O6.5** @48¢ *(+3.8¢)* |
 | **TOR @ ANA** (12/29 ⏳) | **5.5** | `66¢` | `63/64¢` | `63/64¢` | ➖ Fair |
 | **TOR @ ANA** (12/29 ⏳) | **6.5** | `55¢` | `52/53¢` | `52/53¢` | ➖ Fair |
-| **WSH @ NYI** (12/30 ⏳) | **5.5** | `60¢` | `56/58¢` | `56/58¢` | ⏳ **Poly Bid O5.5** @56¢ *(+4.1¢)* |
-| **WSH @ NYI** (12/30 ⏳) | **6.5** | `49¢` | `44/47¢` | `44/46¢` | ➖ Fair |
+| **WSH @ NYI** (12/30 ⏳) | **5.5** | `60¢` | `55/58¢` | `55/56¢` | ⏳ **Poly Bid O5.5** @55¢ *(+4.9¢)* |
+| **WSH @ NYI** (12/30 ⏳) | **6.5** | `49¢` | `44/47¢` | `44/45¢` | ➖ Fair |
 | **BUF @ FLA** (12/30 ⏳) | **5.5** | `61¢` | `61/63¢` | `60/63¢` | ➖ Fair |
 | **BUF @ FLA** (12/30 ⏳) | **6.5** | `50¢` | `49/52¢` | `49/51¢` | ➖ Fair |
 | **EDM @ BOS** (12/30 ⏳) | **5.5** | `61¢` | `57/60¢` | `57/59¢` | ⏳ **Poly Bid O5.5** @57¢ *(+3.8¢)* |
@@ -108,12 +108,12 @@
 </details>
 
 <details>
-<summary>🔮 Tomorrow's Market Lookahead (Wed, Dec 30 — 5 Games · 1 Lean) — Tap to expand</summary>
+<summary>🔮 Tomorrow's Market Lookahead (Wed, Dec 30 — 5 Games · 2 Leans) — Tap to expand</summary>
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
-| **WSH @ NYI**<br>12/30 · 3:00pm CT | **6.45** vs 6.5<br>*(🏥-0.30)* | ➖ Pass · U6.5 51% `-135` *(EV -11.3%)* |
-| **BUF @ FLA**<br>12/30 · 6:00pm CT | **6.49** vs 6.5 | ➖ Pass · O6.5 51% `-115` *(EV -5.4%)* |
+| **WSH @ NYI**<br>12/30 · 3:00pm CT | **6.45** vs 5.5<br>*(🏥-0.30)* | 💡 Lean · O5.5 60% `-135` *(EV +4.1%)* |
+| **BUF @ FLA**<br>12/30 · 6:00pm CT | **6.49** vs 6.5 | ➖ Pass · O6.5 50% `-110` *(EV -3.7%)* |
 | **EDM @ BOS**<br>12/30 · 6:30pm CT | **6.49** vs 6.5<br>*(🏥+0.23)* | ➖ Pass · O6.5 50% `+100` *(EV +0.2%)* |
 | **SEA @ VAN**<br>12/30 · 8:30pm CT | **6.64** vs 6.5<br>*(🏥+0.09)* | ➖ Pass · O6.5 53% `-110` *(EV +0.4%)* |
 | **TOR @ LAK**<br>12/30 · 9:00pm CT | **6.81** vs 6.5<br>*(🏥+0.14)* | 💡 Lean · O6.5 54% `+110` *(EV +14.1%)* |
