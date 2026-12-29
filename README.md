@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 28, 9:08 PM CT · v4.3 Dual-Track*
-*🟢 Goalies (85 goalies, EB K=9189m) · 🟢 Stars/Inj (106 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (11 pregame lines, 11 w/ vig)*
+*Dec 28, 9:23 PM CT · v4.3 Dual-Track*
+*🟢 Goalies (85 goalies, EB K=9189m) · 🟢 Stars/Inj (119 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (11 pregame lines, 11 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -57,9 +57,9 @@
 | **DET @ NYR** (12/29 ⏳) | **5.5** | `56¢` | `57/58¢` | `55/56¢` | ➖ Fair |
 | **DET @ NYR** (12/29 ⏳) | **6.5** | `45¢` | `44/45¢` | `43/44¢` | ➖ Fair |
 | **CAR @ PIT** (12/29 ⏳) | **5.5** | `61¢` | `60/62¢` | `60/62¢` | ➖ Fair |
-| **CAR @ PIT** (12/29 ⏳) | **6.5** | `50¢` | `49/51¢` | `49/50¢` | ➖ Fair |
+| **CAR @ PIT** (12/29 ⏳) | **6.5** | `50¢` | `49/50¢` | `49/50¢` | ➖ Fair |
 | **VGK @ CHI** (12/29 ⏳) | **5.5** | `62¢` | `58/59¢` | `58/59¢` | ⏳ **Poly Take O5.5** @59¢ *(+3.5¢)* |
-| **VGK @ CHI** (12/29 ⏳) | **6.5** | `52¢` | `47/48¢` | `47/48¢` | ⏳ **Poly Take O6.5** @48¢ *(+3.8¢)* |
+| **VGK @ CHI** (12/29 ⏳) | **6.5** | `52¢` | `47/49¢` | `47/48¢` | ⏳ **Poly Take O6.5** @49¢ *(+2.8¢)* |
 | **SJS @ CGY** (12/29 ⏳) | **5.5** | `65¢` | `61/62¢` | `59/61¢` | ⏳ **Poly Take O5.5** @62¢ *(+3.3¢)* |
 | **SJS @ CGY** (12/29 ⏳) | **6.5** | `55¢` | `49/50¢` | `49/50¢` | ⏳ **Poly Take O6.5** @50¢ *(+4.8¢)* |
 | **STL @ COL** (12/29 ⏳) | **5.5** | `62¢` | `62/63¢` | `62/63¢` | ➖ Fair |
@@ -94,7 +94,7 @@
 </details>
 
 <details>
-<summary>🔮 Tomorrow's Market Lookahead (Tue, Dec 29 — 11 Games · 2 Leans) — Tap to expand</summary>
+<summary>🔮 Tomorrow's Market Lookahead (Tue, Dec 29 — 11 Games · 3 Leans) — Tap to expand</summary>
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
@@ -104,7 +104,7 @@
 | **DET @ NYR**<br>12/29 · 6:00pm CT | **6.19** vs 5.5<br>*(🏥-0.17)* | ➖ Pass · O5.5 56% `-125` *(EV +0.5%)* |
 | **CAR @ PIT**<br>12/29 · 6:00pm CT | **6.49** vs 6.5<br>*(🏥-0.04)* | ➖ Pass · O6.5 50% `-105` *(EV -1.9%)* |
 | **VGK @ CHI**<br>12/29 · 7:00pm CT | **6.61** vs 6.5 | ➖ Pass · O6.5 52% `-102` *(EV +2.8%)* |
-| **SJS @ CGY**<br>12/29 · 7:00pm CT | **6.80** vs 6.5 | ➖ Pass · O6.5 55% `-115` *(EV +2.8%)* |
+| **SJS @ CGY**<br>12/29 · 7:00pm CT | **6.80** vs 6.5 | 💡 Lean · O6.5 55% `-110` *(EV +4.7%)* |
 | **STL @ COL**<br>12/29 · 8:00pm CT | **6.54** vs 6.5 | ➖ Pass · O6.5 51% `-115` *(EV -4.1%)* |
 | **NJD @ UTA**<br>12/29 · 8:00pm CT | **6.48** vs 6.5<br>*(🏥+0.06)* | ➖ Pass · O6.5 50% `-102` *(EV -1.0%)* |
 | **PHI @ SEA**<br>12/29 · 8:40pm CT | **6.52** vs 6.5<br>*(🏥+0.18)* | ➖ Pass · O6.5 51% `+100` *(EV +1.0%)* |
