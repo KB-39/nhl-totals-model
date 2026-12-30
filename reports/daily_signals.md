@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 29, 8:08 PM CT · v4.3 Dual-Track*
+*Dec 29, 8:23 PM CT · v4.3 Dual-Track*
 *🟢 Goalies (86 goalies, EB K=9189m) · 🟢 Stars/Inj (103 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -27,14 +27,14 @@
 
 **💎 Best Exchange Spots (v4.3 Core 5.5/6.5 · ≥45¢):**
 - **PHI @ SEA** Poly Take O6.5 `49¢` *(+2.9¢)*
-- **PHI @ SEA** Poly Bid O5.5 `59¢` *(+3.7¢)*
+- **PHI @ SEA** Poly Bid O5.5 `59¢` *(+3.8¢)*
 
 ---
 
 ## 📋 Active Slate (Tue, Dec 29 · 2 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **PHI @ SEA**<br>8:40pm CT | 🟢 Vladar / 🟡 Grubauer<br>🏥 *+0.18* | **6.61** vs 6.5<br>*(+0.11)* | *Pass · O6.5 52%* `-105` *(EV +1.5%)*<br>🏦 O6.5 Poly `48/49¢` · Kalshi `47/48¢` |
+| **PHI @ SEA**<br>8:40pm CT | 🟢 Vladar / 🟢 Grubauer<br>🏥 *+0.18* | **6.61** vs 6.5<br>*(+0.11)* | *Pass · O6.5 52%* `-105` *(EV +1.5%)*<br>🏦 O6.5 Poly `48/49¢` · Kalshi `47/48¢` |
 | **TOR @ ANA**<br>9:00pm CT | 🟢 Stolarz / 🟢 Dostal | **6.68** vs 6.5<br>*(+0.18)* | *Pass · O6.5 53%* `-118` *(EV -1.3%)* |
 
 <details>
@@ -62,7 +62,7 @@
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **PHI @ SEA** (12/29) | **5.5** | `63¢` | `59/61¢` | `59/60¢` | ⚖️ **Poly Bid O5.5** @59¢ *(+3.7¢)* |
+| **PHI @ SEA** (12/29) | **5.5** | `63¢` | `59/61¢` | `60/61¢` | ⚖️ **Poly Bid O5.5** @59¢ *(+3.8¢)* |
 | **PHI @ SEA** (12/29) | **6.5** | `52¢` | `48/49¢` | `47/48¢` | 💡 **Poly Take O6.5** @49¢ *(+2.9¢)* |
 | **TOR @ ANA** (12/29) | **5.5** | `64¢` | `63/64¢` | `63/64¢` | ➖ Fair |
 | **TOR @ ANA** (12/29) | **6.5** | `54¢` | `52/53¢` | `52/53¢` | ➖ Fair |
