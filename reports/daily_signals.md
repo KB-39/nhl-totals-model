@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 29, 9:53 PM CT · v4.3 Dual-Track*
-*🟢 Goalies (86 goalies, EB K=9189m) · 🟢 Stars/Inj (90 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (5 pregame lines, 5 w/ vig)*
+*Dec 30, 3:51 AM CT · v4.3 Dual-Track*
+*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (91 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (5 pregame lines, 5 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -53,20 +53,20 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Core 5.5/6.5 (10 Lines · 0 Verified Edges · 5 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Core 5.5/6.5 (10 Lines · 1 Verified Edge · 4 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **WSH @ NYI** (12/30 ⏳) | **5.5** | `60¢` | `54/55¢` | `54/55¢` | ⏳ **Poly Take O5.5** @55¢ *(+4.7¢)* |
-| **WSH @ NYI** (12/30 ⏳) | **6.5** | `49¢` | `43/45¢` | `43/44¢` | ⏳ **Poly Take O6.5** @45¢ *(+3.9¢)* |
-| **BUF @ FLA** (12/30 ⏳) | **5.5** | `61¢` | `61/62¢` | `62/63¢` | ➖ Fair |
-| **BUF @ FLA** (12/30 ⏳) | **6.5** | `50¢` | `49/51¢` | `49/50¢` | ➖ Fair |
-| **EDM @ BOS** (12/30 ⏳) | **5.5** | `61¢` | `57/59¢` | `58/59¢` | ⏳ **Poly Bid O5.5** @57¢ *(+3.8¢)* |
-| **EDM @ BOS** (12/30 ⏳) | **6.5** | `50¢` | `47/49¢` | `47/48¢` | ➖ Fair |
-| **SEA @ VAN** (12/30 ⏳) | **5.5** | `63¢` | `61/63¢` | `62/63¢` | ➖ Fair |
-| **SEA @ VAN** (12/30 ⏳) | **6.5** | `53¢` | `50/51¢` | `50/52¢` | ➖ Fair |
-| **TOR @ LAK** (12/30 ⏳) | **5.5** | `65¢` | `56/57¢` | `56/57¢` | ⏳ **Poly Take O5.5** @57¢ *(+7.8¢)* |
-| **TOR @ LAK** (12/30 ⏳) | **6.5** | `54¢` | `45/47¢` | `45/46¢` | ⏳ **Poly Take O6.5** @47¢ *(+7.3¢)* |
+| **WSH @ NYI** (12/30) | **5.5** | `52¢` | `54/55¢` | `54/55¢` | ➖ Fair |
+| **WSH @ NYI** (12/30) | **6.5** | `41¢` | `43/45¢` | `43/44¢` | ⚖️ **Poly Bid U6.5** @55¢ *(+4.3¢)* |
+| **BUF @ FLA** (12/30 ⏳) | **5.5** | `61¢` | `62/63¢` | `62/63¢` | ➖ Fair |
+| **BUF @ FLA** (12/30 ⏳) | **6.5** | `50¢` | `50/51¢` | `50/51¢` | ➖ Fair |
+| **EDM @ BOS** (12/30 ⏳) | **5.5** | `61¢` | `58/59¢` | `57/58¢` | ⏳ **Kalshi Bid O5.5** @57¢ *(+3.8¢)* |
+| **EDM @ BOS** (12/30 ⏳) | **6.5** | `50¢` | `47/48¢` | `47/48¢` | ➖ Fair |
+| **SEA @ VAN** (12/30 ⏳) | **5.5** | `63¢` | `62/63¢` | `61/62¢` | ➖ Fair |
+| **SEA @ VAN** (12/30 ⏳) | **6.5** | `53¢` | `49/50¢` | `49/50¢` | ⏳ **Poly Take O6.5** @50¢ *(+2.5¢)* |
+| **TOR @ LAK** (12/30 ⏳) | **5.5** | `65¢` | `57/59¢` | `58/59¢` | ⏳ **Poly Take O5.5** @59¢ *(+6.1¢)* |
+| **TOR @ LAK** (12/30 ⏳) | **6.5** | `55¢` | `47/48¢` | `47/48¢` | ⏳ **Poly Take O6.5** @48¢ *(+6.6¢)* |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid. v4.3 official plays require core 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ▫️ = filtered <45¢; ⏳ = unverified goalies.*
 </details>
@@ -92,11 +92,11 @@
 </details>
 
 <details>
-<summary>🔮 Tomorrow's Market Lookahead (Wed, Dec 30 — 5 Games · 2 Leans) — Tap to expand</summary>
+<summary>🔮 Tomorrow's Market Lookahead (Wed, Dec 30 — 5 Games · 1 Lean) — Tap to expand</summary>
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
-| **WSH @ NYI**<br>12/30 · 3:00pm CT | **6.45** vs 5.5<br>*(🏥-0.30)* | 💡 Lean · O5.5 60% `-135` *(EV +4.1%)* |
+| **WSH @ NYI**<br>12/30 · 3:00pm CT | **5.90** vs 5.5<br>*(🏥-0.30)* | ➖ Pass · O5.5 52% `-135` *(EV -9.9%)* |
 | **BUF @ FLA**<br>12/30 · 6:00pm CT | **6.49** vs 6.5 | ➖ Pass · O6.5 50% `-110` *(EV -3.7%)* |
 | **EDM @ BOS**<br>12/30 · 6:30pm CT | **6.49** vs 6.5<br>*(🏥+0.23)* | ➖ Pass · O6.5 50% `+100` *(EV +0.2%)* |
 | **SEA @ VAN**<br>12/30 · 8:30pm CT | **6.64** vs 6.5<br>*(🏥+0.09)* | ➖ Pass · O6.5 53% `-110` *(EV +0.4%)* |
