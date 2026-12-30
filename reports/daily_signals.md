@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 30, 12:23 PM CT · v4.3 Dual-Track*
+*Dec 30, 12:38 PM CT · v4.3 Dual-Track*
 *🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (104 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (13 pregame lines, 13 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -37,15 +37,15 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Core 5.5/6.5 (26 Lines · 1 Verified Edge · 7 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Core 5.5/6.5 (26 Lines · 1 Verified Edge · 8 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
 | **WSH @ NYI** (12/30) | **5.5** | `52¢` | `54/55¢` | `54/55¢` | ➖ Fair |
 | **WSH @ NYI** (12/30) | **6.5** | `41¢` | `42/43¢` | `42/43¢` | ➖ Fair |
-| **BUF @ FLA** (12/30) | **5.5** | `59¢` | `62/63¢` | `62/63¢` | ➖ Fair |
+| **BUF @ FLA** (12/30) | **5.5** | `58¢` | `61/62¢` | `62/63¢` | ➖ Fair |
 | **BUF @ FLA** (12/30) | **6.5** | `47¢` | `50/51¢` | `50/51¢` | 💡 **Poly Take U6.5** @50¢ *(+2.6¢)* |
-| **EDM @ BOS** (12/30) | **5.5** | `59¢` | `58/59¢` | `57/58¢` | ➖ Fair |
+| **EDM @ BOS** (12/30) | **5.5** | `59¢` | `58/59¢` | `58/59¢` | ➖ Fair |
 | **EDM @ BOS** (12/30) | **6.5** | `48¢` | `46/47¢` | `46/47¢` | ➖ Fair |
 | **SEA @ VAN** (12/30 ⏳) | **5.5** | `63¢` | `61/62¢` | `61/62¢` | ➖ Fair |
 | **SEA @ VAN** (12/30 ⏳) | **6.5** | `52¢` | `49/50¢` | `49/50¢` | ➖ Fair |
@@ -53,20 +53,20 @@
 | **TOR @ LAK** (12/30 ⏳) | **6.5** | `55¢` | `47/48¢` | `47/48¢` | ⏳ **Poly Take O6.5** @48¢ *(+6.9¢)* |
 | **PIT @ OTT** (12/31 ⏳) | **5.5** | `58¢` | `55/57¢` | `56/57¢` | ➖ Fair |
 | **PIT @ OTT** (12/31 ⏳) | **6.5** | `47¢` | `43/46¢` | `44/45¢` | ➖ Fair |
-| **CAR @ DET** (12/31 ⏳) | **5.5** | `59¢` | `57/60¢` | `57/60¢` | ➖ Fair |
-| **CAR @ DET** (12/31 ⏳) | **6.5** | `48¢` | `45/47¢` | `45/47¢` | ➖ Fair |
+| **CAR @ DET** (12/31 ⏳) | **5.5** | `59¢` | `57/59¢` | `57/59¢` | ➖ Fair |
+| **CAR @ DET** (12/31 ⏳) | **6.5** | `48¢` | `45/47¢` | `45/46¢` | ➖ Fair |
 | **MTL @ TBL** (12/31 ⏳) | **5.5** | `53¢` | `53/54¢` | `53/54¢` | ➖ Fair |
 | **MTL @ TBL** (12/31 ⏳) | **6.5** | `42¢` | `41/43¢` | `41/43¢` | ➖ Fair |
 | **WSH @ CBJ** (12/31 ⏳) | **5.5** | `65¢` | `60/62¢` | `60/62¢` | ⏳ **Poly Take O5.5** @62¢ *(+3.0¢)* |
-| **WSH @ CBJ** (12/31 ⏳) | **6.5** | `54¢` | `49/51¢` | `49/51¢` | ⏳ **Poly Take O6.5** @51¢ *(+3.5¢)* |
-| **STL @ VGK** (12/31 ⏳) | **5.5** | `61¢` | `58/60¢` | `59/61¢` | ➖ Fair |
+| **WSH @ CBJ** (12/31 ⏳) | **6.5** | `55¢` | `50/51¢` | `50/52¢` | ⏳ **Poly Take O6.5** @51¢ *(+3.6¢)* |
+| **STL @ VGK** (12/31 ⏳) | **5.5** | `61¢` | `59/60¢` | `59/61¢` | ➖ Fair |
 | **STL @ VGK** (12/31 ⏳) | **6.5** | `50¢` | `47/49¢` | `47/49¢` | ➖ Fair |
-| **COL @ UTA** (12/31 ⏳) | **5.5** | `60¢` | `59/61¢` | `59/60¢` | ➖ Fair |
+| **COL @ UTA** (12/31 ⏳) | **5.5** | `60¢` | `59/61¢` | `58/60¢` | ➖ Fair |
 | **COL @ UTA** (12/31 ⏳) | **6.5** | `49¢` | `47/48¢` | `47/48¢` | ➖ Fair |
-| **WPG @ CGY** (12/31 ⏳) | **5.5** | `63¢` | `57/59¢` | `57/59¢` | ⏳ **Poly Take O5.5** @59¢ *(+3.96¢)* |
+| **WPG @ CGY** (12/31 ⏳) | **5.5** | `63¢` | `57/59¢` | `56/58¢` | ⏳ **Poly Take O5.5** @59¢ *(+3.9¢)* |
 | **WPG @ CGY** (12/31 ⏳) | **6.5** | `52¢` | `45/47¢` | `45/47¢` | ⏳ **Poly Take O6.5** @47¢ *(+5.1¢)* |
-| **NYR @ DAL** (12/31 ⏳) | **5.5** | `49¢` | `52/53¢` | `51/53¢` | ⏳ **Poly Take U5.5** @48¢ *(+3.2¢)* |
-| **NYR @ DAL** (12/31 ⏳) | **6.5** | `38¢` | `38/41¢` | `40/41¢` | ➖ Fair |
+| **NYR @ DAL** (12/31 ⏳) | **5.5** | `49¢` | `52/53¢` | `52/53¢` | ⏳ **Poly Take U5.5** @48¢ *(+3.2¢)* |
+| **NYR @ DAL** (12/31 ⏳) | **6.5** | `38¢` | `40/42¢` | `40/41¢` | ⏳ **Poly Bid U6.5** @58¢ *(+4.3¢)* |
 
 *Note: Fair O blends 85% Model + 15% Exchange Mid. v4.3 official plays require core 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ▫️ = filtered <45¢; ⏳ = unverified goalies.*
 </details>
@@ -90,14 +90,14 @@
 </details>
 
 <details>
-<summary>🔮 Tomorrow's Market Lookahead (Thu, Dec 31 — 8 Games · 2 Leans) — Tap to expand</summary>
+<summary>🔮 Tomorrow's Market Lookahead (Thu, Dec 31 — 8 Games · 1 Lean) — Tap to expand</summary>
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
 | **PIT @ OTT**<br>12/31 · 1:00pm CT | **6.31** vs 6.5<br>*(🏥-0.07)* | ➖ Pass · U6.5 53% `-125` *(EV -5.1%)* |
 | **CAR @ DET**<br>12/31 · 1:00pm CT | **6.37** vs 6.5<br>*(🏥-0.14)* | ➖ Pass · U6.5 52% `-125` *(EV -6.7%)* |
 | **MTL @ TBL**<br>12/31 · 1:00pm CT | **5.98** vs 5.5<br>*(🏥-0.51)* | ➖ Pass · O5.5 53% `-125` *(EV -5.1%)* |
-| **WSH @ CBJ**<br>12/31 · 1:00pm CT | **6.77** vs 6.5 | 💡 Lean · O6.5 54% `-110` *(EV +4.0%)* |
+| **WSH @ CBJ**<br>12/31 · 1:00pm CT | **6.77** vs 6.5 | ➖ Pass · O6.5 55% `-115` *(EV +2.1%)* |
 | **STL @ VGK**<br>12/31 · 2:00pm CT | **6.47** vs 6.5 | ➖ Pass · U6.5 50% `-115` *(EV -6.5%)* |
 | **COL @ UTA**<br>12/31 · 5:00pm CT | **6.41** vs 6.5 | ➖ Pass · U6.5 51% `-130` *(EV -9.1%)* |
 | **WPG @ CGY**<br>12/31 · 7:00pm CT | **6.65** vs 6.5<br>*(🏥-0.27)* | 💡 Lean · O6.5 52% `+105` *(EV +7.1%)* |
