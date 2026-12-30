@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Dec 30, 4:53 PM CT · v4.3 Dual-Track*
+*Dec 30, 5:08 PM CT · v4.3 Dual-Track*
 *🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (110 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -49,7 +49,7 @@
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **BUF @ FLA** (12/30) | **5.5** | `58¢` | `61/62¢` | `62/63¢` | ➖ Fair |
+| **BUF @ FLA** (12/30) | **5.5** | `59¢` | `62/63¢` | `62/63¢` | ➖ Fair |
 | **BUF @ FLA** (12/30) | **6.5** | `47¢` | `50/51¢` | `50/51¢` | 💡 **Poly Take U6.5** @50¢ *(+2.6¢)* |
 | **EDM @ BOS** (12/30) | **5.5** | `59¢` | `58/59¢` | `58/59¢` | ➖ Fair |
 | **EDM @ BOS** (12/30) | **6.5** | `48¢` | `46/47¢` | `46/47¢` | ➖ Fair |
