@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 30, 3:08 PM CT · v4.3 Dual-Track*
-*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (90 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
+*Dec 30, 3:23 PM CT · v4.3 Dual-Track*
+*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (104 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -45,7 +45,7 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Core 5.5/6.5 (24 Lines · 1 Verified Edge · 8 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Core 5.5/6.5 (24 Lines · 1 Verified Edge · 10 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
@@ -61,10 +61,10 @@
 | **PIT @ OTT** (12/31 ⏳) | **6.5** | `47¢` | `46/47¢` | `45/46¢` | ➖ Fair |
 | **CAR @ DET** (12/31 ⏳) | **5.5** | `59¢` | `57/59¢` | `58/59¢` | ➖ Fair |
 | **CAR @ DET** (12/31 ⏳) | **6.5** | `48¢` | `46/47¢` | `45/47¢` | ➖ Fair |
-| **MTL @ TBL** (12/31 ⏳) | **5.5** | `52¢` | `51/52¢` | `51/52¢` | ➖ Fair |
-| **MTL @ TBL** (12/31 ⏳) | **6.5** | `41¢` | `38/42¢` | `39/40¢` | ➖ Fair |
+| **MTL @ TBL** (12/31 ⏳) | **5.5** | `47¢` | `51/52¢` | `51/52¢` | ⏳ **Poly Take U5.5** @49¢ *(+3.9¢)* |
+| **MTL @ TBL** (12/31 ⏳) | **6.5** | `36¢` | `38/41¢` | `38/40¢` | ⏳ **Poly Bid U6.5** @59¢ *(+5.0¢)* |
 | **WSH @ CBJ** (12/31 ⏳) | **5.5** | `65¢` | `60/62¢` | `60/62¢` | ⏳ **Poly Take O5.5** @62¢ *(+3.0¢)* |
-| **WSH @ CBJ** (12/31 ⏳) | **6.5** | `55¢` | `50/52¢` | `50/51¢` | ⏳ **Poly Take O6.5** @52¢ *(+2.6¢)* |
+| **WSH @ CBJ** (12/31 ⏳) | **6.5** | `55¢` | `50/52¢` | `51/52¢` | ⏳ **Poly Take O6.5** @52¢ *(+2.6¢)* |
 | **STL @ VGK** (12/31 ⏳) | **5.5** | `61¢` | `60/61¢` | `59/61¢` | ➖ Fair |
 | **STL @ VGK** (12/31 ⏳) | **6.5** | `50¢` | `48/49¢` | `48/50¢` | ➖ Fair |
 | **COL @ UTA** (12/31 ⏳) | **5.5** | `60¢` | `58/59¢` | `58/59¢` | ➖ Fair |
@@ -82,8 +82,8 @@
 
 | Date | Matchup | Adj | Missing Star Skaters |
 |:---|:---|---:|:---|
+| 12/31 | **MTL @ TBL** | `-0.86` | MTL:Larkin(-0.08), MTL:Guhle(+0.04), TBL:Kucherov(-0.35), TBL:Hagel(-0.14), TBL:D'Astous(+0.08), TBL:Guentzel(-0.40) |
 | 12/31 | **NYR @ DAL** | `-0.61` | DAL:Robertson(-0.34), DAL:Rantanen(-0.27) |
-| 12/31 | **MTL @ TBL** | `-0.51` | MTL:Larkin(-0.08), MTL:Guhle(+0.04), TBL:Hagel(-0.14), TBL:D'Astous(+0.08), TBL:Guentzel(-0.40) |
 | 12/30 | **WSH @ NYI** | `-0.30` | NYI:Horvat(-0.30) |
 | 12/31 | **WPG @ CGY** | `-0.27` | WPG:Vilardi(-0.26) |
 | 12/30 | **EDM @ BOS** | `+0.23` | BOS:Borgen(+0.15), BOS:Lindholm(+0.07) |
@@ -102,7 +102,7 @@
 |:---|:---:|:---|
 | **PIT @ OTT**<br>12/31 · 1:00pm CT | **6.31** vs 6.5<br>*(🏥-0.07)* | ➖ Pass · U6.5 53% `-125` *(EV -5.1%)* |
 | **CAR @ DET**<br>12/31 · 1:00pm CT | **6.37** vs 6.5<br>*(🏥-0.14)* | ➖ Pass · U6.5 52% `-125` *(EV -6.7%)* |
-| **MTL @ TBL**<br>12/31 · 1:00pm CT | **5.98** vs 5.5<br>*(🏥-0.51)* | ➖ Pass · O5.5 52% `-110` *(EV -0.3%)* |
+| **MTL @ TBL**<br>12/31 · 1:00pm CT | **5.63** vs 5.5<br>*(🏥-0.86)* | ➖ Pass · U5.5 53% `-110` *(EV +1.4%)* |
 | **WSH @ CBJ**<br>12/31 · 1:00pm CT | **6.77** vs 6.5 | ➖ Pass · O6.5 55% `-115` *(EV +2.1%)* |
 | **STL @ VGK**<br>12/31 · 2:00pm CT | **6.47** vs 6.5 | ➖ Pass · U6.5 50% `-115` *(EV -6.5%)* |
 | **COL @ UTA**<br>12/31 · 5:00pm CT | **6.41** vs 6.5 | ➖ Pass · U6.5 51% `-130` *(EV -9.1%)* |
