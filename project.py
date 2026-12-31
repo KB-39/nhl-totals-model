@@ -27,11 +27,18 @@ GOALIE_TRANSFER_WEIGHT = 1.00
 MARKET_MODEL_ALPHA = 0.85
 MIN_STRAIGHT_EDGE = 0.30
 MIN_STRAIGHT_PROB = 0.555
-MIN_EV_PROB_BUFFER = 0.04
+MIN_EV_PROB_BUFFER = 0.020
 MIN_EXCHANGE_TAKE_EDGE = 0.04
 EXCHANGE_MIN_COST = 0.45
 PRE_DROP_LOCK_MINS = 90.0
 CONFIRMED_LOCK_MINS = 180.0
+EX_QUOTES_PATH = os.path.join(config.DATA_DIR, "exchange_latest_quotes.csv")
+EX_QUOTE_COLS = [
+    "date", "game_id", "away", "home", "line", "goalies_verified",
+    "fair_total_final", "m_over", "mkt_mid", "blend_over",
+    "poly_bid", "poly_ask", "poly_liq", "kalshi_bid", "kalshi_ask",
+    "kalshi_vol", "projection_timestamp"
+]
 
 
 def _is_verified_starter(goalie_str):
@@ -237,6 +244,7 @@ def generate_projections():
                 }
 
         projections = []
+        ex_quote_rows = []
         goalie_misses = []
         pred_timestamp = config.get_utc_timestamp()
 
@@ -300,7 +308,6 @@ def generate_projections():
             h_ok, h_name, h_status = _is_verified_starter(g_home)
             goalies_verified = a_ok and h_ok
 
-            # v4.3: CONFIRMED/CONFIRMED goalies switched 0/322 (0.0%) at T-180m; PROJECTED stays at T-90m.
             both_confirmed = goalies_verified and a_status == "CONFIRMED" and h_status == "CONFIRMED"
             lock_limit = CONFIRMED_LOCK_MINS if both_confirmed else PRE_DROP_LOCK_MINS
             within_lock_window = (0.0 < mins_to_start <= lock_limit)
@@ -364,7 +371,6 @@ def generate_projections():
                 dec_mod = p_o_mod + p_u_mod
                 m_over = (p_o_mod / dec_mod) if dec_mod > 0 else 0.5
 
-                # v4.3: De-vigged probability-space blend (strictly beat mean-space blend on Brier & LogLoss)
                 imp_o = american_to_implied_prob(over_odds)
                 imp_u = american_to_implied_prob(under_odds)
                 if imp_o is not None and imp_u is not None and (imp_o + imp_u) > 0:
@@ -387,13 +393,39 @@ def generate_projections():
                 over_odds, under_odds, goalies_verified, within_lock_window=within_lock_window
             )
 
-            # v4.3: Official Exchange Take Play (core 5.5/6.5 lines, cost >= 0.45, T-180m if both CONFIRMED else T-90m)
+            game_books = exchange_books.get((date, away, home))
+            if game_books and (pd.isna(scheduled_start) or now_utc < scheduled_start):
+                p_map = game_books.get("poly", {})
+                k_map = game_books.get("kalshi", {})
+                for lv in CORE_EXCHANGE_LINES:
+                    p_info = p_map.get(lv)
+                    k_info = k_map.get(lv)
+                    if not p_info and not k_info:
+                        continue
+                    m_ov = get_nhl_empirical_probs(pmf_final, lv)[0]
+                    mids = [x["mid"] for x in (p_info, k_info) if x]
+                    mkt_mid = float(np.mean(mids))
+                    blend_ov = MARKET_MODEL_ALPHA * m_ov + (1.0 - MARKET_MODEL_ALPHA) * mkt_mid
+                    ex_quote_rows.append({
+                        "date": date, "game_id": game_id, "away": away, "home": home,
+                        "line": lv, "goalies_verified": goalies_verified,
+                        "fair_total_final": fair_total_final,
+                        "m_over": round(m_ov, 4), "mkt_mid": round(mkt_mid, 4), "blend_over": round(blend_ov, 4),
+                        "poly_bid": p_info["bid"] if p_info else np.nan,
+                        "poly_ask": p_info["ask"] if p_info else np.nan,
+                        "poly_liq": p_info.get("liq", 0.0) if p_info else np.nan,
+                        "kalshi_bid": k_info["bid"] if k_info else np.nan,
+                        "kalshi_ask": k_info["ask"] if k_info else np.nan,
+                        "kalshi_vol": k_info.get("vol", 0.0) if k_info else np.nan,
+                        "projection_timestamp": pred_timestamp,
+                    })
+
             ex_best = None
             if goalies_verified and within_lock_window:
                 m_probs = {lv: get_nhl_empirical_probs(pmf_final, lv)[0] for lv in ALLOWED_TOTAL_LINES}
                 ex_best = select_best_exchange_play(
                     m_probs,
-                    exchange_books.get((date, away, home)),
+                    game_books,
                     market_alpha=MARKET_MODEL_ALPHA,
                     min_take_edge=MIN_EXCHANGE_TAKE_EDGE,
                     min_cost=EXCHANGE_MIN_COST,
@@ -453,6 +485,7 @@ def generate_projections():
             projections.append(row)
 
         write_goalie_misses(goalie_misses)
+        pd.DataFrame(ex_quote_rows, columns=EX_QUOTE_COLS).to_csv(EX_QUOTES_PATH, index=False)
 
         if projections:
             df_proj = pd.DataFrame(projections)
