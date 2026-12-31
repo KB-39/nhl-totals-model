@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 31, 10:38 AM CT · v4.3 Dual-Track*
-*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (112 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (13 pregame lines, 13 w/ vig)*
+*Dec 31, 10:53 AM CT · v4.3 Dual-Track*
+*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (99 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (13 pregame lines, 13 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -70,7 +70,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **STL @ VGK**<br>2:00pm CT | ⚪ Hofer / ⚪ Hart | **6.47** vs 6.5<br>*(-0.03)* | *⏳ Pending · U6.5 50%* `-115` |
 | **COL @ UTA**<br>5:00pm CT | 🟢 Wedgewood / 🟢 Vejmelka | **6.30** vs 6.5<br>*(-0.20)* | *Pass · U6.5 52%* `-105` *(EV +1.9%)*<br>🏦 U6.5 Poly `47/48¢` · Kalshi `47/48¢` |
 | **WPG @ CGY**<br>7:00pm CT | 🟡 Skinner / ⚪ Wolf<br>🏥 *-0.27* | **6.64** vs 6.5<br>*(+0.14)* | *⏳ Pending · O6.5 52%* `+105` *(EV +6.8%)*<br>🏦 O6.5 Poly `46/47¢` · Kalshi `46/47¢` |
-| **NYR @ DAL**<br>8:00pm CT | ⚪ Korpisalo / ⚪ Oettinger<br>🏥 *-0.61* | **5.73** vs 5.5<br>*(+0.23)* | *⏳ Pending · U5.5 51%* `+102` *(EV +3.4%)*<br>🏦 U5.5 Poly `45/46¢` · Kalshi `45/46¢` |
+| **NYR @ DAL**<br>8:00pm CT | ⚪ Korpisalo / 🟡 DeSmith<br>🏥 *-0.61* | **5.73** vs 5.5<br>*(+0.23)* | *⏳ Pending · U5.5 51%* `+102` *(EV +3.4%)*<br>🏦 U5.5 Poly `45/46¢` · Kalshi `45/46¢` |
 
 ---
 
@@ -85,7 +85,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **CAR @ DET** (12/31 ⏳) | **5.5** | `59¢` | `58/59¢` | - | ➖ Fair |
 | **CAR @ DET** (12/31 ⏳) | **6.5** | `48¢` | `46/47¢` | - | ➖ Fair |
 | **MTL @ TBL** (12/31 ⏳) | **5.5** | `54¢` | `49/50¢` | - | ⏳ **Poly Take O5.5** @50¢ *(+3.95¢)* |
-| **MTL @ TBL** (12/31 ⏳) | **6.5** | `43¢` | `38/39¢` | - | ➖ Fair |
+| **MTL @ TBL** (12/31 ⏳) | **6.5** | `43¢` | `37/39¢` | - | ➖ Fair |
 | **WSH @ CBJ** (12/31) | **5.5** | `66¢` | `64/65¢` | - | ➖ Fair |
 | **WSH @ CBJ** (12/31) | **6.5** | `55¢` | `53/54¢` | - | ➖ Fair |
 | **STL @ VGK** (12/31 ⏳) | **5.5** | `61¢` | `60/61¢` | - | ➖ Fair |
@@ -95,14 +95,14 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **WPG @ CGY** (12/31 ⏳) | **5.5** | `63¢` | `57/59¢` | `57/58¢` | ⏳ **Poly Take O5.5** @59¢ *(+3.8¢)* |
 | **WPG @ CGY** (12/31 ⏳) | **6.5** | `52¢` | `46/47¢` | `46/47¢` | ⏳ **Poly Take O6.5** @47¢ *(+5.1¢)* |
 | **NYR @ DAL** (12/31 ⏳) | **5.5** | `49¢` | `54/55¢` | `54/55¢` | ⏳ **Poly Take U5.5** @46¢ *(+4.9¢)* |
-| **NYR @ DAL** (12/31 ⏳) | **6.5** | `38¢` | `42/44¢` | `42/43¢` | ⏳ **Poly Take U6.5** @58¢ *(+3.98¢)* |
-| **FLA @ NSH** (1/1 ⏳) | **5.5** | `63¢` | `59/61¢` | `58/59¢` | ⏳ **Kalshi Bid O5.5** @58¢ *(+5.1¢)* |
-| **FLA @ NSH** (1/1 ⏳) | **6.5** | `52¢` | `46/49¢` | `46/48¢` | ⏳ **Poly Take O6.5** @49¢ *(+3.3¢)* |
+| **NYR @ DAL** (12/31 ⏳) | **6.5** | `38¢` | `42/43¢` | `42/43¢` | ⏳ **Poly Take U6.5** @58¢ *(+4.0¢)* |
+| **FLA @ NSH** (1/1 ⏳) | **5.5** | `63¢` | `59/60¢` | `58/59¢` | ⏳ **Poly Take O5.5** @60¢ *(+3.1¢)* |
+| **FLA @ NSH** (1/1 ⏳) | **6.5** | `52¢` | `46/48¢` | `45/48¢` | ⏳ **Poly Take O6.5** @48¢ *(+4.2¢)* |
 | **BOS @ CHI** (1/1 ⏳) | **5.5** | `64¢` | `57/59¢` | `58/59¢` | ⏳ **Poly Take O5.5** @59¢ *(+5.4¢)* |
 | **BOS @ CHI** (1/1 ⏳) | **6.5** | `54¢` | `46/48¢` | `47/48¢` | ⏳ **Poly Take O6.5** @48¢ *(+5.9¢)* |
 | **NJD @ ANA** (1/1 ⏳) | **5.5** | `64¢` | `63/65¢` | `63/64¢` | ➖ Fair |
 | **NJD @ ANA** (1/1 ⏳) | **6.5** | `53¢` | `53/55¢` | `53/54¢` | ➖ Fair |
-| **PHI @ SJS** (1/1 ⏳) | **5.5** | `57¢` | `55/57¢` | `56/58¢` | ➖ Fair |
+| **PHI @ SJS** (1/1 ⏳) | **5.5** | `57¢` | `56/57¢` | `56/58¢` | ➖ Fair |
 | **PHI @ SJS** (1/1 ⏳) | **6.5** | `46¢` | `45/47¢` | `46/47¢` | ➖ Fair |
 | **MIN @ PIT** (1/1 ⏳) | **5.5** | `57¢` | `60/61¢` | `59/61¢` | ➖ Fair |
 | **MIN @ PIT** (1/1 ⏳) | **6.5** | `46¢` | `48/50¢` | `48/50¢` | ⏳ **Poly Bid U6.5** @50¢ *(+4.2¢)* |
