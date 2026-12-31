@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 30, 8:38 PM CT · v4.3 Dual-Track*
-*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (110 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (9 pregame lines, 9 w/ vig)*
+*Dec 30, 8:53 PM CT · v4.3 Dual-Track*
+*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (98 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (9 pregame lines, 9 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -54,18 +54,18 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 ## 🎯 Today's Official Plays (Wed, Dec 30)
 ### 💎 Official Exchange Plays (Poly / Kalshi · Core 5.5/6.5 · ≥45¢)
-- **TOR @ LAK** (9:00pm CT) — **Poly Take OVER 6.5** @ **`48¢`** *(Fair `54¢` · +6.1¢ Edge)* | Model `6.77` | 🟢 Bobrovsky / 🟢 Forsberg | 🏥 `LAK:Anderson(+0.14)`
+- **TOR @ LAK** (9:00pm CT) — **Poly Take OVER 6.5** @ **`48¢`** *(Fair `54¢` · +6.1¢ Edge)* *(Locked pre-drop; later shifted off)* | Model `6.59` | 🟢 Bobrovsky / 🟢 Forsberg | 🏥 `LAK:Byfield(-0.18), LAK:Anderson(+0.14)`
 
 **💎 Best Exchange Spots (v4.3 Core 5.5/6.5 · ≥45¢):**
-- **TOR @ LAK** Poly Take O6.5 `48¢` *(+6.1¢)*
-- **TOR @ LAK** Poly Take O5.5 `59¢` *(+5.6¢)*
+- **TOR @ LAK** Poly Take O6.5 `48¢` *(+3.5¢)*
+- **TOR @ LAK** Poly Take O5.5 `59¢` *(+3.2¢)*
 
 ---
 
 ## 📋 Active Slate (Wed, Dec 30 · 1 Game)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **TOR @ LAK** 🔋<br>9:00pm CT | 🟢 Bobrovsky / 🟢 Forsberg<br>🏥 *+0.14* | **6.77** vs 6.5<br>*(+0.27)* | *💡 Lean · O6.5 54%* `+100` *(EV +8.2%)*<br>🏦 O6.5 Poly `47/48¢`<br>💎 **Poly OVER 6.5** @48¢ *(+6.1¢)* |
+| **TOR @ LAK** 🔋<br>9:00pm CT | 🟢 Bobrovsky / 🟢 Forsberg<br>🏥 *-0.04* | **6.59** vs 6.5<br>*(+0.09)* | *💡 Lean · O6.5 52%* `+100` *(EV +3.1%)*<br>🏦 O6.5 Poly `47/48¢`<br>💎 **Poly OVER 6.5** @48¢ *(+6.1¢)* |
 
 <details>
 <summary>🔒 Started Games (4 Games) — Tap to expand</summary>
@@ -87,8 +87,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **TOR @ LAK** (12/30) | **5.5** | `65¢` | `58/59¢` | - | 🔥 **Poly Take O5.5** @59¢ *(+5.6¢)* |
-| **TOR @ LAK** (12/30) | **6.5** | `54¢` | `47/48¢` | - | 🔥 **Poly Take O6.5** @48¢ *(+6.1¢)* |
+| **TOR @ LAK** (12/30) | **5.5** | `62¢` | `58/59¢` | - | 💡 **Poly Take O5.5** @59¢ *(+3.2¢)* |
+| **TOR @ LAK** (12/30) | **6.5** | `52¢` | `47/48¢` | - | 💡 **Poly Take O6.5** @48¢ *(+3.5¢)* |
 | **PIT @ OTT** (12/31 ⏳) | **5.5** | `58¢` | `57/58¢` | `58/59¢` | ➖ Fair |
 | **PIT @ OTT** (12/31 ⏳) | **6.5** | `47¢` | `46/47¢` | `46/47¢` | ➖ Fair |
 | **CAR @ DET** (12/31 ⏳) | **5.5** | `59¢` | `57/59¢` | `57/58¢` | ➖ Fair |
@@ -121,9 +121,9 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | 12/30 | **EDM @ BOS** | `+0.23` | BOS:Borgen(+0.15), BOS:Lindholm(+0.07) |
 | 12/31 | **CAR @ DET** | `-0.14` | DET:Arvidsson(-0.15) |
 | 12/30 | **BUF @ FLA** | `-0.14` | BUF:Quinn(-0.14), BUF:Samuelsson(-0.04), BUF:Ostlund(+0.04) |
-| 12/30 | **TOR @ LAK** | `+0.14` | LAK:Anderson(+0.14) |
 | 12/30 | **SEA @ VAN** | `+0.08` | SEA:Evans(+0.17), VAN:Pettersson(-0.11), VAN:Buium(+0.04) |
 | 12/31 | **PIT @ OTT** | `-0.07` | PIT:Girard(+0.15), PIT:Rakell(-0.22) |
+| 12/30 | **TOR @ LAK** | `-0.04` | LAK:Byfield(-0.18), LAK:Anderson(+0.14) |
 
 </details>
 
