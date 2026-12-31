@@ -35,7 +35,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 31, 5:23 PM CT · v4.4 Dual-Track*
+*Dec 31, 5:38 PM CT · v4.4 Dual-Track*
 *🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (94 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -53,18 +53,15 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 ---
 
 ## 🎯 Today's Official Plays (Thu, Dec 31)
-*No ESPN or Exchange official plays active right now.*
-
-**💎 Best Exchange Spots (Watchlist · Core 5.5/6.5 · ≥45¢):**
-- **WPG @ CGY** Poly Take O5.5 `58¢` *(+5.7¢)*
-- **WPG @ CGY** Poly Take O6.5 `48¢` *(+5.2¢)*
+### 💎 Official Exchange Plays (Poly / Kalshi · Core 5.5/6.5 · ≥45¢)
+- **WPG @ CGY** (7:00pm CT) — **Poly Take OVER 5.5** @ **`58¢`** *(Fair `64¢` · +5.7¢ Edge)* | Model `6.71` | 🟡 Skinner / 🟢 Wolf | 🏥 `WPG:Vilardi(-0.13)`
 
 ---
 
 ## 📋 Active Slate (Thu, Dec 31 · 2 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **WPG @ CGY**<br>7:00pm CT | 🟡 Skinner / 🟢 Wolf<br>🏥 *-0.14* | **6.71** vs 6.5<br>*(+0.21)* | *💡 Lean · O6.5 53%* `+105` *(EV +8.9%)* |
+| **WPG @ CGY**<br>7:00pm CT | 🟡 Skinner / 🟢 Wolf<br>🏥 *-0.14* | **6.71** vs 6.5<br>*(+0.21)* | *💡 Lean · O6.5 53%* `+105` *(EV +8.9%)*<br>💎 **Poly OVER 5.5** @58¢ *(+5.7¢)* |
 | **NYR @ DAL**<br>8:00pm CT | 🟡 Korpisalo / 🟢 DeSmith<br>🏥 *-0.30* | **5.98** vs 6.5<br>*(-0.52)* | *Pass · U6.5 58%* `-135` |
 
 <details>
@@ -85,7 +82,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Core 5.5/6.5 (2 Verified Edges · 5 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Core 5.5/6.5 (2 Verified Edges · 4 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
@@ -97,7 +94,6 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **FLA @ NSH** (1/1 ⏳) | **6.5** | `52¢` | `45/46¢` | `45/46¢` | ⏳ **Poly Take O6.5** @46¢ *(+6.1¢)* |
 | **BOS @ CHI** (1/1 ⏳) | **5.5** | `63¢` | `57/58¢` | `57/58¢` | ⏳ **Poly Take O5.5** @58¢ *(+5.3¢)* |
 | **BOS @ CHI** (1/1 ⏳) | **6.5** | `53¢` | `45/47¢` | `45/46¢` | ⏳ **Poly Take O6.5** @47¢ *(+5.5¢)* |
-| **MIN @ PIT** (1/1 ⏳) | **6.5** | `47¢` | `49/51¢` | `49/50¢` | ⏳ **Poly Bid U6.5** @49¢ *(+3.5¢)* |
 
 *Note: Today shows all 5.5/6.5 lines; tomorrow shows watches only. v4.4 official requires 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee.*
 </details>
@@ -6406,9 +6402,9 @@ jobs:
           git push
 
 --- START OF FILE reports/daily_signals.md ---
-# [TRUNCATED to first 120 of 128 lines]
+# [TRUNCATED to first 120 of 124 lines]
 # 🏒 NHL Totals Command Center
-*Dec 31, 5:23 PM CT · v4.4 Dual-Track*
+*Dec 31, 5:38 PM CT · v4.4 Dual-Track*
 *🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (94 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -6426,18 +6422,15 @@ jobs:
 ---
 
 ## 🎯 Today's Official Plays (Thu, Dec 31)
-*No ESPN or Exchange official plays active right now.*
-
-**💎 Best Exchange Spots (Watchlist · Core 5.5/6.5 · ≥45¢):**
-- **WPG @ CGY** Poly Take O5.5 `58¢` *(+5.7¢)*
-- **WPG @ CGY** Poly Take O6.5 `48¢` *(+5.2¢)*
+### 💎 Official Exchange Plays (Poly / Kalshi · Core 5.5/6.5 · ≥45¢)
+- **WPG @ CGY** (7:00pm CT) — **Poly Take OVER 5.5** @ **`58¢`** *(Fair `64¢` · +5.7¢ Edge)* | Model `6.71` | 🟡 Skinner / 🟢 Wolf | 🏥 `WPG:Vilardi(-0.13)`
 
 ---
 
 ## 📋 Active Slate (Thu, Dec 31 · 2 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **WPG @ CGY**<br>7:00pm CT | 🟡 Skinner / 🟢 Wolf<br>🏥 *-0.14* | **6.71** vs 6.5<br>*(+0.21)* | *💡 Lean · O6.5 53%* `+105` *(EV +8.9%)* |
+| **WPG @ CGY**<br>7:00pm CT | 🟡 Skinner / 🟢 Wolf<br>🏥 *-0.14* | **6.71** vs 6.5<br>*(+0.21)* | *💡 Lean · O6.5 53%* `+105` *(EV +8.9%)*<br>💎 **Poly OVER 5.5** @58¢ *(+5.7¢)* |
 | **NYR @ DAL**<br>8:00pm CT | 🟡 Korpisalo / 🟢 DeSmith<br>🏥 *-0.30* | **5.98** vs 6.5<br>*(-0.52)* | *Pass · U6.5 58%* `-135` |
 
 <details>
@@ -6458,7 +6451,7 @@ jobs:
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Core 5.5/6.5 (2 Verified Edges · 5 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Core 5.5/6.5 (2 Verified Edges · 4 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
@@ -6470,7 +6463,6 @@ jobs:
 | **FLA @ NSH** (1/1 ⏳) | **6.5** | `52¢` | `45/46¢` | `45/46¢` | ⏳ **Poly Take O6.5** @46¢ *(+6.1¢)* |
 | **BOS @ CHI** (1/1 ⏳) | **5.5** | `63¢` | `57/58¢` | `57/58¢` | ⏳ **Poly Take O5.5** @58¢ *(+5.3¢)* |
 | **BOS @ CHI** (1/1 ⏳) | **6.5** | `53¢` | `45/47¢` | `45/46¢` | ⏳ **Poly Take O6.5** @47¢ *(+5.5¢)* |
-| **MIN @ PIT** (1/1 ⏳) | **6.5** | `47¢` | `49/51¢` | `49/50¢` | ⏳ **Poly Bid U6.5** @49¢ *(+3.5¢)* |
 
 *Note: Today shows all 5.5/6.5 lines; tomorrow shows watches only. v4.4 official requires 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee.*
 </details>
@@ -6527,6 +6519,9 @@ jobs:
 | Metric | Base xG | + Goalies | + Skaters (Final) |
 |:---|---:|---:|---:|
 | RMSE | 2.3233 | **2.3141** | 2.3196 |
+| MAE | 1.8556 | 1.8414 | **1.8396** |
+| Brier (O5.5) | 0.24528 | **0.24484** | 0.24642 |
+| Brier (U6.5) | 0.25068 | **0.24841** | 0.24920 |
 
 --- START OF FILE reports/exchange_scorecard.md ---
 # Prediction Market Exchange Scorecard (Risk-1u)
@@ -6744,7 +6739,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3168
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-31T23:23:45.956584+00:00
+### Run Time: 2026-12-31T23:38:33.650876+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (16 new rows)
 
@@ -6937,7 +6932,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 29735 lines]
+# [TRUNCATED to first 4 of 29751 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -6946,12 +6941,12 @@ retrieved_at_utc,game_date,team,goalie_name,status
 --- START OF FILE data/exchange_latest_quotes.csv ---
 # [TRUNCATED to first 4 of 45 lines]
 date,game_id,away,home,line,goalies_verified,fair_total_final,m_over,mkt_mid,blend_over,poly_bid,poly_ask,poly_liq,kalshi_bid,kalshi_ask,kalshi_vol,projection_timestamp
-2026-12-31,2026020648,WPG,CGY,5.5,True,6.71,0.6476,0.575,0.6367,0.57,0.58,128167.0,,,,2026-12-31T23:23:48.637809+00:00
-2026-12-31,2026020648,WPG,CGY,6.5,True,6.71,0.5422,0.475,0.5321,0.47,0.48,153474.0,,,,2026-12-31T23:23:48.637809+00:00
-2026-12-31,2026020649,NYR,DAL,5.5,True,5.98,0.5263,0.565,0.5321,0.56,0.57,121278.0,0.56,0.57,27116.1,2026-12-31T23:23:48.637809+00:00
+2026-12-31,2026020648,WPG,CGY,5.5,True,6.71,0.6476,0.575,0.6367,0.57,0.58,133026.0,,,,2026-12-31T23:38:37.186476+00:00
+2026-12-31,2026020648,WPG,CGY,6.5,True,6.71,0.5422,0.475,0.5321,0.47,0.48,152643.0,,,,2026-12-31T23:38:37.186476+00:00
+2026-12-31,2026020649,NYR,DAL,5.5,True,5.98,0.5263,0.565,0.5321,0.56,0.57,122002.0,0.56,0.57,27389.1,2026-12-31T23:38:37.186476+00:00
 
 --- START OF FILE data/exchange_log.csv ---
-# [TRUNCATED to first 4 of 51 lines]
+# [TRUNCATED to first 4 of 52 lines]
 game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total_final,goalies_verified,ex_venue,ex_pick,ex_line,ex_price,ex_fee,ex_eff_cost,ex_fair_prob,ex_edge,was_triggered,trigger_venue,trigger_pick,trigger_eff_cost,trigger_fair_prob,trigger_edge
 2026020465,2026-12-05,FLA,MTL,2026-12-05T18:00:00Z,2026-12-05T17:53:34.069272+00:00,6.43,True,Poly,OVER 6.5,6.5,0.4,0.0,0.4,0.4801,0.0801,True,Poly,OVER 6.5,0.44,0.4846,0.0446
 2026020470,2026-12-05,COL,NYR,2026-12-06T00:00:00Z,2026-12-05T23:53:35.641080+00:00,5.61,True,Poly,UNDER 5.5,5.5,0.44,0.0,0.44,0.5253,0.0853,True,Poly,UNDER 5.5,0.44,0.5253,0.0853
