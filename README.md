@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 31, 11:46 AM CT · v4.4 Dual-Track*
-*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (98 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (13 pregame lines, 13 w/ vig)*
+*Dec 31, 11:53 AM CT · v4.4 Dual-Track*
+*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (111 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (13 pregame lines, 13 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -53,7 +53,7 @@
 | **CAR @ DET** (12/31 ⏳) | **5.5** | `60¢` | `58/59¢` | - | ➖ Fair |
 | **CAR @ DET** (12/31 ⏳) | **6.5** | `49¢` | `46/47¢` | - | ➖ Fair |
 | **MTL @ TBL** (12/31 ⏳) | **5.5** | `57¢` | `49/50¢` | - | ⏳ **Poly Take O5.5** @50¢ *(+6.7¢)* |
-| **MTL @ TBL** (12/31 ⏳) | **6.5** | `46¢` | `38/39¢` | - | ▫️ Poly O6.5 @39¢ *(+6.8¢ · <45¢)* |
+| **MTL @ TBL** (12/31 ⏳) | **6.5** | `46¢` | `38/40¢` | - | ▫️ Poly O6.5 @40¢ *(+5.8¢ · <45¢)* |
 | **WSH @ CBJ** (12/31) | **5.5** | `66¢` | `64/65¢` | - | ➖ Fair |
 | **WSH @ CBJ** (12/31) | **6.5** | `55¢` | `53/54¢` | - | ➖ Fair |
 | **STL @ VGK** (12/31 ⏳) | **5.5** | `61¢` | `60/61¢` | - | ➖ Fair |
@@ -62,12 +62,12 @@
 | **COL @ UTA** (12/31) | **6.5** | `48¢` | `52/53¢` | `52/53¢` | 💡 **Poly Take U6.5** @48¢ *(+3.99¢)* |
 | **WPG @ CGY** (12/31) | **5.5** | `64¢` | `57/58¢` | `57/58¢` | 🔥 **Poly Take O5.5** @58¢ *(+5.7¢)* |
 | **WPG @ CGY** (12/31) | **6.5** | `53¢` | `46/47¢` | `46/47¢` | 🔥 **Poly Take O6.5** @47¢ *(+6.1¢)* |
-| **NYR @ DAL** (12/31 ⏳) | **5.5** | `54¢` | `55/56¢` | `54/55¢` | ➖ Fair |
+| **NYR @ DAL** (12/31 ⏳) | **5.5** | `54¢` | `55/56¢` | `55/56¢` | ➖ Fair |
 | **NYR @ DAL** (12/31 ⏳) | **6.5** | `43¢` | `43/45¢` | `43/44¢` | ➖ Fair |
 | **FLA @ NSH** (1/1 ⏳) | **5.5** | `63¢` | `59/60¢` | `58/59¢` | ⏳ **Poly Take O5.5** @60¢ *(+3.1¢)* |
 | **FLA @ NSH** (1/1 ⏳) | **6.5** | `52¢` | `46/48¢` | `46/48¢` | ⏳ **Poly Take O6.5** @48¢ *(+4.3¢)* |
 | **BOS @ CHI** (1/1 ⏳) | **5.5** | `63¢` | `57/59¢` | `57/59¢` | ⏳ **Poly Take O5.5** @59¢ *(+4.3¢)* |
-| **BOS @ CHI** (1/1 ⏳) | **6.5** | `53¢` | `45/47¢` | `46/48¢` | ⏳ **Poly Take O6.5** @47¢ *(+5.6¢)* |
+| **BOS @ CHI** (1/1 ⏳) | **6.5** | `53¢` | `44/48¢` | `46/48¢` | ⏳ **Kalshi Take O6.5** @48¢ *(+2.9¢)* |
 
 *Note: Today shows all 5.5/6.5 lines; tomorrow shows watches only. v4.4 official requires 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee.*
 </details>
