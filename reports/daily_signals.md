@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 30, 5:53 PM CT · v4.3 Dual-Track*
-*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (110 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (12 pregame lines, 12 w/ vig)*
+*Dec 30, 6:08 PM CT · v4.3 Dual-Track*
+*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (97 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (11 pregame lines, 11 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -19,25 +19,22 @@
 ## 🎯 Today's Official Plays (Wed, Dec 30)
 *No ESPN or Exchange official plays active right now.*
 
-**💎 Best Exchange Spots (v4.3 Core 5.5/6.5 · ≥45¢):**
-- **BUF @ FLA** Poly Take U6.5 `49¢` *(+3.5¢)*
-
 ---
 
-## 📋 Active Slate (Wed, Dec 30 · 4 Games)
+## 📋 Active Slate (Wed, Dec 30 · 3 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **BUF @ FLA**<br>6:00pm CT | 🟢 Luukkonen / 🟢 Markstrom<br>🏥 *-0.14* | **6.28** vs 6.5<br>*(-0.22)* | *Pass · U6.5 53%* `-110` *(EV +0.5%)*<br>🏦 U6.5 Poly `48/49¢` · Kalshi `49/50¢` |
 | **EDM @ BOS**<br>6:30pm CT | 🟡 Levi / 🟢 DiPietro<br>🏥 *+0.23* | **6.36** vs 6.5<br>*(-0.14)* | *Pass · U6.5 52%* `-130` |
 | **SEA @ VAN** 🔋<br>8:30pm CT | ⚪ Daccord / 🟡 Merilainen<br>🏥 *+0.08* | **6.61** vs 6.5<br>*(+0.11)* | *⏳ Pending · O6.5 52%* `-115` *(EV -2.2%)* |
 | **TOR @ LAK** 🔋<br>9:00pm CT | ⚪ Bobrovsky / 🟢 Forsberg<br>🏥 *+0.14* | **6.83** vs 6.5<br>*(+0.33)* | *⏳ Pending · O6.5 55%* `+105` *(EV +12.3%)* |
 
 <details>
-<summary>🔒 Started Games (1 Game) — Tap to expand</summary>
+<summary>🔒 Started Games (2 Games) — Tap to expand</summary>
 
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
 | **WSH @ NYI**<br>🔒 3:00pm CT | 🟢 Thompson / 🟢 Sorokin<br>🏥 *-0.30* | **5.91** vs 5.5<br>*(+0.41)* | *Pass · O5.5 52%* `-130` |
+| **BUF @ FLA**<br>🔒 6:00pm CT | 🟢 Luukkonen / 🟢 Markstrom<br>🏥 *-0.14* | **6.28** vs 6.5<br>*(-0.22)* | *Pass · U6.5 53%* `-110` |
 
 </details>
 
@@ -45,16 +42,14 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Core 5.5/6.5 (24 Lines · 1 Verified Edge · 7 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Core 5.5/6.5 (22 Lines · 0 Verified Edges · 7 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **BUF @ FLA** (12/30) | **5.5** | `59¢` | `62/63¢` | `62/63¢` | ➖ Fair |
-| **BUF @ FLA** (12/30) | **6.5** | `47¢` | `51/52¢` | `50/51¢` | 💡 **Poly Take U6.5** @49¢ *(+3.5¢)* |
 | **EDM @ BOS** (12/30) | **5.5** | `59¢` | `58/59¢` | `58/59¢` | ➖ Fair |
 | **EDM @ BOS** (12/30) | **6.5** | `48¢` | `46/47¢` | `46/47¢` | ➖ Fair |
 | **SEA @ VAN** (12/30 ⏳) | **5.5** | `63¢` | `61/62¢` | `61/62¢` | ➖ Fair |
-| **SEA @ VAN** (12/30 ⏳) | **6.5** | `52¢` | `50/51¢` | `50/51¢` | ➖ Fair |
+| **SEA @ VAN** (12/30 ⏳) | **6.5** | `52¢` | `50/51¢` | `51/52¢` | ➖ Fair |
 | **TOR @ LAK** (12/30 ⏳) | **5.5** | `65¢` | `58/59¢` | `59/60¢` | ⏳ **Poly Take O5.5** @59¢ *(+6.4¢)* |
 | **TOR @ LAK** (12/30 ⏳) | **6.5** | `55¢` | `47/48¢` | `47/48¢` | ⏳ **Poly Take O6.5** @48¢ *(+6.9¢)* |
 | **PIT @ OTT** (12/31 ⏳) | **5.5** | `58¢` | `57/58¢` | `58/59¢` | ➖ Fair |
