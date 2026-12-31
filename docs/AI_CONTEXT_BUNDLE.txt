@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 31, 11:38 AM CT · v4.3 Dual-Track*
-*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (111 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (13 pregame lines, 13 w/ vig)*
+*Dec 31, 11:46 AM CT · v4.4 Dual-Track*
+*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (98 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (13 pregame lines, 13 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -46,7 +46,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **Sportsbook (ESPN)** | **10-9** *(52.6%)* | **+0.09u** *(+0.5%)* |
 | **Exchange (Poly/Kalshi)** | **21-29** *(42.0%)* | **-2.74u** *(-5.5%)* |
 
-*v4.3 Out-of-Sample (12/27+): ESPN **0-1** (`-1.00u`) · Exchange **0-4** (`-4.00u`)*
+*v4.3+ Exch (12/27+): **0-4** (`-4.00u`)*
 *ESPN CLV (19 plays): Line **+0.000** · Prob **+0.02%** · Tier 1 (60%+): **4-8***
 *[📋 All Games & Shadow Audit](reports/forward_scorecard.md) · [💎 Exchange Ledger](reports/exchange_scorecard.md) · [🧪 R&D Audit](reports/research_lab.md)*
 
@@ -55,69 +55,66 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 ## 🎯 Today's Official Plays (Thu, Dec 31)
 *No ESPN or Exchange official plays active right now.*
 
+**👀 On Deck (ESPN):** **MTL @ TBL** O5.5 `57%` `-105` (EV +10.6%)
+
 **💎 Best Exchange Spots (Watchlist · Core 5.5/6.5 · ≥45¢):**
-- **WPG @ CGY** Poly Take O6.5 `47¢` *(+4.2¢)*
+- **WPG @ CGY** Poly Take O6.5 `47¢` *(+6.1¢)*
+- **WPG @ CGY** Poly Take O5.5 `58¢` *(+5.7¢)*
 - **COL @ UTA** Poly Take U6.5 `48¢` *(+3.99¢)*
-- **WPG @ CGY** Poly Take O5.5 `58¢` *(+3.95¢)*
 
 ---
 
 ## 📋 Active Slate (Thu, Dec 31 · 8 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **PIT @ OTT**<br>1:00pm CT | 🟢 Silovs / 🟢 Ullmark<br>🏥 *-0.21* | **6.11** vs 6.5<br>*(-0.39)* | *Pass · U6.5 56%* `-125` |
-| **CAR @ DET**<br>1:00pm CT | ⚪ Kochetkov / ⚪ Postava<br>🏥 *-0.14* | **6.37** vs 6.5<br>*(-0.13)* | *⏳ Pending · U6.5 52%* `-122` |
-| **MTL @ TBL**<br>1:00pm CT | ⚪ Fowler / ⚪ Vasilevskiy<br>🏥 *-0.39* | **6.10** vs 5.5<br>*(+0.60)* | *⏳ Pending · O5.5 54%* `-105` *(EV +5.2%)* |
+| **PIT @ OTT**<br>1:00pm CT | 🟢 Silovs / 🟢 Ullmark<br>🏥 *-0.11* | **6.21** vs 6.5<br>*(-0.29)* | *Pass · U6.5 54%* `-125` |
+| **CAR @ DET**<br>1:00pm CT | ⚪ Kochetkov / ⚪ Postava | **6.44** vs 6.5<br>*(-0.06)* | *⏳ Pending · U6.5 51%* `-122` |
+| **MTL @ TBL**<br>1:00pm CT | ⚪ Fowler / ⚪ Vasilevskiy<br>🏥 *-0.20* | **6.29** vs 5.5<br>*(+0.79)* | *⏳ Pending · O5.5 57%* `-105` *(EV +10.6%)* |
 | **WSH @ CBJ** 🔋<br>1:00pm CT | 🟢 Lindgren / 🟢 Talbot | **6.79** vs 6.5<br>*(+0.29)* | *Pass · O6.5 55%* `-122` |
 | **STL @ VGK**<br>2:00pm CT | ⚪ Hofer / ⚪ Hart | **6.47** vs 6.5<br>*(-0.03)* | *⏳ Pending · U6.5 50%* `-115` |
 | **COL @ UTA**<br>5:00pm CT | 🟢 Wedgewood / 🟢 Vejmelka | **6.30** vs 6.5<br>*(-0.20)* | *Pass · U6.5 52%* `-105` |
-| **WPG @ CGY**<br>7:00pm CT | 🟡 Skinner / 🟢 Wolf<br>🏥 *-0.27* | **6.58** vs 6.5<br>*(+0.08)* | *💡 Lean · O6.5 51%* `+105` *(EV +5.1%)*<br>🏦 O6.5 Poly `46/47¢` · Kalshi `46/47¢` |
-| **NYR @ DAL**<br>8:00pm CT | ⚪ Korpisalo / 🟢 DeSmith<br>🏥 *-0.61* | **5.73** vs 5.5<br>*(+0.23)* | *⏳ Pending · U5.5 51%* `+114` *(EV +8.8%)* |
+| **WPG @ CGY**<br>7:00pm CT | 🟡 Skinner / 🟢 Wolf<br>🏥 *-0.14* | **6.71** vs 6.5<br>*(+0.21)* | *💡 Lean · O6.5 53%* `+105` *(EV +8.9%)*<br>🏦 O6.5 Poly `46/47¢` · Kalshi `46/47¢` |
+| **NYR @ DAL**<br>8:00pm CT | ⚪ Korpisalo / 🟢 DeSmith<br>🏥 *-0.30* | **6.04** vs 5.5<br>*(+0.54)* | *⏳ Pending · O5.5 54%* `-135` |
 
 ---
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Core 5.5/6.5 (3 Verified Edges · 8 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Core 5.5/6.5 (3 Verified Edges · 5 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **PIT @ OTT** (12/31) | **5.5** | `55¢` | `57/58¢` | - | ➖ Fair |
-| **PIT @ OTT** (12/31) | **6.5** | `44¢` | `45/46¢` | - | ➖ Fair |
-| **CAR @ DET** (12/31 ⏳) | **5.5** | `59¢` | `58/59¢` | - | ➖ Fair |
-| **CAR @ DET** (12/31 ⏳) | **6.5** | `48¢` | `46/47¢` | - | ➖ Fair |
-| **MTL @ TBL** (12/31 ⏳) | **5.5** | `54¢` | `49/50¢` | - | ⏳ **Poly Take O5.5** @50¢ *(+3.95¢)* |
-| **MTL @ TBL** (12/31 ⏳) | **6.5** | `43¢` | `38/39¢` | - | ➖ Fair |
+| **PIT @ OTT** (12/31) | **5.5** | `57¢` | `57/58¢` | - | ➖ Fair |
+| **PIT @ OTT** (12/31) | **6.5** | `46¢` | `45/46¢` | - | ➖ Fair |
+| **CAR @ DET** (12/31 ⏳) | **5.5** | `60¢` | `58/59¢` | - | ➖ Fair |
+| **CAR @ DET** (12/31 ⏳) | **6.5** | `49¢` | `46/47¢` | - | ➖ Fair |
+| **MTL @ TBL** (12/31 ⏳) | **5.5** | `57¢` | `49/50¢` | - | ⏳ **Poly Take O5.5** @50¢ *(+6.7¢)* |
+| **MTL @ TBL** (12/31 ⏳) | **6.5** | `46¢` | `38/39¢` | - | ▫️ Poly O6.5 @39¢ *(+6.8¢ · <45¢)* |
 | **WSH @ CBJ** (12/31) | **5.5** | `66¢` | `64/65¢` | - | ➖ Fair |
 | **WSH @ CBJ** (12/31) | **6.5** | `55¢` | `53/54¢` | - | ➖ Fair |
 | **STL @ VGK** (12/31 ⏳) | **5.5** | `61¢` | `60/61¢` | - | ➖ Fair |
 | **STL @ VGK** (12/31 ⏳) | **6.5** | `50¢` | `48/49¢` | - | ➖ Fair |
 | **COL @ UTA** (12/31) | **5.5** | `59¢` | `62/63¢` | `62/63¢` | ➖ Fair |
 | **COL @ UTA** (12/31) | **6.5** | `48¢` | `52/53¢` | `52/53¢` | 💡 **Poly Take U6.5** @48¢ *(+3.99¢)* |
-| **WPG @ CGY** (12/31) | **5.5** | `62¢` | `57/58¢` | `57/58¢` | 💡 **Poly Take O5.5** @58¢ *(+3.95¢)* |
-| **WPG @ CGY** (12/31) | **6.5** | `51¢` | `46/47¢` | `46/47¢` | 🔥 **Poly Take O6.5** @47¢ *(+4.2¢)* |
-| **NYR @ DAL** (12/31 ⏳) | **5.5** | `49¢` | `54/55¢` | `54/55¢` | ⏳ **Poly Take U5.5** @46¢ *(+4.9¢)* |
-| **NYR @ DAL** (12/31 ⏳) | **6.5** | `38¢` | `43/44¢` | `43/44¢` | ⏳ **Poly Take U6.5** @57¢ *(+4.9¢)* |
+| **WPG @ CGY** (12/31) | **5.5** | `64¢` | `57/58¢` | `57/58¢` | 🔥 **Poly Take O5.5** @58¢ *(+5.7¢)* |
+| **WPG @ CGY** (12/31) | **6.5** | `53¢` | `46/47¢` | `46/47¢` | 🔥 **Poly Take O6.5** @47¢ *(+6.1¢)* |
+| **NYR @ DAL** (12/31 ⏳) | **5.5** | `54¢` | `55/56¢` | `54/55¢` | ➖ Fair |
+| **NYR @ DAL** (12/31 ⏳) | **6.5** | `43¢` | `43/45¢` | `43/44¢` | ➖ Fair |
 | **FLA @ NSH** (1/1 ⏳) | **5.5** | `63¢` | `59/60¢` | `58/59¢` | ⏳ **Poly Take O5.5** @60¢ *(+3.1¢)* |
 | **FLA @ NSH** (1/1 ⏳) | **6.5** | `52¢` | `46/48¢` | `46/48¢` | ⏳ **Poly Take O6.5** @48¢ *(+4.3¢)* |
-| **BOS @ CHI** (1/1 ⏳) | **5.5** | `64¢` | `57/59¢` | `57/59¢` | ⏳ **Poly Take O5.5** @59¢ *(+5.4¢)* |
-| **BOS @ CHI** (1/1 ⏳) | **6.5** | `54¢` | `45/48¢` | `46/48¢` | ⏳ **Poly Take O6.5** @48¢ *(+5.8¢)* |
-| **MIN @ PIT** (1/1 ⏳) | **6.5** | `46¢` | `48/50¢` | `48/50¢` | ⏳ **Poly Bid U6.5** @50¢ *(+4.2¢)* |
+| **BOS @ CHI** (1/1 ⏳) | **5.5** | `63¢` | `57/59¢` | `57/59¢` | ⏳ **Poly Take O5.5** @59¢ *(+4.3¢)* |
+| **BOS @ CHI** (1/1 ⏳) | **6.5** | `53¢` | `45/47¢` | `46/48¢` | ⏳ **Poly Take O6.5** @47¢ *(+5.6¢)* |
 
-*Note: Today shows all 5.5/6.5 lines; tomorrow shows watches only. v4.3 official requires 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee.*
+*Note: Today shows all 5.5/6.5 lines; tomorrow shows watches only. v4.4 official requires 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee.*
 </details>
 
 <details>
-<summary>🏥 Key Star Injuries (6 Games, |Adj|≥0.15) — Tap to expand</summary>
+<summary>🏥 Key Star Injuries (2 Games, |Adj|≥0.15) — Tap to expand</summary>
 
 | Date | Matchup | Adj | Missing Star Skaters |
 |:---|:---|---:|:---|
-| 12/31 | **NYR @ DAL** | `-0.61` | DAL:Robertson(-0.34), DAL:Rantanen(-0.27) |
-| 12/31 | **MTL @ TBL** | `-0.39` | MTL:Larkin(-0.08), MTL:Guhle(+0.04), TBL:Kucherov(-0.35) |
-| 12/31 | **WPG @ CGY** | `-0.27` | WPG:Vilardi(-0.26) |
-| 12/31 | **PIT @ OTT** | `-0.21` | PIT:Rakell(-0.22) |
-| 1/1 | **MIN @ PIT** | `-0.21` | PIT:Rakell(-0.22) |
-| 1/1 | **BOS @ CHI** | `+0.17` | BOS:Borgen(+0.14), BOS:Lindholm(+0.06), CHI:Bedard(-0.04) |
+| 12/31 | **NYR @ DAL** | `-0.30` | DAL:Robertson(-0.17), DAL:Rantanen(-0.14) |
+| 12/31 | **MTL @ TBL** | `-0.20` | MTL:Larkin(-0.04), TBL:Kucherov(-0.17) |
 
 </details>
 
@@ -127,7 +124,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
 | **FLA @ NSH**<br>1/1 · 1:00pm CT | **6.65** vs 6.5 | 💡 Lean · O6.5 52% `+105` *(EV +7.1%)* |
-| **BOS @ CHI**<br>1/1 · 2:00pm CT | **6.76** vs 6.5<br>*(🏥+0.17)* | 💡 Lean · O6.5 54% `-102` *(EV +7.0%)* |
+| **BOS @ CHI**<br>1/1 · 2:00pm CT | **6.68** vs 6.5 | 💡 Lean · O6.5 53% `-102` *(EV +4.8%)* |
 
 </details>
 
@@ -669,16 +666,20 @@ if __name__ == "__main__":
 
 --- START OF FILE exchange_log.py ---
 # exchange_log.py
-# Separate forward logger & Risk-1u grader for Polymarket / Kalshi official Take plays.
+# Forward logger & Risk-1u grader for Polymarket / Kalshi official plays AND full-slate 5.5/6.5 Exchange snapshots.
 import os
 from datetime import datetime, timezone, timedelta
 import numpy as np
 import pandas as pd
 import config
 from forward_log import grade_pick_outcome
+from prediction_markets import kalshi_taker_fee
 
 EX_LOG_PATH = os.path.join(config.DATA_DIR, "exchange_log.csv")
 EX_GRADED_PATH = os.path.join(config.DATA_DIR, "graded_exchange.csv")
+EX_SNAP_PATH = os.path.join(config.DATA_DIR, "exchange_snapshots.csv")
+EX_SNAP_GRADED_PATH = os.path.join(config.DATA_DIR, "graded_exchange_snapshots.csv")
+
 EX_FIELDS = [
     "game_id", "game_date", "away_team", "home_team", "start_time_utc",
     "logged_at_utc", "fair_total_final", "goalies_verified",
@@ -686,6 +687,12 @@ EX_FIELDS = [
     "ex_eff_cost", "ex_fair_prob", "ex_edge",
     "was_triggered", "trigger_venue", "trigger_pick", "trigger_eff_cost",
     "trigger_fair_prob", "trigger_edge"
+]
+EX_SNAP_FIELDS = [
+    "snap_key", "game_id", "game_date", "away_team", "home_team", "start_time_utc",
+    "logged_at_utc", "line", "goalies_verified", "fair_total_final",
+    "m_over", "mkt_mid", "blend_over",
+    "poly_bid", "poly_ask", "poly_liq", "kalshi_bid", "kalshi_ask", "kalshi_vol"
 ]
 MAX_PROJECTION_AGE_HOURS = 4
 
@@ -695,10 +702,84 @@ def _is_ex_pick(val):
     return p.startswith(("OVER ", "UNDER "))
 
 
+def log_exchange_snapshots(now=None):
+    try:
+        now = now or datetime.now(timezone.utc)
+        today = config.get_nhl_date(now=now)
+        quotes_path = os.path.join(config.DATA_DIR, "exchange_latest_quotes.csv")
+        sched_path = os.path.join(config.DATA_DIR, "schedule.csv")
+        if not os.path.exists(quotes_path) or not os.path.exists(sched_path):
+            return 0
+
+        qdf = pd.read_csv(quotes_path, dtype={"game_id": str})
+        if qdf.empty:
+            return 0
+        sched = pd.read_csv(sched_path, dtype={"game_id": str})
+        merged = qdf.merge(sched[["game_id", "start_time_utc"]].drop_duplicates("game_id"), on="game_id", how="left")
+
+        candidates = {}
+        for _, r in merged.iterrows():
+            if str(r["date"]) != today:
+                continue
+            start = pd.to_datetime(r["start_time_utc"], utc=True, errors="coerce")
+            if pd.isna(start) or now >= start:
+                continue
+            made_at = pd.to_datetime(r["projection_timestamp"], utc=True, errors="coerce")
+            if pd.isna(made_at) or (now - made_at) > timedelta(hours=MAX_PROJECTION_AGE_HOURS):
+                continue
+
+            gid = str(r["game_id"])
+            lv = float(r["line"])
+            skey = f"{gid}_{lv:.1f}"
+            row_dict = {k: ("" if pd.isna(r.get(k, "")) else str(r.get(k, ""))) for k in EX_SNAP_FIELDS}
+            row_dict["snap_key"] = skey
+            row_dict["game_id"] = gid
+            row_dict["game_date"] = str(r["date"])
+            row_dict["away_team"] = str(r["away"])
+            row_dict["home_team"] = str(r["home"])
+            row_dict["start_time_utc"] = str(r["start_time_utc"])
+            row_dict["logged_at_utc"] = now.isoformat()
+            row_dict["line"] = f"{lv:.1f}"
+            candidates[skey] = row_dict
+
+        if not candidates:
+            return 0
+
+        os.makedirs(config.DATA_DIR, exist_ok=True)
+        if os.path.exists(EX_SNAP_PATH):
+            existing_df = pd.read_csv(EX_SNAP_PATH, dtype=str, keep_default_na=False)
+        else:
+            existing_df = pd.DataFrame(columns=EX_SNAP_FIELDS)
+
+        existing_map = {str(sk): idx for idx, sk in enumerate(existing_df["snap_key"])}
+        new_rows = []
+        changed = 0
+        for skey, new_row in candidates.items():
+            if skey not in existing_map:
+                new_rows.append(new_row)
+                changed += 1
+            else:
+                idx = existing_map[skey]
+                old_start = pd.to_datetime(existing_df.at[idx, "start_time_utc"], utc=True, errors="coerce")
+                if pd.notna(old_start) and now < old_start:
+                    for k, v in new_row.items():
+                        existing_df.at[idx, k] = v
+                    changed += 1
+
+        if changed > 0:
+            if new_rows:
+                existing_df = pd.concat([existing_df, pd.DataFrame(new_rows, columns=EX_SNAP_FIELDS)], ignore_index=True)
+            existing_df[EX_SNAP_FIELDS].to_csv(EX_SNAP_PATH, index=False)
+        return changed
+    except Exception:
+        return 0
+
+
 def log_exchange_plays(now=None):
     try:
         now = now or datetime.now(timezone.utc)
         today = config.get_nhl_date(now=now)
+        log_exchange_snapshots(now=now)
 
         proj_path = os.path.join(config.DATA_DIR, "projections.csv")
         sched_path = os.path.join(config.DATA_DIR, "schedule.csv")
@@ -812,6 +893,86 @@ def compute_exchange_stats(df):
     }
 
 
+def _score_exchange_snapshots(hist, hist_cols):
+    if not os.path.exists(EX_SNAP_PATH):
+        return []
+    try:
+        sdf = pd.read_csv(EX_SNAP_PATH)
+        if sdf.empty:
+            return []
+        sdf["game_id"] = pd.to_numeric(sdf["game_id"], errors="coerce")
+        sdf = sdf.dropna(subset=["game_id"]).copy()
+        sdf["game_id"] = sdf["game_id"].astype(int)
+        sm = sdf.merge(hist[hist_cols], left_on="game_id", right_on="gameId", how="inner").sort_values(["game_date", "start_time_utc"])
+        if sm.empty:
+            return []
+        sm["settlement_total_goals"] = sm["sportsbook_total_goals"] if "sportsbook_total_goals" in sm.columns else sm["actual_total_goals"]
+        sm.to_csv(EX_SNAP_GRADED_PATH, index=False)
+
+        best_by_gid = {}
+        for _, r in sm.iterrows():
+            if str(r.get("goalies_verified", "")).strip().lower() != "true":
+                continue
+            lv = pd.to_numeric(r.get("line"), errors="coerce")
+            bo = pd.to_numeric(r.get("blend_over"), errors="coerce")
+            y = pd.to_numeric(r.get("settlement_total_goals"), errors="coerce")
+            if pd.isna(lv) or pd.isna(bo) or pd.isna(y):
+                continue
+
+            options = []
+            pb, pa = pd.to_numeric(r.get("poly_bid"), errors="coerce"), pd.to_numeric(r.get("poly_ask"), errors="coerce")
+            pliq = float(pd.to_numeric(r.get("poly_liq"), errors="coerce") or 0.0)
+            if pd.notna(pb) and pd.notna(pa) and (pa - pb) <= 0.030001 and pliq >= 2500.0:
+                options.append(("OVER", float(bo), float(pa), 0.0))
+                options.append(("UNDER", 1.0 - float(bo), round(1.0 - float(pb), 4), 0.0))
+
+            kb, ka = pd.to_numeric(r.get("kalshi_bid"), errors="coerce"), pd.to_numeric(r.get("kalshi_ask"), errors="coerce")
+            if pd.notna(kb) and pd.notna(ka) and (ka - kb) <= 0.030001:
+                options.append(("OVER", float(bo), float(ka), kalshi_taker_fee(float(ka))))
+                ua = round(1.0 - float(kb), 4)
+                options.append(("UNDER", 1.0 - float(bo), ua, kalshi_taker_fee(ua)))
+
+            gid = int(r["game_id"])
+            for side, p_est, ask, fee in options:
+                if ask < 0.45 or ask > 0.85:
+                    continue
+                eff = round(ask + fee, 4)
+                edge = round(p_est - eff, 4)
+                cur = best_by_gid.get(gid)
+                if cur is None or edge > cur["edge"]:
+                    best_by_gid[gid] = {"pick": f"{side} {float(lv):.1f}", "cost": eff, "edge": edge, "y": float(y)}
+
+        if not best_by_gid:
+            return []
+
+        lines = [
+            f"## 🔍 Full-Slate Exchange Snapshot Sweep ({len(sm)} Lines / {len(best_by_gid)} Verified Games)",
+            "| Edge Gate | Record | Win % | Units | ROI |",
+            "|:---|:---:|:---:|:---:|:---:|",
+        ]
+        for gate in (0.02, 0.03, 0.04):
+            w, l, u_sum = 0, 0, 0.0
+            for item in best_by_gid.values():
+                if item["edge"] < gate:
+                    continue
+                res = grade_pick_outcome(item["pick"], item["y"])
+                c = item["cost"]
+                if res == "W":
+                    w += 1
+                    u_sum += (1.0 - c) / c
+                elif res == "L":
+                    l += 1
+                    u_sum -= 1.0
+            n = w + l
+            pct = f"{w / n * 100:.1f}%" if n else "—"
+            roi = f"{u_sum / n * 100:+.1f}%" if n else "—"
+            lines.append(f"| `>= +{gate*100:.0f}¢` | {w}-{l} | {pct} | `{u_sum:+.2f}u` | {roi} |")
+        lines.append("")
+        return lines
+    except Exception:
+        return []
+
+
 def score_exchange():
     try:
         os.makedirs(config.REPORTS_DIR, exist_ok=True)
@@ -853,6 +1014,8 @@ def score_exchange():
             f"- **Net Units (Risk 1u):** **`{st['units']:+.2f}u` ({st['roi']:+.1f}% ROI)**",
             "",
         ]
+
+        lines.extend(_score_exchange_snapshots(hist, hist_cols))
 
         if not m.empty:
             lines += [
@@ -3133,11 +3296,18 @@ GOALIE_TRANSFER_WEIGHT = 1.00
 MARKET_MODEL_ALPHA = 0.85
 MIN_STRAIGHT_EDGE = 0.30
 MIN_STRAIGHT_PROB = 0.555
-MIN_EV_PROB_BUFFER = 0.04
+MIN_EV_PROB_BUFFER = 0.020
 MIN_EXCHANGE_TAKE_EDGE = 0.04
 EXCHANGE_MIN_COST = 0.45
 PRE_DROP_LOCK_MINS = 90.0
 CONFIRMED_LOCK_MINS = 180.0
+EX_QUOTES_PATH = os.path.join(config.DATA_DIR, "exchange_latest_quotes.csv")
+EX_QUOTE_COLS = [
+    "date", "game_id", "away", "home", "line", "goalies_verified",
+    "fair_total_final", "m_over", "mkt_mid", "blend_over",
+    "poly_bid", "poly_ask", "poly_liq", "kalshi_bid", "kalshi_ask",
+    "kalshi_vol", "projection_timestamp"
+]
 
 
 def _is_verified_starter(goalie_str):
@@ -3343,6 +3513,7 @@ def generate_projections():
                 }
 
         projections = []
+        ex_quote_rows = []
         goalie_misses = []
         pred_timestamp = config.get_utc_timestamp()
 
@@ -3406,7 +3577,6 @@ def generate_projections():
             h_ok, h_name, h_status = _is_verified_starter(g_home)
             goalies_verified = a_ok and h_ok
 
-            # v4.3: CONFIRMED/CONFIRMED goalies switched 0/322 (0.0%) at T-180m; PROJECTED stays at T-90m.
             both_confirmed = goalies_verified and a_status == "CONFIRMED" and h_status == "CONFIRMED"
             lock_limit = CONFIRMED_LOCK_MINS if both_confirmed else PRE_DROP_LOCK_MINS
             within_lock_window = (0.0 < mins_to_start <= lock_limit)
@@ -3470,7 +3640,6 @@ def generate_projections():
                 dec_mod = p_o_mod + p_u_mod
                 m_over = (p_o_mod / dec_mod) if dec_mod > 0 else 0.5
 
-                # v4.3: De-vigged probability-space blend (strictly beat mean-space blend on Brier & LogLoss)
                 imp_o = american_to_implied_prob(over_odds)
                 imp_u = american_to_implied_prob(under_odds)
                 if imp_o is not None and imp_u is not None and (imp_o + imp_u) > 0:
@@ -3493,13 +3662,39 @@ def generate_projections():
                 over_odds, under_odds, goalies_verified, within_lock_window=within_lock_window
             )
 
-            # v4.3: Official Exchange Take Play (core 5.5/6.5 lines, cost >= 0.45, T-180m if both CONFIRMED else T-90m)
+            game_books = exchange_books.get((date, away, home))
+            if game_books and (pd.isna(scheduled_start) or now_utc < scheduled_start):
+                p_map = game_books.get("poly", {})
+                k_map = game_books.get("kalshi", {})
+                for lv in CORE_EXCHANGE_LINES:
+                    p_info = p_map.get(lv)
+                    k_info = k_map.get(lv)
+                    if not p_info and not k_info:
+                        continue
+                    m_ov = get_nhl_empirical_probs(pmf_final, lv)[0]
+                    mids = [x["mid"] for x in (p_info, k_info) if x]
+                    mkt_mid = float(np.mean(mids))
+                    blend_ov = MARKET_MODEL_ALPHA * m_ov + (1.0 - MARKET_MODEL_ALPHA) * mkt_mid
+                    ex_quote_rows.append({
+                        "date": date, "game_id": game_id, "away": away, "home": home,
+                        "line": lv, "goalies_verified": goalies_verified,
+                        "fair_total_final": fair_total_final,
+                        "m_over": round(m_ov, 4), "mkt_mid": round(mkt_mid, 4), "blend_over": round(blend_ov, 4),
+                        "poly_bid": p_info["bid"] if p_info else np.nan,
+                        "poly_ask": p_info["ask"] if p_info else np.nan,
+                        "poly_liq": p_info.get("liq", 0.0) if p_info else np.nan,
+                        "kalshi_bid": k_info["bid"] if k_info else np.nan,
+                        "kalshi_ask": k_info["ask"] if k_info else np.nan,
+                        "kalshi_vol": k_info.get("vol", 0.0) if k_info else np.nan,
+                        "projection_timestamp": pred_timestamp,
+                    })
+
             ex_best = None
             if goalies_verified and within_lock_window:
                 m_probs = {lv: get_nhl_empirical_probs(pmf_final, lv)[0] for lv in ALLOWED_TOTAL_LINES}
                 ex_best = select_best_exchange_play(
                     m_probs,
-                    exchange_books.get((date, away, home)),
+                    game_books,
                     market_alpha=MARKET_MODEL_ALPHA,
                     min_take_edge=MIN_EXCHANGE_TAKE_EDGE,
                     min_cost=EXCHANGE_MIN_COST,
@@ -3559,6 +3754,7 @@ def generate_projections():
             projections.append(row)
 
         write_goalie_misses(goalie_misses)
+        pd.DataFrame(ex_quote_rows, columns=EX_QUOTE_COLS).to_csv(EX_QUOTES_PATH, index=False)
 
         if projections:
             df_proj = pd.DataFrame(projections)
@@ -3916,6 +4112,7 @@ from project import (
 
 STAR_ONLY_START = "2026-12-03"
 V43_START_DATE = "2026-12-27"
+V44_START_DATE = "2026-12-31"
 LEAN_MIN_EV_PCT = 3.0
 EX_MAX_SPREAD = 0.03
 EX_MIN_POLY_LIQ = 2500.0
@@ -4189,7 +4386,6 @@ def _compute_exchange_opportunities(df_scope, books, base_pmf, fired_ex_gids=Non
             elif is_eligible and (not is_verified) and (is_take or edge_val >= 0.035):
                 watch_count += 1
 
-            # Show all 5.5/6.5 rows for today; for tomorrow show only genuine watches to keep table crisp
             if (not is_today) and (not is_eligible):
                 continue
 
@@ -4433,19 +4629,18 @@ def _build_hud_table():
         f"| **Exchange (Poly/Kalshi)** | {ex_rec_cell} | {ex_unit_cell} |",
     ]
 
-    # v4.3 Out-of-sample split line (for tracking Dec 27+ cleanly alongside full epoch)
-    v43_sb = compute_official_action_stats(m, min_date=V43_START_DATE)
+    v44_sb = compute_official_action_stats(m, min_date=V44_START_DATE)
     v43_ex_df = ex_m[ex_m["game_date"].astype(str) >= V43_START_DATE].copy() if (not ex_m.empty and "game_date" in ex_m.columns) else pd.DataFrame()
     v43_ex = compute_exchange_stats(v43_ex_df)
-    v43_bits = []
-    if v43_sb and v43_sb["total"] > 0:
-        sb_r = _fmt_record(v43_sb["w"], v43_sb["l"], v43_sb["p"])
-        v43_bits.append(f"ESPN **{sb_r}** (`{v43_sb['units']:+.2f}u`)")
+    split_bits = []
+    if v44_sb and v44_sb["total"] > 0:
+        sb_r = _fmt_record(v44_sb["w"], v44_sb["l"], v44_sb["p"])
+        split_bits.append(f"v4.4 ESPN (12/31+): **{sb_r}** (`{v44_sb['units']:+.2f}u`)")
     if v43_ex and v43_ex["total"] > 0:
         ex_r = _fmt_record(v43_ex["w"], v43_ex["l"], v43_ex["p"])
-        v43_bits.append(f"Exchange **{ex_r}** (`{v43_ex['units']:+.2f}u`)")
-    if v43_bits:
-        lines.append(f"\n*v4.3 Out-of-Sample (12/27+): {' · '.join(v43_bits)}*")
+        split_bits.append(f"v4.3+ Exch (12/27+): **{ex_r}** (`{v43_ex['units']:+.2f}u`)")
+    if split_bits:
+        lines.append(f"\n*{' · '.join(split_bits)}*")
 
     clv = compute_clv_stats(m, min_date=V2_START_DATE)
     if clv:
@@ -4975,7 +5170,7 @@ def generate_signals_report():
 
         report = [
             "# 🏒 NHL Totals Command Center",
-            f"*{now_ct} · v4.3 Dual-Track*",
+            f"*{now_ct} · v4.4 Dual-Track*",
             f"*{feed_status}*",
             "",
         ]
@@ -5162,7 +5357,7 @@ def generate_signals_report():
                 "|:---|:---:|:---:|:---:|:---:|:---|",
             ] + drawer_rows + [
                 "",
-                "*Note: Today shows all 5.5/6.5 lines; tomorrow shows watches only. v4.3 official requires 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee.*",
+                "*Note: Today shows all 5.5/6.5 lines; tomorrow shows watches only. v4.4 official requires 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee.*",
                 "</details>",
                 "",
             ]
@@ -5207,10 +5402,10 @@ SKATER_SOURCE_PATH = os.path.join(config.DATA_DIR, "skater_source.txt")
 SKATER_MISSES_PATH = os.path.join(config.DATA_DIR, "skater_misses.csv")
 SEASON_YEARS = ["2025", "2026"]
 
-# Backtested Star-Only specification (333-game 2026 RMSE 2.3175 -> 2.2987; recent 110g 2.5196 -> 2.4988)
+# Star-Only specification (193g Dec 3+ on top of Goalies: w=0.50 best MAE 1.7684 & Sim ROI +31.9%)
 STAR_STABILIZATION_MINS = 1500.0
 MIN_STAR_TOI_PG = 17.5
-SKATER_TRANSFER_WEIGHT = 1.00
+SKATER_TRANSFER_WEIGHT = 0.50
 DEFINITE_OUT_STATUSES = {"out", "injured reserve", "suspension"}
 REQUIRED_SKATER_COLS = [
     "name", "team", "icetime", "games_played",
@@ -5692,7 +5887,6 @@ def test_exchange_v43_core_lines_and_min_cost():
     model_probs = {4.5: 0.90, 5.5: 0.57, 6.5: 0.54, 7.5: 0.38}
     books = {
         "poly": {
-            # U5.5 @36c (<45c) and O7.5 @31c (alt line & <45c) must be skipped; O6.5 @48c selected
             5.5: {"bid": 0.64, "ask": 0.65, "mid": 0.645, "liq": 10000.0},
             6.5: {"bid": 0.47, "ask": 0.48, "mid": 0.475, "liq": 10000.0},
             7.5: {"bid": 0.30, "ask": 0.31, "mid": 0.305, "liq": 10000.0},
@@ -5760,8 +5954,12 @@ def test_official_call_rules_and_lock_window():
     pick, _, _ = determine_official_call(6.60, np.nan, np.nan, np.nan, None, None, True)
     assert pick == "PASS"
 
-    pick, _, _ = determine_official_call(6.40, 5.5, 0.59, 0.41, -130, 110, True)
+    # -130 BE = 56.52%; with v4.4 BE+2.0% buffer (58.52%), 57% passes while 59% triggers
+    pick, _, _ = determine_official_call(6.40, 5.5, 0.57, 0.43, -130, 110, True)
     assert pick == "PASS"
+
+    pick_ok, _, _ = determine_official_call(6.40, 5.5, 0.59, 0.41, -130, 110, True)
+    assert pick_ok == "OVER 5.5"
 
     pick_early, disp_early, prob_early = determine_official_call(6.45, 6.0, 0.58, 0.42, -110, -110, True, within_lock_window=False)
     assert pick_early == "PASS"
@@ -6214,10 +6412,10 @@ jobs:
           git push
 
 --- START OF FILE reports/daily_signals.md ---
-# [TRUNCATED to first 120 of 137 lines]
+# [TRUNCATED to first 120 of 134 lines]
 # 🏒 NHL Totals Command Center
-*Dec 31, 11:38 AM CT · v4.3 Dual-Track*
-*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (111 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (13 pregame lines, 13 w/ vig)*
+*Dec 31, 11:46 AM CT · v4.4 Dual-Track*
+*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (98 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (13 pregame lines, 13 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -6227,7 +6425,7 @@ jobs:
 | **Sportsbook (ESPN)** | **10-9** *(52.6%)* | **+0.09u** *(+0.5%)* |
 | **Exchange (Poly/Kalshi)** | **21-29** *(42.0%)* | **-2.74u** *(-5.5%)* |
 
-*v4.3 Out-of-Sample (12/27+): ESPN **0-1** (`-1.00u`) · Exchange **0-4** (`-4.00u`)*
+*v4.3+ Exch (12/27+): **0-4** (`-4.00u`)*
 *ESPN CLV (19 plays): Line **+0.000** · Prob **+0.02%** · Tier 1 (60%+): **4-8***
 *[📋 All Games & Shadow Audit](reports/forward_scorecard.md) · [💎 Exchange Ledger](reports/exchange_scorecard.md) · [🧪 R&D Audit](reports/research_lab.md)*
 
@@ -6236,69 +6434,66 @@ jobs:
 ## 🎯 Today's Official Plays (Thu, Dec 31)
 *No ESPN or Exchange official plays active right now.*
 
+**👀 On Deck (ESPN):** **MTL @ TBL** O5.5 `57%` `-105` (EV +10.6%)
+
 **💎 Best Exchange Spots (Watchlist · Core 5.5/6.5 · ≥45¢):**
-- **WPG @ CGY** Poly Take O6.5 `47¢` *(+4.2¢)*
+- **WPG @ CGY** Poly Take O6.5 `47¢` *(+6.1¢)*
+- **WPG @ CGY** Poly Take O5.5 `58¢` *(+5.7¢)*
 - **COL @ UTA** Poly Take U6.5 `48¢` *(+3.99¢)*
-- **WPG @ CGY** Poly Take O5.5 `58¢` *(+3.95¢)*
 
 ---
 
 ## 📋 Active Slate (Thu, Dec 31 · 8 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **PIT @ OTT**<br>1:00pm CT | 🟢 Silovs / 🟢 Ullmark<br>🏥 *-0.21* | **6.11** vs 6.5<br>*(-0.39)* | *Pass · U6.5 56%* `-125` |
-| **CAR @ DET**<br>1:00pm CT | ⚪ Kochetkov / ⚪ Postava<br>🏥 *-0.14* | **6.37** vs 6.5<br>*(-0.13)* | *⏳ Pending · U6.5 52%* `-122` |
-| **MTL @ TBL**<br>1:00pm CT | ⚪ Fowler / ⚪ Vasilevskiy<br>🏥 *-0.39* | **6.10** vs 5.5<br>*(+0.60)* | *⏳ Pending · O5.5 54%* `-105` *(EV +5.2%)* |
+| **PIT @ OTT**<br>1:00pm CT | 🟢 Silovs / 🟢 Ullmark<br>🏥 *-0.11* | **6.21** vs 6.5<br>*(-0.29)* | *Pass · U6.5 54%* `-125` |
+| **CAR @ DET**<br>1:00pm CT | ⚪ Kochetkov / ⚪ Postava | **6.44** vs 6.5<br>*(-0.06)* | *⏳ Pending · U6.5 51%* `-122` |
+| **MTL @ TBL**<br>1:00pm CT | ⚪ Fowler / ⚪ Vasilevskiy<br>🏥 *-0.20* | **6.29** vs 5.5<br>*(+0.79)* | *⏳ Pending · O5.5 57%* `-105` *(EV +10.6%)* |
 | **WSH @ CBJ** 🔋<br>1:00pm CT | 🟢 Lindgren / 🟢 Talbot | **6.79** vs 6.5<br>*(+0.29)* | *Pass · O6.5 55%* `-122` |
 | **STL @ VGK**<br>2:00pm CT | ⚪ Hofer / ⚪ Hart | **6.47** vs 6.5<br>*(-0.03)* | *⏳ Pending · U6.5 50%* `-115` |
 | **COL @ UTA**<br>5:00pm CT | 🟢 Wedgewood / 🟢 Vejmelka | **6.30** vs 6.5<br>*(-0.20)* | *Pass · U6.5 52%* `-105` |
-| **WPG @ CGY**<br>7:00pm CT | 🟡 Skinner / 🟢 Wolf<br>🏥 *-0.27* | **6.58** vs 6.5<br>*(+0.08)* | *💡 Lean · O6.5 51%* `+105` *(EV +5.1%)*<br>🏦 O6.5 Poly `46/47¢` · Kalshi `46/47¢` |
-| **NYR @ DAL**<br>8:00pm CT | ⚪ Korpisalo / 🟢 DeSmith<br>🏥 *-0.61* | **5.73** vs 5.5<br>*(+0.23)* | *⏳ Pending · U5.5 51%* `+114` *(EV +8.8%)* |
+| **WPG @ CGY**<br>7:00pm CT | 🟡 Skinner / 🟢 Wolf<br>🏥 *-0.14* | **6.71** vs 6.5<br>*(+0.21)* | *💡 Lean · O6.5 53%* `+105` *(EV +8.9%)*<br>🏦 O6.5 Poly `46/47¢` · Kalshi `46/47¢` |
+| **NYR @ DAL**<br>8:00pm CT | ⚪ Korpisalo / 🟢 DeSmith<br>🏥 *-0.30* | **6.04** vs 5.5<br>*(+0.54)* | *⏳ Pending · O5.5 54%* `-135` |
 
 ---
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Core 5.5/6.5 (3 Verified Edges · 8 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Core 5.5/6.5 (3 Verified Edges · 5 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **PIT @ OTT** (12/31) | **5.5** | `55¢` | `57/58¢` | - | ➖ Fair |
-| **PIT @ OTT** (12/31) | **6.5** | `44¢` | `45/46¢` | - | ➖ Fair |
-| **CAR @ DET** (12/31 ⏳) | **5.5** | `59¢` | `58/59¢` | - | ➖ Fair |
-| **CAR @ DET** (12/31 ⏳) | **6.5** | `48¢` | `46/47¢` | - | ➖ Fair |
-| **MTL @ TBL** (12/31 ⏳) | **5.5** | `54¢` | `49/50¢` | - | ⏳ **Poly Take O5.5** @50¢ *(+3.95¢)* |
-| **MTL @ TBL** (12/31 ⏳) | **6.5** | `43¢` | `38/39¢` | - | ➖ Fair |
+| **PIT @ OTT** (12/31) | **5.5** | `57¢` | `57/58¢` | - | ➖ Fair |
+| **PIT @ OTT** (12/31) | **6.5** | `46¢` | `45/46¢` | - | ➖ Fair |
+| **CAR @ DET** (12/31 ⏳) | **5.5** | `60¢` | `58/59¢` | - | ➖ Fair |
+| **CAR @ DET** (12/31 ⏳) | **6.5** | `49¢` | `46/47¢` | - | ➖ Fair |
+| **MTL @ TBL** (12/31 ⏳) | **5.5** | `57¢` | `49/50¢` | - | ⏳ **Poly Take O5.5** @50¢ *(+6.7¢)* |
+| **MTL @ TBL** (12/31 ⏳) | **6.5** | `46¢` | `38/39¢` | - | ▫️ Poly O6.5 @39¢ *(+6.8¢ · <45¢)* |
 | **WSH @ CBJ** (12/31) | **5.5** | `66¢` | `64/65¢` | - | ➖ Fair |
 | **WSH @ CBJ** (12/31) | **6.5** | `55¢` | `53/54¢` | - | ➖ Fair |
 | **STL @ VGK** (12/31 ⏳) | **5.5** | `61¢` | `60/61¢` | - | ➖ Fair |
 | **STL @ VGK** (12/31 ⏳) | **6.5** | `50¢` | `48/49¢` | - | ➖ Fair |
 | **COL @ UTA** (12/31) | **5.5** | `59¢` | `62/63¢` | `62/63¢` | ➖ Fair |
 | **COL @ UTA** (12/31) | **6.5** | `48¢` | `52/53¢` | `52/53¢` | 💡 **Poly Take U6.5** @48¢ *(+3.99¢)* |
-| **WPG @ CGY** (12/31) | **5.5** | `62¢` | `57/58¢` | `57/58¢` | 💡 **Poly Take O5.5** @58¢ *(+3.95¢)* |
-| **WPG @ CGY** (12/31) | **6.5** | `51¢` | `46/47¢` | `46/47¢` | 🔥 **Poly Take O6.5** @47¢ *(+4.2¢)* |
-| **NYR @ DAL** (12/31 ⏳) | **5.5** | `49¢` | `54/55¢` | `54/55¢` | ⏳ **Poly Take U5.5** @46¢ *(+4.9¢)* |
-| **NYR @ DAL** (12/31 ⏳) | **6.5** | `38¢` | `43/44¢` | `43/44¢` | ⏳ **Poly Take U6.5** @57¢ *(+4.9¢)* |
+| **WPG @ CGY** (12/31) | **5.5** | `64¢` | `57/58¢` | `57/58¢` | 🔥 **Poly Take O5.5** @58¢ *(+5.7¢)* |
+| **WPG @ CGY** (12/31) | **6.5** | `53¢` | `46/47¢` | `46/47¢` | 🔥 **Poly Take O6.5** @47¢ *(+6.1¢)* |
+| **NYR @ DAL** (12/31 ⏳) | **5.5** | `54¢` | `55/56¢` | `54/55¢` | ➖ Fair |
+| **NYR @ DAL** (12/31 ⏳) | **6.5** | `43¢` | `43/45¢` | `43/44¢` | ➖ Fair |
 | **FLA @ NSH** (1/1 ⏳) | **5.5** | `63¢` | `59/60¢` | `58/59¢` | ⏳ **Poly Take O5.5** @60¢ *(+3.1¢)* |
 | **FLA @ NSH** (1/1 ⏳) | **6.5** | `52¢` | `46/48¢` | `46/48¢` | ⏳ **Poly Take O6.5** @48¢ *(+4.3¢)* |
-| **BOS @ CHI** (1/1 ⏳) | **5.5** | `64¢` | `57/59¢` | `57/59¢` | ⏳ **Poly Take O5.5** @59¢ *(+5.4¢)* |
-| **BOS @ CHI** (1/1 ⏳) | **6.5** | `54¢` | `45/48¢` | `46/48¢` | ⏳ **Poly Take O6.5** @48¢ *(+5.8¢)* |
-| **MIN @ PIT** (1/1 ⏳) | **6.5** | `46¢` | `48/50¢` | `48/50¢` | ⏳ **Poly Bid U6.5** @50¢ *(+4.2¢)* |
+| **BOS @ CHI** (1/1 ⏳) | **5.5** | `63¢` | `57/59¢` | `57/59¢` | ⏳ **Poly Take O5.5** @59¢ *(+4.3¢)* |
+| **BOS @ CHI** (1/1 ⏳) | **6.5** | `53¢` | `45/47¢` | `46/48¢` | ⏳ **Poly Take O6.5** @47¢ *(+5.6¢)* |
 
-*Note: Today shows all 5.5/6.5 lines; tomorrow shows watches only. v4.3 official requires 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee.*
+*Note: Today shows all 5.5/6.5 lines; tomorrow shows watches only. v4.4 official requires 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee.*
 </details>
 
 <details>
-<summary>🏥 Key Star Injuries (6 Games, |Adj|≥0.15) — Tap to expand</summary>
+<summary>🏥 Key Star Injuries (2 Games, |Adj|≥0.15) — Tap to expand</summary>
 
 | Date | Matchup | Adj | Missing Star Skaters |
 |:---|:---|---:|:---|
-| 12/31 | **NYR @ DAL** | `-0.61` | DAL:Robertson(-0.34), DAL:Rantanen(-0.27) |
-| 12/31 | **MTL @ TBL** | `-0.39` | MTL:Larkin(-0.08), MTL:Guhle(+0.04), TBL:Kucherov(-0.35) |
-| 12/31 | **WPG @ CGY** | `-0.27` | WPG:Vilardi(-0.26) |
-| 12/31 | **PIT @ OTT** | `-0.21` | PIT:Rakell(-0.22) |
-| 1/1 | **MIN @ PIT** | `-0.21` | PIT:Rakell(-0.22) |
-| 1/1 | **BOS @ CHI** | `+0.17` | BOS:Borgen(+0.14), BOS:Lindholm(+0.06), CHI:Bedard(-0.04) |
+| 12/31 | **NYR @ DAL** | `-0.30` | DAL:Robertson(-0.17), DAL:Rantanen(-0.14) |
+| 12/31 | **MTL @ TBL** | `-0.20` | MTL:Larkin(-0.04), TBL:Kucherov(-0.17) |
 
 </details>
 
@@ -6308,7 +6503,7 @@ jobs:
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
 | **FLA @ NSH**<br>1/1 · 1:00pm CT | **6.65** vs 6.5 | 💡 Lean · O6.5 52% `+105` *(EV +7.1%)* |
-| **BOS @ CHI**<br>1/1 · 2:00pm CT | **6.76** vs 6.5<br>*(🏥+0.17)* | 💡 Lean · O6.5 54% `-102` *(EV +7.0%)* |
+| **BOS @ CHI**<br>1/1 · 2:00pm CT | **6.68** vs 6.5 | 💡 Lean · O6.5 53% `-102` *(EV +4.8%)* |
 
 </details>
 
@@ -6335,6 +6530,9 @@ jobs:
 **Since 2026-12-03 — Star-Only Era (193 Games)**
 | Metric | Base xG | + Goalies | + Skaters (Final) |
 |:---|---:|---:|---:|
+| RMSE | 2.2794 | **2.2700** | 2.2765 |
+| MAE | 1.7870 | 1.7712 | **1.7710** |
+| Brier (O5.5) | 0.23830 | **0.23819** | 0.24026 |
 
 --- START OF FILE reports/exchange_scorecard.md ---
 # Prediction Market Exchange Scorecard (Risk-1u)
@@ -6552,7 +6750,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3168
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-31T17:38:34.429125+00:00
+### Run Time: 2026-12-31T17:46:08.458499+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (16 new rows)
 
@@ -6745,11 +6943,18 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 29351 lines]
+# [TRUNCATED to first 4 of 29367 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PIT,Sergei Murashov,PROJECTED
+
+--- START OF FILE data/exchange_latest_quotes.csv ---
+# [TRUNCATED to first 4 of 55 lines]
+date,game_id,away,home,line,goalies_verified,fair_total_final,m_over,mkt_mid,blend_over,poly_bid,poly_ask,poly_liq,kalshi_bid,kalshi_ask,kalshi_vol,projection_timestamp
+2026-12-31,2026020642,PIT,OTT,5.5,True,6.21,0.5663,0.575,0.5676,0.57,0.58,82499.0,,,,2026-12-31T17:46:11.842936+00:00
+2026-12-31,2026020642,PIT,OTT,6.5,True,6.21,0.4564,0.455,0.4562,0.45,0.46,171530.0,,,,2026-12-31T17:46:11.842936+00:00
+2026-12-31,2026020643,CAR,DET,5.5,False,6.44,0.6048,0.585,0.6018,0.58,0.59,79395.0,,,,2026-12-31T17:46:11.842936+00:00
 
 --- START OF FILE data/exchange_log.csv ---
 # [TRUNCATED to first 4 of 51 lines]
@@ -6757,6 +6962,13 @@ game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total_fi
 2026020465,2026-12-05,FLA,MTL,2026-12-05T18:00:00Z,2026-12-05T17:53:34.069272+00:00,6.43,True,Poly,OVER 6.5,6.5,0.4,0.0,0.4,0.4801,0.0801,True,Poly,OVER 6.5,0.44,0.4846,0.0446
 2026020470,2026-12-05,COL,NYR,2026-12-06T00:00:00Z,2026-12-05T23:53:35.641080+00:00,5.61,True,Poly,UNDER 5.5,5.5,0.44,0.0,0.44,0.5253,0.0853,True,Poly,UNDER 5.5,0.44,0.5253,0.0853
 2026020469,2026-12-05,TBL,OTT,2026-12-06T00:00:00Z,2026-12-05T23:53:35.641080+00:00,4.96,True,Poly,UNDER 5.5,5.5,0.52,0.0,0.52,0.6396,0.1196,True,Poly,UNDER 5.5,0.52,0.6396,0.1196
+
+--- START OF FILE data/exchange_snapshots.csv ---
+# [TRUNCATED to first 4 of 17 lines]
+snap_key,game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,line,goalies_verified,fair_total_final,m_over,mkt_mid,blend_over,poly_bid,poly_ask,poly_liq,kalshi_bid,kalshi_ask,kalshi_vol
+2026020642_5.5,2026020642,2026-12-31,PIT,OTT,2026-12-31T19:00:00Z,2026-12-31T17:46:13.068176+00:00,5.5,True,6.21,0.5663,0.575,0.5676,0.57,0.58,82499.0,,,
+2026020642_6.5,2026020642,2026-12-31,PIT,OTT,2026-12-31T19:00:00Z,2026-12-31T17:46:13.068176+00:00,6.5,True,6.21,0.4564,0.455,0.4562,0.45,0.46,171530.0,,,
+2026020643_5.5,2026020643,2026-12-31,CAR,DET,2026-12-31T19:00:00Z,2026-12-31T17:46:13.068176+00:00,5.5,False,6.44,0.6048,0.585,0.6018,0.58,0.59,79395.0,,,
 
 --- START OF FILE data/goalie_misses.csv ---
 game_date,team,dfo_name,status,reason
@@ -6855,9 +7067,9 @@ game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,ov
 --- START OF FILE data/projections.csv ---
 # [TRUNCATED to first 4 of 53 lines]
 date,game_id,away,home,away_goalie,home_goalie,goalies_verified,away_gsax,home_gsax,net_goalie_delta,skater_delta,skater_notes,fair_total,fair_total_goalie,fair_total_final,book_line,over_odds,under_odds,market_edge,book_over_pct,book_under_pct,over_55_pct,under_55_pct,over_65_pct,under_65_pct,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,official_pick,call_display,pick_prob,ex_venue,ex_pick,ex_line,ex_price,ex_fee,ex_eff_cost,ex_fair_prob,ex_edge,expected_score,projection_timestamp
-2026-12-31,2026020642,PIT,OTT,Arturs Silovs (CONFIRMED),Linus Ullmark (CONFIRMED),True,-0.1546,0.2134,0.06,-0.215,PIT:Rakell(-0.22),6.38,6.32,6.11,6.5,105.0,-125.0,-0.39,0.4432,0.5568,0.5949,0.4051,0.4861,0.5139,0.5849,0.4151,0.4757,0.5243,0.5491,0.4509,0.4389,0.5611,PASS,➖ Pass (6.11 vs 6.5),0.0,,,,,,,,,PIT 2.54 - OTT 3.57,2026-12-31T17:38:37.235020+00:00
-2026-12-31,2026020643,CAR,DET,Pyotr Kochetkov (UNKNOWN),Michal Postava (UNKNOWN),False,0.0,0.0,0.0,-0.145,DET:Arvidsson(-0.15),6.51,6.51,6.37,6.5,102.0,-122.0,-0.13,0.4827,0.5173,0.6161,0.3839,0.5084,0.4916,0.6161,0.3839,0.5084,0.4916,0.5932,0.4068,0.4843,0.5157,PASS,⏳ Pending Goalies,0.0,,,,,,,,,CAR 3.85 - DET 2.52,2026-12-31T17:38:37.235020+00:00
-2026-12-31,2026020644,MTL,TBL,Jacob Fowler (UNKNOWN),Andrei Vasilevskiy (UNKNOWN),False,0.0,0.0,0.0,-0.393,"MTL:Larkin(-0.08), MTL:Guhle(+0.04), TBL:Kucherov(-0.35)",6.49,6.49,6.1,5.5,-105.0,-115.0,0.6,0.5386,0.4614,0.6129,0.3871,0.505,0.495,0.6129,0.3871,0.505,0.495,0.5473,0.4527,0.4371,0.5629,PASS,⏳ Pending (Lean O5.5),0.5386,,,,,,,,,MTL 2.94 - TBL 3.16,2026-12-31T17:38:37.235020+00:00
+2026-12-31,2026020642,PIT,OTT,Arturs Silovs (CONFIRMED),Linus Ullmark (CONFIRMED),True,-0.1546,0.2134,0.06,-0.108,PIT:Rakell(-0.11),6.38,6.32,6.21,6.5,105.0,-125.0,-0.29,0.4581,0.5419,0.5949,0.4051,0.4861,0.5139,0.5849,0.4151,0.4757,0.5243,0.5663,0.4337,0.4564,0.5436,PASS,➖ Pass (6.21 vs 6.5),0.0,,,,,,,,,PIT 2.58 - OTT 3.63,2026-12-31T17:46:11.842936+00:00
+2026-12-31,2026020643,CAR,DET,Pyotr Kochetkov (UNKNOWN),Michal Postava (UNKNOWN),False,0.0,0.0,0.0,-0.073,DET:Arvidsson(-0.07),6.51,6.51,6.44,6.5,102.0,-122.0,-0.06,0.493,0.507,0.6161,0.3839,0.5084,0.4916,0.6161,0.3839,0.5084,0.4916,0.6048,0.3952,0.4964,0.5036,PASS,⏳ Pending Goalies,0.0,,,,,,,,,CAR 3.89 - DET 2.55,2026-12-31T17:46:11.842936+00:00
+2026-12-31,2026020644,MTL,TBL,Jacob Fowler (UNKNOWN),Andrei Vasilevskiy (UNKNOWN),False,0.0,0.0,0.0,-0.197,"MTL:Larkin(-0.04), TBL:Kucherov(-0.17)",6.49,6.49,6.29,5.5,-105.0,-115.0,0.79,0.5663,0.4337,0.6129,0.3871,0.505,0.495,0.6129,0.3871,0.505,0.495,0.5799,0.4201,0.4704,0.5296,PASS,⏳ Pending (Lean O5.5),0.5663,,,,,,,,,MTL 3.03 - TBL 3.26,2026-12-31T17:46:11.842936+00:00
 
 --- START OF FILE data/schedule.csv ---
 # [TRUNCATED to first 4 of 686 lines]
@@ -6867,11 +7079,11 @@ game_id,game_date,start_time_utc,away_team,home_team,status
 2026020011,2026-10-01,2026-10-01T23:00:00Z,BUF,CBJ,OFF
 
 --- START OF FILE data/skater_misses.csv ---
-# [TRUNCATED to first 4 of 31 lines]
+# [TRUNCATED to first 4 of 19 lines]
 team,espn_name,status,reason
 ANA,Ville Husso,Out,not_in_2026_skaters
-BUF,Matt Grzelcyk,Injured Reserve,not_in_2026_skaters
 COL,Mackenzie Blackwood,Injured Reserve,not_in_2026_skaters
+COL,Trent Miner,Out,not_in_2026_skaters
 
 --- START OF FILE data/skaters_season_2023.csv ---
 # [TRUNCATED to first 4 of 809 lines]

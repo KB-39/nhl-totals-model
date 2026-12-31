@@ -212,11 +212,18 @@ GOALIE_TRANSFER_WEIGHT = 1.00
 MARKET_MODEL_ALPHA = 0.85
 MIN_STRAIGHT_EDGE = 0.30
 MIN_STRAIGHT_PROB = 0.555
-MIN_EV_PROB_BUFFER = 0.04
+MIN_EV_PROB_BUFFER = 0.020
 MIN_EXCHANGE_TAKE_EDGE = 0.04
 EXCHANGE_MIN_COST = 0.45
 PRE_DROP_LOCK_MINS = 90.0
 CONFIRMED_LOCK_MINS = 180.0
+EX_QUOTES_PATH = os.path.join(config.DATA_DIR, "exchange_latest_quotes.csv")
+EX_QUOTE_COLS = [
+    "date", "game_id", "away", "home", "line", "goalies_verified",
+    "fair_total_final", "m_over", "mkt_mid", "blend_over",
+    "poly_bid", "poly_ask", "poly_liq", "kalshi_bid", "kalshi_ask",
+    "kalshi_vol", "projection_timestamp"
+]
 
 
 def _is_verified_starter(goalie_str):
@@ -422,6 +429,7 @@ def generate_projections():
                 }
 
         projections = []
+        ex_quote_rows = []
         goalie_misses = []
         pred_timestamp = config.get_utc_timestamp()
 
@@ -485,7 +493,6 @@ def generate_projections():
             h_ok, h_name, h_status = _is_verified_starter(g_home)
             goalies_verified = a_ok and h_ok
 
-            # v4.3: CONFIRMED/CONFIRMED goalies switched 0/322 (0.0%) at T-180m; PROJECTED stays at T-90m.
             both_confirmed = goalies_verified and a_status == "CONFIRMED" and h_status == "CONFIRMED"
             lock_limit = CONFIRMED_LOCK_MINS if both_confirmed else PRE_DROP_LOCK_MINS
             within_lock_window = (0.0 < mins_to_start <= lock_limit)
@@ -549,7 +556,6 @@ def generate_projections():
                 dec_mod = p_o_mod + p_u_mod
                 m_over = (p_o_mod / dec_mod) if dec_mod > 0 else 0.5
 
-                # v4.3: De-vigged probability-space blend (strictly beat mean-space blend on Brier & LogLoss)
                 imp_o = american_to_implied_prob(over_odds)
                 imp_u = american_to_implied_prob(under_odds)
                 if imp_o is not None and imp_u is not None and (imp_o + imp_u) > 0:
@@ -572,13 +578,39 @@ def generate_projections():
                 over_odds, under_odds, goalies_verified, within_lock_window=within_lock_window
             )
 
-            # v4.3: Official Exchange Take Play (core 5.5/6.5 lines, cost >= 0.45, T-180m if both CONFIRMED else T-90m)
+            game_books = exchange_books.get((date, away, home))
+            if game_books and (pd.isna(scheduled_start) or now_utc < scheduled_start):
+                p_map = game_books.get("poly", {})
+                k_map = game_books.get("kalshi", {})
+                for lv in CORE_EXCHANGE_LINES:
+                    p_info = p_map.get(lv)
+                    k_info = k_map.get(lv)
+                    if not p_info and not k_info:
+                        continue
+                    m_ov = get_nhl_empirical_probs(pmf_final, lv)[0]
+                    mids = [x["mid"] for x in (p_info, k_info) if x]
+                    mkt_mid = float(np.mean(mids))
+                    blend_ov = MARKET_MODEL_ALPHA * m_ov + (1.0 - MARKET_MODEL_ALPHA) * mkt_mid
+                    ex_quote_rows.append({
+                        "date": date, "game_id": game_id, "away": away, "home": home,
+                        "line": lv, "goalies_verified": goalies_verified,
+                        "fair_total_final": fair_total_final,
+                        "m_over": round(m_ov, 4), "mkt_mid": round(mkt_mid, 4), "blend_over": round(blend_ov, 4),
+                        "poly_bid": p_info["bid"] if p_info else np.nan,
+                        "poly_ask": p_info["ask"] if p_info else np.nan,
+                        "poly_liq": p_info.get("liq", 0.0) if p_info else np.nan,
+                        "kalshi_bid": k_info["bid"] if k_info else np.nan,
+                        "kalshi_ask": k_info["ask"] if k_info else np.nan,
+                        "kalshi_vol": k_info.get("vol", 0.0) if k_info else np.nan,
+                        "projection_timestamp": pred_timestamp,
+                    })
+
             ex_best = None
             if goalies_verified and within_lock_window:
                 m_probs = {lv: get_nhl_empirical_probs(pmf_final, lv)[0] for lv in ALLOWED_TOTAL_LINES}
                 ex_best = select_best_exchange_play(
                     m_probs,
-                    exchange_books.get((date, away, home)),
+                    game_books,
                     market_alpha=MARKET_MODEL_ALPHA,
                     min_take_edge=MIN_EXCHANGE_TAKE_EDGE,
                     min_cost=EXCHANGE_MIN_COST,
@@ -638,6 +670,7 @@ def generate_projections():
             projections.append(row)
 
         write_goalie_misses(goalie_misses)
+        pd.DataFrame(ex_quote_rows, columns=EX_QUOTE_COLS).to_csv(EX_QUOTES_PATH, index=False)
 
         if projections:
             df_proj = pd.DataFrame(projections)
@@ -697,6 +730,7 @@ from project import (
 
 STAR_ONLY_START = "2026-12-03"
 V43_START_DATE = "2026-12-27"
+V44_START_DATE = "2026-12-31"
 LEAN_MIN_EV_PCT = 3.0
 EX_MAX_SPREAD = 0.03
 EX_MIN_POLY_LIQ = 2500.0
@@ -970,7 +1004,6 @@ def _compute_exchange_opportunities(df_scope, books, base_pmf, fired_ex_gids=Non
             elif is_eligible and (not is_verified) and (is_take or edge_val >= 0.035):
                 watch_count += 1
 
-            # Show all 5.5/6.5 rows for today; for tomorrow show only genuine watches to keep table crisp
             if (not is_today) and (not is_eligible):
                 continue
 
@@ -1214,19 +1247,18 @@ def _build_hud_table():
         f"| **Exchange (Poly/Kalshi)** | {ex_rec_cell} | {ex_unit_cell} |",
     ]
 
-    # v4.3 Out-of-sample split line (for tracking Dec 27+ cleanly alongside full epoch)
-    v43_sb = compute_official_action_stats(m, min_date=V43_START_DATE)
+    v44_sb = compute_official_action_stats(m, min_date=V44_START_DATE)
     v43_ex_df = ex_m[ex_m["game_date"].astype(str) >= V43_START_DATE].copy() if (not ex_m.empty and "game_date" in ex_m.columns) else pd.DataFrame()
     v43_ex = compute_exchange_stats(v43_ex_df)
-    v43_bits = []
-    if v43_sb and v43_sb["total"] > 0:
-        sb_r = _fmt_record(v43_sb["w"], v43_sb["l"], v43_sb["p"])
-        v43_bits.append(f"ESPN **{sb_r}** (`{v43_sb['units']:+.2f}u`)")
+    split_bits = []
+    if v44_sb and v44_sb["total"] > 0:
+        sb_r = _fmt_record(v44_sb["w"], v44_sb["l"], v44_sb["p"])
+        split_bits.append(f"v4.4 ESPN (12/31+): **{sb_r}** (`{v44_sb['units']:+.2f}u`)")
     if v43_ex and v43_ex["total"] > 0:
         ex_r = _fmt_record(v43_ex["w"], v43_ex["l"], v43_ex["p"])
-        v43_bits.append(f"Exchange **{ex_r}** (`{v43_ex['units']:+.2f}u`)")
-    if v43_bits:
-        lines.append(f"\n*v4.3 Out-of-Sample (12/27+): {' · '.join(v43_bits)}*")
+        split_bits.append(f"v4.3+ Exch (12/27+): **{ex_r}** (`{v43_ex['units']:+.2f}u`)")
+    if split_bits:
+        lines.append(f"\n*{' · '.join(split_bits)}*")
 
     clv = compute_clv_stats(m, min_date=V2_START_DATE)
     if clv:
@@ -1756,7 +1788,7 @@ def generate_signals_report():
 
         report = [
             "# 🏒 NHL Totals Command Center",
-            f"*{now_ct} · v4.3 Dual-Track*",
+            f"*{now_ct} · v4.4 Dual-Track*",
             f"*{feed_status}*",
             "",
         ]
@@ -1943,7 +1975,7 @@ def generate_signals_report():
                 "|:---|:---:|:---:|:---:|:---:|:---|",
             ] + drawer_rows + [
                 "",
-                "*Note: Today shows all 5.5/6.5 lines; tomorrow shows watches only. v4.3 official requires 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee.*",
+                "*Note: Today shows all 5.5/6.5 lines; tomorrow shows watches only. v4.4 official requires 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee.*",
                 "</details>",
                 "",
             ]
@@ -1988,10 +2020,10 @@ SKATER_SOURCE_PATH = os.path.join(config.DATA_DIR, "skater_source.txt")
 SKATER_MISSES_PATH = os.path.join(config.DATA_DIR, "skater_misses.csv")
 SEASON_YEARS = ["2025", "2026"]
 
-# Backtested Star-Only specification (333-game 2026 RMSE 2.3175 -> 2.2987; recent 110g 2.5196 -> 2.4988)
+# Star-Only specification (193g Dec 3+ on top of Goalies: w=0.50 best MAE 1.7684 & Sim ROI +31.9%)
 STAR_STABILIZATION_MINS = 1500.0
 MIN_STAR_TOI_PG = 17.5
-SKATER_TRANSFER_WEIGHT = 1.00
+SKATER_TRANSFER_WEIGHT = 0.50
 DEFINITE_OUT_STATUSES = {"out", "injured reserve", "suspension"}
 REQUIRED_SKATER_COLS = [
     "name", "team", "icetime", "games_played",
@@ -2473,7 +2505,6 @@ def test_exchange_v43_core_lines_and_min_cost():
     model_probs = {4.5: 0.90, 5.5: 0.57, 6.5: 0.54, 7.5: 0.38}
     books = {
         "poly": {
-            # U5.5 @36c (<45c) and O7.5 @31c (alt line & <45c) must be skipped; O6.5 @48c selected
             5.5: {"bid": 0.64, "ask": 0.65, "mid": 0.645, "liq": 10000.0},
             6.5: {"bid": 0.47, "ask": 0.48, "mid": 0.475, "liq": 10000.0},
             7.5: {"bid": 0.30, "ask": 0.31, "mid": 0.305, "liq": 10000.0},
@@ -2541,8 +2572,12 @@ def test_official_call_rules_and_lock_window():
     pick, _, _ = determine_official_call(6.60, np.nan, np.nan, np.nan, None, None, True)
     assert pick == "PASS"
 
-    pick, _, _ = determine_official_call(6.40, 5.5, 0.59, 0.41, -130, 110, True)
+    # -130 BE = 56.52%; with v4.4 BE+2.0% buffer (58.52%), 57% passes while 59% triggers
+    pick, _, _ = determine_official_call(6.40, 5.5, 0.57, 0.43, -130, 110, True)
     assert pick == "PASS"
+
+    pick_ok, _, _ = determine_official_call(6.40, 5.5, 0.59, 0.41, -130, 110, True)
+    assert pick_ok == "OVER 5.5"
 
     pick_early, disp_early, prob_early = determine_official_call(6.45, 6.0, 0.58, 0.42, -110, -110, True, within_lock_window=False)
     assert pick_early == "PASS"
