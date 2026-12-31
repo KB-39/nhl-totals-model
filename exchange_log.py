@@ -1,14 +1,18 @@
 # exchange_log.py
-# Separate forward logger & Risk-1u grader for Polymarket / Kalshi official Take plays.
+# Forward logger & Risk-1u grader for Polymarket / Kalshi official plays AND full-slate 5.5/6.5 Exchange snapshots.
 import os
 from datetime import datetime, timezone, timedelta
 import numpy as np
 import pandas as pd
 import config
 from forward_log import grade_pick_outcome
+from prediction_markets import kalshi_taker_fee
 
 EX_LOG_PATH = os.path.join(config.DATA_DIR, "exchange_log.csv")
 EX_GRADED_PATH = os.path.join(config.DATA_DIR, "graded_exchange.csv")
+EX_SNAP_PATH = os.path.join(config.DATA_DIR, "exchange_snapshots.csv")
+EX_SNAP_GRADED_PATH = os.path.join(config.DATA_DIR, "graded_exchange_snapshots.csv")
+
 EX_FIELDS = [
     "game_id", "game_date", "away_team", "home_team", "start_time_utc",
     "logged_at_utc", "fair_total_final", "goalies_verified",
@@ -16,6 +20,12 @@ EX_FIELDS = [
     "ex_eff_cost", "ex_fair_prob", "ex_edge",
     "was_triggered", "trigger_venue", "trigger_pick", "trigger_eff_cost",
     "trigger_fair_prob", "trigger_edge"
+]
+EX_SNAP_FIELDS = [
+    "snap_key", "game_id", "game_date", "away_team", "home_team", "start_time_utc",
+    "logged_at_utc", "line", "goalies_verified", "fair_total_final",
+    "m_over", "mkt_mid", "blend_over",
+    "poly_bid", "poly_ask", "poly_liq", "kalshi_bid", "kalshi_ask", "kalshi_vol"
 ]
 MAX_PROJECTION_AGE_HOURS = 4
 
@@ -25,10 +35,84 @@ def _is_ex_pick(val):
     return p.startswith(("OVER ", "UNDER "))
 
 
+def log_exchange_snapshots(now=None):
+    try:
+        now = now or datetime.now(timezone.utc)
+        today = config.get_nhl_date(now=now)
+        quotes_path = os.path.join(config.DATA_DIR, "exchange_latest_quotes.csv")
+        sched_path = os.path.join(config.DATA_DIR, "schedule.csv")
+        if not os.path.exists(quotes_path) or not os.path.exists(sched_path):
+            return 0
+
+        qdf = pd.read_csv(quotes_path, dtype={"game_id": str})
+        if qdf.empty:
+            return 0
+        sched = pd.read_csv(sched_path, dtype={"game_id": str})
+        merged = qdf.merge(sched[["game_id", "start_time_utc"]].drop_duplicates("game_id"), on="game_id", how="left")
+
+        candidates = {}
+        for _, r in merged.iterrows():
+            if str(r["date"]) != today:
+                continue
+            start = pd.to_datetime(r["start_time_utc"], utc=True, errors="coerce")
+            if pd.isna(start) or now >= start:
+                continue
+            made_at = pd.to_datetime(r["projection_timestamp"], utc=True, errors="coerce")
+            if pd.isna(made_at) or (now - made_at) > timedelta(hours=MAX_PROJECTION_AGE_HOURS):
+                continue
+
+            gid = str(r["game_id"])
+            lv = float(r["line"])
+            skey = f"{gid}_{lv:.1f}"
+            row_dict = {k: ("" if pd.isna(r.get(k, "")) else str(r.get(k, ""))) for k in EX_SNAP_FIELDS}
+            row_dict["snap_key"] = skey
+            row_dict["game_id"] = gid
+            row_dict["game_date"] = str(r["date"])
+            row_dict["away_team"] = str(r["away"])
+            row_dict["home_team"] = str(r["home"])
+            row_dict["start_time_utc"] = str(r["start_time_utc"])
+            row_dict["logged_at_utc"] = now.isoformat()
+            row_dict["line"] = f"{lv:.1f}"
+            candidates[skey] = row_dict
+
+        if not candidates:
+            return 0
+
+        os.makedirs(config.DATA_DIR, exist_ok=True)
+        if os.path.exists(EX_SNAP_PATH):
+            existing_df = pd.read_csv(EX_SNAP_PATH, dtype=str, keep_default_na=False)
+        else:
+            existing_df = pd.DataFrame(columns=EX_SNAP_FIELDS)
+
+        existing_map = {str(sk): idx for idx, sk in enumerate(existing_df["snap_key"])}
+        new_rows = []
+        changed = 0
+        for skey, new_row in candidates.items():
+            if skey not in existing_map:
+                new_rows.append(new_row)
+                changed += 1
+            else:
+                idx = existing_map[skey]
+                old_start = pd.to_datetime(existing_df.at[idx, "start_time_utc"], utc=True, errors="coerce")
+                if pd.notna(old_start) and now < old_start:
+                    for k, v in new_row.items():
+                        existing_df.at[idx, k] = v
+                    changed += 1
+
+        if changed > 0:
+            if new_rows:
+                existing_df = pd.concat([existing_df, pd.DataFrame(new_rows, columns=EX_SNAP_FIELDS)], ignore_index=True)
+            existing_df[EX_SNAP_FIELDS].to_csv(EX_SNAP_PATH, index=False)
+        return changed
+    except Exception:
+        return 0
+
+
 def log_exchange_plays(now=None):
     try:
         now = now or datetime.now(timezone.utc)
         today = config.get_nhl_date(now=now)
+        log_exchange_snapshots(now=now)
 
         proj_path = os.path.join(config.DATA_DIR, "projections.csv")
         sched_path = os.path.join(config.DATA_DIR, "schedule.csv")
@@ -142,6 +226,86 @@ def compute_exchange_stats(df):
     }
 
 
+def _score_exchange_snapshots(hist, hist_cols):
+    if not os.path.exists(EX_SNAP_PATH):
+        return []
+    try:
+        sdf = pd.read_csv(EX_SNAP_PATH)
+        if sdf.empty:
+            return []
+        sdf["game_id"] = pd.to_numeric(sdf["game_id"], errors="coerce")
+        sdf = sdf.dropna(subset=["game_id"]).copy()
+        sdf["game_id"] = sdf["game_id"].astype(int)
+        sm = sdf.merge(hist[hist_cols], left_on="game_id", right_on="gameId", how="inner").sort_values(["game_date", "start_time_utc"])
+        if sm.empty:
+            return []
+        sm["settlement_total_goals"] = sm["sportsbook_total_goals"] if "sportsbook_total_goals" in sm.columns else sm["actual_total_goals"]
+        sm.to_csv(EX_SNAP_GRADED_PATH, index=False)
+
+        best_by_gid = {}
+        for _, r in sm.iterrows():
+            if str(r.get("goalies_verified", "")).strip().lower() != "true":
+                continue
+            lv = pd.to_numeric(r.get("line"), errors="coerce")
+            bo = pd.to_numeric(r.get("blend_over"), errors="coerce")
+            y = pd.to_numeric(r.get("settlement_total_goals"), errors="coerce")
+            if pd.isna(lv) or pd.isna(bo) or pd.isna(y):
+                continue
+
+            options = []
+            pb, pa = pd.to_numeric(r.get("poly_bid"), errors="coerce"), pd.to_numeric(r.get("poly_ask"), errors="coerce")
+            pliq = float(pd.to_numeric(r.get("poly_liq"), errors="coerce") or 0.0)
+            if pd.notna(pb) and pd.notna(pa) and (pa - pb) <= 0.030001 and pliq >= 2500.0:
+                options.append(("OVER", float(bo), float(pa), 0.0))
+                options.append(("UNDER", 1.0 - float(bo), round(1.0 - float(pb), 4), 0.0))
+
+            kb, ka = pd.to_numeric(r.get("kalshi_bid"), errors="coerce"), pd.to_numeric(r.get("kalshi_ask"), errors="coerce")
+            if pd.notna(kb) and pd.notna(ka) and (ka - kb) <= 0.030001:
+                options.append(("OVER", float(bo), float(ka), kalshi_taker_fee(float(ka))))
+                ua = round(1.0 - float(kb), 4)
+                options.append(("UNDER", 1.0 - float(bo), ua, kalshi_taker_fee(ua)))
+
+            gid = int(r["game_id"])
+            for side, p_est, ask, fee in options:
+                if ask < 0.45 or ask > 0.85:
+                    continue
+                eff = round(ask + fee, 4)
+                edge = round(p_est - eff, 4)
+                cur = best_by_gid.get(gid)
+                if cur is None or edge > cur["edge"]:
+                    best_by_gid[gid] = {"pick": f"{side} {float(lv):.1f}", "cost": eff, "edge": edge, "y": float(y)}
+
+        if not best_by_gid:
+            return []
+
+        lines = [
+            f"## 🔍 Full-Slate Exchange Snapshot Sweep ({len(sm)} Lines / {len(best_by_gid)} Verified Games)",
+            "| Edge Gate | Record | Win % | Units | ROI |",
+            "|:---|:---:|:---:|:---:|:---:|",
+        ]
+        for gate in (0.02, 0.03, 0.04):
+            w, l, u_sum = 0, 0, 0.0
+            for item in best_by_gid.values():
+                if item["edge"] < gate:
+                    continue
+                res = grade_pick_outcome(item["pick"], item["y"])
+                c = item["cost"]
+                if res == "W":
+                    w += 1
+                    u_sum += (1.0 - c) / c
+                elif res == "L":
+                    l += 1
+                    u_sum -= 1.0
+            n = w + l
+            pct = f"{w / n * 100:.1f}%" if n else "—"
+            roi = f"{u_sum / n * 100:+.1f}%" if n else "—"
+            lines.append(f"| `>= +{gate*100:.0f}¢` | {w}-{l} | {pct} | `{u_sum:+.2f}u` | {roi} |")
+        lines.append("")
+        return lines
+    except Exception:
+        return []
+
+
 def score_exchange():
     try:
         os.makedirs(config.REPORTS_DIR, exist_ok=True)
@@ -183,6 +347,8 @@ def score_exchange():
             f"- **Net Units (Risk 1u):** **`{st['units']:+.2f}u` ({st['roi']:+.1f}% ROI)**",
             "",
         ]
+
+        lines.extend(_score_exchange_snapshots(hist, hist_cols))
 
         if not m.empty:
             lines += [
