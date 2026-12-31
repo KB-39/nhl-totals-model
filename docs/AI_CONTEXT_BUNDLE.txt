@@ -35,7 +35,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 31, 11:23 AM CT · v4.3 Dual-Track*
+*Dec 31, 11:38 AM CT · v4.3 Dual-Track*
 *🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (111 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (13 pregame lines, 13 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -83,7 +83,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
 | **PIT @ OTT** (12/31) | **5.5** | `55¢` | `57/58¢` | - | ➖ Fair |
-| **PIT @ OTT** (12/31) | **6.5** | `44¢` | `46/47¢` | - | ➖ Fair |
+| **PIT @ OTT** (12/31) | **6.5** | `44¢` | `45/46¢` | - | ➖ Fair |
 | **CAR @ DET** (12/31 ⏳) | **5.5** | `59¢` | `58/59¢` | - | ➖ Fair |
 | **CAR @ DET** (12/31 ⏳) | **6.5** | `48¢` | `46/47¢` | - | ➖ Fair |
 | **MTL @ TBL** (12/31 ⏳) | **5.5** | `54¢` | `49/50¢` | - | ⏳ **Poly Take O5.5** @50¢ *(+3.95¢)* |
@@ -101,7 +101,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **FLA @ NSH** (1/1 ⏳) | **5.5** | `63¢` | `59/60¢` | `58/59¢` | ⏳ **Poly Take O5.5** @60¢ *(+3.1¢)* |
 | **FLA @ NSH** (1/1 ⏳) | **6.5** | `52¢` | `46/48¢` | `46/48¢` | ⏳ **Poly Take O6.5** @48¢ *(+4.3¢)* |
 | **BOS @ CHI** (1/1 ⏳) | **5.5** | `64¢` | `57/59¢` | `57/59¢` | ⏳ **Poly Take O5.5** @59¢ *(+5.4¢)* |
-| **BOS @ CHI** (1/1 ⏳) | **6.5** | `54¢` | `46/48¢` | `46/48¢` | ⏳ **Poly Take O6.5** @48¢ *(+5.8¢)* |
+| **BOS @ CHI** (1/1 ⏳) | **6.5** | `54¢` | `45/48¢` | `46/48¢` | ⏳ **Poly Take O6.5** @48¢ *(+5.8¢)* |
 | **MIN @ PIT** (1/1 ⏳) | **6.5** | `46¢` | `48/50¢` | `48/50¢` | ⏳ **Poly Bid U6.5** @50¢ *(+4.2¢)* |
 
 *Note: Today shows all 5.5/6.5 lines; tomorrow shows watches only. v4.3 official requires 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee.*
@@ -3576,81 +3576,27 @@ if __name__ == "__main__":
 
 --- START OF FILE research_lab.py ---
 # research_lab.py
-# Post-44 Empirical Audit for v4.2 Dual-Track (strictly observational, zero live changes).
+# Threshold Volume Sweep (Plays/Wk vs ROI) + Skater Weight Audit on Clean Dec 3+ Data.
 import os
-from datetime import datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
-from scipy.optimize import minimize_scalar
 import config
-from forward_log import (
-    V2_START_DATE,
-    _resolve_row_pick,
-    calc_pick_units,
-    grade_pick_outcome,
-    pick_odds_for_row,
-    select_best_shadow_side,
-)
-from goalies import normalize_goalie_name
+from forward_log import V2_START_DATE, calc_pick_units, grade_pick_outcome
 from market_lines import american_to_implied_prob
-from project import build_base_pmf, get_nhl_empirical_probs, tilt_pmf_to_mean
+from project import MARKET_MODEL_ALPHA, build_base_pmf, get_nhl_empirical_probs, tilt_pmf_to_mean
 
 STAR_ONLY_START = "2026-12-03"
-
-
-def _brier(y, p):
-    return float(np.mean((y - p) ** 2))
-
-
-def _logloss(y, p):
-    pc = np.clip(p, 1e-6, 1.0 - 1e-6)
-    return float(-np.mean(y * np.log(pc) + (1.0 - y) * np.log(1.0 - pc)))
+V43_START_DATE = "2026-12-27"
 
 
 def _boot_ci(vals, n_boot=2000, seed=42):
     arr = np.asarray(vals, dtype=float)
-    if len(arr) < 5:
-        return None
+    if len(arr) < 8:
+        return "—"
     rng = np.random.default_rng(seed)
     means = [float(np.mean(rng.choice(arr, size=len(arr), replace=True))) for _ in range(n_boot)]
     lo, hi = np.percentile(means, [2.5, 97.5])
-    return float(lo), float(hi)
-
-
-def _ols_alpha_estimate(y, p_model, p_mkt):
-    """Regresses (y - p_mkt) on (p_model - p_mkt) without intercept to estimate optimal alpha ± SE."""
-    dx = p_model - p_mkt
-    dy = y - p_mkt
-    denom = float(np.sum(dx * dx))
-    if denom <= 1e-9 or len(y) < 10:
-        return None, None
-    alpha = float(np.sum(dx * dy) / denom)
-    resid = dy - alpha * dx
-    s2 = float(np.sum(resid * resid)) / max(1, len(y) - 1)
-    se = float(np.sqrt(max(0.0, s2 / denom)))
-    return alpha, se
-
-
-def _summarize_bets(rows, label):
-    if not rows:
-        return f"| {label} | 0-0 | — | — | — | — |"
-    w = sum(1 for r in rows if r["res"] == "W")
-    l = sum(1 for r in rows if r["res"] == "L")
-    p = sum(1 for r in rows if r["res"] == "P")
-    dec = w + l
-    rec = f"{w}-{l}" + (f"-{p}" if p else "")
-    pct = f"{w / dec * 100:.1f}%" if dec > 0 else "—"
-    u_vals = [r["u"] for r in rows if r["u"] is not None]
-    priced_dec = sum(1 for r in rows if r["u"] is not None and r["res"] in ("W", "L"))
-    units = float(np.sum(u_vals)) if u_vals else 0.0
-    roi = f"{units / priced_dec * 100:+.1f}%" if priced_dec > 0 else "—"
-    ci_txt = "—"
-    dec_u = [r["u"] for r in rows if r["u"] is not None and r["res"] in ("W", "L")]
-    if len(dec_u) >= 8:
-        ci = _boot_ci(dec_u)
-        if ci:
-            ci_txt = f"[{ci[0]*100:+.1f}%, {ci[1]*100:+.1f}%]"
-    return f"| {label} | {rec} | {pct} | `{units:+.2f}u` | {roi} | {ci_txt} |"
+    return f"[{lo*100:+.1f}%, {hi*100:+.1f}%]"
 
 
 def _load_base_pmf():
@@ -3660,378 +3606,244 @@ def _load_base_pmf():
     return build_base_pmf(totals)
 
 
-def _audit_alpha(gp, base_pmf):
-    lines = ["## 1. MARKET_MODEL_ALPHA Calibration (ESPN Two-Way De-Vigged)", ""]
+def _prepare_games(gp, base_pmf, min_date):
     y_col = "settlement_total_goals" if "settlement_total_goals" in gp.columns else "actual_total_goals"
+    sub = gp[gp["game_date"].astype(str) >= min_date].copy()
+    rows = []
+    for _, r in sub.iterrows():
+        if str(r.get("goalies_verified", "")).strip().lower() != "true":
+            continue
+        fg = pd.to_numeric(r.get("fair_total_goalie"), errors="coerce")
+        ff = pd.to_numeric(r.get("fair_total_final"), errors="coerce")
+        sd = pd.to_numeric(r.get("skater_delta"), errors="coerce")
+        bk = pd.to_numeric(r.get("book_line"), errors="coerce")
+        y = pd.to_numeric(r.get(y_col), errors="coerce")
+        oo = pd.to_numeric(r.get("over_odds"), errors="coerce")
+        uo = pd.to_numeric(r.get("under_odds"), errors="coerce")
+        if any(pd.isna(v) for v in (fg, ff, bk, y, oo, uo)):
+            continue
+        imp_o = american_to_implied_prob(oo)
+        imp_u = american_to_implied_prob(uo)
+        if imp_o is None or imp_u is None or (imp_o + imp_u) <= 0:
+            continue
+        mkt_o = imp_o / (imp_o + imp_u)
 
-    def build_subset(df_in, use_closing=False):
-        o_col = "closing_over_odds" if use_closing else "over_odds"
-        u_col = "closing_under_odds" if use_closing else "under_odds"
-        bk_col = "closing_book_line" if use_closing else "book_line"
-        recs = []
-        for _, r in df_in.iterrows():
+        # De-vigged prob-blend using final projection
+        pmf_f = tilt_pmf_to_mean(base_pmf, float(ff))
+        po, pu, _ = get_nhl_empirical_probs(pmf_f, float(bk))
+        if (po + pu) <= 0:
+            continue
+        m_over = po / (po + pu)
+        p_over = MARKET_MODEL_ALPHA * m_over + (1.0 - MARKET_MODEL_ALPHA) * mkt_o
+        p_under = 1.0 - p_over
+
+        rows.append({
+            "date": str(r["game_date"]),
+            "fg": float(fg),
+            "sd": float(sd) if pd.notna(sd) else 0.0,
+            "ff": float(ff),
+            "bk": float(bk),
+            "y": float(y),
+            "oo": float(oo),
+            "uo": float(uo),
+            "be_o": float(imp_o),
+            "be_u": float(imp_u),
+            "mkt_o": float(mkt_o),
+            "p_over": float(p_over),
+            "p_under": float(p_under),
+        })
+    return pd.DataFrame(rows)
+
+
+def _eval_rule(df, prob_min, edge_min, be_buf):
+    if df.empty:
+        return None
+    dts = pd.to_datetime(df["date"], errors="coerce").dropna()
+    weeks = max(1.0, ((dts.max() - dts.min()).days + 1) / 7.0)
+
+    w, l, p = 0, 0, 0
+    u_list = []
+    for _, r in df.iterrows():
+        req_o = max(prob_min, r["be_o"] + be_buf)
+        req_u = max(prob_min, r["be_u"] + be_buf)
+        pick, odds_v = None, None
+        if r["p_over"] >= req_o and (r["ff"] - r["bk"]) >= edge_min:
+            pick, odds_v = f"OVER {r['bk']:.1f}", r["oo"]
+        elif r["p_under"] >= req_u and (r["bk"] - r["ff"]) >= edge_min:
+            pick, odds_v = f"UNDER {r['bk']:.1f}", r["uo"]
+        if not pick:
+            continue
+        res = grade_pick_outcome(pick, r["y"])
+        if res == "W":
+            w += 1
+        elif res == "L":
+            l += 1
+        elif res == "P":
+            p += 1
+        u = calc_pick_units(res, odds_v)
+        if u is not None and res in ("W", "L"):
+            u_list.append(u)
+
+    dec = w + l
+    rec = f"{w}-{l}" + (f"-{p}" if p else "")
+    pct = f"{w / dec * 100:.1f}%" if dec else "—"
+    units = float(np.sum(u_list)) if u_list else 0.0
+    roi = f"{units / len(u_list) * 100:+.1f}%" if u_list else "—"
+    return {
+        "n": w + l + p,
+        "pw": round((w + l + p) / weeks, 1),
+        "rec": rec,
+        "pct": pct,
+        "u": f"`{units:+.2f}u`",
+        "roi": roi,
+        "ci": _boot_ci(u_list),
+    }
+
+
+def _audit_volume_sweep(gp, base_pmf):
+    lines = ["## 1. Sportsbook Volume vs. ROI Sweep (De-Vigged Prob-Blend, `alpha=0.85`)", ""]
+    rules = [
+        ("v4.3 Current (p>=55.5%, edge>=0.30, BE+4.0%)", 0.555, 0.30, 0.040),
+        ("BE+3.0% (p>=55.5%, edge>=0.30, BE+3.0%)", 0.555, 0.30, 0.030),
+        ("BE+2.5% (p>=55.5%, edge>=0.30, BE+2.5%)", 0.555, 0.30, 0.025),
+        ("BE+2.0% (p>=55.5%, edge>=0.30, BE+2.0%)", 0.555, 0.30, 0.020),
+        ("BE+1.5% (p>=55.5%, edge>=0.30, BE+1.5%)", 0.555, 0.30, 0.015),
+        ("Edge 0.20 + BE+2.5% (p>=55.5%)", 0.555, 0.20, 0.025),
+        ("Edge 0.20 + BE+2.0% (p>=55.5%)", 0.555, 0.20, 0.020),
+        ("No Goal Gate + BE+2.0% (p>=55.5%)", 0.555, 0.00, 0.020),
+        ("Prob 55.0% + Edge 0.20 + BE+2.0%", 0.550, 0.20, 0.020),
+        ("All +EV Favorites (p>=55.5%, BE+0.0%)", 0.555, 0.00, 0.000),
+    ]
+
+    for title, min_dt in (
+        (f"A. Clean Star-Only Era (Since {STAR_ONLY_START})", STAR_ONLY_START),
+        (f"B. Full v2 Epoch (Since {V2_START_DATE})", V2_START_DATE),
+    ):
+        df = _prepare_games(gp, base_pmf, min_dt)
+        lines += [
+            f"### {title} ({len(df)} Verified Games w/ Vig)",
+            "| Rule | Plays | Plays/Wk | Record | Win % | Units | ROI | 95% Boot CI |",
+            "|:---|---:|---:|:---:|:---:|:---:|:---:|:---:|",
+        ]
+        for lbl, pm, em, bb in rules:
+            res = _eval_rule(df, pm, em, bb)
+            if res:
+                lines.append(
+                    f"| {lbl} | {res['n']} | {res['pw']:.1f}/wk | {res['rec']} | {res['pct']} | {res['u']} | {res['roi']} | {res['ci']} |"
+                )
+        lines.append("")
+    return lines
+
+
+def _audit_skater_weights(gp, base_pmf):
+    lines = [f"## 2. Star-Only `SKATER_TRANSFER_WEIGHT` on Top of `+ Goalies` (Since {STAR_ONLY_START})", ""]
+    sub = gp[gp["game_date"].astype(str) >= STAR_ONLY_START].copy()
+    y_col = "settlement_total_goals" if "settlement_total_goals" in sub.columns else "actual_total_goals"
+
+    req = ["fair_total_goalie", "skater_delta", y_col]
+    for c in req:
+        sub[c] = pd.to_numeric(sub[c], errors="coerce")
+    sub = sub.dropna(subset=req).copy()
+    if sub.empty:
+        return lines + ["- *No Star-Only games found.*\n"]
+
+    y = sub[y_col].values
+    y_o55 = (y > 5.5).astype(float)
+    y_u65 = (y < 6.5).astype(float)
+
+    lines += [
+        f"- **Games Evaluated:** `{len(sub)}`",
+        "",
+        "| `SKATER_TRANSFER_WEIGHT` | RMSE | MAE | Brier (O5.5) | Brier (U6.5) | Sim `BE+2.5%` ROI |",
+        "|---:|---:|---:|---:|---:|---:|",
+    ]
+
+    for w in (0.00, 0.25, 0.50, 0.75, 1.00):
+        preds = np.clip(sub["fair_total_goalie"].values + w * sub["skater_delta"].values, 2.5, 12.0)
+        rmse = float(np.sqrt(np.mean((y - preds) ** 2)))
+        mae = float(np.mean(np.abs(y - preds)))
+        p_o55, p_u65 = [], []
+
+        sim_rows = []
+        for idx, (_, r) in enumerate(sub.iterrows()):
+            pmf_w = tilt_pmf_to_mean(base_pmf, float(preds[idx]))
+            po55, _, _ = get_nhl_empirical_probs(pmf_w, 5.5)
+            _, pu65, _ = get_nhl_empirical_probs(pmf_w, 6.5)
+            p_o55.append(po55)
+            p_u65.append(pu65)
+
             if str(r.get("goalies_verified", "")).strip().lower() != "true":
                 continue
-            fair = pd.to_numeric(r.get("fair_total_final"), errors="coerce")
-            bk = pd.to_numeric(r.get(bk_col), errors="coerce")
-            y = pd.to_numeric(r.get(y_col), errors="coerce")
-            oo = pd.to_numeric(r.get(o_col), errors="coerce")
-            uo = pd.to_numeric(r.get(u_col), errors="coerce")
-            if any(pd.isna(v) for v in (fair, bk, y, oo, uo)):
-                continue
-            if float(y) == float(bk):
+            bk = pd.to_numeric(r.get("book_line"), errors="coerce")
+            oo = pd.to_numeric(r.get("over_odds"), errors="coerce")
+            uo = pd.to_numeric(r.get("under_odds"), errors="coerce")
+            if any(pd.isna(v) for v in (bk, oo, uo)):
                 continue
             imp_o = american_to_implied_prob(oo)
             imp_u = american_to_implied_prob(uo)
             if imp_o is None or imp_u is None or (imp_o + imp_u) <= 0:
                 continue
-            p_mkt = imp_o / (imp_o + imp_u)
-            pmf_m = tilt_pmf_to_mean(base_pmf, float(fair))
-            po, pu, _ = get_nhl_empirical_probs(pmf_m, float(bk))
-            if (po + pu) <= 0:
+            mkt_o = imp_o / (imp_o + imp_u)
+            po_m, pu_m, _ = get_nhl_empirical_probs(pmf_w, float(bk))
+            if (po_m + pu_m) <= 0:
                 continue
-            p_mod = po / (po + pu)
-            recs.append({
-                "date": str(r["game_date"]),
-                "fair": float(fair),
-                "bk": float(bk),
-                "y_over": 1.0 if float(y) > float(bk) else 0.0,
-                "p_mod": float(p_mod),
-                "p_mkt": float(p_mkt),
+            p_o = MARKET_MODEL_ALPHA * (po_m / (po_m + pu_m)) + (1.0 - MARKET_MODEL_ALPHA) * mkt_o
+            p_u = 1.0 - p_o
+            sim_rows.append({
+                "date": str(r["game_date"]), "ff": float(preds[idx]), "bk": float(bk),
+                "y": float(r[y_col]), "oo": float(oo), "uo": float(uo),
+                "be_o": float(imp_o), "be_u": float(imp_u),
+                "p_over": float(p_o), "p_under": float(p_u),
             })
-        return pd.DataFrame(recs)
 
-    for label, sub_df, use_close in (
-        ("Since 2026-11-24 (All Verified w/ Vig)", gp[gp["game_date"].astype(str) >= V2_START_DATE], False),
-        ("Since 2026-12-03 (Star-Only Era)", gp[gp["game_date"].astype(str) >= STAR_ONLY_START], False),
-        ("Since 2026-11-24 (Closing Line/Vig)", gp[gp["game_date"].astype(str) >= V2_START_DATE], True),
-    ):
-        adf = build_subset(sub_df, use_closing=use_close)
-        if len(adf) < 15:
-            lines.append(f"### {label}\n- *Insufficient sample ({len(adf)} games).*\n")
-            continue
-        y = adf["y_over"].values
-        pm = adf["p_mod"].values
-        pk = adf["p_mkt"].values
+        b_o55 = float(np.mean((y_o55 - np.asarray(p_o55)) ** 2))
+        b_u65 = float(np.mean((y_u65 - np.asarray(p_u65)) ** 2))
+        sim_res = _eval_rule(pd.DataFrame(sim_rows), 0.555, 0.30, 0.025) if sim_rows else None
+        sim_txt = f"{sim_res['rec']} ({sim_res['roi']})" if sim_res else "—"
+        lines.append(f"| `{w:.2f}` | {rmse:.4f} | {mae:.4f} | {b_o55:.5f} | {b_u65:.5f} | {sim_txt} |")
 
-        opt_ols, opt_se = _ols_alpha_estimate(y, pm, pk)
-        res_ll = minimize_scalar(lambda a: _logloss(y, a * pm + (1.0 - a) * pk), bounds=(0.0, 1.0), method="bounded")
-        opt_ll = float(res_ll.x) if res_ll.success else None
-        res_br = minimize_scalar(lambda a: _brier(y, a * pm + (1.0 - a) * pk), bounds=(0.0, 1.0), method="bounded")
-        opt_br = float(res_br.x) if res_br.success else None
-
-        # Mean-space grid (matches current project.py behavior ignoring vig skew)
-        def mean_blend_probs(alpha):
-            probs = []
-            for _, row in adf.iterrows():
-                fb = alpha * row["fair"] + (1.0 - alpha) * row["bk"]
-                po, pu, _ = get_nhl_empirical_probs(tilt_pmf_to_mean(base_pmf, fb), row["bk"])
-                probs.append(po / (po + pu) if (po + pu) > 0 else 0.5)
-            return np.asarray(probs)
-
-        lines.append(f"### {label} ({len(adf)} Games)")
-        if opt_ols is not None:
-            lines.append(
-                f"- **OLS Slope `alpha` (prob-space):** **`{opt_ols:.3f} ± {opt_se:.3f}`** "
-                f"| **LogLoss Opt:** `{opt_ll:.3f}` | **Brier Opt:** `{opt_br:.3f}`"
-            )
-        lines += [
-            "",
-            "| Alpha (Model Wt) | Prob-Blend Brier | Prob-Blend LogLoss | Mean-Blend Brier | Mean-Blend LogLoss |",
-            "|---:|---:|---:|---:|---:|",
-        ]
-        for a in (0.00, 0.15, 0.25, 0.35, 0.50, 0.65, 0.85, 1.00):
-            pb = a * pm + (1.0 - a) * pk
-            mb = mean_blend_probs(a)
-            lines.append(f"| `{a:.2f}` | {_brier(y, pb):.5f} | {_logloss(y, pb):.5f} | {_brier(y, mb):.5f} | {_logloss(y, mb):.5f} |")
-        lines.append("")
-
-    # Chronological split check on 2026-11-24+
-    full_adf = build_subset(gp[gp["game_date"].astype(str) >= V2_START_DATE], use_closing=False)
-    if len(full_adf) >= 60:
-        full_adf = full_adf.sort_values("date").reset_index(drop=True)
-        mid = len(full_adf) // 2
-        tr, te = full_adf.iloc[:mid], full_adf.iloc[mid:]
-        res_tr = minimize_scalar(
-            lambda a: _logloss(tr["y_over"].values, a * tr["p_mod"].values + (1.0 - a) * tr["p_mkt"].values),
-            bounds=(0.0, 1.0), method="bounded"
-        )
-        a_tr = float(res_tr.x)
-        y_te, pm_te, pk_te = te["y_over"].values, te["p_mod"].values, te["p_mkt"].values
-        lines += [
-            f"### Out-of-Sample Split Check (First {len(tr)}g -> Last {len(te)}g)",
-            f"- **First-half LogLoss-optimal `alpha`:** `{a_tr:.3f}`",
-            f"- **Second-half Brier:** `alpha=0.00` `{_brier(y_te, pk_te):.5f}` | `alpha={a_tr:.2f}` `{_brier(y_te, a_tr*pm_te+(1-a_tr)*pk_te):.5f}` | `alpha=0.85` `{_brier(y_te, 0.85*pm_te+0.15*pk_te):.5f}` | `alpha=1.00` `{_brier(y_te, pm_te):.5f}`",
-            f"- **Second-half LogLoss:** `alpha=0.00` `{_logloss(y_te, pk_te):.5f}` | `alpha={a_tr:.2f}` `{_logloss(y_te, a_tr*pm_te+(1-a_tr)*pk_te):.5f}` | `alpha=0.85` `{_logloss(y_te, 0.85*pm_te+0.15*pk_te):.5f}` | `alpha=1.00` `{_logloss(y_te, pm_te):.5f}`",
-            "",
-        ]
+    lines.append("")
     return lines
 
 
-def _audit_sportsbook(gp):
-    lines = ["## 2. Sportsbook Era Split & Selection Diagnostics", ""]
-    y_col = "settlement_total_goals" if "settlement_total_goals" in gp.columns else "actual_total_goals"
-    sub = gp[gp["game_date"].astype(str) >= V2_START_DATE].copy()
-    if sub.empty:
-        return lines + ["- *No v2 games found.*\n"]
-
-    def make_rec(r, pick, prob, odds_v, ev_pct, bucket):
-        y = pd.to_numeric(r.get(y_col), errors="coerce")
-        if pd.isna(y):
-            return None
-        res = grade_pick_outcome(pick, float(y))
-        if res is None:
-            return None
-        u = calc_pick_units(res, odds_v)
-        fair_base = pd.to_numeric(r.get("fair_total"), errors="coerce")
-        fair_fin = pd.to_numeric(r.get("fair_total_final"), errors="coerce")
-        bk = pd.to_numeric(r.get("book_line"), errors="coerce")
-        cat = abs(float(fair_fin) - float(fair_base)) if (pd.notna(fair_fin) and pd.notna(fair_base)) else 0.0
-        g_edge = abs(float(fair_fin) - float(bk)) if (pd.notna(fair_fin) and pd.notna(bk)) else 0.0
-        return {
-            "date": str(r["game_date"]),
-            "bucket": bucket,
-            "prob": float(prob) if pd.notna(prob) else 0.5,
-            "odds": float(odds_v) if odds_v is not None and pd.notna(odds_v) else None,
-            "ev": float(ev_pct) if ev_pct is not None else None,
-            "cat": cat,
-            "g_edge": g_edge,
-            "is_over": "OVER" in str(pick).upper(),
-            "res": res,
-            "u": u,
-            "verified": str(r.get("goalies_verified", "")).strip().lower() == "true",
-        }
-
-    all_recs = []
-    for _, r in sub.iterrows():
-        rp = _resolve_row_pick(r)
-        if rp != "PASS":
-            prob = pd.to_numeric(r.get("trigger_prob"), errors="coerce")
-            if pd.isna(prob):
-                prob = pd.to_numeric(r.get("pick_prob"), errors="coerce")
-            ov = pick_odds_for_row(r, rp)
-            ev_v = None
-            if ov is not None and pd.notna(prob):
-                dec = (1.0 + 100.0 / abs(ov)) if ov < 0 else (1.0 + ov / 100.0)
-                ev_v = (float(prob) * dec - 1.0) * 100.0
-            rec = make_rec(r, rp, prob, ov, ev_v, "Official")
-        else:
-            sh = select_best_shadow_side(r)
-            if not sh:
-                continue
-            sp, sprob, so, sev = sh
-            ver = str(r.get("goalies_verified", "")).strip().lower() == "true"
-            b = "Unverified" if not ver else ("Missed +3%+" if (sev is not None and sev >= 3.0) else ("Slight +0-3%" if (sev is not None and sev >= 0.0) else "-EV Pass"))
-            rec = make_rec(r, sp, sprob, so, sev, b)
-        if rec:
-            all_recs.append(rec)
-
-    lines += [
-        "### A. Pre-Dec 3 (Old All-Skaters K=245m) vs. Dec 3+ (Star-Only K=1500m)",
-        "| Slice | Record | Win % | Units | ROI | 95% Boot CI (ROI) |",
-        "|:---|:---:|:---:|:---:|:---:|:---:|",
-        _summarize_bets([x for x in all_recs if x["date"] < STAR_ONLY_START and x["bucket"] == "Official"], "Official (Nov 24–Dec 2)"),
-        _summarize_bets([x for x in all_recs if x["date"] >= STAR_ONLY_START and x["bucket"] == "Official"], "Official (Dec 3+)"),
-        _summarize_bets([x for x in all_recs if x["date"] >= STAR_ONLY_START and x["bucket"] == "Missed +3%+"], "Missed +3%+ EV (Dec 3+)"),
-        _summarize_bets([x for x in all_recs if x["date"] >= STAR_ONLY_START and x["bucket"] == "Slight +0-3%"], "Slight +0–3% EV (Dec 3+)"),
-        _summarize_bets([x for x in all_recs if x["date"] >= STAR_ONLY_START and x["bucket"] == "-EV Pass"], "Skipped -EV (Dec 3+)"),
-        "",
-    ]
-
-    ver_recs = [x for x in all_recs if x["verified"]]
-    pos_ev = [x for x in ver_recs if x["ev"] is not None and x["ev"] >= 0.0]
-
-    lines += [
-        "### B. All Verified Games (Since 2026-11-24) — Probability, Odds & Catalyst Splits",
-        "| Slice | Record | Win % | Units | ROI | 95% Boot CI (ROI) |",
-        "|:---|:---:|:---:|:---:|:---:|:---:|",
-        _summarize_bets([x for x in pos_ev if x["prob"] < 0.50], "+EV & Prob < 50% (Dogs)"),
-        _summarize_bets([x for x in pos_ev if 0.50 <= x["prob"] < 0.55], "+EV & Prob 50–55%"),
-        _summarize_bets([x for x in pos_ev if 0.55 <= x["prob"] < 0.58], "+EV & Prob 55–58%"),
-        _summarize_bets([x for x in pos_ev if x["prob"] >= 0.58], "+EV & Prob 58%+"),
-        _summarize_bets([x for x in pos_ev if x["odds"] is not None and x["odds"] < 0], "+EV Favorites (< 0 odds)"),
-        _summarize_bets([x for x in pos_ev if x["odds"] is not None and x["odds"] >= 100], "+EV Underdogs (+100+)"),
-        _summarize_bets([x for x in pos_ev if x["g_edge"] < 0.30], "+EV & Goal Edge < 0.30"),
-        _summarize_bets([x for x in pos_ev if x["g_edge"] >= 0.30], "+EV & Goal Edge >= 0.30"),
-        _summarize_bets([x for x in pos_ev if x["cat"] < 0.25], "+EV Pure xG (|Δ|<0.25)"),
-        _summarize_bets([x for x in pos_ev if x["cat"] >= 0.25], "+EV Catalyst (|Δ|>=0.25)"),
-        _summarize_bets([x for x in pos_ev if x["is_over"]], "+EV OVER side"),
-        _summarize_bets([x for x in pos_ev if not x["is_over"]], "+EV UNDER side"),
-        "",
-    ]
-    return lines
-
-
-def _audit_exchange():
-    lines = ["## 3. Exchange Audit (`data/graded_exchange.csv` — Risk 1u)", ""]
+def _audit_exchange_eras():
+    lines = ["## 3. Exchange Performance by Era (`v4.2` vs. `v4.3`)", ""]
     ex_path = os.path.join(config.DATA_DIR, "graded_exchange.csv")
     if not os.path.exists(ex_path):
         return lines + ["- *No graded_exchange.csv found.*\n"]
-
     df = pd.read_csv(ex_path)
     y_col = "settlement_total_goals" if "settlement_total_goals" in df.columns else "actual_total_goals"
-    recs = []
-    for _, r in df.iterrows():
-        pick = str(r.get("trigger_pick") or r.get("ex_pick") or "").strip().upper()
-        y = pd.to_numeric(r.get(y_col), errors="coerce")
-        cost = pd.to_numeric(r.get("trigger_eff_cost") or r.get("ex_eff_cost"), errors="coerce")
-        fair = pd.to_numeric(r.get("trigger_fair_prob") or r.get("ex_fair_prob"), errors="coerce")
-        edge = pd.to_numeric(r.get("trigger_edge") or r.get("ex_edge"), errors="coerce")
-        if not pick.startswith(("OVER ", "UNDER ")) or pd.isna(y) or pd.isna(cost):
-            continue
-        c = float(cost)
-        if c <= 0.0 or c >= 1.0:
-            continue
-        res = grade_pick_outcome(pick, float(y))
-        if res is None:
-            continue
-        u = ((1.0 - c) / c) if res == "W" else (-1.0 if res == "L" else 0.0)
-        side, line_s = pick.split(" ", 1)
-        recs.append({
-            "pick": pick,
-            "side": side,
-            "line": float(line_s),
-            "cost": c,
-            "fair": float(fair) if pd.notna(fair) else np.nan,
-            "edge": float(edge) if pd.notna(edge) else (float(fair) - c if pd.notna(fair) else np.nan),
-            "y_win": 1.0 if res == "W" else 0.0,
-            "res": res,
-            "u": u,
-            "venue": str(r.get("trigger_venue") or r.get("ex_venue") or ""),
-        })
 
-    if not recs:
-        return lines + ["- *No valid exchange records.*\n"]
-
-    edf = pd.DataFrame(recs)
-    valid_f = edf.dropna(subset=["fair"])
-    avg_c = float(edf["cost"].mean())
-    avg_f = float(valid_f["fair"].mean()) if not valid_f.empty else np.nan
-    avg_w = float(edf["y_win"].mean())
-    b_ex = _brier(valid_f["y_win"].values, valid_f["fair"].values) if not valid_f.empty else np.nan
-    b_c = _brier(edf["y_win"].values, edf["cost"].values)
-
-    lines += [
-        f"- **Total Plays:** `{len(edf)}` | **Actual Hit %:** **`{avg_w*100:.1f}%`** | **Avg Cost:** `{avg_c*100:.1f}¢` | **Avg Fair Prob:** `{avg_f*100:.1f}¢` | **Calib Gap (Act - Fair):** **`{(avg_w - avg_f)*100:+.1f}%`**",
-        f"- **Brier Score:** Model Fair `{b_ex:.5f}` vs. Exchange Ask `{b_c:.5f}` (`{'Model Wins' if b_ex < b_c else 'Market Ask Wins'}`)",
-        "",
-        "### A. Breakdown by Cost, Line, Side & Edge",
-        "| Slice | Record | Win % | Units | ROI | 95% Boot CI (ROI) |",
-        "|:---|:---:|:---:|:---:|:---:|:---:|",
-        _summarize_bets(recs, "All Exchange Plays"),
-        _summarize_bets([x for x in recs if x["cost"] < 0.40], "Cost < 40¢"),
-        _summarize_bets([x for x in recs if 0.40 <= x["cost"] < 0.45], "Cost 40–44¢"),
-        _summarize_bets([x for x in recs if 0.45 <= x["cost"] < 0.50], "Cost 45–49¢"),
-        _summarize_bets([x for x in recs if x["cost"] >= 0.50], "Cost >= 50¢"),
-        _summarize_bets([x for x in recs if x["line"] in (4.5, 7.5)], "Alt Lines (4.5 / 7.5)"),
-        _summarize_bets([x for x in recs if x["line"] in (5.5, 6.5)], "Core Lines (5.5 / 6.5)"),
-        _summarize_bets([x for x in recs if x["side"] == "OVER" and x["line"] == 6.5], "OVER 6.5"),
-        _summarize_bets([x for x in recs if x["side"] == "UNDER" and x["line"] == 6.5], "UNDER 6.5"),
-        _summarize_bets([x for x in recs if x["side"] == "UNDER" and x["line"] == 5.5], "UNDER 5.5"),
-        _summarize_bets([x for x in recs if x["side"] == "OVER" and x["line"] == 5.5], "OVER 5.5"),
-        _summarize_bets([x for x in recs if x["side"] == "OVER" and x["line"] == 7.5], "OVER 7.5"),
-        _summarize_bets([x for x in recs if pd.notna(x["edge"]) and x["edge"] < 0.06], "Edge 4.0–5.9¢"),
-        _summarize_bets([x for x in recs if pd.notna(x["edge"]) and 0.06 <= x["edge"] < 0.075], "Edge 6.0–7.4¢"),
-        _summarize_bets([x for x in recs if pd.notna(x["edge"]) and x["edge"] >= 0.075], "Edge >= 7.5¢"),
-        "",
-        "### B. Counterfactual Rule Checks (Flagging Overfitting Risk)",
-        "| Filter Candidate | Record | Win % | Units | ROI | 95% Boot CI (ROI) |",
-        "|:---|:---:|:---:|:---:|:---:|:---:|",
-        _summarize_bets([x for x in recs if x["cost"] >= 0.40], "cost >= 40¢"),
-        _summarize_bets([x for x in recs if x["cost"] >= 0.45], "cost >= 45¢"),
-        _summarize_bets([x for x in recs if x["cost"] >= 0.50], "cost >= 50¢"),
-        _summarize_bets([x for x in recs if x["line"] in (5.5, 6.5) and x["cost"] >= 0.45], "5.5/6.5 & cost >= 45¢"),
-        _summarize_bets([x for x in recs if pd.notna(x["edge"]) and x["edge"] >= 0.06], "edge >= 6.0¢"),
-        _summarize_bets([x for x in recs if pd.notna(x["edge"]) and x["edge"] >= 0.07], "edge >= 7.0¢"),
-        "",
-    ]
-
-    # Calibration table by cost bucket
-    lines += [
-        "### C. Exchange Calibration by Cost Bucket",
-        "| Cost Bucket | Plays | Avg Cost | Avg Fair | Actual Hit % | Gap (Act - Fair) |",
-        "|:---|---:|---:|---:|---:|---:|",
-    ]
-    for lbl, mask in (
-        ("< 40¢", edf["cost"] < 0.40),
-        ("40–44¢", (edf["cost"] >= 0.40) & (edf["cost"] < 0.45)),
-        ("45–49¢", (edf["cost"] >= 0.45) & (edf["cost"] < 0.50)),
-        (">= 50¢", edf["cost"] >= 0.50),
-    ):
-        sub = edf[mask]
-        if sub.empty:
-            continue
-        lines.append(
-            f"| {lbl} | {len(sub)} | {sub['cost'].mean()*100:.1f}¢ | {sub['fair'].mean()*100:.1f}¢ | {sub['y_win'].mean()*100:.1f}% | {(sub['y_win'].mean()-sub['fair'].mean())*100:+.1f}% |"
-        )
-    lines.append("")
-    return lines
-
-
-def _audit_goalie_timing():
-    lines = ["## 4. Goalie Switch Rate by Lead Time (`dfo_snapshots.csv`)", ""]
-    dfo_path = os.path.join(config.DATA_DIR, "dfo_snapshots.csv")
-    sched_path = os.path.join(config.DATA_DIR, "schedule.csv")
-    if not (os.path.exists(dfo_path) and os.path.exists(sched_path)):
-        return lines + ["- *Missing dfo_snapshots.csv or schedule.csv.*\n"]
-
-    dfo = pd.read_csv(dfo_path)
-    sched = pd.read_csv(sched_path)
-    dfo["retrieved_dt"] = pd.to_datetime(dfo["retrieved_at_utc"], utc=True, errors="coerce")
-    dfo["gd"] = dfo["game_date"].astype(str).str[:10]
-    dfo["name_norm"] = dfo["goalie_name"].apply(normalize_goalie_name)
-    dfo["status_up"] = dfo["status"].astype(str).str.strip().str.upper()
-    dfo = dfo.dropna(subset=["retrieved_dt"])
-
-    now_utc = datetime.now(timezone.utc)
-    sched["start_dt"] = pd.to_datetime(sched["start_time_utc"], utc=True, errors="coerce")
-    sched["gd"] = sched["game_date"].astype(str).str[:10]
-    past = sched[(sched["start_dt"].notna()) & (sched["start_dt"] <= now_utc) & (sched["gd"] >= "2026-11-01")].copy()
-    if past.empty:
-        return lines + ["- *No completed games matched.*\n"]
-
-    # Index DFO rows by (gd, team) for fast lookup
-    grouped = {}
-    for (gd, tm), gdf in dfo.groupby(["gd", "team"]):
-        grouped[(gd, tm)] = gdf.sort_values("retrieved_dt")
-
-    leads = [360, 240, 180, 120, 90, 60]
-    stats = {ld: {"CONFIRMED": [0, 0], "PROJECTED": [0, 0]} for ld in leads}
-
-    for _, g in past.iterrows():
-        gd = g["gd"]
-        st_dt = g["start_dt"]
-        for tm in (g["away_team"], g["home_team"]):
-            gdf = grouped.get((gd, tm))
-            if gdf is None or gdf.empty:
+    def summarize(sub_df, label):
+        w, l, units = 0, 0, []
+        for _, r in sub_df.iterrows():
+            pick = str(r.get("trigger_pick") or r.get("ex_pick") or "").strip().upper()
+            cost = pd.to_numeric(r.get("trigger_eff_cost") or r.get("ex_eff_cost"), errors="coerce")
+            y = pd.to_numeric(r.get(y_col), errors="coerce")
+            if not pick.startswith(("OVER ", "UNDER ")) or pd.isna(cost) or pd.isna(y):
                 continue
-            pre = gdf[(gdf["retrieved_dt"] < st_dt) & (gdf["name_norm"] != "unknown") & (gdf["status_up"].isin(["CONFIRMED", "PROJECTED"]))]
-            if pre.empty:
-                continue
-            final_name = str(pre.iloc[-1]["name_norm"])
-            for ld in leads:
-                cutoff = st_dt - timedelta(minutes=ld)
-                snap = pre[pre["retrieved_dt"] <= cutoff]
-                if snap.empty:
-                    continue
-                last = snap.iloc[-1]
-                st_lbl = str(last["status_up"])
-                if st_lbl in ("CONFIRMED", "PROJECTED"):
-                    stats[ld][st_lbl][1] += 1
-                    if str(last["name_norm"]) != final_name:
-                        stats[ld][st_lbl][0] += 1
+            c = float(cost)
+            res = grade_pick_outcome(pick, float(y))
+            if res == "W":
+                w += 1
+                units.append((1.0 - c) / c)
+            elif res == "L":
+                l += 1
+                units.append(-1.0)
+        n = w + l
+        if n == 0:
+            return f"| {label} | 0-0 | — | — | — |"
+        u_sum = float(np.sum(units))
+        return f"| {label} | {w}-{l} | {w/n*100:.1f}% | `{u_sum:+.2f}u` | {u_sum/n*100:+.1f}% |"
 
     lines += [
-        "| Lead Time Before Drop | `CONFIRMED` Switch Rate | `PROJECTED` Switch Rate |",
-        "|:---|:---:|:---:|",
+        "| Era | Record | Win % | Units | ROI |",
+        "|:---|:---:|:---:|:---:|:---:|",
+        summarize(df[df["game_date"].astype(str) < V43_START_DATE], f"v4.2 (Pre-{V43_START_DATE})"),
+        summarize(df[df["game_date"].astype(str) >= V43_START_DATE], f"v4.3 ({V43_START_DATE}+)"),
+        summarize(df, "All Exchange Plays"),
+        "",
     ]
-    for ld in leads:
-        cs, cn = stats[ld]["CONFIRMED"]
-        ps, pn = stats[ld]["PROJECTED"]
-        c_str = f"{cs}/{cn} ({cs/cn*100:.1f}%)" if cn else "—"
-        p_str = f"{ps}/{pn} ({ps/pn*100:.1f}%)" if pn else "—"
-        lines.append(f"| **T-{ld}m** ({ld/60:.1f}h) | {c_str} | {p_str} |")
-    lines.append("")
     return lines
 
 
@@ -4041,15 +3853,14 @@ def run_empirical_audit():
     base_pmf = _load_base_pmf()
 
     lines = [
-        "# Post-44 Empirical R&D Audit (v4.2 Dual-Track)", "",
+        "# Volume Sensitivity & Skater Weight R&D Audit", "",
         f"*Run Time (UTC): {config.get_utc_timestamp()}*",
-        f"- **Graded Predictions Loaded:** {len(gp)} (v2 since {V2_START_DATE}: {(gp['game_date'].astype(str) >= V2_START_DATE).sum()} | Star-Only since {STAR_ONLY_START}: {(gp['game_date'].astype(str) >= STAR_ONLY_START).sum()})",
+        f"- **Total Graded Predictions:** {len(gp)} (`2026-12-03+`: {(gp['game_date'].astype(str) >= STAR_ONLY_START).sum()})",
         "",
     ]
-    lines.extend(_audit_alpha(gp, base_pmf))
-    lines.extend(_audit_sportsbook(gp))
-    lines.extend(_audit_exchange())
-    lines.extend(_audit_goalie_timing())
+    lines.extend(_audit_volume_sweep(gp, base_pmf))
+    lines.extend(_audit_skater_weights(gp, base_pmf))
+    lines.extend(_audit_exchange_eras())
 
     os.makedirs(config.REPORTS_DIR, exist_ok=True)
     out_path = os.path.join(config.REPORTS_DIR, "research_lab.md")
@@ -6405,7 +6216,7 @@ jobs:
 --- START OF FILE reports/daily_signals.md ---
 # [TRUNCATED to first 120 of 137 lines]
 # 🏒 NHL Totals Command Center
-*Dec 31, 11:23 AM CT · v4.3 Dual-Track*
+*Dec 31, 11:38 AM CT · v4.3 Dual-Track*
 *🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (111 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (13 pregame lines, 13 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -6453,7 +6264,7 @@ jobs:
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
 | **PIT @ OTT** (12/31) | **5.5** | `55¢` | `57/58¢` | - | ➖ Fair |
-| **PIT @ OTT** (12/31) | **6.5** | `44¢` | `46/47¢` | - | ➖ Fair |
+| **PIT @ OTT** (12/31) | **6.5** | `44¢` | `45/46¢` | - | ➖ Fair |
 | **CAR @ DET** (12/31 ⏳) | **5.5** | `59¢` | `58/59¢` | - | ➖ Fair |
 | **CAR @ DET** (12/31 ⏳) | **6.5** | `48¢` | `46/47¢` | - | ➖ Fair |
 | **MTL @ TBL** (12/31 ⏳) | **5.5** | `54¢` | `49/50¢` | - | ⏳ **Poly Take O5.5** @50¢ *(+3.95¢)* |
@@ -6471,7 +6282,7 @@ jobs:
 | **FLA @ NSH** (1/1 ⏳) | **5.5** | `63¢` | `59/60¢` | `58/59¢` | ⏳ **Poly Take O5.5** @60¢ *(+3.1¢)* |
 | **FLA @ NSH** (1/1 ⏳) | **6.5** | `52¢` | `46/48¢` | `46/48¢` | ⏳ **Poly Take O6.5** @48¢ *(+4.3¢)* |
 | **BOS @ CHI** (1/1 ⏳) | **5.5** | `64¢` | `57/59¢` | `57/59¢` | ⏳ **Poly Take O5.5** @59¢ *(+5.4¢)* |
-| **BOS @ CHI** (1/1 ⏳) | **6.5** | `54¢` | `46/48¢` | `46/48¢` | ⏳ **Poly Take O6.5** @48¢ *(+5.8¢)* |
+| **BOS @ CHI** (1/1 ⏳) | **6.5** | `54¢` | `45/48¢` | `46/48¢` | ⏳ **Poly Take O6.5** @48¢ *(+5.8¢)* |
 | **MIN @ PIT** (1/1 ⏳) | **6.5** | `46¢` | `48/50¢` | `48/50¢` | ⏳ **Poly Bid U6.5** @50¢ *(+4.2¢)* |
 
 *Note: Today shows all 5.5/6.5 lines; tomorrow shows watches only. v4.3 official requires 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee.*
@@ -6741,7 +6552,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3168
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-31T17:23:24.944779+00:00
+### Run Time: 2026-12-31T17:38:34.429125+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (16 new rows)
 
@@ -6794,127 +6605,60 @@ jobs:
 - Error:
 
 --- START OF FILE reports/research_lab.md ---
-# [TRUNCATED to first 120 of 134 lines]
-# Post-44 Empirical R&D Audit (v4.2 Dual-Track)
+# Volume Sensitivity & Skater Weight R&D Audit
 
-*Run Time (UTC): 2026-12-26T23:15:58.468260+00:00*
-- **Graded Predictions Loaded:** 369 (v2 since 2026-11-24: 215 | Star-Only since 2026-12-03: 152)
+*Run Time (UTC): 2026-12-31T17:34:25.368775+00:00*
+- **Total Graded Predictions:** 410 (`2026-12-03+`: 193)
 
-## 1. MARKET_MODEL_ALPHA Calibration (ESPN Two-Way De-Vigged)
+## 1. Sportsbook Volume vs. ROI Sweep (De-Vigged Prob-Blend, `alpha=0.85`)
 
-### Since 2026-11-24 (All Verified w/ Vig) (197 Games)
-- **OLS Slope `alpha` (prob-space):** **`0.496 ± 0.733`** | **LogLoss Opt:** `0.497` | **Brier Opt:** `0.496`
+### A. Clean Star-Only Era (Since 2026-12-03) (190 Verified Games w/ Vig)
+| Rule | Plays | Plays/Wk | Record | Win % | Units | ROI | 95% Boot CI |
+|:---|---:|---:|:---:|:---:|:---:|:---:|:---:|
+| v4.3 Current (p>=55.5%, edge>=0.30, BE+4.0%) | 10 | 2.5/wk | 7-3 | 70.0% | `+3.18u` | +31.8% | [-25.5%, +85.0%] |
+| BE+3.0% (p>=55.5%, edge>=0.30, BE+3.0%) | 17 | 4.2/wk | 11-6 | 64.7% | `+3.39u` | +20.0% | [-23.7%, +61.1%] |
+| BE+2.5% (p>=55.5%, edge>=0.30, BE+2.5%) | 20 | 5.0/wk | 13-7 | 65.0% | `+4.03u` | +20.2% | [-18.0%, +57.2%] |
+| BE+2.0% (p>=55.5%, edge>=0.30, BE+2.0%) | 25 | 6.2/wk | 18-7 | 72.0% | `+7.91u` | +31.6% | [-4.3%, +61.1%] |
+| BE+1.5% (p>=55.5%, edge>=0.30, BE+1.5%) | 31 | 7.8/wk | 23-8 | 74.2% | `+10.81u` | +34.9% | [+5.7%, +59.4%] |
+| Edge 0.20 + BE+2.5% (p>=55.5%) | 20 | 5.0/wk | 13-7 | 65.0% | `+4.03u` | +20.2% | [-18.0%, +57.2%] |
+| Edge 0.20 + BE+2.0% (p>=55.5%) | 26 | 6.5/wk | 19-7 | 73.1% | `+8.68u` | +33.4% | [+3.5%, +62.4%] |
+| No Goal Gate + BE+2.0% (p>=55.5%) | 26 | 6.5/wk | 19-7 | 73.1% | `+8.68u` | +33.4% | [+3.5%, +62.4%] |
+| Prob 55.0% + Edge 0.20 + BE+2.0% | 27 | 6.8/wk | 19-8 | 70.4% | `+7.68u` | +28.4% | [-5.2%, +56.9%] |
+| All +EV Favorites (p>=55.5%, BE+0.0%) | 41 | 10.2/wk | 28-13 | 68.3% | `+9.66u` | +23.6% | [-2.3%, +49.6%] |
 
-| Alpha (Model Wt) | Prob-Blend Brier | Prob-Blend LogLoss | Mean-Blend Brier | Mean-Blend LogLoss |
-|---:|---:|---:|---:|---:|
-| `0.00` | 0.24611 | 0.68537 | 0.25507 | 0.70334 |
-| `0.15` | 0.24581 | 0.68478 | 0.25286 | 0.69889 |
-| `0.25` | 0.24568 | 0.68450 | 0.25157 | 0.69629 |
-| `0.35` | 0.24558 | 0.68431 | 0.25041 | 0.69396 |
-| `0.50` | 0.24553 | 0.68421 | 0.24894 | 0.69100 |
-| `0.65` | 0.24559 | 0.68432 | 0.24777 | 0.68864 |
-| `0.85` | 0.24583 | 0.68480 | 0.24665 | 0.68641 |
-| `1.00` | 0.24613 | 0.68541 | 0.24613 | 0.68541 |
+### B. Full v2 Epoch (Since 2026-11-24) (238 Verified Games w/ Vig)
+| Rule | Plays | Plays/Wk | Record | Win % | Units | ROI | 95% Boot CI |
+|:---|---:|---:|:---:|:---:|:---:|:---:|:---:|
+| v4.3 Current (p>=55.5%, edge>=0.30, BE+4.0%) | 15 | 2.8/wk | 8-7 | 53.3% | `+0.32u` | +2.1% | [-48.9%, +52.3%] |
+| BE+3.0% (p>=55.5%, edge>=0.30, BE+3.0%) | 24 | 4.5/wk | 13-11 | 54.2% | `+0.38u` | +1.6% | [-36.9%, +39.9%] |
+| BE+2.5% (p>=55.5%, edge>=0.30, BE+2.5%) | 27 | 5.1/wk | 15-12 | 55.6% | `+1.02u` | +3.8% | [-31.2%, +38.8%] |
+| BE+2.0% (p>=55.5%, edge>=0.30, BE+2.0%) | 33 | 6.2/wk | 21-12 | 63.6% | `+5.75u` | +17.4% | [-12.8%, +48.2%] |
+| BE+1.5% (p>=55.5%, edge>=0.30, BE+1.5%) | 39 | 7.4/wk | 26-13 | 66.7% | `+8.64u` | +22.2% | [-6.0%, +49.2%] |
+| Edge 0.20 + BE+2.5% (p>=55.5%) | 27 | 5.1/wk | 15-12 | 55.6% | `+1.02u` | +3.8% | [-31.2%, +38.8%] |
+| Edge 0.20 + BE+2.0% (p>=55.5%) | 34 | 6.4/wk | 22-12 | 64.7% | `+6.51u` | +19.2% | [-9.5%, +47.7%] |
+| No Goal Gate + BE+2.0% (p>=55.5%) | 35 | 6.6/wk | 23-12 | 65.7% | `+7.51u` | +21.5% | [-9.9%, +50.1%] |
+| Prob 55.0% + Edge 0.20 + BE+2.0% | 35 | 6.6/wk | 22-13 | 62.9% | `+5.51u` | +15.8% | [-15.7%, +44.6%] |
+| All +EV Favorites (p>=55.5%, BE+0.0%) | 50 | 9.5/wk | 32-18 | 64.0% | `+8.49u` | +17.0% | [-8.5%, +41.4%] |
 
-### Since 2026-12-03 (Star-Only Era) (149 Games)
-- **OLS Slope `alpha` (prob-space):** **`1.528 ± 0.866`** | **LogLoss Opt:** `1.000` | **Brier Opt:** `1.000`
+## 2. Star-Only `SKATER_TRANSFER_WEIGHT` on Top of `+ Goalies` (Since 2026-12-03)
 
-| Alpha (Model Wt) | Prob-Blend Brier | Prob-Blend LogLoss | Mean-Blend Brier | Mean-Blend LogLoss |
-|---:|---:|---:|---:|---:|
-| `0.00` | 0.24377 | 0.68067 | 0.25771 | 0.70865 |
-| `0.15` | 0.24284 | 0.67879 | 0.25407 | 0.70131 |
-| `0.25` | 0.24227 | 0.67764 | 0.25182 | 0.69679 |
-| `0.35` | 0.24174 | 0.67658 | 0.24971 | 0.69256 |
-| `0.50` | 0.24103 | 0.67513 | 0.24681 | 0.68673 |
-| `0.65` | 0.24041 | 0.67387 | 0.24422 | 0.68152 |
-| `0.85` | 0.23974 | 0.67248 | 0.24124 | 0.67550 |
-| `1.00` | 0.23935 | 0.67165 | 0.23935 | 0.67165 |
+- **Games Evaluated:** `193`
 
-### Since 2026-11-24 (Closing Line/Vig) (197 Games)
-- **OLS Slope `alpha` (prob-space):** **`0.496 ± 0.733`** | **LogLoss Opt:** `0.497` | **Brier Opt:** `0.496`
+| `SKATER_TRANSFER_WEIGHT` | RMSE | MAE | Brier (O5.5) | Brier (U6.5) | Sim `BE+2.5%` ROI |
+|---:|---:|---:|---:|---:|---:|
+| `0.00` | 2.2700 | 1.7712 | 0.23817 | 0.24615 | 8-4 (+20.4%) |
+| `0.25` | 2.2696 | 1.7697 | 0.23840 | 0.24616 | 7-4 (+14.8%) |
+| `0.50` | 2.2705 | 1.7684 | 0.23880 | 0.24634 | 8-3 (+31.9%) |
+| `0.75` | 2.2726 | 1.7688 | 0.23938 | 0.24671 | 9-4 (+25.6%) |
+| `1.00` | 2.2760 | 1.7706 | 0.24015 | 0.24726 | 12-7 (+16.9%) |
 
-| Alpha (Model Wt) | Prob-Blend Brier | Prob-Blend LogLoss | Mean-Blend Brier | Mean-Blend LogLoss |
-|---:|---:|---:|---:|---:|
-| `0.00` | 0.24611 | 0.68537 | 0.25507 | 0.70334 |
-| `0.15` | 0.24581 | 0.68478 | 0.25286 | 0.69889 |
-| `0.25` | 0.24568 | 0.68450 | 0.25157 | 0.69629 |
-| `0.35` | 0.24558 | 0.68431 | 0.25041 | 0.69396 |
-| `0.50` | 0.24553 | 0.68421 | 0.24894 | 0.69100 |
-| `0.65` | 0.24559 | 0.68432 | 0.24777 | 0.68864 |
-| `0.85` | 0.24583 | 0.68480 | 0.24665 | 0.68641 |
-| `1.00` | 0.24613 | 0.68541 | 0.24613 | 0.68541 |
+## 3. Exchange Performance by Era (`v4.2` vs. `v4.3`)
 
-### Out-of-Sample Split Check (First 98g -> Last 99g)
-- **First-half LogLoss-optimal `alpha`:** `0.000`
-- **Second-half Brier:** `alpha=0.00` `0.24124` | `alpha=0.00` `0.24124` | `alpha=0.85` `0.23716` | `alpha=1.00` `0.23677`
-- **Second-half LogLoss:** `alpha=0.00` `0.67559` | `alpha=0.00` `0.67559` | `alpha=0.85` `0.66724` | `alpha=1.00` `0.66637`
-
-## 2. Sportsbook Era Split & Selection Diagnostics
-
-### A. Pre-Dec 3 (Old All-Skaters K=245m) vs. Dec 3+ (Star-Only K=1500m)
-| Slice | Record | Win % | Units | ROI | 95% Boot CI (ROI) |
-|:---|:---:|:---:|:---:|:---:|:---:|
-| Official (Nov 24–Dec 2) | 3-6 | 33.3% | `-3.09u` | -34.3% | [-100.0%, +31.4%] |
-| Official (Dec 3+) | 7-2 | 77.8% | `+4.18u` | +46.4% | [-15.7%, +89.8%] |
-| Missed +3%+ EV (Dec 3+) | 18-20 | 47.4% | `-1.72u` | -4.5% | [-36.8%, +27.5%] |
-| Slight +0–3% EV (Dec 3+) | 29-21 | 58.0% | `+5.20u` | +10.4% | [-16.3%, +36.5%] |
-| Skipped -EV (Dec 3+) | 20-32 | 38.5% | `-13.54u` | -26.0% | [-52.4%, +0.1%] |
-
-### B. All Verified Games (Since 2026-11-24) — Probability, Odds & Catalyst Splits
-| Slice | Record | Win % | Units | ROI | 95% Boot CI (ROI) |
-|:---|:---:|:---:|:---:|:---:|:---:|
-| +EV & Prob < 50% (Dogs) | 15-15 | 50.0% | `+2.17u` | +7.2% | [-29.2%, +43.8%] |
-| +EV & Prob 50–55% | 22-31 | 41.5% | `-9.63u` | -18.2% | [-43.8%, +7.7%] |
-| +EV & Prob 55–58% | 20-6 | 76.9% | `+10.57u` | +40.7% | [+11.4%, +68.6%] |
-| +EV & Prob 58%+ | 10-9 | 52.6% | `-0.40u` | -2.1% | [-43.9%, +38.6%] |
-| +EV Favorites (< 0 odds) | 43-29 | 59.7% | `+7.87u` | +10.9% | [-9.8%, +31.8%] |
-| +EV Underdogs (+100+) | 24-32 | 42.9% | `-5.16u` | -9.2% | [-36.6%, +17.6%] |
-| +EV & Goal Edge < 0.30 | 32-38 | 45.7% | `-4.90u` | -7.0% | [-29.7%, +17.4%] |
-| +EV & Goal Edge >= 0.30 | 35-23 | 60.3% | `+7.61u` | +13.1% | [-9.6%, +36.8%] |
-| +EV Pure xG (|Δ|<0.25) | 46-43 | 51.7% | `+1.57u` | +1.8% | [-18.0%, +22.1%] |
-| +EV Catalyst (|Δ|>=0.25) | 21-18 | 53.8% | `+1.14u` | +2.9% | [-28.4%, +34.3%] |
-| +EV OVER side | 40-34 | 54.1% | `+3.62u` | +4.9% | [-16.5%, +26.6%] |
-| +EV UNDER side | 27-27 | 50.0% | `-0.91u` | -1.7% | [-28.0%, +24.3%] |
-
-## 3. Exchange Audit (`data/graded_exchange.csv` — Risk 1u)
-
-- **Total Plays:** `44` | **Actual Hit %:** **`45.5%`** | **Avg Cost:** `42.9¢` | **Avg Fair Prob:** `48.6¢` | **Calib Gap (Act - Fair):** **`-3.2%`**
-- **Brier Score:** Model Fair `0.22739` vs. Exchange Ask `0.23089` (`Model Wins`)
-
-### A. Breakdown by Cost, Line, Side & Edge
-| Slice | Record | Win % | Units | ROI | 95% Boot CI (ROI) |
-|:---|:---:|:---:|:---:|:---:|:---:|
-| All Exchange Plays | 20-24 | 45.5% | `+1.18u` | +2.7% | [-30.7%, +34.8%] |
-| Cost < 40¢ | 3-9 | 25.0% | `-3.02u` | -25.2% | [-100.0%, +53.6%] |
-| Cost 40–44¢ | 5-8 | 38.5% | `-1.42u` | -11.0% | [-64.6%, +58.6%] |
-| Cost 45–49¢ | 6-7 | 46.2% | `+0.01u` | +0.1% | [-51.9%, +52.0%] |
-| Cost >= 50¢ | 6-0 | 100.0% | `+5.62u` | +93.6% | — |
-| Alt Lines (4.5 / 7.5) | 0-2 | 0.0% | `-2.00u` | -100.0% | — |
-| Core Lines (5.5 / 6.5) | 20-22 | 47.6% | `+3.18u` | +7.6% | [-28.6%, +39.9%] |
-| OVER 6.5 | 10-11 | 47.6% | `+1.31u` | +6.2% | [-37.6%, +50.6%] |
-| UNDER 6.5 | 4-0 | 100.0% | `+3.73u` | +93.4% | — |
-| UNDER 5.5 | 6-11 | 35.3% | `-1.87u` | -11.0% | [-65.6%, +50.2%] |
-| OVER 5.5 | 0-0 | — | — | — | — |
-| OVER 7.5 | 0-2 | 0.0% | `-2.00u` | -100.0% | — |
-| Edge 4.0–5.9¢ | 13-18 | 41.9% | `-1.91u` | -6.2% | [-44.5%, +34.9%] |
-| Edge 6.0–7.4¢ | 1-4 | 20.0% | `-3.04u` | -60.8% | — |
-| Edge >= 7.5¢ | 6-2 | 75.0% | `+6.13u` | +76.6% | [+1.5%, +145.4%] |
-
-### B. Counterfactual Rule Checks (Flagging Overfitting Risk)
-| Filter Candidate | Record | Win % | Units | ROI | 95% Boot CI (ROI) |
-|:---|:---:|:---:|:---:|:---:|:---:|
-| cost >= 40¢ | 17-15 | 53.1% | `+4.20u` | +13.1% | [-24.9%, +52.6%] |
-| cost >= 45¢ | 12-7 | 63.2% | `+5.63u` | +29.6% | [-14.0%, +71.7%] |
-| cost >= 50¢ | 6-0 | 100.0% | `+5.62u` | +93.6% | — |
-| 5.5/6.5 & cost >= 45¢ | 12-7 | 63.2% | `+5.63u` | +29.6% | [-14.0%, +71.7%] |
-| edge >= 6.0¢ | 7-6 | 53.8% | `+3.09u` | +23.7% | [-40.0%, +89.4%] |
-| edge >= 7.0¢ | 6-2 | 75.0% | `+6.13u` | +76.6% | [+1.5%, +145.4%] |
-
-### C. Exchange Calibration by Cost Bucket
-| Cost Bucket | Plays | Avg Cost | Avg Fair | Actual Hit % | Gap (Act - Fair) |
-|:---|---:|---:|---:|---:|---:|
-| < 40¢ | 12 | 35.0¢ | 40.7¢ | 25.0% | -15.7% |
-| 40–44¢ | 13 | 42.7¢ | 48.6¢ | 38.5% | -10.1% |
+| Era | Record | Win % | Units | ROI |
+|:---|:---:|:---:|:---:|:---:|
+| v4.2 (Pre-2026-12-27) | 21-25 | 45.7% | `+1.26u` | +2.7% |
+| v4.3 (2026-12-27+) | 0-4 | 0.0% | `-4.00u` | -100.0% |
+| All Exchange Plays | 21-29 | 42.0% | `-2.74u` | -5.5% |
 
 --- START OF FILE reports/system_audit.md ---
 # COMPLETE v4.0 SYSTEM AUDIT
@@ -7001,7 +6745,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 29335 lines]
+# [TRUNCATED to first 4 of 29351 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -7111,9 +6855,9 @@ game_id,game_date,away_team,home_team,start_time_utc,logged_at_utc,fair_total,ov
 --- START OF FILE data/projections.csv ---
 # [TRUNCATED to first 4 of 53 lines]
 date,game_id,away,home,away_goalie,home_goalie,goalies_verified,away_gsax,home_gsax,net_goalie_delta,skater_delta,skater_notes,fair_total,fair_total_goalie,fair_total_final,book_line,over_odds,under_odds,market_edge,book_over_pct,book_under_pct,over_55_pct,under_55_pct,over_65_pct,under_65_pct,over_55_goalie_pct,under_55_goalie_pct,over_65_goalie_pct,under_65_goalie_pct,over_55_final_pct,under_55_final_pct,over_65_final_pct,under_65_final_pct,official_pick,call_display,pick_prob,ex_venue,ex_pick,ex_line,ex_price,ex_fee,ex_eff_cost,ex_fair_prob,ex_edge,expected_score,projection_timestamp
-2026-12-31,2026020642,PIT,OTT,Arturs Silovs (CONFIRMED),Linus Ullmark (CONFIRMED),True,-0.1546,0.2134,0.06,-0.215,PIT:Rakell(-0.22),6.38,6.32,6.11,6.5,105.0,-125.0,-0.39,0.4432,0.5568,0.5949,0.4051,0.4861,0.5139,0.5849,0.4151,0.4757,0.5243,0.5491,0.4509,0.4389,0.5611,PASS,➖ Pass (6.11 vs 6.5),0.0,,,,,,,,,PIT 2.54 - OTT 3.57,2026-12-31T17:23:28.259346+00:00
-2026-12-31,2026020643,CAR,DET,Pyotr Kochetkov (UNKNOWN),Michal Postava (UNKNOWN),False,0.0,0.0,0.0,-0.145,DET:Arvidsson(-0.15),6.51,6.51,6.37,6.5,102.0,-122.0,-0.13,0.4827,0.5173,0.6161,0.3839,0.5084,0.4916,0.6161,0.3839,0.5084,0.4916,0.5932,0.4068,0.4843,0.5157,PASS,⏳ Pending Goalies,0.0,,,,,,,,,CAR 3.85 - DET 2.52,2026-12-31T17:23:28.259346+00:00
-2026-12-31,2026020644,MTL,TBL,Jacob Fowler (UNKNOWN),Andrei Vasilevskiy (UNKNOWN),False,0.0,0.0,0.0,-0.393,"MTL:Larkin(-0.08), MTL:Guhle(+0.04), TBL:Kucherov(-0.35)",6.49,6.49,6.1,5.5,-105.0,-115.0,0.6,0.5386,0.4614,0.6129,0.3871,0.505,0.495,0.6129,0.3871,0.505,0.495,0.5473,0.4527,0.4371,0.5629,PASS,⏳ Pending (Lean O5.5),0.5386,,,,,,,,,MTL 2.94 - TBL 3.16,2026-12-31T17:23:28.259346+00:00
+2026-12-31,2026020642,PIT,OTT,Arturs Silovs (CONFIRMED),Linus Ullmark (CONFIRMED),True,-0.1546,0.2134,0.06,-0.215,PIT:Rakell(-0.22),6.38,6.32,6.11,6.5,105.0,-125.0,-0.39,0.4432,0.5568,0.5949,0.4051,0.4861,0.5139,0.5849,0.4151,0.4757,0.5243,0.5491,0.4509,0.4389,0.5611,PASS,➖ Pass (6.11 vs 6.5),0.0,,,,,,,,,PIT 2.54 - OTT 3.57,2026-12-31T17:38:37.235020+00:00
+2026-12-31,2026020643,CAR,DET,Pyotr Kochetkov (UNKNOWN),Michal Postava (UNKNOWN),False,0.0,0.0,0.0,-0.145,DET:Arvidsson(-0.15),6.51,6.51,6.37,6.5,102.0,-122.0,-0.13,0.4827,0.5173,0.6161,0.3839,0.5084,0.4916,0.6161,0.3839,0.5084,0.4916,0.5932,0.4068,0.4843,0.5157,PASS,⏳ Pending Goalies,0.0,,,,,,,,,CAR 3.85 - DET 2.52,2026-12-31T17:38:37.235020+00:00
+2026-12-31,2026020644,MTL,TBL,Jacob Fowler (UNKNOWN),Andrei Vasilevskiy (UNKNOWN),False,0.0,0.0,0.0,-0.393,"MTL:Larkin(-0.08), MTL:Guhle(+0.04), TBL:Kucherov(-0.35)",6.49,6.49,6.1,5.5,-105.0,-115.0,0.6,0.5386,0.4614,0.6129,0.3871,0.505,0.495,0.6129,0.3871,0.505,0.495,0.5473,0.4527,0.4371,0.5629,PASS,⏳ Pending (Lean O5.5),0.5386,,,,,,,,,MTL 2.94 - TBL 3.16,2026-12-31T17:38:37.235020+00:00
 
 --- START OF FILE data/schedule.csv ---
 # [TRUNCATED to first 4 of 686 lines]
