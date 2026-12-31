@@ -114,7 +114,6 @@ def test_exchange_v43_core_lines_and_min_cost():
     model_probs = {4.5: 0.90, 5.5: 0.57, 6.5: 0.54, 7.5: 0.38}
     books = {
         "poly": {
-            # U5.5 @36c (<45c) and O7.5 @31c (alt line & <45c) must be skipped; O6.5 @48c selected
             5.5: {"bid": 0.64, "ask": 0.65, "mid": 0.645, "liq": 10000.0},
             6.5: {"bid": 0.47, "ask": 0.48, "mid": 0.475, "liq": 10000.0},
             7.5: {"bid": 0.30, "ask": 0.31, "mid": 0.305, "liq": 10000.0},
@@ -182,8 +181,12 @@ def test_official_call_rules_and_lock_window():
     pick, _, _ = determine_official_call(6.60, np.nan, np.nan, np.nan, None, None, True)
     assert pick == "PASS"
 
-    pick, _, _ = determine_official_call(6.40, 5.5, 0.59, 0.41, -130, 110, True)
+    # -130 BE = 56.52%; with v4.4 BE+2.0% buffer (58.52%), 57% passes while 59% triggers
+    pick, _, _ = determine_official_call(6.40, 5.5, 0.57, 0.43, -130, 110, True)
     assert pick == "PASS"
+
+    pick_ok, _, _ = determine_official_call(6.40, 5.5, 0.59, 0.41, -130, 110, True)
+    assert pick_ok == "OVER 5.5"
 
     pick_early, disp_early, prob_early = determine_official_call(6.45, 6.0, 0.58, 0.42, -110, -110, True, within_lock_window=False)
     assert pick_early == "PASS"
