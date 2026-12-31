@@ -12,10 +12,10 @@ SKATER_SOURCE_PATH = os.path.join(config.DATA_DIR, "skater_source.txt")
 SKATER_MISSES_PATH = os.path.join(config.DATA_DIR, "skater_misses.csv")
 SEASON_YEARS = ["2025", "2026"]
 
-# Backtested Star-Only specification (333-game 2026 RMSE 2.3175 -> 2.2987; recent 110g 2.5196 -> 2.4988)
+# Star-Only specification (193g Dec 3+ on top of Goalies: w=0.50 best MAE 1.7684 & Sim ROI +31.9%)
 STAR_STABILIZATION_MINS = 1500.0
 MIN_STAR_TOI_PG = 17.5
-SKATER_TRANSFER_WEIGHT = 1.00
+SKATER_TRANSFER_WEIGHT = 0.50
 DEFINITE_OUT_STATUSES = {"out", "injured reserve", "suspension"}
 REQUIRED_SKATER_COLS = [
     "name", "team", "icetime", "games_played",
