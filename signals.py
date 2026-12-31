@@ -39,6 +39,8 @@ from project import (
     tilt_pmf_to_mean,
 )
 
+STAR_ONLY_START = "2026-12-03"
+V43_START_DATE = "2026-12-27"
 LEAN_MIN_EV_PCT = 3.0
 EX_MAX_SPREAD = 0.03
 EX_MIN_POLY_LIQ = 2500.0
@@ -214,10 +216,11 @@ def _format_exchange_quote_for_line(
     return f"{side_tag} " + " · ".join(parts)
 
 
-def _compute_exchange_opportunities(df_scope, books, base_pmf):
+def _compute_exchange_opportunities(df_scope, books, base_pmf, fired_ex_gids=None):
     if df_scope.empty or not books or base_pmf is None:
         return [], [], 0, 0
 
+    fired_ex_gids = fired_ex_gids or set()
     drawer_rows = []
     today_top_spots = []
     verified_edge_count = 0
@@ -229,6 +232,8 @@ def _compute_exchange_opportunities(df_scope, books, base_pmf):
         if not b:
             continue
 
+        gid = str(r.get("game_id", ""))
+        is_today = bool(r.get("_is_today", False))
         fair = _get_fair_total(r)
         pmf_m = tilt_pmf_to_mean(base_pmf, fair)
         d_short = _format_short_md(r["date"])
@@ -238,7 +243,6 @@ def _compute_exchange_opportunities(df_scope, books, base_pmf):
 
         poly_map = b.get("poly", {})
         kalshi_map = b.get("kalshi", {})
-        # v4.3: Focus Deep Dive strictly on core tradeable lines (5.5 / 6.5)
         all_lines = sorted(lv for lv in (set(poly_map.keys()) | set(kalshi_map.keys())) if lv in CORE_EXCHANGE_LINES)
 
         for lv in all_lines:
@@ -304,11 +308,15 @@ def _compute_exchange_opportunities(df_scope, books, base_pmf):
 
             if is_eligible and is_verified and (is_take or edge_val >= 0.035):
                 verified_edge_count += 1
-                if r.get("_is_today", False) and short_txt:
+                if is_today and (gid not in fired_ex_gids) and short_txt and (not is_take or edge_val >= 0.030):
                     rank_off = 1 if (is_take and edge_val >= MIN_EXCHANGE_TAKE_EDGE) else 0
                     today_top_spots.append((rank_off, 1 if is_take else 0, edge_val, short_txt))
             elif is_eligible and (not is_verified) and (is_take or edge_val >= 0.035):
                 watch_count += 1
+
+            # Show all 5.5/6.5 rows for today; for tomorrow show only genuine watches to keep table crisp
+            if (not is_today) and (not is_eligible):
+                continue
 
             p_str = f"`{round(p_info['bid']*100)}/{round(p_info['ask']*100)}¢`" if p_info else "-"
             k_str = f"`{round(k_info['bid']*100)}/{round(k_info['ask']*100)}¢`" if k_info else "-"
@@ -317,7 +325,7 @@ def _compute_exchange_opportunities(df_scope, books, base_pmf):
             )
 
     today_top_spots.sort(key=lambda x: (x[0], x[1], x[2]), reverse=True)
-    return drawer_rows, [x[3] for x in today_top_spots[:4]], verified_edge_count, watch_count
+    return drawer_rows, [x[3] for x in today_top_spots[:3]], verified_edge_count, watch_count
 
 
 def _check_on_deck(r):
@@ -395,7 +403,8 @@ def _format_master_call(r, started=False, books_for_game=None, triggered_rec=Non
             side, sp, s_odds = ("O", float(bo), r.get("over_odds")) if is_over else ("U", float(bu), r.get("under_odds"))
             odds_tag = _format_odds_tag(s_odds)
             ev_pct, _, _ = _calc_ev_and_fair_odds(sp, s_odds)
-            show_ev = (not started) and (ev_pct is not None) and (ev_pct >= -3.0 or sp >= 0.55)
+            is_lean = (not started) and (ev_pct is not None) and (ev_pct >= LEAN_MIN_EV_PCT)
+            show_ev = (not started) and (ev_pct is not None) and (ev_pct >= 0.0) and ("Early Value" in disp or is_lean)
             ev_tag = f" *(EV {ev_pct:+.1f}%)*" if show_ev else ""
             if started:
                 prefix = "Pass"
@@ -403,12 +412,12 @@ def _format_master_call(r, started=False, books_for_game=None, triggered_rec=Non
                 prefix = "⏰ Early"
             elif "Pending" in disp:
                 prefix = "⏳ Pending"
-            elif (ev_pct is not None) and (ev_pct >= LEAN_MIN_EV_PCT):
+            elif is_lean:
                 prefix = "💡 Lean"
             else:
                 prefix = "Pass"
             ex_str = ""
-            if not started:
+            if is_lean:
                 ex_note = _format_exchange_quote_for_line(
                     books_for_game, bk, is_over, s_odds, only_if_beats=True, model_side_prob=sp
                 )
@@ -543,19 +552,37 @@ def _build_hud_table():
 
     lines = [
         f"## 🏆 Official Records (Since {V2_START_DATE})",
-        "| Track | Record | Units (ROI) | Tier 1 (60%+) |",
-        "|:---|:---:|:---:|:---:|",
-        f"| **Sportsbook (ESPN)** | {rec_cell} | {unit_cell} | **{t1_rec}** |",
-        f"| **Exchange (Poly/Kalshi)** | {ex_rec_cell} | {ex_unit_cell} | — |",
+        "| Track | Record | Units (ROI) |",
+        "|:---|:---:|:---:|",
+        f"| **Sportsbook (ESPN)** | {rec_cell} | {unit_cell} |",
+        f"| **Exchange (Poly/Kalshi)** | {ex_rec_cell} | {ex_unit_cell} |",
     ]
+
+    # v4.3 Out-of-sample split line (for tracking Dec 27+ cleanly alongside full epoch)
+    v43_sb = compute_official_action_stats(m, min_date=V43_START_DATE)
+    v43_ex_df = ex_m[ex_m["game_date"].astype(str) >= V43_START_DATE].copy() if (not ex_m.empty and "game_date" in ex_m.columns) else pd.DataFrame()
+    v43_ex = compute_exchange_stats(v43_ex_df)
+    v43_bits = []
+    if v43_sb and v43_sb["total"] > 0:
+        sb_r = _fmt_record(v43_sb["w"], v43_sb["l"], v43_sb["p"])
+        v43_bits.append(f"ESPN **{sb_r}** (`{v43_sb['units']:+.2f}u`)")
+    if v43_ex and v43_ex["total"] > 0:
+        ex_r = _fmt_record(v43_ex["w"], v43_ex["l"], v43_ex["p"])
+        v43_bits.append(f"Exchange **{ex_r}** (`{v43_ex['units']:+.2f}u`)")
+    if v43_bits:
+        lines.append(f"\n*v4.3 Out-of-Sample (12/27+): {' · '.join(v43_bits)}*")
 
     clv = compute_clv_stats(m, min_date=V2_START_DATE)
     if clv:
-        prob_txt = f" · Prob CLV: **{clv['avg_prob_clv_pct']:+.2f}%**" if clv["avg_prob_clv_pct"] is not None else ""
+        prob_txt = f" · Prob **{clv['avg_prob_clv_pct']:+.2f}%**" if clv["avg_prob_clv_pct"] is not None else ""
         p_word = "play" if clv["n"] == 1 else "plays"
-        lines.append(f"\n*ESPN CLV ({clv['n']} {p_word}): Line CLV **{clv['avg_line_clv']:+.3f}**{prob_txt}*")
+        lines.append(f"*ESPN CLV ({clv['n']} {p_word}): Line **{clv['avg_line_clv']:+.3f}**{prob_txt} · Tier 1 (60%+): **{t1_rec}***")
 
-    lines.append("\n*[📋 All Graded Games & Shadow Leans](reports/forward_scorecard.md) · [💎 Exchange Ledger](reports/exchange_scorecard.md)*")
+    lines.append(
+        "*[📋 All Games & Shadow Audit](reports/forward_scorecard.md) · "
+        "[💎 Exchange Ledger](reports/exchange_scorecard.md) · "
+        "[🧪 R&D Audit](reports/research_lab.md)*"
+    )
     lines.append("")
     return lines
 
@@ -571,7 +598,7 @@ def _build_slate_rows(sub_df, b2b_teams, books, triggered_map, ex_triggered_map)
 
         g_str = f"{_compact_goalie(r['away_goalie'])} / {_compact_goalie(r['home_goalie'])}"
         sk_d = pd.to_numeric(r.get("skater_delta"), errors="coerce")
-        if pd.notna(sk_d) and abs(float(sk_d)) >= 0.04:
+        if pd.notna(sk_d) and abs(float(sk_d)) >= 0.08:
             g_str += f"<br>🏥 *{float(sk_d):+.2f}*"
 
         fair_val = _get_fair_total(r)
@@ -600,14 +627,14 @@ def _build_injury_drawer(df_all, today, tomorrow):
         return []
     sub["abs_inj"] = pd.to_numeric(sub["skater_delta"], errors="coerce").abs().fillna(0.0)
     sub["notes_clean"] = sub.get("skater_notes", pd.Series("", index=sub.index)).astype(str).replace({"nan": "", "None": ""}).str.strip()
-    impacted = sub[(sub["abs_inj"] >= 0.03) & (sub["notes_clean"] != "")].sort_values("abs_inj", ascending=False)
+    impacted = sub[(sub["abs_inj"] >= 0.15) & (sub["notes_clean"] != "")].sort_values("abs_inj", ascending=False)
     if impacted.empty:
         return []
 
     g_word = "Game" if len(impacted) == 1 else "Games"
     lines = [
         "<details>",
-        f"<summary>🏥 Star Injury Impacts ({len(impacted)} {g_word} — TOI>=17.5m, Active 1.00x) — Tap to expand</summary>",
+        f"<summary>🏥 Key Star Injuries ({len(impacted)} {g_word}, |Adj|≥0.15) — Tap to expand</summary>",
         "",
         "| Date | Matchup | Adj | Missing Star Skaters |",
         "|:---|:---|---:|:---|",
@@ -634,13 +661,15 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
     for _, r in df_tom.sort_values("start_time_utc").iterrows():
         fair = _get_fair_total(r)
         sk_d = pd.to_numeric(r.get("skater_delta"), errors="coerce")
-        inj_note = f"<br>*(🏥{float(sk_d):+.2f})*" if pd.notna(sk_d) and abs(float(sk_d)) >= 0.04 else ""
+        has_big_inj = pd.notna(sk_d) and abs(float(sk_d)) >= 0.25
+        inj_note = f"<br>*(🏥{float(sk_d):+.2f})*" if (pd.notna(sk_d) and abs(float(sk_d)) >= 0.10) else ""
         tm = _format_ct_time(r.get("start_time_utc", ""))
 
         bk = pd.to_numeric(r.get("book_line"), errors="coerce")
         bo = pd.to_numeric(r.get("book_over_pct"), errors="coerce")
         bu = pd.to_numeric(r.get("book_under_pct"), errors="coerce")
 
+        show_row = False
         if pd.notna(bk) and pd.notna(bo) and pd.notna(bu):
             bk_f, bo_f, bu_f = float(bk), float(bo), float(bu)
             fb_str = f"**{fair:.2f}** vs {bk_f:.1f}{inj_note}"
@@ -654,11 +683,13 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
 
             if bo_f >= req_o and (fair - bk_f) >= MIN_STRAIGHT_EDGE:
                 lean_count += 1
+                show_row = True
                 ev_pct, _, _ = _calc_ev_and_fair_odds(bo_f, o_odds)
                 ev_s = f" *(EV {ev_pct:+.1f}%)*" if ev_pct is not None else ""
                 lean = f"{_call_prefix(bo_f, True)} **O{bk_f:.1f} ({round(bo_f * 100)}%)**{_format_odds_tag(o_odds)}{ev_s}"
             elif bu_f >= req_u and (bk_f - fair) >= MIN_STRAIGHT_EDGE:
                 lean_count += 1
+                show_row = True
                 ev_pct, _, _ = _calc_ev_and_fair_odds(bu_f, u_odds)
                 ev_s = f" *(EV {ev_pct:+.1f}%)*" if ev_pct is not None else ""
                 lean = f"{_call_prefix(bu_f, False)} **U{bk_f:.1f} ({round(bu_f * 100)}%)**{_format_odds_tag(u_odds)}{ev_s}"
@@ -669,7 +700,8 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
                 is_ev_lean = (ev_pct is not None and ev_pct >= LEAN_MIN_EV_PCT)
                 if is_ev_lean:
                     lean_count += 1
-                tag = "💡 Lean" if is_ev_lean else "➖ Pass"
+                show_row = is_ev_lean or has_big_inj
+                tag = "💡 Lean" if is_ev_lean else "➖ Watch"
                 lean = f"{tag} · {side}{bk_f:.1f} {round(sp * 100)}%{_format_odds_tag(s_o)}{ev_s}"
         else:
             o55 = _safe_float(r.get("over_55_final_pct"), _safe_float(r.get("over_55_pct"), 0.5))
@@ -677,24 +709,36 @@ def _build_tomorrow_lookahead(df_all, tomorrow_str):
             fb_str = f"**{fair:.2f}** vs -{inj_note}"
             if o55 >= 0.555:
                 lean_count += 1
+                show_row = True
                 lean = f"{_call_prefix(o55, True)} O5.5 ({round(o55 * 100)}%)"
             elif u65 >= 0.555:
                 lean_count += 1
+                show_row = True
                 lean = f"{_call_prefix(u65, False)} U6.5 ({round(u65 * 100)}%)"
+            elif has_big_inj:
+                show_row = True
+                lean = "🏥 Injury Watch"
             else:
                 lean = "➖ Pass"
 
-        table_rows.append(f"| **{r['away']} @ {r['home']}**<br>{short_md} · {tm} | {fb_str} | {lean} |")
+        if show_row:
+            table_rows.append(f"| **{r['away']} @ {r['home']}**<br>{short_md} · {tm} | {fb_str} | {lean} |")
 
     g_word = "Game" if len(df_tom) == 1 else "Games"
     l_word = "Lean" if lean_count == 1 else "Leans"
     lines = [
         "<details>",
-        f"<summary>🔮 Tomorrow's Market Lookahead ({day_lbl} — {len(df_tom)} {g_word} · {lean_count} {l_word}) — Tap to expand</summary>",
+        f"<summary>🔮 Tomorrow Lookahead ({day_lbl} — {len(df_tom)} {g_word} · {lean_count} {l_word}) — Tap to expand</summary>",
         "",
-        "| Matchup | Fair / Book | Market Lean (Unverified Goalies) |",
-        "|:---|:---:|:---|",
-    ] + table_rows + ["", "</details>", ""]
+    ]
+    if table_rows:
+        lines += [
+            "| Matchup | Fair / Book | Market Lean (Unverified Goalies) |",
+            "|:---|:---:|:---|",
+        ] + table_rows
+    else:
+        lines.append(f"*No early leans or major injuries across {len(df_tom)} scheduled {g_word.lower()}.*")
+    lines += ["", "</details>", ""]
     return lines
 
 
@@ -949,25 +993,25 @@ def _build_accuracy_drawer():
         if m.empty:
             return []
 
+        comp_star = compute_model_comparison_stats(m, min_date=STAR_ONLY_START)
         comp_v2 = compute_model_comparison_stats(m, min_date=V2_START_DATE)
-        comp_all = compute_model_comparison_stats(m, min_date=None)
-        active = comp_v2 or comp_all
+        active = comp_star or comp_v2
         if not active:
             return []
 
         g_word = "Game" if active["n"] == 1 else "Games"
         lines = [
             "<details>",
-            f"<summary>📊 Model Layer Accuracy ({active['n']} {g_word}) — Tap to expand</summary>",
+            f"<summary>📊 Model Layer Accuracy ({active['n']} Star-Only {g_word}) — Tap to expand</summary>",
             "",
         ]
         blocks = []
+        if comp_star:
+            gw = "Game" if comp_star["n"] == 1 else "Games"
+            blocks.append((f"Since {STAR_ONLY_START} — Star-Only Era ({comp_star['n']} {gw})", comp_star))
         if comp_v2:
             gw = "Game" if comp_v2["n"] == 1 else "Games"
-            blocks.append((f"Since {V2_START_DATE} ({comp_v2['n']} {gw})", comp_v2))
-        if comp_all:
-            gw = "Game" if comp_all["n"] == 1 else "Games"
-            blocks.append((f"All Graded Pregame Logs w/ Goalies ({comp_all['n']} {gw})", comp_all))
+            blocks.append((f"Since {V2_START_DATE} — Full v2 Epoch ({comp_v2['n']} {gw})", comp_v2))
 
         for title, c in blocks:
             has_fin = "final_rmse" in c
@@ -1030,6 +1074,14 @@ def generate_signals_report():
         triggered_map = _load_triggered_today_map(today)
         ex_triggered_map = _load_triggered_exchange_today_map(today)
 
+        b2b_teams = _get_b2b_teams(today)
+        df = df_all[df_all["date"] == today].copy()
+        fired_ex_gids = set(ex_triggered_map.keys())
+        if not df.empty and "ex_pick" in df.columns:
+            fired_ex_gids |= set(
+                df[df["ex_pick"].astype(str).str.upper().str.startswith(("OVER ", "UNDER "))]["game_id"].astype(str)
+            )
+
         base_pmf = _load_base_pmf()
         scope_df = df_all[df_all["date"].isin([today, tomorrow])].copy()
         scope_df = scope_df[~scope_df["start_time_utc"].apply(lambda s: _is_game_started(s, now_utc))].copy()
@@ -1043,11 +1095,8 @@ def generate_signals_report():
                 books = {}
 
         drawer_rows, today_ex_spots, ex_edge_count, ex_watch_count = _compute_exchange_opportunities(
-            scope_df, books, base_pmf
+            scope_df, books, base_pmf, fired_ex_gids=fired_ex_gids
         )
-
-        b2b_teams = _get_b2b_teams(today)
-        df = df_all[df_all["date"] == today].copy()
 
         report = [
             "# 🏒 NHL Totals Command Center",
@@ -1112,7 +1161,7 @@ def generate_signals_report():
                         if best["_started"] and "Early Value" in str(best.get("call_display", "")):
                             revert_note = " *(Locked pre-drop)*"
                         else:
-                            revert_note = " *(Locked pre-drop; later snapshot shifted to Pass)*"
+                            revert_note = " *(Locked pre-drop; later shifted to Pass)*"
                     else:
                         pick = cur_pick
                         prob = _safe_float(best.get("pick_prob"), fallback=0.0)
@@ -1192,7 +1241,7 @@ def generate_signals_report():
                 report.append("**👀 On Deck (ESPN):** " + " · ".join(on_deck_items) + "\n")
 
             if today_ex_spots:
-                report.append("**💎 Best Exchange Spots (v4.3 Core 5.5/6.5 · ≥45¢):**\n" + "\n".join(f"- {s}" for s in today_ex_spots) + "\n")
+                report.append("**💎 Best Exchange Spots (Watchlist · Core 5.5/6.5 · ≥45¢):**\n" + "\n".join(f"- {s}" for s in today_ex_spots) + "\n")
 
             report.append("---\n")
 
@@ -1232,13 +1281,13 @@ def generate_signals_report():
             w_tag = f" · {ex_watch_count} Pre-Goalie" if ex_watch_count > 0 else ""
             report += [
                 "<details>",
-                f"<summary>💎 Prediction Markets: Core 5.5/6.5 ({len(drawer_rows)} Lines · {ex_edge_count} {e_word}{w_tag}) — Tap to expand</summary>",
+                f"<summary>💎 Prediction Markets: Core 5.5/6.5 ({ex_edge_count} {e_word}{w_tag}) — Tap to expand</summary>",
                 "",
                 "| Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |",
                 "|:---|:---:|:---:|:---:|:---:|:---|",
             ] + drawer_rows + [
                 "",
-                "*Note: Fair O blends 85% Model + 15% Exchange Mid. v4.3 official plays require core 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee. ▫️ = filtered <45¢; ⏳ = unverified goalies.*",
+                "*Note: Today shows all 5.5/6.5 lines; tomorrow shows watches only. v4.3 official requires 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee.*",
                 "</details>",
                 "",
             ]
@@ -1247,7 +1296,7 @@ def generate_signals_report():
         report.extend(_build_latest_slate_drawer())
         report.extend(_build_accuracy_drawer())
 
-        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over / Take | 🧊 Under | 💎 Exchange Play | ⚖️ Maker Bid | 💡 +EV Lean | ▫️ Filtered <45¢ | 🏦 +EV Exchange Beat | ⏰ T-180m (🟢/🟢) / T-90m (🟡) | ⏳ Pending | 🟢 Confirmed | 🟡 Projected | ⚪ Unknown | 🔒 Started | 🏥 Star Inj | 🔋 Back-to-Back*\n")
+        report.append("---\n*Legend: 🔥🔥 60%+ | ⚡ 57.5%+ | ✅ 55.5%+ | 🔥 Over/Take | 🧊 Under | 💎 Exchange | ⚖️ Bid | 💡 Lean | ▫️ <45¢ | 🏦 +EV Exchange | ⏰ T-180m (🟢🟢)/T-90m (🟡) | ⏳ Pending | 🔒 Started | 🏥 Star Inj | 🔋 B2B*\n")
 
         full_output = "\n".join(report)
 
