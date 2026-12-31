@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 31, 5:08 PM CT · v4.4 Dual-Track*
-*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (94 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (8 pregame lines, 8 w/ vig)*
+*Dec 31, 5:23 PM CT · v4.4 Dual-Track*
+*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (94 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -20,15 +20,15 @@
 *No ESPN or Exchange official plays active right now.*
 
 **💎 Best Exchange Spots (Watchlist · Core 5.5/6.5 · ≥45¢):**
-- **WPG @ CGY** Poly Take O6.5 `47¢` *(+6.1¢)*
 - **WPG @ CGY** Poly Take O5.5 `58¢` *(+5.7¢)*
+- **WPG @ CGY** Poly Take O6.5 `48¢` *(+5.2¢)*
 
 ---
 
 ## 📋 Active Slate (Thu, Dec 31 · 2 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **WPG @ CGY**<br>7:00pm CT | 🟡 Skinner / 🟢 Wolf<br>🏥 *-0.14* | **6.71** vs 6.5<br>*(+0.21)* | *💡 Lean · O6.5 53%* `+105` *(EV +8.9%)*<br>🏦 O6.5 Poly `46/47¢` |
+| **WPG @ CGY**<br>7:00pm CT | 🟡 Skinner / 🟢 Wolf<br>🏥 *-0.14* | **6.71** vs 6.5<br>*(+0.21)* | *💡 Lean · O6.5 53%* `+105` *(EV +8.9%)* |
 | **NYR @ DAL**<br>8:00pm CT | 🟡 Korpisalo / 🟢 DeSmith<br>🏥 *-0.30* | **5.98** vs 6.5<br>*(-0.52)* | *Pass · U6.5 58%* `-135` |
 
 <details>
@@ -54,7 +54,7 @@
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
 | **WPG @ CGY** (12/31) | **5.5** | `64¢` | `57/58¢` | - | 🔥 **Poly Take O5.5** @58¢ *(+5.7¢)* |
-| **WPG @ CGY** (12/31) | **6.5** | `53¢` | `46/47¢` | - | 🔥 **Poly Take O6.5** @47¢ *(+6.1¢)* |
+| **WPG @ CGY** (12/31) | **6.5** | `53¢` | `47/48¢` | - | 🔥 **Poly Take O6.5** @48¢ *(+5.2¢)* |
 | **NYR @ DAL** (12/31) | **5.5** | `53¢` | `56/57¢` | `56/57¢` | ➖ Fair |
 | **NYR @ DAL** (12/31) | **6.5** | `42¢` | `44/45¢` | `44/45¢` | ➖ Fair |
 | **FLA @ NSH** (1/1 ⏳) | **5.5** | `63¢` | `57/58¢` | `56/57¢` | ⏳ **Poly Take O5.5** @58¢ *(+4.8¢)* |
