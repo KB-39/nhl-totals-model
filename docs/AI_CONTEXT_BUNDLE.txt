@@ -35,7 +35,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 31, 3:53 PM CT · v4.4 Dual-Track*
+*Dec 31, 4:08 PM CT · v4.4 Dual-Track*
 *🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (106 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (8 pregame lines, 8 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -57,7 +57,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 **💎 Best Exchange Spots (Watchlist · Core 5.5/6.5 · ≥45¢):**
 - **WPG @ CGY** Poly Take O6.5 `47¢` *(+6.1¢)*
-- **WPG @ CGY** Poly Take O5.5 `58¢` *(+5.8¢)*
+- **WPG @ CGY** Poly Take O5.5 `59¢` *(+4.8¢)*
 - **COL @ UTA** Poly Take U6.5 `48¢` *(+3.99¢)*
 
 ---
@@ -92,7 +92,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 |:---|:---:|:---:|:---:|:---:|:---|
 | **COL @ UTA** (12/31) | **5.5** | `59¢` | `62/63¢` | - | ➖ Fair |
 | **COL @ UTA** (12/31) | **6.5** | `48¢` | `52/53¢` | - | 💡 **Poly Take U6.5** @48¢ *(+3.99¢)* |
-| **WPG @ CGY** (12/31) | **5.5** | `64¢` | `57/58¢` | `58/59¢` | 🔥 **Poly Take O5.5** @58¢ *(+5.8¢)* |
+| **WPG @ CGY** (12/31) | **5.5** | `64¢` | `58/59¢` | `58/59¢` | 🔥 **Poly Take O5.5** @59¢ *(+4.8¢)* |
 | **WPG @ CGY** (12/31) | **6.5** | `53¢` | `46/47¢` | `46/47¢` | 🔥 **Poly Take O6.5** @47¢ *(+6.1¢)* |
 | **NYR @ DAL** (12/31) | **5.5** | `53¢` | `55/56¢` | `56/57¢` | ➖ Fair |
 | **NYR @ DAL** (12/31) | **6.5** | `42¢` | `44/45¢` | `44/45¢` | ➖ Fair |
@@ -6411,7 +6411,7 @@ jobs:
 --- START OF FILE reports/daily_signals.md ---
 # [TRUNCATED to first 120 of 131 lines]
 # 🏒 NHL Totals Command Center
-*Dec 31, 3:53 PM CT · v4.4 Dual-Track*
+*Dec 31, 4:08 PM CT · v4.4 Dual-Track*
 *🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (106 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (8 pregame lines, 8 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -6433,7 +6433,7 @@ jobs:
 
 **💎 Best Exchange Spots (Watchlist · Core 5.5/6.5 · ≥45¢):**
 - **WPG @ CGY** Poly Take O6.5 `47¢` *(+6.1¢)*
-- **WPG @ CGY** Poly Take O5.5 `58¢` *(+5.8¢)*
+- **WPG @ CGY** Poly Take O5.5 `59¢` *(+4.8¢)*
 - **COL @ UTA** Poly Take U6.5 `48¢` *(+3.99¢)*
 
 ---
@@ -6468,7 +6468,7 @@ jobs:
 |:---|:---:|:---:|:---:|:---:|:---|
 | **COL @ UTA** (12/31) | **5.5** | `59¢` | `62/63¢` | - | ➖ Fair |
 | **COL @ UTA** (12/31) | **6.5** | `48¢` | `52/53¢` | - | 💡 **Poly Take U6.5** @48¢ *(+3.99¢)* |
-| **WPG @ CGY** (12/31) | **5.5** | `64¢` | `57/58¢` | `58/59¢` | 🔥 **Poly Take O5.5** @58¢ *(+5.8¢)* |
+| **WPG @ CGY** (12/31) | **5.5** | `64¢` | `58/59¢` | `58/59¢` | 🔥 **Poly Take O5.5** @59¢ *(+4.8¢)* |
 | **WPG @ CGY** (12/31) | **6.5** | `53¢` | `46/47¢` | `46/47¢` | 🔥 **Poly Take O6.5** @47¢ *(+6.1¢)* |
 | **NYR @ DAL** (12/31) | **5.5** | `53¢` | `55/56¢` | `56/57¢` | ➖ Fair |
 | **NYR @ DAL** (12/31) | **6.5** | `42¢` | `44/45¢` | `44/45¢` | ➖ Fair |
@@ -6747,7 +6747,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3168
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-31T21:53:37.475176+00:00
+### Run Time: 2026-12-31T22:08:27.789492+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (16 new rows)
 
@@ -6940,7 +6940,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 29655 lines]
+# [TRUNCATED to first 4 of 29671 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -6949,9 +6949,9 @@ retrieved_at_utc,game_date,team,goalie_name,status
 --- START OF FILE data/exchange_latest_quotes.csv ---
 # [TRUNCATED to first 4 of 46 lines]
 date,game_id,away,home,line,goalies_verified,fair_total_final,m_over,mkt_mid,blend_over,poly_bid,poly_ask,poly_liq,kalshi_bid,kalshi_ask,kalshi_vol,projection_timestamp
-2026-12-31,2026020647,COL,UTA,5.5,True,6.3,0.5815,0.625,0.588,0.62,0.63,134511.0,,,,2026-12-31T21:53:39.939687+00:00
-2026-12-31,2026020647,COL,UTA,6.5,True,6.3,0.4722,0.525,0.4801,0.52,0.53,223154.0,,,,2026-12-31T21:53:39.939687+00:00
-2026-12-31,2026020648,WPG,CGY,5.5,True,6.71,0.6476,0.58,0.6375,0.57,0.58,82612.0,0.58,0.59,361.4,2026-12-31T21:53:39.939687+00:00
+2026-12-31,2026020647,COL,UTA,5.5,True,6.3,0.5815,0.625,0.588,0.62,0.63,134754.0,,,,2026-12-31T22:08:31.153485+00:00
+2026-12-31,2026020647,COL,UTA,6.5,True,6.3,0.4722,0.525,0.4801,0.52,0.53,219247.0,,,,2026-12-31T22:08:31.153485+00:00
+2026-12-31,2026020648,WPG,CGY,5.5,True,6.71,0.6476,0.585,0.6382,0.58,0.59,97255.0,0.58,0.59,382.0,2026-12-31T22:08:31.153485+00:00
 
 --- START OF FILE data/exchange_log.csv ---
 # [TRUNCATED to first 4 of 51 lines]
