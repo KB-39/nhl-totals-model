@@ -41,6 +41,7 @@ from project import (
 
 STAR_ONLY_START = "2026-12-03"
 V43_START_DATE = "2026-12-27"
+V44_START_DATE = "2026-12-31"
 LEAN_MIN_EV_PCT = 3.0
 EX_MAX_SPREAD = 0.03
 EX_MIN_POLY_LIQ = 2500.0
@@ -314,7 +315,6 @@ def _compute_exchange_opportunities(df_scope, books, base_pmf, fired_ex_gids=Non
             elif is_eligible and (not is_verified) and (is_take or edge_val >= 0.035):
                 watch_count += 1
 
-            # Show all 5.5/6.5 rows for today; for tomorrow show only genuine watches to keep table crisp
             if (not is_today) and (not is_eligible):
                 continue
 
@@ -558,19 +558,18 @@ def _build_hud_table():
         f"| **Exchange (Poly/Kalshi)** | {ex_rec_cell} | {ex_unit_cell} |",
     ]
 
-    # v4.3 Out-of-sample split line (for tracking Dec 27+ cleanly alongside full epoch)
-    v43_sb = compute_official_action_stats(m, min_date=V43_START_DATE)
+    v44_sb = compute_official_action_stats(m, min_date=V44_START_DATE)
     v43_ex_df = ex_m[ex_m["game_date"].astype(str) >= V43_START_DATE].copy() if (not ex_m.empty and "game_date" in ex_m.columns) else pd.DataFrame()
     v43_ex = compute_exchange_stats(v43_ex_df)
-    v43_bits = []
-    if v43_sb and v43_sb["total"] > 0:
-        sb_r = _fmt_record(v43_sb["w"], v43_sb["l"], v43_sb["p"])
-        v43_bits.append(f"ESPN **{sb_r}** (`{v43_sb['units']:+.2f}u`)")
+    split_bits = []
+    if v44_sb and v44_sb["total"] > 0:
+        sb_r = _fmt_record(v44_sb["w"], v44_sb["l"], v44_sb["p"])
+        split_bits.append(f"v4.4 ESPN (12/31+): **{sb_r}** (`{v44_sb['units']:+.2f}u`)")
     if v43_ex and v43_ex["total"] > 0:
         ex_r = _fmt_record(v43_ex["w"], v43_ex["l"], v43_ex["p"])
-        v43_bits.append(f"Exchange **{ex_r}** (`{v43_ex['units']:+.2f}u`)")
-    if v43_bits:
-        lines.append(f"\n*v4.3 Out-of-Sample (12/27+): {' · '.join(v43_bits)}*")
+        split_bits.append(f"v4.3+ Exch (12/27+): **{ex_r}** (`{v43_ex['units']:+.2f}u`)")
+    if split_bits:
+        lines.append(f"\n*{' · '.join(split_bits)}*")
 
     clv = compute_clv_stats(m, min_date=V2_START_DATE)
     if clv:
@@ -1100,7 +1099,7 @@ def generate_signals_report():
 
         report = [
             "# 🏒 NHL Totals Command Center",
-            f"*{now_ct} · v4.3 Dual-Track*",
+            f"*{now_ct} · v4.4 Dual-Track*",
             f"*{feed_status}*",
             "",
         ]
@@ -1287,7 +1286,7 @@ def generate_signals_report():
                 "|:---|:---:|:---:|:---:|:---:|:---|",
             ] + drawer_rows + [
                 "",
-                "*Note: Today shows all 5.5/6.5 lines; tomorrow shows watches only. v4.3 official requires 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee.*",
+                "*Note: Today shows all 5.5/6.5 lines; tomorrow shows watches only. v4.4 official requires 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee.*",
                 "</details>",
                 "",
             ]
