@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 31, 6:23 PM CT · v4.4 Dual-Track*
-*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (94 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
+*Dec 31, 6:38 PM CT · v4.4 Dual-Track*
+*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (106 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -54,14 +54,14 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 ## 🎯 Today's Official Plays (Thu, Dec 31)
 ### 💎 Official Exchange Plays (Poly / Kalshi · Core 5.5/6.5 · ≥45¢)
-- **WPG @ CGY** (7:00pm CT) — **Poly Take OVER 5.5** @ **`58¢`** *(Fair `64¢` · +5.7¢ Edge)* | Model `6.71` | 🟡 Skinner / 🟢 Wolf | 🏥 `WPG:Vilardi(-0.13)`
+- **WPG @ CGY** (7:00pm CT) — **Poly Take OVER 5.5** @ **`58¢`** *(Fair `64¢` · +5.7¢ Edge)* | Model `6.71` | 🟢 Skinner / 🟢 Wolf | 🏥 `WPG:Vilardi(-0.13)`
 
 ---
 
 ## 📋 Active Slate (Thu, Dec 31 · 2 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **WPG @ CGY**<br>7:00pm CT | 🟡 Skinner / 🟢 Wolf<br>🏥 *-0.14* | **6.71** vs 6.5<br>*(+0.21)* | *💡 Lean · O6.5 53%* `+105` *(EV +8.9%)*<br>💎 **Poly OVER 5.5** @58¢ *(+5.7¢)* |
+| **WPG @ CGY**<br>7:00pm CT | 🟢 Skinner / 🟢 Wolf<br>🏥 *-0.14* | **6.71** vs 6.5<br>*(+0.21)* | *💡 Lean · O6.5 53%* `+105` *(EV +8.9%)*<br>💎 **Poly OVER 5.5** @58¢ *(+5.7¢)* |
 | **NYR @ DAL**<br>8:00pm CT | 🟡 Korpisalo / 🟢 DeSmith<br>🏥 *-0.30* | **5.98** vs 6.5<br>*(-0.52)* | *Pass · U6.5 58%* `-135` |
 
 <details>
@@ -6404,8 +6404,8 @@ jobs:
 --- START OF FILE reports/daily_signals.md ---
 # [TRUNCATED to first 120 of 124 lines]
 # 🏒 NHL Totals Command Center
-*Dec 31, 6:23 PM CT · v4.4 Dual-Track*
-*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (94 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
+*Dec 31, 6:38 PM CT · v4.4 Dual-Track*
+*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (106 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -6423,14 +6423,14 @@ jobs:
 
 ## 🎯 Today's Official Plays (Thu, Dec 31)
 ### 💎 Official Exchange Plays (Poly / Kalshi · Core 5.5/6.5 · ≥45¢)
-- **WPG @ CGY** (7:00pm CT) — **Poly Take OVER 5.5** @ **`58¢`** *(Fair `64¢` · +5.7¢ Edge)* | Model `6.71` | 🟡 Skinner / 🟢 Wolf | 🏥 `WPG:Vilardi(-0.13)`
+- **WPG @ CGY** (7:00pm CT) — **Poly Take OVER 5.5** @ **`58¢`** *(Fair `64¢` · +5.7¢ Edge)* | Model `6.71` | 🟢 Skinner / 🟢 Wolf | 🏥 `WPG:Vilardi(-0.13)`
 
 ---
 
 ## 📋 Active Slate (Thu, Dec 31 · 2 Games)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **WPG @ CGY**<br>7:00pm CT | 🟡 Skinner / 🟢 Wolf<br>🏥 *-0.14* | **6.71** vs 6.5<br>*(+0.21)* | *💡 Lean · O6.5 53%* `+105` *(EV +8.9%)*<br>💎 **Poly OVER 5.5** @58¢ *(+5.7¢)* |
+| **WPG @ CGY**<br>7:00pm CT | 🟢 Skinner / 🟢 Wolf<br>🏥 *-0.14* | **6.71** vs 6.5<br>*(+0.21)* | *💡 Lean · O6.5 53%* `+105` *(EV +8.9%)*<br>💎 **Poly OVER 5.5** @58¢ *(+5.7¢)* |
 | **NYR @ DAL**<br>8:00pm CT | 🟡 Korpisalo / 🟢 DeSmith<br>🏥 *-0.30* | **5.98** vs 6.5<br>*(-0.52)* | *Pass · U6.5 58%* `-135` |
 
 <details>
@@ -6739,7 +6739,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3168
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2027-01-01T00:23:31.039584+00:00
+### Run Time: 2027-01-01T00:38:30.060473+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (16 new rows)
 
@@ -6932,18 +6932,18 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 29799 lines]
+# [TRUNCATED to first 4 of 29815 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PIT,Sergei Murashov,PROJECTED
 
 --- START OF FILE data/exchange_latest_quotes.csv ---
-# [TRUNCATED to first 4 of 45 lines]
+# [TRUNCATED to first 4 of 46 lines]
 date,game_id,away,home,line,goalies_verified,fair_total_final,m_over,mkt_mid,blend_over,poly_bid,poly_ask,poly_liq,kalshi_bid,kalshi_ask,kalshi_vol,projection_timestamp
-2026-12-31,2026020648,WPG,CGY,5.5,True,6.71,0.6476,0.575,0.6367,0.57,0.58,133319.0,,,,2027-01-01T00:23:34.342119+00:00
-2026-12-31,2026020648,WPG,CGY,6.5,True,6.71,0.5422,0.475,0.5321,0.47,0.48,170703.0,,,,2027-01-01T00:23:34.342119+00:00
-2026-12-31,2026020649,NYR,DAL,5.5,True,5.98,0.5263,0.565,0.5321,0.56,0.57,120407.0,0.56,0.57,28783.9,2027-01-01T00:23:34.342119+00:00
+2026-12-31,2026020648,WPG,CGY,5.5,True,6.71,0.6476,0.575,0.6367,0.57,0.58,130696.0,,,,2027-01-01T00:38:33.286408+00:00
+2026-12-31,2026020648,WPG,CGY,6.5,True,6.71,0.5422,0.475,0.5321,0.47,0.48,142565.0,,,,2027-01-01T00:38:33.286408+00:00
+2026-12-31,2026020649,NYR,DAL,5.5,True,5.98,0.5263,0.565,0.5321,0.56,0.57,120883.0,0.56,0.57,29243.7,2027-01-01T00:38:33.286408+00:00
 
 --- START OF FILE data/exchange_log.csv ---
 # [TRUNCATED to first 4 of 52 lines]
@@ -7068,11 +7068,11 @@ game_id,game_date,start_time_utc,away_team,home_team,status
 2026020011,2026-10-01,2026-10-01T23:00:00Z,BUF,CBJ,OFF
 
 --- START OF FILE data/skater_misses.csv ---
-# [TRUNCATED to first 4 of 19 lines]
+# [TRUNCATED to first 4 of 30 lines]
 team,espn_name,status,reason
 ANA,Ville Husso,Out,not_in_2026_skaters
+BUF,Matt Grzelcyk,Injured Reserve,not_in_2026_skaters
 CGY,Devin Cooley,Out,not_in_2026_skaters
-COL,Mackenzie Blackwood,Injured Reserve,not_in_2026_skaters
 
 --- START OF FILE data/skaters_season_2023.csv ---
 # [TRUNCATED to first 4 of 809 lines]
