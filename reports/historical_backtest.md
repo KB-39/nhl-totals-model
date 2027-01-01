@@ -1,9 +1,9 @@
 # Historical Backtest & Calibration Audit (2024-2026 Walk-Forward)
 
-**Total Games Scored:** 3265
+**Total Games Scored:** 3273
 **Target:** `sportsbook_total_goals`
 **Overall Mean Absolute Error (MAE):** 1.855 goals
-**Average settled total:** 6.202 | **Average fair_total:** 6.201
+**Average settled total:** 6.204 | **Average fair_total:** 6.202
 
 ## Threshold: 5.5 Goals (Sportsbook Settlement)
 
@@ -12,11 +12,11 @@
 
 | Model fair_total group | Games | Avg fair_total | Avg settled total | Over 5.5 hit % |
 |---|---|---|---|---|
-| Low third | 1089 | 5.99 | 5.97 | 51.7 |
-| Middle third | 1088 | 6.18 | 6.19 | 55.8 |
-| High third | 1088 | 6.44 | 6.44 | 61.1 |
+| Low third | 1091 | 5.99 | 5.98 | 51.8 |
+| Middle third | 1091 | 6.18 | 6.19 | 55.5 |
+| High third | 1091 | 6.44 | 6.45 | 61.4 |
 
-- **High third minus Low third (Over 5.5 hit %):** +9.4 points (95% bootstrap CI [+5.1, +13.6])
+- **High third minus Low third (Over 5.5 hit %):** +9.6 points (95% bootstrap CI [+5.5, +13.8])
 
 ## Threshold: 6.5 Goals (Sportsbook Settlement)
 
@@ -25,16 +25,16 @@
 
 | Model fair_total group | Games | Avg fair_total | Avg settled total | Over 6.5 hit % |
 |---|---|---|---|---|
-| Low third | 1089 | 5.99 | 5.97 | 41.1 |
-| Middle third | 1088 | 6.18 | 6.19 | 45.7 |
-| High third | 1088 | 6.44 | 6.44 | 49.1 |
+| Low third | 1091 | 5.99 | 5.98 | 41.2 |
+| Middle third | 1091 | 6.18 | 6.19 | 45.5 |
+| High third | 1091 | 6.44 | 6.45 | 49.3 |
 
-- **High third minus Low third (Over 6.5 hit %):** +7.9 points (95% bootstrap CI [+3.6, +12.3])
+- **High third minus Low third (Over 6.5 hit %):** +8.1 points (95% bootstrap CI [+3.8, +12.6])
 
 ## Probability Calibration: Over 5.5
 
-- **Model Brier:** 0.24457 vs **Base Rate Brier:** 0.24615 (diff: -0.00159)
-- **Model Log Loss:** 0.68220 vs **Base Rate Log Loss:** 0.68543 (diff: -0.00324)
+- **Model Brier:** 0.24445 vs **Base Rate Brier:** 0.24610 (diff: -0.00164)
+- **Model Log Loss:** 0.68196 vs **Base Rate Log Loss:** 0.68532 (diff: -0.00336)
 
 | Model Prob Bucket | Games | Avg Pred % | Actual Hit % | Gap (Act - Pred) |
 |---|---:|---:|---:|---:|
@@ -42,18 +42,18 @@
 | 50.0-52.5% | 310 | 51.5% | 48.4% | -3.2% |
 | 52.5-55.5% | 953 | 54.2% | 55.2% | +1.0% |
 | 55.5-58.0% | 946 | 56.7% | 55.1% | -1.6% |
-| 58.0-60.0% | 483 | 58.9% | 59.6% | +0.7% |
-| 60.0%+ | 499 | 62.5% | 62.7% | +0.2% |
+| 58.0-60.0% | 484 | 58.9% | 59.7% | +0.8% |
+| 60.0%+ | 506 | 62.5% | 62.8% | +0.4% |
 
 ## Probability Calibration: Under 6.5
 
-- **Model Brier:** 0.24648 vs **Base Rate Brier:** 0.24779 (diff: -0.00131)
-- **Model Log Loss:** 0.68608 vs **Base Rate Log Loss:** 0.68872 (diff: -0.00264)
+- **Model Brier:** 0.24646 vs **Base Rate Brier:** 0.24783 (diff: -0.00137)
+- **Model Log Loss:** 0.68604 vs **Base Rate Log Loss:** 0.68880 (diff: -0.00276)
 
 | Model Prob Bucket | Games | Avg Pred % | Actual Hit % | Gap (Act - Pred) |
 |---|---:|---:|---:|---:|
-| <50.0% | 376 | 47.5% | 48.1% | +0.6% |
-| 50.0-52.5% | 467 | 51.4% | 51.4% | -0.0% |
+| <50.0% | 381 | 47.5% | 48.0% | +0.5% |
+| 50.0-52.5% | 470 | 51.4% | 51.3% | -0.1% |
 | 52.5-55.5% | 1039 | 54.1% | 55.1% | +1.0% |
 | 55.5-58.0% | 836 | 56.6% | 55.0% | -1.6% |
 | 58.0-60.0% | 395 | 58.9% | 59.7% | +0.9% |
@@ -62,8 +62,8 @@
 ## Empirical Goalie Transfer Audit (2026 Out-of-Sample)
 
 - **Pre-2026 EB Stabilization Constant:** `K = 9189.3` mins
-- **Verified 2026 Games Analyzed:** 503
-- **Empirical Transfer Weight (OLS w/ intercept):** **0.437 ± 0.777** (intercept: `-0.118`)
-- **RMSE (Weight=0.00 / No Goalies):** 2.3233
-- **RMSE (Weight=0.40 / Current):** 2.3200
-- **RMSE (OLS Fit w/ Intercept):** 2.3168
+- **Verified 2026 Games Analyzed:** 511
+- **Empirical Transfer Weight (OLS w/ intercept):** **0.573 ± 0.774** (intercept: `-0.091`)
+- **RMSE (Weight=0.00 / No Goalies):** 2.3254
+- **RMSE (Weight=0.40 / Current):** 2.3220
+- **RMSE (OLS Fit w/ Intercept):** 2.3193

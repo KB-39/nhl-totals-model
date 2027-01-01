@@ -1,13 +1,21 @@
 # Prediction Market Exchange Scorecard (Risk-1u)
 
-*Updated: 2026-12-31T20:57:11.501679+00:00*
+*Updated: 2027-01-01T16:02:41.908667+00:00*
 
-- **Exchange Record:** **21-29 (42.0%)** across 50 plays
-- **Net Units (Risk 1u):** **`-2.74u` (-5.5% ROI)**
+- **Exchange Record:** **22-29 (43.1%)** across 51 plays
+- **Net Units (Risk 1u):** **`-2.01u` (-3.9% ROI)**
+
+## 🔍 Full-Slate Exchange Snapshot Sweep (16 Lines / 8 Verified Games)
+| Edge Gate | Record | Win % | Units | ROI |
+|:---|:---:|:---:|:---:|:---:|
+| `>= +2¢` | 2-0 | 100.0% | `+2.21u` | +110.5% |
+| `>= +3¢` | 2-0 | 100.0% | `+2.21u` | +110.5% |
+| `>= +4¢` | 1-0 | 100.0% | `+1.13u` | +112.8% |
 
 ## 📋 Graded Exchange Plays
 | Date | Matchup | Venue & Play | Cost | Fair | Final | Result |
 |:---|:---|:---|:---:|:---:|:---:|:---:|
+| 12-31 | **WPG @ CGY** | Poly OVER 5.5 | `58¢` | `64¢` | 2-5 (**7**) | ✅ `+0.72u` |
 | 12-30 | **TOR @ LAK** | Poly OVER 6.5 | `48¢` | `54¢` | 2-3 (**5**) | ❌ `-1.00u` |
 | 12-29 | **SJS @ CGY** | Poly OVER 6.5 | `51¢` | `55¢` | 1-5 (**6**) | ❌ `-1.00u` |
 | 12-29 | **DAL @ OTT** | Poly UNDER 5.5 | `55¢` | `62¢` | 2-5 (**7**) | ❌ `-1.00u` |
