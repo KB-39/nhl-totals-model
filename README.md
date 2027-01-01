@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 31, 7:38 PM CT · v4.4 Dual-Track*
-*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (106 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
+*Dec 31, 7:53 PM CT · v4.4 Dual-Track*
+*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (107 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -25,7 +25,7 @@
 ## 📋 Active Slate (Thu, Dec 31 · 1 Game)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **NYR @ DAL**<br>8:00pm CT | 🟡 Korpisalo / 🟢 DeSmith<br>🏥 *-0.30* | **5.98** vs 6.5<br>*(-0.52)* | *Pass · U6.5 58%* `-135` |
+| **NYR @ DAL**<br>8:00pm CT | 🟡 Korpisalo / 🟢 DeSmith<br>🏥 *-0.30* | **5.98** vs 6.5<br>*(-0.52)* | *Pass · U6.5 58%* `-130` |
 
 <details>
 <summary>🔒 Started Games (7 Games) — Tap to expand</summary>
