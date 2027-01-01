@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 31, 6:53 PM CT · v4.4 Dual-Track*
-*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (94 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
+*Dec 31, 7:08 PM CT · v4.4 Dual-Track*
+*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (106 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -54,18 +54,17 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 ## 🎯 Today's Official Plays (Thu, Dec 31)
 ### 💎 Official Exchange Plays (Poly / Kalshi · Core 5.5/6.5 · ≥45¢)
-- **WPG @ CGY** (7:00pm CT) — **Poly Take OVER 6.5** @ **`47¢`** *(Fair `53¢` · +6.1¢ Edge)* | Model `6.71` | 🟢 Skinner / 🟢 Wolf | 🏥 `WPG:Vilardi(-0.13)`
+- **WPG @ CGY** (🔒 Started · 7:00pm CT) — **Poly Take OVER 6.5** @ **`47¢`** *(Fair `53¢` · +6.1¢ Edge)* | Model `6.71` | 🟢 Skinner / 🟢 Wolf | 🏥 `WPG:Vilardi(-0.13)`
 
 ---
 
-## 📋 Active Slate (Thu, Dec 31 · 2 Games)
+## 📋 Active Slate (Thu, Dec 31 · 1 Game)
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
-| **WPG @ CGY**<br>7:00pm CT | 🟢 Skinner / 🟢 Wolf<br>🏥 *-0.14* | **6.71** vs 6.5<br>*(+0.21)* | *💡 Lean · O6.5 53%* `+105` *(EV +8.9%)*<br>🏦 O6.5 Poly `46/47¢`<br>💎 **Poly OVER 6.5** @47¢ *(+6.1¢)* |
 | **NYR @ DAL**<br>8:00pm CT | 🟡 Korpisalo / 🟢 DeSmith<br>🏥 *-0.30* | **5.98** vs 6.5<br>*(-0.52)* | *Pass · U6.5 58%* `-135` |
 
 <details>
-<summary>🔒 Started Games (6 Games) — Tap to expand</summary>
+<summary>🔒 Started Games (7 Games) — Tap to expand</summary>
 
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
@@ -75,6 +74,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **WSH @ CBJ** 🔋<br>🔒 1:00pm CT | 🟢 Lindgren / 🟢 Talbot | **6.79** vs 6.5<br>*(+0.29)* | *Pass · O6.5 55%* `-122` |
 | **STL @ VGK**<br>🔒 2:00pm CT | 🟢 Binnington / 🟢 Hart | **6.67** vs 6.5<br>*(+0.17)* | *Pass · O6.5 53%* `-120` |
 | **COL @ UTA**<br>🔒 5:00pm CT | 🟢 Wedgewood / 🟢 Vejmelka | **6.30** vs 6.5<br>*(-0.20)* | *Pass · U6.5 52%* `-105` |
+| **WPG @ CGY**<br>🔒 7:00pm CT | 🟢 Skinner / 🟢 Wolf<br>🏥 *-0.14* | **6.71** vs 6.5<br>*(+0.21)* | *Pass · O6.5 53%* `+105`<br>💎 **Poly OVER 6.5** @47¢ *(+6.1¢)* |
 
 </details>
 
@@ -82,12 +82,10 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Core 5.5/6.5 (2 Verified Edges · 4 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Core 5.5/6.5 (0 Verified Edges · 4 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **WPG @ CGY** (12/31) | **5.5** | `64¢` | `57/58¢` | - | 🔥 **Poly Take O5.5** @58¢ *(+5.7¢)* |
-| **WPG @ CGY** (12/31) | **6.5** | `53¢` | `46/47¢` | - | 🔥 **Poly Take O6.5** @47¢ *(+6.1¢)* |
 | **NYR @ DAL** (12/31) | **5.5** | `53¢` | `56/57¢` | `56/57¢` | ➖ Fair |
 | **NYR @ DAL** (12/31) | **6.5** | `42¢` | `44/45¢` | `44/45¢` | ➖ Fair |
 | **FLA @ NSH** (1/1 ⏳) | **5.5** | `63¢` | `57/58¢` | `56/57¢` | ⏳ **Poly Take O5.5** @58¢ *(+4.8¢)* |
