@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 31, 8:08 PM CT · v4.4 Dual-Track*
-*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (107 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (5 pregame lines, 5 w/ vig)*
+*Dec 31, 8:23 PM CT · v4.4 Dual-Track*
+*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (95 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (5 pregame lines, 5 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -88,7 +88,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **FLA @ NSH** (1/1 ⏳) | **5.5** | `63¢` | `57/58¢` | `56/57¢` | ⏳ **Poly Take O5.5** @58¢ *(+4.8¢)* |
 | **FLA @ NSH** (1/1 ⏳) | **6.5** | `52¢` | `45/46¢` | `45/46¢` | ⏳ **Poly Take O6.5** @46¢ *(+6.1¢)* |
 | **BOS @ CHI** (1/1 ⏳) | **5.5** | `63¢` | `57/58¢` | `57/58¢` | ⏳ **Poly Take O5.5** @58¢ *(+5.3¢)* |
-| **BOS @ CHI** (1/1 ⏳) | **6.5** | `53¢` | `46/47¢` | `46/47¢` | ⏳ **Poly Take O6.5** @47¢ *(+5.6¢)* |
+| **BOS @ CHI** (1/1 ⏳) | **6.5** | `53¢` | `45/47¢` | `45/46¢` | ⏳ **Poly Take O6.5** @47¢ *(+5.5¢)* |
 
 *Note: Today shows all 5.5/6.5 lines; tomorrow shows watches only. v4.4 official requires 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee.*
 </details>
@@ -6398,8 +6398,8 @@ jobs:
 
 --- START OF FILE reports/daily_signals.md ---
 # 🏒 NHL Totals Command Center
-*Dec 31, 8:08 PM CT · v4.4 Dual-Track*
-*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (107 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (5 pregame lines, 5 w/ vig)*
+*Dec 31, 8:23 PM CT · v4.4 Dual-Track*
+*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (95 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (5 pregame lines, 5 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -6451,7 +6451,7 @@ jobs:
 | **FLA @ NSH** (1/1 ⏳) | **5.5** | `63¢` | `57/58¢` | `56/57¢` | ⏳ **Poly Take O5.5** @58¢ *(+4.8¢)* |
 | **FLA @ NSH** (1/1 ⏳) | **6.5** | `52¢` | `45/46¢` | `45/46¢` | ⏳ **Poly Take O6.5** @46¢ *(+6.1¢)* |
 | **BOS @ CHI** (1/1 ⏳) | **5.5** | `63¢` | `57/58¢` | `57/58¢` | ⏳ **Poly Take O5.5** @58¢ *(+5.3¢)* |
-| **BOS @ CHI** (1/1 ⏳) | **6.5** | `53¢` | `46/47¢` | `46/47¢` | ⏳ **Poly Take O6.5** @47¢ *(+5.6¢)* |
+| **BOS @ CHI** (1/1 ⏳) | **6.5** | `53¢` | `45/47¢` | `45/46¢` | ⏳ **Poly Take O6.5** @47¢ *(+5.5¢)* |
 
 *Note: Today shows all 5.5/6.5 lines; tomorrow shows watches only. v4.4 official requires 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee.*
 </details>
@@ -6733,7 +6733,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3168
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2027-01-01T02:08:30.958519+00:00
+### Run Time: 2027-01-01T02:23:31.088538+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (16 new rows)
 
@@ -6926,18 +6926,18 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 29911 lines]
+# [TRUNCATED to first 4 of 29927 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PIT,Sergei Murashov,PROJECTED
 
 --- START OF FILE data/exchange_latest_quotes.csv ---
-# [TRUNCATED to first 4 of 42 lines]
+# [TRUNCATED to first 4 of 43 lines]
 date,game_id,away,home,line,goalies_verified,fair_total_final,m_over,mkt_mid,blend_over,poly_bid,poly_ask,poly_liq,kalshi_bid,kalshi_ask,kalshi_vol,projection_timestamp
-2027-01-01,2026020650,FLA,NSH,5.5,False,6.65,0.6383,0.57,0.6281,0.57,0.58,28836.0,0.56,0.57,0.0,2027-01-01T02:08:34.034881+00:00
-2027-01-01,2026020650,FLA,NSH,6.5,False,6.65,0.5322,0.455,0.5206,0.45,0.46,35037.0,0.45,0.46,118.1,2027-01-01T02:08:34.034881+00:00
-2027-01-01,2026020651,BOS,CHI,5.5,False,6.68,0.643,0.575,0.6328,0.57,0.58,30778.0,0.57,0.58,12.0,2027-01-01T02:08:34.034881+00:00
+2027-01-01,2026020650,FLA,NSH,5.5,False,6.65,0.6383,0.57,0.6281,0.57,0.58,29894.0,0.56,0.57,0.0,2027-01-01T02:23:35.183012+00:00
+2027-01-01,2026020650,FLA,NSH,6.5,False,6.65,0.5322,0.455,0.5206,0.45,0.46,35785.0,0.45,0.46,128.5,2027-01-01T02:23:35.183012+00:00
+2027-01-01,2026020651,BOS,CHI,5.5,False,6.68,0.643,0.575,0.6328,0.57,0.58,31032.0,0.57,0.58,12.0,2027-01-01T02:23:35.183012+00:00
 
 --- START OF FILE data/exchange_log.csv ---
 # [TRUNCATED to first 4 of 52 lines]
@@ -7062,11 +7062,11 @@ game_id,game_date,start_time_utc,away_team,home_team,status
 2026020011,2026-10-01,2026-10-01T23:00:00Z,BUF,CBJ,OFF
 
 --- START OF FILE data/skater_misses.csv ---
-# [TRUNCATED to first 4 of 30 lines]
+# [TRUNCATED to first 4 of 19 lines]
 team,espn_name,status,reason
 ANA,Ville Husso,Out,not_in_2026_skaters
-BUF,Matt Grzelcyk,Injured Reserve,not_in_2026_skaters
 CGY,Devin Cooley,Out,not_in_2026_skaters
+COL,Mackenzie Blackwood,Injured Reserve,not_in_2026_skaters
 
 --- START OF FILE data/skaters_season_2023.csv ---
 # [TRUNCATED to first 4 of 809 lines]
