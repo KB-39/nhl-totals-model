@@ -1,5 +1,5 @@
 # 🏒 NHL Totals Command Center
-*Jan 01, 10:02 AM CT · v4.4 Dual-Track*
+*Jan 01, 10:08 AM CT · v4.4 Dual-Track*
 *🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (96 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (5 pregame lines, 5 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -34,7 +34,7 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Core 5.5/6.5 (0 Verified Edges · 19 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Core 5.5/6.5 (0 Verified Edges · 21 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
@@ -50,17 +50,19 @@
 | **MIN @ PIT** (1/1 ⏳) | **6.5** | `48¢` | `51/52¢` | `51/52¢` | ⏳ **Poly Take U6.5** @49¢ *(+3.1¢)* |
 | **MTL @ FLA** (1/2 ⏳) | **5.5** | `61¢` | `56/59¢` | `55/58¢` | ⏳ **Kalshi Bid O5.5** @55¢ *(+5.7¢)* |
 | **MTL @ FLA** (1/2 ⏳) | **6.5** | `50¢` | `45/48¢` | `45/48¢` | ⏳ **Poly Bid O6.5** @45¢ *(+4.9¢)* |
-| **OTT @ WSH** (1/2 ⏳) | **5.5** | `61¢` | `54/58¢` | `55/58¢` | ⏳ **Kalshi Bid O5.5** @55¢ *(+5.5¢)* |
-| **OTT @ WSH** (1/2 ⏳) | **6.5** | `50¢` | `44/47¢` | `44/47¢` | ⏳ **Poly Take O6.5** @47¢ *(+2.8¢)* |
-| **NSH @ CAR** (1/2 ⏳) | **5.5** | `64¢` | `60/63¢` | `58/64¢` | ⏳ **Poly Bid O5.5** @60¢ *(+3.97¢)* |
+| **EDM @ DET** (1/2 ⏳) | **5.5** | `57¢` | `53/55¢` | `52/56¢` | ⏳ **Poly Bid O5.5** @53¢ *(+3.8¢)* |
+| **OTT @ WSH** (1/2 ⏳) | **5.5** | `60¢` | `54/57¢` | `55/58¢` | ⏳ **Poly Take O5.5** @57¢ *(+3.5¢)* |
+| **OTT @ WSH** (1/2 ⏳) | **6.5** | `50¢` | `44/47¢` | `45/48¢` | ⏳ **Poly Take O6.5** @47¢ *(+2.8¢)* |
 | **BOS @ CBJ** (1/2 ⏳) | **5.5** | `66¢` | `58/61¢` | `59/61¢` | ⏳ **Poly Take O5.5** @61¢ *(+4.7¢)* |
-| **BOS @ CBJ** (1/2 ⏳) | **6.5** | `55¢` | `47/49¢` | `47/48¢` | ⏳ **Poly Take O6.5** @49¢ *(+6.1¢)* |
+| **BOS @ CBJ** (1/2 ⏳) | **6.5** | `55¢` | `47/50¢` | `47/48¢` | ⏳ **Kalshi Take O6.5** @48¢ *(+5.4¢)* |
 | **CGY @ WPG** (1/2 ⏳) | **5.5** | `67¢` | `58/60¢` | `58/59¢` | ⏳ **Poly Take O5.5** @60¢ *(+6.8¢)* |
 | **CGY @ WPG** (1/2 ⏳) | **6.5** | `56¢` | `47/50¢` | `46/47¢` | ⏳ **Kalshi Take O6.5** @47¢ *(+7.7¢)* |
-| **TOR @ SJS** (1/2 ⏳) | **5.5** | `63¢` | `58/60¢` | `57/62¢` | ⏳ **Poly Take O5.5** @60¢ *(+3.0¢)* |
+| **TOR @ SJS** (1/2 ⏳) | **5.5** | `63¢` | `58/61¢` | `57/62¢` | ⏳ **Poly Bid O5.5** @58¢ *(+5.1¢)* |
 | **TOR @ SJS** (1/2 ⏳) | **6.5** | `52¢` | `47/50¢` | `46/51¢` | ⏳ **Poly Bid O6.5** @47¢ *(+5.4¢)* |
 | **CHI @ DAL** (1/2 ⏳) | **5.5** | `56¢` | `51/54¢` | `50/53¢` | ⏳ **Kalshi Bid O5.5** @50¢ *(+5.8¢)* |
-| **NYI @ SEA** (1/2 ⏳) | **5.5** | `62¢` | `56/59¢` | `55/60¢` | ⏳ **Poly Take O5.5** @59¢ *(+3.1¢)* |
+| **NJD @ LAK** (1/2 ⏳) | **5.5** | `62¢` | `57/60¢` | `56/61¢` | ⏳ **Poly Bid O5.5** @57¢ *(+4.7¢)* |
+| **NJD @ LAK** (1/2 ⏳) | **6.5** | `51¢` | `45/48¢` | `45/50¢` | ⏳ **Poly Take O6.5** @48¢ *(+2.8¢)* |
+| **NYI @ SEA** (1/2 ⏳) | **5.5** | `62¢` | `55/58¢` | `55/60¢` | ⏳ **Poly Take O5.5** @58¢ *(+4.0¢)* |
 | **NYI @ SEA** (1/2 ⏳) | **6.5** | `51¢` | `44/47¢` | `44/49¢` | ⏳ **Poly Take O6.5** @47¢ *(+4.3¢)* |
 
 *Note: Today shows all 5.5/6.5 lines; tomorrow shows watches only. v4.4 official requires 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee.*
