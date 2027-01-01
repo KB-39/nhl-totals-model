@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Dec 31, 7:53 PM CT · v4.4 Dual-Track*
-*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (107 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (6 pregame lines, 6 w/ vig)*
+*Dec 31, 8:08 PM CT · v4.4 Dual-Track*
+*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (107 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (5 pregame lines, 5 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -22,13 +22,11 @@
 
 ---
 
-## 📋 Active Slate (Thu, Dec 31 · 1 Game)
-| Matchup | Goalies | Fair / Book | Call |
-|:---|:---|:---:|:---|
-| **NYR @ DAL**<br>8:00pm CT | 🟡 Korpisalo / 🟢 DeSmith<br>🏥 *-0.30* | **5.98** vs 6.5<br>*(-0.52)* | *Pass · U6.5 58%* `-130` |
+## 📋 Active Slate (Thu, Dec 31)
+*All 8 scheduled games have started — expand Started Games below to review.*
 
 <details>
-<summary>🔒 Started Games (7 Games) — Tap to expand</summary>
+<summary>🔒 Started Games (8 Games) — Tap to expand</summary>
 
 | Matchup | Goalies | Fair / Book | Call |
 |:---|:---|:---:|:---|
@@ -39,6 +37,7 @@
 | **STL @ VGK**<br>🔒 2:00pm CT | 🟢 Binnington / 🟢 Hart | **6.67** vs 6.5<br>*(+0.17)* | *Pass · O6.5 53%* `-120` |
 | **COL @ UTA**<br>🔒 5:00pm CT | 🟢 Wedgewood / 🟢 Vejmelka | **6.30** vs 6.5<br>*(-0.20)* | *Pass · U6.5 52%* `-105` |
 | **WPG @ CGY**<br>🔒 7:00pm CT | 🟢 Skinner / 🟢 Wolf<br>🏥 *-0.14* | **6.71** vs 6.5<br>*(+0.21)* | *Pass · O6.5 53%* `+105`<br>💎 **Poly OVER 6.5** @47¢ *(+6.1¢)* |
+| **NYR @ DAL**<br>🔒 8:00pm CT | 🟡 Korpisalo / 🟢 DeSmith<br>🏥 *-0.30* | **5.98** vs 6.5<br>*(-0.52)* | *Pass · U6.5 58%* `-130` |
 
 </details>
 
@@ -50,8 +49,6 @@
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
-| **NYR @ DAL** (12/31) | **5.5** | `53¢` | `56/57¢` | `56/57¢` | ➖ Fair |
-| **NYR @ DAL** (12/31) | **6.5** | `42¢` | `44/45¢` | `44/45¢` | ➖ Fair |
 | **FLA @ NSH** (1/1 ⏳) | **5.5** | `63¢` | `57/58¢` | `56/57¢` | ⏳ **Poly Take O5.5** @58¢ *(+4.8¢)* |
 | **FLA @ NSH** (1/1 ⏳) | **6.5** | `52¢` | `45/46¢` | `45/46¢` | ⏳ **Poly Take O6.5** @46¢ *(+6.1¢)* |
 | **BOS @ CHI** (1/1 ⏳) | **5.5** | `63¢` | `57/58¢` | `57/58¢` | ⏳ **Poly Take O5.5** @58¢ *(+5.3¢)* |
