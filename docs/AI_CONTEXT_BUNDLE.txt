@@ -35,7 +35,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Dec 31, 5:53 PM CT · v4.4 Dual-Track*
+*Dec 31, 6:08 PM CT · v4.4 Dual-Track*
 *🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (106 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -93,7 +93,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **FLA @ NSH** (1/1 ⏳) | **5.5** | `63¢` | `57/58¢` | `56/57¢` | ⏳ **Poly Take O5.5** @58¢ *(+4.8¢)* |
 | **FLA @ NSH** (1/1 ⏳) | **6.5** | `52¢` | `45/46¢` | `45/46¢` | ⏳ **Poly Take O6.5** @46¢ *(+6.1¢)* |
 | **BOS @ CHI** (1/1 ⏳) | **5.5** | `63¢` | `57/58¢` | `57/58¢` | ⏳ **Poly Take O5.5** @58¢ *(+5.3¢)* |
-| **BOS @ CHI** (1/1 ⏳) | **6.5** | `53¢` | `45/47¢` | `45/46¢` | ⏳ **Poly Take O6.5** @47¢ *(+5.5¢)* |
+| **BOS @ CHI** (1/1 ⏳) | **6.5** | `53¢` | `46/47¢` | `46/47¢` | ⏳ **Poly Take O6.5** @47¢ *(+5.6¢)* |
 
 *Note: Today shows all 5.5/6.5 lines; tomorrow shows watches only. v4.4 official requires 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee.*
 </details>
@@ -6404,7 +6404,7 @@ jobs:
 --- START OF FILE reports/daily_signals.md ---
 # [TRUNCATED to first 120 of 124 lines]
 # 🏒 NHL Totals Command Center
-*Dec 31, 5:53 PM CT · v4.4 Dual-Track*
+*Dec 31, 6:08 PM CT · v4.4 Dual-Track*
 *🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (106 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (7 pregame lines, 7 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
@@ -6462,7 +6462,7 @@ jobs:
 | **FLA @ NSH** (1/1 ⏳) | **5.5** | `63¢` | `57/58¢` | `56/57¢` | ⏳ **Poly Take O5.5** @58¢ *(+4.8¢)* |
 | **FLA @ NSH** (1/1 ⏳) | **6.5** | `52¢` | `45/46¢` | `45/46¢` | ⏳ **Poly Take O6.5** @46¢ *(+6.1¢)* |
 | **BOS @ CHI** (1/1 ⏳) | **5.5** | `63¢` | `57/58¢` | `57/58¢` | ⏳ **Poly Take O5.5** @58¢ *(+5.3¢)* |
-| **BOS @ CHI** (1/1 ⏳) | **6.5** | `53¢` | `45/47¢` | `45/46¢` | ⏳ **Poly Take O6.5** @47¢ *(+5.5¢)* |
+| **BOS @ CHI** (1/1 ⏳) | **6.5** | `53¢` | `46/47¢` | `46/47¢` | ⏳ **Poly Take O6.5** @47¢ *(+5.6¢)* |
 
 *Note: Today shows all 5.5/6.5 lines; tomorrow shows watches only. v4.4 official requires 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee.*
 </details>
@@ -6739,7 +6739,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3168
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2026-12-31T23:53:30.704141+00:00
+### Run Time: 2027-01-01T00:08:35.373078+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (16 new rows)
 
@@ -6932,7 +6932,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 29767 lines]
+# [TRUNCATED to first 4 of 29783 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -6941,9 +6941,9 @@ retrieved_at_utc,game_date,team,goalie_name,status
 --- START OF FILE data/exchange_latest_quotes.csv ---
 # [TRUNCATED to first 4 of 45 lines]
 date,game_id,away,home,line,goalies_verified,fair_total_final,m_over,mkt_mid,blend_over,poly_bid,poly_ask,poly_liq,kalshi_bid,kalshi_ask,kalshi_vol,projection_timestamp
-2026-12-31,2026020648,WPG,CGY,5.5,True,6.71,0.6476,0.575,0.6367,0.57,0.58,128097.0,,,,2026-12-31T23:53:34.873318+00:00
-2026-12-31,2026020648,WPG,CGY,6.5,True,6.71,0.5422,0.475,0.5321,0.47,0.48,151206.0,,,,2026-12-31T23:53:34.873318+00:00
-2026-12-31,2026020649,NYR,DAL,5.5,True,5.98,0.5263,0.565,0.5321,0.56,0.57,120025.0,0.56,0.57,27433.0,2026-12-31T23:53:34.873318+00:00
+2026-12-31,2026020648,WPG,CGY,5.5,True,6.71,0.6476,0.575,0.6367,0.57,0.58,129721.0,,,,2027-01-01T00:08:38.338371+00:00
+2026-12-31,2026020648,WPG,CGY,6.5,True,6.71,0.5422,0.475,0.5321,0.47,0.48,168254.0,,,,2027-01-01T00:08:38.338371+00:00
+2026-12-31,2026020649,NYR,DAL,5.5,True,5.98,0.5263,0.565,0.5321,0.56,0.57,120162.0,0.56,0.57,27902.5,2027-01-01T00:08:38.338371+00:00
 
 --- START OF FILE data/exchange_log.csv ---
 # [TRUNCATED to first 4 of 52 lines]
