@@ -35,8 +35,8 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 
 --- START OF FILE README.md ---
 # 🏒 NHL Totals Command Center
-*Jan 01, 9:38 PM CT · v4.4 Dual-Track*
-*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (99 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
+*Jan 01, 9:53 PM CT · v4.4 Dual-Track*
+*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (111 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -94,7 +94,7 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 | **CGY @ WPG** (1/2 ⏳) | **6.5** | `56¢` | `46/47¢` | `45/46¢` | ⏳ **Poly Take O6.5** @47¢ *(+9.2¢)* |
 | **TOR @ SJS** (1/2 ⏳) | **5.5** | `63¢` | `58/60¢` | `58/59¢` | ⏳ **Poly Take O5.5** @60¢ *(+2.9¢)* |
 | **TOR @ SJS** (1/2 ⏳) | **6.5** | `52¢` | `47/49¢` | `47/49¢` | ⏳ **Poly Take O6.5** @49¢ *(+3.3¢)* |
-| **NYI @ SEA** (1/2 ⏳) | **5.5** | `62¢` | `55/57¢` | `56/57¢` | ⏳ **Poly Take O5.5** @57¢ *(+4.9¢)* |
+| **NYI @ SEA** (1/2 ⏳) | **5.5** | `62¢` | `56/57¢` | `56/57¢` | ⏳ **Poly Take O5.5** @57¢ *(+4.9¢)* |
 | **NYI @ SEA** (1/2 ⏳) | **6.5** | `51¢` | `45/46¢` | `44/45¢` | ⏳ **Poly Take O6.5** @46¢ *(+5.1¢)* |
 
 *Note: Today shows all 5.5/6.5 lines; tomorrow shows watches only. v4.4 official requires 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee.*
@@ -112,13 +112,14 @@ Confirm you understand, list the current model state briefly, and wait for my ne
 </details>
 
 <details>
-<summary>🔮 Tomorrow Lookahead (Sat, Jan 2 — 14 Games · 4 Leans) — Tap to expand</summary>
+<summary>🔮 Tomorrow Lookahead (Sat, Jan 2 — 14 Games · 5 Leans) — Tap to expand</summary>
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
 | **OTT @ WSH**<br>1/2 · 6:00pm CT | **6.49** vs 5.5 | 🔥🔥 🔥 **O5.5 (60%)** `-135` *(EV +5.1%)* |
 | **BOS @ CBJ**<br>1/2 · 6:00pm CT | **6.84** vs 6.5<br>*(🏥+0.10)* | 💡 Lean · O6.5 55% `-110` *(EV +5.8%)* |
 | **CGY @ WPG**<br>1/2 · 6:00pm CT | **6.94** vs 6.5<br>*(🏥-0.13)* | ✅ 🔥 **O6.5 (56%)** `+110` *(EV +17.9%)* |
+| **TOR @ SJS**<br>1/2 · 6:00pm CT | **6.64** vs 6.5 | 💡 Lean · O6.5 52% `-102` *(EV +3.6%)* |
 | **CHI @ DAL**<br>1/2 · 7:00pm CT | **6.20** vs 5.5<br>*(🏥-0.30)* | ➖ Watch · O5.5 56% `-125` *(EV +0.8%)* |
 | **NYI @ SEA**<br>1/2 · 9:00pm CT | **6.59** vs 6.5 | 💡 Lean · O6.5 51% `+110` *(EV +7.6%)* |
 
@@ -6411,10 +6412,10 @@ jobs:
           git push
 
 --- START OF FILE reports/daily_signals.md ---
-# [TRUNCATED to first 120 of 133 lines]
+# [TRUNCATED to first 120 of 134 lines]
 # 🏒 NHL Totals Command Center
-*Jan 01, 9:38 PM CT · v4.4 Dual-Track*
-*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (99 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
+*Jan 01, 9:53 PM CT · v4.4 Dual-Track*
+*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (111 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -6472,7 +6473,7 @@ jobs:
 | **CGY @ WPG** (1/2 ⏳) | **6.5** | `56¢` | `46/47¢` | `45/46¢` | ⏳ **Poly Take O6.5** @47¢ *(+9.2¢)* |
 | **TOR @ SJS** (1/2 ⏳) | **5.5** | `63¢` | `58/60¢` | `58/59¢` | ⏳ **Poly Take O5.5** @60¢ *(+2.9¢)* |
 | **TOR @ SJS** (1/2 ⏳) | **6.5** | `52¢` | `47/49¢` | `47/49¢` | ⏳ **Poly Take O6.5** @49¢ *(+3.3¢)* |
-| **NYI @ SEA** (1/2 ⏳) | **5.5** | `62¢` | `55/57¢` | `56/57¢` | ⏳ **Poly Take O5.5** @57¢ *(+4.9¢)* |
+| **NYI @ SEA** (1/2 ⏳) | **5.5** | `62¢` | `56/57¢` | `56/57¢` | ⏳ **Poly Take O5.5** @57¢ *(+4.9¢)* |
 | **NYI @ SEA** (1/2 ⏳) | **6.5** | `51¢` | `45/46¢` | `44/45¢` | ⏳ **Poly Take O6.5** @46¢ *(+5.1¢)* |
 
 *Note: Today shows all 5.5/6.5 lines; tomorrow shows watches only. v4.4 official requires 5.5/6.5, ask ≥45¢, spread ≤3¢ & Poly liq ≥$2.5k. Kalshi Take includes `0.07*P*(1-P)` taker fee.*
@@ -6490,13 +6491,14 @@ jobs:
 </details>
 
 <details>
-<summary>🔮 Tomorrow Lookahead (Sat, Jan 2 — 14 Games · 4 Leans) — Tap to expand</summary>
+<summary>🔮 Tomorrow Lookahead (Sat, Jan 2 — 14 Games · 5 Leans) — Tap to expand</summary>
 
 | Matchup | Fair / Book | Market Lean (Unverified Goalies) |
 |:---|:---:|:---|
 | **OTT @ WSH**<br>1/2 · 6:00pm CT | **6.49** vs 5.5 | 🔥🔥 🔥 **O5.5 (60%)** `-135` *(EV +5.1%)* |
 | **BOS @ CBJ**<br>1/2 · 6:00pm CT | **6.84** vs 6.5<br>*(🏥+0.10)* | 💡 Lean · O6.5 55% `-110` *(EV +5.8%)* |
 | **CGY @ WPG**<br>1/2 · 6:00pm CT | **6.94** vs 6.5<br>*(🏥-0.13)* | ✅ 🔥 **O6.5 (56%)** `+110` *(EV +17.9%)* |
+| **TOR @ SJS**<br>1/2 · 6:00pm CT | **6.64** vs 6.5 | 💡 Lean · O6.5 52% `-102` *(EV +3.6%)* |
 | **CHI @ DAL**<br>1/2 · 7:00pm CT | **6.20** vs 5.5<br>*(🏥-0.30)* | ➖ Watch · O5.5 56% `-125` *(EV +0.8%)* |
 | **NYI @ SEA**<br>1/2 · 9:00pm CT | **6.59** vs 6.5 | 💡 Lean · O6.5 51% `+110` *(EV +7.6%)* |
 
@@ -6531,7 +6533,6 @@ jobs:
 | RMSE | 2.2864 | **2.2771** | 2.2856 |
 | MAE | 1.7977 | **1.7828** | 1.7845 |
 | Brier (O5.5) | 0.23671 | **0.23629** | 0.23844 |
-| Brier (U6.5) | 0.24829 | **0.24591** | 0.24745 |
 
 --- START OF FILE reports/exchange_scorecard.md ---
 # Prediction Market Exchange Scorecard (Risk-1u)
@@ -6757,7 +6758,7 @@ jobs:
 - **RMSE (OLS Fit w/ Intercept):** 2.3193
 
 --- START OF FILE reports/latest.md ---
-### Run Time: 2027-01-02T03:38:33.819959+00:00
+### Run Time: 2027-01-02T03:53:29.680759+00:00
 - NHL Schedule: GREEN (0 new games)
 - DFO Goalies: GREEN (10 new rows)
 
@@ -6950,7 +6951,7 @@ jobs:
 - **Live Forward RMSE (+ Goalies):** 2.6098
 
 --- START OF FILE data/dfo_snapshots.csv ---
-# [TRUNCATED to first 4 of 30477 lines]
+# [TRUNCATED to first 4 of 30487 lines]
 retrieved_at_utc,game_date,team,goalie_name,status
 2026-10-05T15:22:04.229075+00:00,2026-10-05,TBL,Andrei Vasilevskiy,PROJECTED
 2026-10-05T15:22:04.229075+00:00,2026-10-05,PHI,Dan Vladar,CONFIRMED
@@ -6959,9 +6960,9 @@ retrieved_at_utc,game_date,team,goalie_name,status
 --- START OF FILE data/exchange_latest_quotes.csv ---
 # [TRUNCATED to first 4 of 45 lines]
 date,game_id,away,home,line,goalies_verified,fair_total_final,m_over,mkt_mid,blend_over,poly_bid,poly_ask,poly_liq,kalshi_bid,kalshi_ask,kalshi_vol,projection_timestamp
-2027-01-02,2026020656,MTL,FLA,5.5,False,6.49,0.6129,0.565,0.6057,0.56,0.57,49207.0,,,,2027-01-02T03:38:38.148485+00:00
-2027-01-02,2026020656,MTL,FLA,6.5,False,6.49,0.505,0.455,0.4975,0.45,0.46,58431.0,,,,2027-01-02T03:38:38.148485+00:00
-2027-01-02,2026020655,EDM,DET,5.5,False,6.25,0.5731,0.54,0.5681,0.53,0.55,44854.0,,,,2027-01-02T03:38:38.148485+00:00
+2027-01-02,2026020656,MTL,FLA,5.5,False,6.49,0.6129,0.565,0.6057,0.56,0.57,48706.0,,,,2027-01-02T03:53:32.682523+00:00
+2027-01-02,2026020656,MTL,FLA,6.5,False,6.49,0.505,0.455,0.4975,0.45,0.46,58401.0,,,,2027-01-02T03:53:32.682523+00:00
+2027-01-02,2026020655,EDM,DET,5.5,False,6.25,0.5731,0.54,0.5681,0.53,0.55,44429.0,,,,2027-01-02T03:53:32.682523+00:00
 
 --- START OF FILE data/exchange_log.csv ---
 # [TRUNCATED to first 4 of 53 lines]
@@ -7093,11 +7094,11 @@ game_id,game_date,start_time_utc,away_team,home_team,status
 2026020011,2026-10-01,2026-10-01T23:00:00Z,BUF,CBJ,OFF
 
 --- START OF FILE data/skater_misses.csv ---
-# [TRUNCATED to first 4 of 16 lines]
+# [TRUNCATED to first 4 of 27 lines]
 team,espn_name,status,reason
 ANA,Ville Husso,Out,not_in_2026_skaters
+BUF,Matt Grzelcyk,Injured Reserve,not_in_2026_skaters
 COL,Mackenzie Blackwood,Injured Reserve,not_in_2026_skaters
-COL,Trent Miner,Out,not_in_2026_skaters
 
 --- START OF FILE data/skaters_season_2023.csv ---
 # [TRUNCATED to first 4 of 809 lines]
