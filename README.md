@@ -1,6 +1,6 @@
 # 🏒 NHL Totals Command Center
-*Jan 01, 7:08 PM CT · v4.4 Dual-Track*
-*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (99 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
+*Jan 01, 7:23 PM CT · v4.4 Dual-Track*
+*🟢 Goalies (87 goalies, EB K=9189m) · 🟢 Stars/Inj (111 listed, TOI>=17.5m, K=1500m) · 🟢 ESPN (14 pregame lines, 14 w/ vig)*
 
 [![Run Projections](https://img.shields.io/badge/Run_Projections-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase7_project.yml) [![Score Yesterday](https://img.shields.io/badge/Score_Yesterday-1f6feb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/KB-39/nhl-totals-model/actions/workflows/phase2_pipeline.yml)
 
@@ -42,7 +42,7 @@
 
 ## 📂 Deep Dives (Tap to Expand)
 <details>
-<summary>💎 Prediction Markets: Core 5.5/6.5 (0 Verified Edges · 15 Pre-Goalie) — Tap to expand</summary>
+<summary>💎 Prediction Markets: Core 5.5/6.5 (0 Verified Edges · 13 Pre-Goalie) — Tap to expand</summary>
 
 | Matchup | Line | Fair O | Poly (B/A) | Kalshi (B/A) | Exchange Edge |
 |:---|:---:|:---:|:---:|:---:|:---|
@@ -55,10 +55,8 @@
 | **BOS @ CBJ** (1/2 ⏳) | **6.5** | `55¢` | `50/51¢` | `50/51¢` | ⏳ **Poly Take O6.5** @51¢ *(+4.5¢)* |
 | **CGY @ WPG** (1/2 ⏳) | **5.5** | `67¢` | `58/59¢` | `57/58¢` | ⏳ **Poly Take O5.5** @59¢ *(+7.7¢)* |
 | **CGY @ WPG** (1/2 ⏳) | **6.5** | `56¢` | `46/47¢` | `45/46¢` | ⏳ **Poly Take O6.5** @47¢ *(+9.2¢)* |
-| **TOR @ SJS** (1/2 ⏳) | **5.5** | `63¢` | `59/61¢` | `60/61¢` | ⏳ **Poly Bid O5.5** @59¢ *(+4.2¢)* |
-| **TOR @ SJS** (1/2 ⏳) | **6.5** | `52¢` | `48/51¢` | `48/49¢` | ⏳ **Poly Bid O6.5** @48¢ *(+4.4¢)* |
-| **NJD @ LAK** (1/2 ⏳) | **5.5** | `62¢` | `58/61¢` | `58/61¢` | ⏳ **Poly Bid O5.5** @58¢ *(+3.9¢)* |
-| **NJD @ LAK** (1/2 ⏳) | **6.5** | `51¢` | `47/49¢` | `48/49¢` | ⏳ **Poly Bid O6.5** @47¢ *(+4.0¢)* |
+| **TOR @ SJS** (1/2 ⏳) | **5.5** | `63¢` | `58/59¢` | `59/60¢` | ⏳ **Poly Take O5.5** @59¢ *(+3.98¢)* |
+| **TOR @ SJS** (1/2 ⏳) | **6.5** | `52¢` | `47/49¢` | `47/49¢` | ⏳ **Poly Take O6.5** @49¢ *(+3.3¢)* |
 | **NYI @ SEA** (1/2 ⏳) | **5.5** | `62¢` | `55/57¢` | `56/57¢` | ⏳ **Poly Take O5.5** @57¢ *(+4.9¢)* |
 | **NYI @ SEA** (1/2 ⏳) | **6.5** | `51¢` | `45/46¢` | `44/45¢` | ⏳ **Poly Take O6.5** @46¢ *(+5.1¢)* |
 
